@@ -303,8 +303,9 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 .pk > svg { width: 16px; height: 16px; margin-right: var(--s2); color: var(--label); }
 
 /* ===== Product home: Showroom (film behind the top, three doors, rows to browse) ===== */
-.page.srm { padding: 0; isolation: isolate; background: #fff; color: #111; color-scheme: light;
-  --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --hair: #ececec; --inv: #111111; --invc: #ffffff; }
+.page.srm { padding: 0; isolation: isolate; background: var(--page); }
+html[data-theme="dark"] .sr-bg video { opacity: .42; }
+html[data-theme="dark"] .sr-b { box-shadow: 0 20px 50px rgba(0,0,0,.4); }
 .sr-bg { position: absolute; left: 0; right: 0; top: 0; height: min(78vh, 720px); z-index: -1; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
 .sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(30px); transform: scale(1.15); opacity: .5; }
@@ -340,9 +341,22 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 @media (prefers-reduced-motion: reduce) { .sr-b img { animation: none; } }
 @media (max-width: 900px) { .sr-big { grid-template-columns: 1fr; } .sr-b { aspect-ratio: 16 / 9; } .sr-row, .sr-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-in { padding-top: 72px; } }
 .sr-4 i:first-child:nth-last-child(3) { grid-row: span 2; }
-/* the Showroom home is always white, whatever the theme */
-html.force-light[data-theme], html.force-light[data-skin][data-theme] { --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --wash: #ffe8d7; --hair: #ececec;
-  --inv: #111111; --invc: #ffffff; --glass: rgba(255,255,255,.72); --rail-fade: rgba(255,255,255,.97); --float: 0 4px 68px rgba(0,0,0,.1), 0 1px 1px rgba(0,0,0,.1); --sel: 0 4px 4px rgba(0,0,0,.05); --soft: 0 1px 1px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05); color-scheme: light; }
-html.force-light, html.force-light body { background: #fff; }
-html.force-light .s-i[aria-current="page"] svg { filter: none !important; }
-html.force-light .theme-t { visibility: hidden; }
+
+/* ===== Card, Image only and Large: the earlier grids, as they were ===== */
+.gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s5) var(--s4); }
+.gx-grid .gc-p { aspect-ratio: 4 / 5; border-radius: var(--r-group); background: var(--sh2); }
+.gx-grid .gc-p img { width: auto; height: auto; max-width: 76%; max-height: 80%; filter: drop-shadow(0 18px 18px rgba(0,0,0,.1)); }
+.no-text .gx-grid { gap: var(--s4); }
+.gx-bare { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--s6) var(--s5); padding-top: var(--s4); }
+.gx-bare .gc-p { aspect-ratio: 4 / 5; background: none; overflow: visible; }
+.gx-bare .gc-p img { width: auto; height: auto; max-width: 94%; max-height: 94%; filter: drop-shadow(0 22px 22px rgba(0,0,0,.22)); transition: transform .6s var(--ease), filter .6s var(--ease); }
+.gx-bare .gc:hover .gc-p img { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 30px 28px rgba(0,0,0,.28)); }
+.gx-bare .gc-t, .gx-bare .heart { display: none; }
+.gx-large { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
+.gx-large .gc-p { aspect-ratio: 4 / 5; max-height: calc(100vh - 220px); width: 100%; border-radius: var(--r-door); background: var(--sh2); }
+.gx-large .gc-p img { width: auto; height: auto; max-width: 84%; max-height: 86%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.14)); }
+.gx-large .gc-t { padding-top: var(--s4); } .gx-large .gc-t b { font-size: 16px; } .gx-large .gc-t small { font-size: 14px; }
+.gx-large .heart { top: var(--s4); right: var(--s4); }
+.no-bg .gx-grid .gc-p, .no-bg .gx-large .gc-p { background: transparent; }
+@media (max-width: 900px) { .gx-large { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .gx-grid { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); } .gx-bare { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s3); } .gx-large { grid-template-columns: 1fr; } .gx-large .gc-p { max-height: none; } }

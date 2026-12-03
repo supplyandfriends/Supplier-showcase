@@ -10,7 +10,10 @@
   const closeUps = (p) => p.spec ? p.spec.shots.map((d) => ({ src: d.src, label: d.label })) : Object.entries(p.crops || {}).map(([k, src]) => ({ src, label: CROPL[k] || k, crop: true }));
 
   LAYOUTS.prodList = [
-    ["even", "Even grid", "Same size, same spacing, row after row"],
+    ["grid", "Card", "The reference grid: each style on its pad"],
+    ["even", "Even", "A uniform grid, same size, same spacing"],
+    ["bare", "Image only", "No pads, no text: just the garments"],
+    ["large", "Large", "Three big images across, scroll for more"],
     ["uneven", "Non-even grid", "Large and small, mixed proportions"],
     ["motif", "Motif", "Editorial spreads: a hero, offsets and pairs"],
     ["story", "Product story", "Flat-lay, on model and two close-ups as one unit"],
@@ -18,11 +21,16 @@
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
     ["c/v02", "Ring", "A rainbow arc; scroll to move along"],
     ["c/v01", "Stage", "A lit stage, five across; scroll for more"],
+    ["c/v04", "Rail", "One sideways rail"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  const GRIDK = ["even", "uneven", "motif", "story", "shelves"];
+  const GRIDK = ["grid", "even", "bare", "large", "uneven", "motif", "story", "shelves"];
   /* small drawings of each layout for the sheet */
   const rc = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const SCH = {
+    grid: [0, 1, 2].map((c) => rc(5 + c * 19, 4, 16, 20) + rc(5 + c * 19, 26, 12, 2.5, .6)).join("") + [0, 1, 2].map((c) => rc(5 + c * 19, 32, 16, 10, .5)).join(""),
+    bare: [0, 1, 2].flatMap((c) => [0, 1].map((rw) => `<path d="M${9 + c * 19} ${7 + rw * 19}h8l3 3-2 2v9h-10v-9l-2-2z" opacity=".9"/>`)).join(""),
+    large: [0, 1, 2].map((c) => rc(4 + c * 19.5, 5, 17, 26)).join("") + [0, 1, 2].map((c) => rc(4 + c * 19.5, 34, 12, 2.5, .6)).join(""),
+    "c/v04": [0, 1, 2, 3, 4].map((c) => rc(2 + c * 13, 11, 11, 18, c === 2 ? 1 : .55)).join(""),
     even: [0, 1, 2, 3].flatMap((c) => [0, 1].map((rw) => rc(4 + c * 14.5, 5 + rw * 18, 12, 15, .9))).join(""),
     uneven: rc(4, 5, 26, 34) + rc(33, 5, 12, 15) + rc(48, 5, 12, 21) + rc(33, 23, 12, 16) + rc(48, 29, 12, 10),
     motif: rc(4, 5, 24, 32) + rc(32, 9, 13, 17) + rc(48, 18, 12, 15) + rc(34, 30, 11, 9, .6),
@@ -72,6 +80,9 @@
   /* Non-even and Motif: fixed rhythms, so the page reads as edited rather than random */
   const UNEVEN = ["L", "P", "P", "Q", "W", "P", "Q", "L", "P", "Q", "W", "P"];
   const RL = {};
+  RL.grid = (L, sid) => `<div class="gx gx-grid">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
+  RL.bare = (L, sid) => `<div class="gx gx-bare">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
+  RL.large = (L, sid) => `<div class="gx gx-large">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
   RL.even = (L, sid) => `<div class="gx gx-even">${L.map((p) => gcard(p, sid)).join("")}</div>`;
   RL.uneven = (L, sid) => `<div class="gx gx-uneven">${L.map((p, i) => { const k = UNEVEN[i % UNEVEN.length]; return gcard(p, sid, "k-" + k, k === "L" || k === "W"); }).join("")}</div>`;
   RL.motif = (L, sid) => { const out = []; for (let i = 0; i < L.length; i += 5) { const g = L.slice(i, i + 5), t = "abc"[(i / 5) % 3];

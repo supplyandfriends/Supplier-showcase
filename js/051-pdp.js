@@ -1,4 +1,4 @@
-  /* =================== Product page: one premium layout =================== */
+  /* =================== Product page: Gallery view (one of seven, chosen in 0515-pdpv.js) =================== */
   /* The gallery leads: flat-lay, an on-model slot and close-ups, with a column of thumbnails. Beside it, in order of
      what a buyer asks: what it is, what it looks like, which size, what it is made of, the recorded details.
      Only recorded facts are shown. What has not been supplied yet (on-model photos, sizes, most fabric data) is
@@ -24,24 +24,24 @@
     p18: "A cream half-zip knit with a funnel neck and two chest pockets.",
     p19: "A navy zip-through track jacket with turquoise trims along the zip.",
     p20: "A cream knitted cardigan with a button front." };
-  const FACTS = [["gender", "Gender"], ["cat", "Category"], ["status", "Status"], ["placket", "Placket"], ["collar", "Collar"], ["collarDye", "Collar colour"], ["bodyDye", "Body colour"]];
-  const fval = (p, k) => { const s = p.spec; if (k === "gender") return s?.gender || gname(p); if (k === "cat") return p.cat; return s ? s[k] || "" : ""; };
+  const GFACTS = [["gender", "Gender"], ["cat", "Category"], ["status", "Status"], ["placket", "Placket"], ["collar", "Collar"], ["collarDye", "Collar colour"], ["bodyDye", "Body colour"]];
+  const gfval = (p, k) => { const s = p.spec; if (k === "gender") return s?.gender || gname(p); if (k === "cat") return p.cat; return s ? s[k] || "" : ""; };
   const SIZES = ["XS", "S", "M", "L", "XL"];
   /* the gallery: flat-lay, on model, then close-ups */
-  const shotsOf = (p) => [{ k: "flat", label: "Flat-lay", src: p.src }, { k: "model", label: "On model", model: true }, ...closeUps(p).map((d) => ({ ...d, k: "d" }))];
-  const related = (p) => { const seen = new Set([orig(p)]), out = [];
+  const gshotsOf = (p) => [{ k: "flat", label: "Flat-lay", src: p.src }, { k: "model", label: "On model", model: true }, ...closeUps(p).map((d) => ({ ...d, k: "d" }))];
+  const grelated = (p) => { const seen = new Set([orig(p)]), out = [];
     for (const x of [...PRODUCTS.filter((x) => x.cat === p.cat), ...PRODUCTS.filter((x) => x.group === p.group)]) { if (seen.has(orig(x))) continue; seen.add(orig(x)); out.push(x); if (out.length === 8) break; }
     return out; };
 
   const pdStage = (p, d) => d.model ? modelSlot(p, "pd-ms")
     : `<button class="pd-z" type="button" data-zoom aria-label="View larger"><img src="${d.src}" alt="${esc(p.name)} — ${esc(d.label)}"></button>`;
 
-  P.product = (rt) => {
+  const galleryPDP = (rt) => {
     const p = PR[rt.a] || PRODUCTS[0], s = setOf(rt.b), FLst = applyF(s), L = FLst.length ? FLst : s.list; let k = L.indexOf(p); if (k < 0) k = 0;
-    const pv = L[(k - 1 + L.length) % L.length], nx = L[(k + 1) % L.length], SH0 = shotsOf(p), sp = p.spec, sv = S.saved.includes(p.id);
-    const facts = FACTS.filter(([f]) => fval(p, f));
+    const pv = L[(k - 1 + L.length) % L.length], nx = L[(k + 1) % L.length], SH0 = gshotsOf(p), sp = p.spec, sv = S.saved.includes(p.id);
+    const facts = GFACTS.filter(([f]) => gfval(p, f));
     S.recent = [p.id, ...(S.recent || []).filter((x) => x !== p.id && orig(PR[x] || p) !== orig(p))].slice(0, 8); save();
-    const pg = page(`<header class="ph pd-top"><div class="ph-t">${crumbs([["Product", "#/collection"], [s.title, "#/set/" + s.id], [p.name]])}</div><div class="ph-r"><small class="pd-k">${k + 1} / ${L.length}</small>${navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`])}</div></header>
+    const pg = page(`<header class="ph pd-top"><div class="ph-t">${crumbs([["Product", "#/collection"], [s.title, "#/set/" + s.id], [p.name]])}</div><div class="ph-r">${vsw()}<small class="pd-k">${k + 1} / ${L.length}</small>${navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`])}</div></header>
       <div class="pd">
         <div class="pd-g">
           <div class="pd-th" role="tablist" aria-label="Photos">${SH0.map((d, i) => `<button type="button" role="tab" class="pd-t${i ? "" : " on"}" data-shot="${i}" aria-selected="${!i}" aria-label="${esc(d.label)}">${d.model ? `<span class="mslot mini" style="--c:${p.color}">${PERSON}</span>` : `<img src="${d.src}" alt="" loading="lazy">`}</button>`).join("")}</div>
@@ -59,11 +59,11 @@
           <section class="pd-b"><header><span class="eyebrow">Material & composition</span>${sp ? "" : "<small>Not recorded yet</small>"}</header>
             ${sp ? `<div class="pd-m">${sp.swatch ? `<button type="button" class="pd-sw1" data-swatch aria-label="Fabric swatch"><img src="${sp.swatch}" alt=""></button>` : ""}<p><b>${esc(sp.comp)}</b><span>${esc(String(sp.gsm))} GSM${sp.tags?.length ? ` · ${sp.tags.map(esc).join(", ")}` : ""}</span></p></div>`
               : `<p class="pd-n">Fabric and composition haven't been recorded for this style yet.</p>`}</section>
-          <section class="pd-b"><header><span class="eyebrow">Details</span></header><dl class="pd-f">${facts.map(([f, l]) => `<div><dt>${l}</dt><dd>${esc(fval(p, f))}</dd></div>`).join("")}</dl></section>
+          <section class="pd-b"><header><span class="eyebrow">Details</span></header><dl class="pd-f">${facts.map(([f, l]) => `<div><dt>${l}</dt><dd>${esc(gfval(p, f))}</dd></div>`).join("")}</dl></section>
           <div class="pd-a"><button type="button" class="btn pri pd-save${sv ? " on" : ""}" data-save="${p.id}">${ico("heart")}${sv ? "Saved" : "Save to list"}</button><button type="button" class="btn" data-go="#/set/${s.id}">Back to ${esc(s.title)}</button></div>
         </aside>
       </div>
-      <section class="pd-more"><header><h2>More ${esc(p.cat)}</h2></header><div class="gx gx-even pd-rel">${related(p).map((x) => gcard(x, s.id)).join("")}</div></section>`, "pdp");
+      <section class="pd-more"><header><h2>More ${esc(p.cat)}</h2></header><div class="gx gx-even pd-rel">${grelated(p).map((x) => gcard(x, s.id)).join("")}</div></section>`, "pdp");
     const items = SH0.filter((d) => !d.model).map((d) => ({ type: "image", src: d.src, thumb: d.src, caption: `${p.name} — ${d.label}${d.crop ? " (crop of the catalogue photo)" : ""}` }));
     const show = (i) => { const d = SH0[i], st = $("[data-stage]", pg); st.innerHTML = pdStage(p, d) + `<span class="pd-c">${esc(d.label)}${d.crop ? " · crop" : ""}</span>`; st.dataset.i = i;
       st.firstElementChild.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" });

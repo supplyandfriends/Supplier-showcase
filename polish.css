@@ -94,3 +94,10 @@ html[data-skin="gallery"] .sp-th { right: var(--s7); }
 html[data-skin="gallery"] .smw { padding-left: var(--s5); padding-right: var(--s5); }
 html[data-skin="gallery"] .smw .tray > header, html[data-skin="gallery"] .smw .sm-h { padding-left: 0; }
 @media (max-width: 760px) { html[data-skin="gallery"] .sp-c { left: var(--s5) !important; } html[data-skin="gallery"] .smw { padding-inline: var(--s4); } }
+
+/* ---- People: mosaic and faces run edge to edge, no side margins ---- */
+.pe { max-width: none; margin: 0 calc(-1 * var(--pad)); padding: var(--s3) 0 var(--s8); }
+.pe-mosaic .pmos { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(200px, 19vw, 320px); gap: var(--g, 8px); }
+.pe-faces .faces { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); justify-content: stretch; gap: var(--s7) var(--s4); }
+.pe-faces .fc-p { width: 100%; height: auto; aspect-ratio: 1; }
+@media (max-width: 760px) { .pe { padding-inline: 0; } .pe-mosaic .pmos { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; } .pe-faces .faces { grid-template-columns: repeat(2, 1fr); } }

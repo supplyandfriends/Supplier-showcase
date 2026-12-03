@@ -1112,6 +1112,13 @@ html[data-skin="gallery"] .smw { padding-left: var(--s5); padding-right: var(--s
 html[data-skin="gallery"] .smw .tray > header, html[data-skin="gallery"] .smw .sm-h { padding-left: 0; }
 @media (max-width: 760px) { html[data-skin="gallery"] .sp-c { left: var(--s5) !important; } html[data-skin="gallery"] .smw { padding-inline: var(--s4); } }
 
+/* ---- People: mosaic and faces run edge to edge, no side margins ---- */
+.pe { max-width: none; margin: 0 calc(-1 * var(--pad)); padding: var(--s3) 0 var(--s8); }
+.pe-mosaic .pmos { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(200px, 19vw, 320px); gap: var(--g, 8px); }
+.pe-faces .faces { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); justify-content: stretch; gap: var(--s7) var(--s4); }
+.pe-faces .fc-p { width: 100%; height: auto; aspect-ratio: 1; }
+@media (max-width: 760px) { .pe { padding-inline: 0; } .pe-mosaic .pmos { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; } .pe-faces .faces { grid-template-columns: repeat(2, 1fr); } }
+
 /* =================== Stream Home · mix of Stream and Story =================== */
 .smw { --rail: 0px; padding: 0 var(--pad) var(--s7) calc(var(--pad) + var(--rail)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 104px; margin-top: var(--s7); } .smw > * { min-width: 0; }
 html[data-skin="stream"]:not([data-theme="light"]) .smw { --rail: 88px; }
@@ -1191,6 +1198,19 @@ html[data-skin="stream"]:not([data-theme="light"]) .smw { --rail: 88px; }
 /* light: product cards keep a clean surface — dark text, no black fade */
 html[data-theme="light"] .sm-t5 .tc::after { display: none; } html[data-theme="light"] .sm-t5 .tc-i { color: var(--ink); } html[data-theme="light"] .sm-t5 .tc-i small { color: var(--label); }
 @media (max-width: 760px) { .sm-doors .h-end-g b { font-size: 22px; } .sm-doors .h-end-i { margin-bottom: var(--s4); } }
+
+/* ===== Meet the team: three clean cards, text under the photo, no glass ===== */
+.sm-team .sm-tg { gap: var(--s6); }
+.sm-card { display: grid; gap: var(--s4); text-align: left; color: var(--ink); }
+.sm-ph { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: var(--r-door); overflow: hidden; background: var(--sh2); box-shadow: var(--sel); }
+.sm-ph .sm-tp { position: absolute; inset: 0; }
+.sm-ph .sm-tp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.2s var(--ease); }
+.sm-card:hover .sm-ph .sm-tp img { transform: scale(1.04); }
+.sm-cap { display: grid; gap: 4px; padding: 0 var(--s1); }
+.sm-cap .eyebrow { color: var(--rust-t); margin-bottom: 2px; }
+.sm-cap b { font: 500 20px/1.25 var(--font); letter-spacing: -.014em; transition: color .2s; }
+.sm-cap small { font: 400 14px/1.45 var(--font); color: var(--label); }
+@media (max-width: 760px) { .sm-team .sm-tg { gap: var(--s6); } }
 
 /* =================== Explore nav item =================== */
 .s-ext { display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--deco); } .s-ext svg { width: 13px !important; height: 13px !important; }
@@ -2212,9 +2232,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
           <div class="sm-t5">${PRODUCTS.slice(0, 5).map((p, i) => style(p, i + 1)).join("")}</div></section>
 
         <section class="sm-team"><header class="sm-h"><div><h3>Meet the team</h3><p class="sm-sub">The people behind day-to-day production, and where you'll find them.</p></div><button class="link" type="button" data-go="#/people">All ${PEOPLE.length} people ${ico("r")}</button></header>
-          <div class="sm-tg">${team.map((p) => `<button class="sm-tc" type="button" data-go="#/person/${p.id}">${face(p, "sm-tp")}<span class="sm-tw">${placesOf(p).map((d) => `<i>${esc(d.label)}</i>`).join("")}</span>
-            <span class="sm-tt"><span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span><span class="sm-go">${ico("arrow")}</span></span></button>`).join("")}</div>
-          <div class="sm-tr">${PEOPLE.filter((p) => !team.includes(p)).map((p) => `<button class="sm-pc" type="button" data-go="#/person/${p.id}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div></section>
+          <div class="sm-tg">${team.map((p) => `<button class="sm-card" type="button" data-go="#/person/${p.id}"><span class="sm-ph">${face(p, "sm-tp")}</span>
+            <span class="sm-cap"><span class="eyebrow">${esc(placesOf(p).map((d) => d.label).join(" · "))}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div></section>
 
         <section class="sm-coll"><header class="sm-h"><h3>View by collection</h3><button class="link" type="button" data-go="#/collection">All ${PRODUCTS.length} styles ${ico("r")}</button></header>${PH.tiles(WAYS(), { edits: false })}</section>
       </div>`, "flush sh sm-page");

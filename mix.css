@@ -77,3 +77,16 @@ html[data-skin="stream"]:not([data-theme="light"]) .smw { --rail: 88px; }
 /* light: product cards keep a clean surface — dark text, no black fade */
 html[data-theme="light"] .sm-t5 .tc::after { display: none; } html[data-theme="light"] .sm-t5 .tc-i { color: var(--ink); } html[data-theme="light"] .sm-t5 .tc-i small { color: var(--label); }
 @media (max-width: 760px) { .sm-doors .h-end-g b { font-size: 22px; } .sm-doors .h-end-i { margin-bottom: var(--s4); } }
+
+/* ===== Meet the team: three clean cards, text under the photo, no glass ===== */
+.sm-team .sm-tg { gap: var(--s6); }
+.sm-card { display: grid; gap: var(--s4); text-align: left; color: var(--ink); }
+.sm-ph { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: var(--r-door); overflow: hidden; background: var(--sh2); box-shadow: var(--sel); }
+.sm-ph .sm-tp { position: absolute; inset: 0; }
+.sm-ph .sm-tp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.2s var(--ease); }
+.sm-card:hover .sm-ph .sm-tp img { transform: scale(1.04); }
+.sm-cap { display: grid; gap: 4px; padding: 0 var(--s1); }
+.sm-cap .eyebrow { color: var(--rust-t); margin-bottom: 2px; }
+.sm-cap b { font: 500 20px/1.25 var(--font); letter-spacing: -.014em; transition: color .2s; }
+.sm-cap small { font: 400 14px/1.45 var(--font); color: var(--label); }
+@media (max-width: 760px) { .sm-team .sm-tg { gap: var(--s6); } }

@@ -2,7 +2,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "dist",
-  "cleanUrls": true,
-  "rewrites": [{ "source": "/", "destination": "/istanbul-tekstil-app.html" }]
+  "outputDirectory": "docs"
 }

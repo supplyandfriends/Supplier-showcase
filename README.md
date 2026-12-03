@@ -2,7 +2,9 @@
 
 A single-file supplier showcase app for Istanbul Tekstil on the cutandsold platform, built with the CUT&SOLD Design Primitives.
 
-**Open it:** `dist/istanbul-tekstil-app.html`. It is one self-contained HTML file (about 13 MB, with every photo, film and product image embedded), so it works offline and can be shared as a single file.
+**Live:** https://supplyandfriends.github.io/supplier-showcase/ (GitHub Pages, served from `docs/` on `main`).
+
+**Open it locally:** `docs/index.html`. It is one self-contained HTML file (about 13 MB, with every photo, film and product image embedded), so it works offline and can be shared as a single file.
 
 ## What's inside
 
@@ -33,7 +35,7 @@ The build reads:
 - `js/*.js`, joined in name order
 - `stage/`: the photos, films, product images and product views
 
-It writes `dist/istanbul-tekstil-app.html`. It uses only the Python standard library.
+It writes `docs/index.html`, which GitHub Pages serves. Commit it after building. It uses only the Python standard library.
 
 ## Layout
 

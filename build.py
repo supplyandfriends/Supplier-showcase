@@ -1,5 +1,5 @@
 import base64, json, os, re
-H = os.path.dirname(os.path.abspath(__file__)); ST = f"{H}/stage"; MED = f"{ST}/f"; OUT = f"{H}/dist"; os.makedirs(OUT, exist_ok=True)
+H = os.path.dirname(os.path.abspath(__file__)); ST = f"{H}/stage"; MED = f"{ST}/f"; OUT = f"{H}/docs"; os.makedirs(OUT, exist_ok=True)
 rd = lambda p: open(p, encoding="utf-8").read()
 def uri(p):
     t = {"webp": "image/webp", "mp4": "video/mp4", "jpg": "image/jpeg"}[p.rsplit(".", 1)[1]]
@@ -33,5 +33,5 @@ html = html.replace('<link rel="stylesheet" href="app.css">', "<style>\n" + rd(f
 html = html.replace('<script src="supplier.js"></script>', bundle + "\n<script>\n" + rd(f"{H}/supplier.js") + "\n</script>")
 html = html.replace('<script src="logo.js"></script>', "<script>\n" + rd(f"{H}/logo.js") + "\n</script>")
 html = html.replace('<script src="app.js"></script>', "<script>\n" + app.replace("</script", "<\\/script") + "\n</script>")
-out = f"{OUT}/istanbul-tekstil-app.html"; open(out, "w", encoding="utf-8").write(html)
+out = f"{OUT}/index.html"; open(out, "w", encoding="utf-8").write(html)
 print(out, round(os.path.getsize(out) / 1e6, 1), "MB", len(pages), "product views")

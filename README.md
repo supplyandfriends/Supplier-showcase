@@ -4,7 +4,12 @@ A single-file supplier showcase app for Istanbul Tekstil on the cutandsold platf
 
 **Live:** https://supplyandfriends.github.io/supplier-showcase/ (GitHub Pages, served from `docs/` on `main`).
 
-**Open it locally:** `docs/index.html`. It is one self-contained HTML file (about 13 MB, with every photo, film and product image embedded), so it works offline and can be shared as a single file.
+There are two builds:
+
+- **Website:** `docs/index.html`, with the photos and films in `docs/media/`. The page is small and loads each photo and film when it is needed, so it opens quickly and the films stream at full quality. Vercel and GitHub Pages serve this one.
+- **Single file:** `docs/istanbul-tekstil-showcase.html`. Every photo, film and product image is embedded (about 58 MB), so it works offline and can be shared as one file.
+
+Photos are 1800px on the long side. Films are 1080×1920 H.264 in standard colour (SDR, HDR turned off), muted and looping.
 
 ## What's inside
 
@@ -27,6 +32,10 @@ A single-file supplier showcase app for Istanbul Tekstil on the cutandsold platf
 python3 build.py
 ```
 
+```bash
+python3 build.py single
+```
+
 The build reads:
 
 - `index.html`
@@ -35,7 +44,7 @@ The build reads:
 - `js/*.js`, joined in name order
 - `stage/`: the photos, films, product images and product views
 
-It writes `docs/index.html`, which GitHub Pages serves. Commit it after building. It uses only the Python standard library.
+The first command writes the website (`docs/index.html` and `docs/media/`); the second writes the single file. Commit both after building. It uses only the Python standard library.
 
 ## Layout
 

@@ -1,7 +1,15 @@
-import base64, json, os, re
+import base64, json, os, re, shutil, sys
 H = os.path.dirname(os.path.abspath(__file__)); ST = f"{H}/stage"; MED = f"{ST}/f"; OUT = f"{H}/docs"; os.makedirs(OUT, exist_ok=True)
 rd = lambda p: open(p, encoding="utf-8").read()
+# "web": media stay as files in docs/media and load on demand (the hosted site).
+# "single": every photo and film is embedded, so one HTML file works offline.
+MODE = sys.argv[1] if len(sys.argv) > 1 else "web"
 def uri(p):
+    if MODE == "web":
+        rel = "media/" + os.path.relpath(p, ST).replace(os.sep, "/"); dst = f"{OUT}/{rel}"
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(p) or os.path.getsize(dst) != os.path.getsize(p):
+            os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(p, dst)
+        return rel
     t = {"webp": "image/webp", "mp4": "video/mp4", "jpg": "image/jpeg"}[p.rsplit(".", 1)[1]]
     return f"data:{t};base64," + base64.b64encode(open(p, "rb").read()).decode()
 def load(path): s = rd(path); return json.loads(s[s.index("["):s.rindex("]") + 1])
@@ -33,5 +41,5 @@ html = html.replace('<link rel="stylesheet" href="app.css">', "<style>\n" + rd(f
 html = html.replace('<script src="supplier.js"></script>', bundle + "\n<script>\n" + rd(f"{H}/supplier.js") + "\n</script>")
 html = html.replace('<script src="logo.js"></script>', "<script>\n" + rd(f"{H}/logo.js") + "\n</script>")
 html = html.replace('<script src="app.js"></script>', "<script>\n" + app.replace("</script", "<\\/script") + "\n</script>")
-out = f"{OUT}/index.html"; open(out, "w", encoding="utf-8").write(html)
+out = f"{OUT}/index.html" if MODE == "web" else f"{OUT}/istanbul-tekstil-showcase.html"; open(out, "w", encoding="utf-8").write(html)
 print(out, round(os.path.getsize(out) / 1e6, 1), "MB", len(pages), "product views")

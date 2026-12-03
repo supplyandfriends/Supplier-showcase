@@ -26,8 +26,9 @@
     const seg = (key, o) => `<div class="seg">${o.map(([v, l]) => `<button type="button" data-set="${key}" data-val="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("")}</div>`;
     return `<div class="menu set"><b class="menu-h">Settings</b><span class="eyebrow">Experience</span>${SKINS.map(([v, l, d], i) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.skin === v}" data-set="skin" data-val="${v}"><span class="mi-n">${i + 1}</span><span><b>${l}</b><small>${d}</small></span>${ico("check")}</button>`).join("")}<span class="eyebrow">Welcome screen</span>${ENT.map(([v, l, d]) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.entry === v}" data-set="entry" data-val="${v}"><span><b>${l}</b><small>${d}</small></span>${v !== "none" ? `<span class="pv" data-preview="${v}">Preview</span>` : ""}${ico("check")}</button>`).join("")}
       <span class="eyebrow">Theme</span>${seg("theme", [["light", "Light"], ["dark", "Dark"]])}
+      <span class="eyebrow">Catalogue</span>${seg("fill", [["fill", "50 per category"], ["real", `Real ${window.__REAL}`]])}
       <p class="menu-f">Layouts are chosen on each page, from the Layout button at the top right.</p></div>`; };
-  function setOpt(k, v) { S[k] = v; if (k === "skin" && v === "stream") S.L.home = "stream"; save(); applyLook(); if (!$("#app").hidden) route(); }
+  function setOpt(k, v) { if (k === "fill") { S.fill = v; save(); location.reload(); return; } S[k] = v; if (k === "skin" && v === "stream") S.L.home = "stream"; save(); applyLook(); if (!$("#app").hidden) route(); }
 
   /* =================== global events =================== */
   let tT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 1800); }

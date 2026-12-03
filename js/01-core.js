@@ -3,6 +3,15 @@
    navigation and theme. Production, office and people layouts are native; a few product views run in a frame. */
 (() => {
   "use strict";
+  /* Catalogue fill: each category's styles repeat until it holds FILL items, so layouts can be judged and browsed
+     at catalogue scale. Repeats copy the original's record (rep = original id). Settings → Catalogue switches back to the real 20. */
+  const FILL = 50;
+  { let on = true; try { on = JSON.parse(localStorage.getItem("cs-it-8") || "{}").fill !== "real"; } catch (e) {}
+    const base = window.__PRODUCTS; window.__REAL = base.length;
+    if (on) { const by = {}; base.forEach((p) => (by[p.cat] = by[p.cat] || []).push(p));
+      const lists = Object.values(by).map((o) => Array.from({ length: Math.max(FILL, o.length) }, (_, i) => i < o.length ? o[i] : { ...o[i % o.length], id: `${o[i % o.length].id}r${Math.floor(i / o.length) + 1}`, rep: o[i % o.length].id }));
+      const out = []; for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) lists.forEach((l) => l[i] && out.push(l[i]));
+      window.__PRODUCTS = out; } }
   const MEDIA = window.__MEDIA, PRODUCTS = window.__PRODUCTS, M = Object.fromEntries(MEDIA.map((m) => [m.id, m])), PR = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
   const PEOPLE = window.PEOPLE, PP = Object.fromEntries(PEOPLE.map((p) => [p.id, p])), AREAS = Object.fromEntries(window.AREAS.map((a) => [a.id, a]));
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -79,7 +88,7 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "grid" }, saved: [], team: "all" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "grid" }, saved: [], team: "all", fill: "fill" };
   let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { if (!SKINS.some((x) => x[0] === S.skin)) S.skin = "stream"; root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);

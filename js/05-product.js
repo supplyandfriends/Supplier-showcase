@@ -9,7 +9,7 @@
   const tile = (w, body, cls = "") => `<button class="tile ${cls}" type="button" data-go="${w.h}">${body}<span class="tt"><b>${esc(w.t)}</b><small>${esc(w.s)}</small></span><span class="go">${ico("arrow")}</span></button>`;
   const PH = {};
   /* fan: every garment of a group overlapping, the middle one in front */
-  const fan = (list, max = 11) => { const L = list.slice(0, max), n = L.length, w = n > 7 ? 30 : n > 4 ? 36 : n > 2 ? 44 : 50;
+  const fan = (list, max = 11) => { const L = list.filter((p) => !p.rep).slice(0, max), n = L.length, w = n > 7 ? 30 : n > 4 ? 36 : n > 2 ? 44 : 50;
     return `<span class="fan">${L.map((p, i) => { const t = n > 1 ? i / (n - 1) : .5, d = t - .5;
       return `<img src="${p.src}" alt="" loading="lazy" style="--x:${(6 + t * (88 - w)).toFixed(2)}%;--w:${w}%;--r:${(d * 18).toFixed(1)}deg;--y:${(Math.abs(d) * 10).toFixed(1)}%;--z:${Math.round(20 - Math.abs(d) * 20)}">`; }).join("")}</span>`; };
   const trioEven = (ids) => `<span class="even">${ids.map((i) => `<img src="${PR[i].src}" alt="" loading="lazy">`).join("")}</span>`;

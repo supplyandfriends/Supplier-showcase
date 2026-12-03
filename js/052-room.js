@@ -1,8 +1,9 @@
-  /* =================== Product home: Showroom (default), Room, Glass =================== */
+  /* =================== Product home: Duo (default), Showroom, Room, Glass =================== */
   /* Room follows the reference: the welcome on the left, six cards in three staggered columns, the owner at the top
      right, and on the right a loop of the supplier's own photos and films that cut into each other with a soft fade.
      Every garment card takes its colour from the garment: the same photo sits behind it, blurred. */
   LAYOUTS.prodHome = [
+    ["duo", "Duo", "Menswear and womenswear side by side, cloth moving behind"],
     ["showroom", "Showroom", "Three big photo doors, then rows to browse"],
     ["room", "Room", "Staggered cards, films on the right, the owner"],
     ["glass", "Glass", "Full-bleed garment cards with frosted labels"]];
@@ -35,6 +36,7 @@
   const HSCH = {
     room: rc(6, 6, 18, 3, .9) + rc(6, 11, 12, 2, .5) + [0, 1, 2].map((c) => rc(6 + c * 11, 17 + [2, 4, 0][c], 9, 11) + rc(6 + c * 11, 30 + [2, 4, 0][c], 9, 11)).join("") + rc(40, 0, 24, 44, .3),
     showroom: rc(0, 0, 64, 14, .35) + rc(6, 5, 18, 3, .9) + [0, 1, 2].map((c) => rc(6 + c * 18, 11, 16, 12)).join("") + [0, 1, 2, 3].map((c) => rc(6 + c * 13.5, 27, 12, 6, .6) + rc(6 + c * 13.5, 36, 12, 6, .6)).join(""),
+    duo: rc(6, 5, 22, 3, .9) + rc(6, 10, 16, 2, .5) + rc(46, 6, 12, 3, .5) + rc(6, 15, 25.5, 25, .35) + rc(32.5, 15, 25.5, 25, .35) + rc(12, 21, 13, 11) + rc(38.5, 21, 13, 11),
     glass: [0, 1, 2].map((c) => rc(6 + c * 12, 10, 11, 14) + rc(6 + c * 12, 26, 11, 14)).join("") + rc(42, 0, 22, 44, .3) };
   const hsch = (k) => `<svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${HSCH[k] || ""}</g></svg>`;
   const layBtn = `<button class="ib rm-lay" type="button" data-hsheet aria-label="Home layout" title="Layout">${ico("layout")}</button>`;
@@ -69,11 +71,20 @@
         <section class="sr-s"><h2>By Collections</h2><div class="sr-row">${cols}</div></section>
       </div>`, "srm"); };
 
+  /* Duo: a line of welcome, the owner on the right, and two tall panels, Menswear and Womenswear.
+     Behind each garment a sheet of cloth drifts and a soft tint breathes; both are drawn once and only moved. */
+  const DRAPE = (n) => `<svg class="du-dr" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><filter id="du-f${n}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${n ? ".0026 .011" : ".011 .0024"}" numOctaves="2" seed="${n ? 7 : 3}"/><feColorMatrix type="saturate" values="0"/><feDiffuseLighting surfaceScale="${n ? 26 : 22}" lighting-color="#fff" diffuseConstant="1.1"><feDistantLight azimuth="${n ? 235 : 300}" elevation="38"/></feDiffuseLighting></filter><rect width="600" height="700" filter="url(#du-f${n})"/></svg>`;
+  const duo = () => {
+    const own = M["people-01"] ? `<div class="du-own"><img src="${thumb(M["people-01"])}" alt=""><b>Mike Ariti</b>${FLAG_TR}<small>Owner &amp; General Manager</small></div>` : "";
+    const doors = [["Menswear", "men", PR.p11], ["Womenswear", "women", PR.p01]];
+    return page(`${layBtn}<div class="du-in"><div class="du-top"><h1>Explore the intricate blend of textures, <br>vibrant colours, and skilled craftsmanship.</h1>${own}</div>
+      <div class="du-g">${doors.map(([t, g, p], i) => `<button type="button" class="du-p" data-go="#/set/${g}" style="--i:${i}" aria-label="${t}, ${setOf(g).list.length} styles"><span class="du-bg" aria-hidden="true"><i class="du-t"></i>${DRAPE(i)}</span><img class="du-im" src="${p.src}" alt="" loading="eager"><b>${t}</b></button>`).join("")}</div></div>`, "du"); };
+
   P.collection = () => {
     const v = curLayout("prodHome");
-    const pg = v === "showroom" ? showroom()
+    const pg = v === "duo" ? duo() : v === "showroom" ? showroom()
       : page(`${reel()}${layBtn}<div class="hr-in"><div class="hr-top">${welcome}${owner()}</div><div class="hr-d">${[0, 1, 2].map((c) => `<div class="hr-c hr-c${c}">${[c, c + 3].map((i) => hcard(DOORS()[i], i)).join("")}</div>`).join("")}</div></div>`, `hr hr-${v}`);
-    requestAnimationFrame(() => runReel(pg));
+    if (v !== "duo") requestAnimationFrame(() => runReel(pg));
     pg.addEventListener("click", (e) => {
       const c = e.target.closest("[data-pcat]"); if (c) { const [g, k] = c.dataset.pcat.split("|"); fOf(g).cat = k; return go("#/set/" + g); }
       const pk = e.target.closest("[data-pick]"); if (pk) return pickSheet(pk.dataset.pick);

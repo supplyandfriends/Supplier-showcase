@@ -830,3 +830,11 @@ html[data-theme="dark"] .dk-p .dk-cd { box-shadow: 0 18px 50px rgba(0, 0, 0, .35
 html[data-theme="dark"] .du-row img { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgba(255, 255, 255, .16)); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45)); }
 .du-rw.touch { overflow-x: auto; scrollbar-width: none; } .du-rw.touch::-webkit-scrollbar { display: none; }
 @media (max-width: 760px) { .du-rw { top: 12%; height: 66%; } }
+
+/* owner: name with flag, role underneath, a little smaller */
+.du-own { gap: 10px; align-items: center; }
+.du-own img { width: 36px; height: 36px; }
+.du-own span { display: grid; gap: 1px; line-height: 1.2; }
+.du-own b { font-size: 15px; display: flex; align-items: center; gap: 7px; }
+.du-own .flag { width: 17px; height: 12px; }
+.du-own small { font-size: 12px; margin-left: 0; }

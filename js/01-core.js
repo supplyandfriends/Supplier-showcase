@@ -71,7 +71,7 @@
     sec: [["rooms", "Rooms", "Every place fills the screen"], ["library", "Library", "Every photo in one tight grid"]],
     place: [["grid", "Grid", "Large photo and film grid"], ["strip", "Film strip", "One at a time, with a strip below"], ["wall", "Wall", "Explainer on the left, photos on the right"], ["scroll", "Full bleed", "One photo per screen, scroll down"]],
     people: [["mosaic", "Mosaic", "Big and small portrait tiles"], ["faces", "Faces", "Round portraits, centred"]],
-    prodHome: [["tiles", "Tiles", "Ways in as picture tiles"]],
+    prodHome: [["duo", "Duo", "Menswear and womenswear side by side"]],
     prodList: [["grid", "Card", "The reference grid: each style on its pad"], ["even", "Even", "A uniform square grid, more at a glance"], ["bare", "Image only", "No pads, no text: just the garments"], ["large", "Large", "Three big images across, scroll for more"], ["shelves", "Shelves", "A shelf for each category", (s) => !s.cat], ["c/v10", "Atelier", "One per screen with a fabric magnifier"],
       ["c/v02", "Ring", "A 3D ring — for smaller collections", (s) => s.list.length <= 12], ["c/v01", "Stage", "Line-ups of 1, 5 or 10 — for smaller collections", (s) => s.list.length <= 12],
       ["c/v04", "Rail", "One sideways rail — for smaller collections", (s) => s.list.length <= 12], ["c/a1", "Runway", "Plays by itself, 3× to 6×"]],

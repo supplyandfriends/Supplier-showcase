@@ -1,0 +1,114 @@
+  /* =================== routing =================== */
+  let cur = null;
+  function route() {
+    const r = parse(); if (!P[r.name]) r.name = "home";
+    if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
+    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
+  }
+  addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });
+
+  /* =================== popovers: layout menu + settings =================== */
+  function openPop(anchor, html, { align = "right", up = false } = {}) {
+    const pop = $("#pop"); if (!pop.hidden && pop._a === anchor) return closePop(); closePop();
+    $("#pop-in").innerHTML = html; pop.hidden = false; pop._a = anchor; anchor.setAttribute("aria-expanded", "true"); $("#veil").classList.add("on");
+    const b = anchor.getBoundingClientRect(), w = $("#pop-in").offsetWidth, hh = $("#pop-in").offsetHeight;
+    let x = align === "right" ? b.right - w : b.left, y = up ? b.top - hh - 10 : b.bottom + 8;
+    x = Math.max(10, Math.min(innerWidth - w - 10, x)); y = Math.max(10, Math.min(innerHeight - hh - 10, y));
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  }
+  function closePop() { const pop = $("#pop"); pop.hidden = true; if (pop._a) pop._a.setAttribute("aria-expanded", "false"); pop._a = null; $("#veil").classList.remove("on"); }
+  const layoutMenu = (kind) => { const ctx = ctxOf[kind], v = curLayout(kind, ctx);
+    return `<div class="menu"><span class="eyebrow">Layout</span>${LAYOUTS[kind].map(([k, n, d, ok]) => { const dis = ok && ctx && !ok(ctx);
+      return `<button class="mi" type="button" role="menuitemradio" aria-checked="${k === v}" ${dis ? "disabled" : ""} data-setlay="${kind}" data-v="${k}"><span><b>${n}</b><small>${dis ? "Not for a collection this size" : d}</small></span>${ico("check")}</button>`; }).join("")}
+      <p class="menu-f">Your choice is remembered for every ${({ sec: "section", place: "place", people: "visit to People", prodHome: "visit to Product", prodList: "product list", home: "visit to Home" })[kind]}.</p></div>`; };
+  const settingsHtml = () => { const ENT = [["none", "Straight in", "Open straight on Home"], ["doors", "Four doors", "Four panels; the one you point at widens"], ["reel", "Film reel", "Factory films, four doors below"], ["type", "What brings you here?", "Four big lines; the background follows"]];
+    const seg = (key, o) => `<div class="seg">${o.map(([v, l]) => `<button type="button" data-set="${key}" data-val="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("")}</div>`;
+    return `<div class="menu set"><b class="menu-h">Settings</b><span class="eyebrow">Experience</span>${SKINS.map(([v, l, d], i) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.skin === v}" data-set="skin" data-val="${v}"><span class="mi-n">${i + 1}</span><span><b>${l}</b><small>${d}</small></span>${ico("check")}</button>`).join("")}<span class="eyebrow">Welcome screen</span>${ENT.map(([v, l, d]) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.entry === v}" data-set="entry" data-val="${v}"><span><b>${l}</b><small>${d}</small></span>${v !== "none" ? `<span class="pv" data-preview="${v}">Preview</span>` : ""}${ico("check")}</button>`).join("")}
+      <span class="eyebrow">Theme</span>${seg("theme", [["light", "Light"], ["dark", "Dark"]])}
+      <p class="menu-f">Layouts are chosen on each page, from the Layout button at the top right.</p></div>`; };
+  function setOpt(k, v) { S[k] = v; if (k === "skin" && v === "stream") S.L.home = "stream"; save(); applyLook(); if (!$("#app").hidden) route(); }
+
+  /* =================== global events =================== */
+  let tT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 1800); }
+  document.addEventListener("click", (e) => {
+    const pv = e.target.closest("[data-preview]"); if (pv) { e.stopPropagation(); closePop(); return showEntry(pv.dataset.preview); }
+    const t = e.target.closest("[data-go],[data-act],[data-lay],[data-setlay],[data-save],[data-enter],[data-lb],[data-set],[data-team],[data-theme-set]");
+    if (!e.target.closest(".pop") && !(t && (t.dataset.lay || t.dataset.act === "settings"))) closePop();
+    if (!t || t.disabled) return;
+    const ds = t.dataset;
+    if (ds.enter) return enter(ds.enter);
+    if (ds.lay) return openPop(t, layoutMenu(ds.lay));
+    if (ds.setlay) { S.L[ds.setlay] = ds.v; save(); closePop(); route(); return; }
+    if (ds.team) { S.team = ds.team; save(); if (parse().name !== "people") return go("#/people"); const y = cur.scrollTop; route(); cur.scrollTop = y; return; }
+    if (ds.themeSet) return setOpt("theme", ds.themeSet);
+    if (ds.set) { const wasOpen = !$("#pop").hidden; setOpt(ds.set, ds.val); if (wasOpen && !$("#app").hidden) { const a = $$("[data-act=settings]").find((el) => el.offsetParent); if (a) openPop(a, settingsHtml(), a.closest("#topnav") ? { align: "right" } : { align: a.closest("#dock") ? "right" : "left", up: true }); } return; }
+    if (ds.save) { const id = ds.save, i = S.saved.indexOf(id); i < 0 ? S.saved.push(id) : S.saved.splice(i, 1); save(); toast(i < 0 ? "Saved" : "Removed from saved"); const y = cur.scrollTop; route(); cur.scrollTop = y; return; }
+    if (ds.lb) { if (ds.lb === "x") closeLb(); else lbStep(+ds.lb); return; }
+    if (ds.go) return go(ds.go);
+    const a = ds.act;
+    if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
+    if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
+    if (a === "entry") return showEntry(S.entry === "none" ? "doors" : S.entry);
+    if (a === "side") { root.classList.toggle("side-open"); renderNav(parse()); return; }
+    if (a === "copy") { const txt = S.saved.map((i) => `${i.toUpperCase()} — ${PR[i].name} (${gname(PR[i])} · ${PR[i].cat})`).join("\n"); navigator.clipboard?.writeText(txt).then(() => toast("List copied"), () => toast("Couldn't copy")); }
+    if (a === "clear") { S.saved = []; save(); route(); }
+  });
+  $("#fab").addEventListener("click", (e) => { e.stopPropagation(); openPop($("#fab"), settingsHtml(), { align: "left", up: true }); });
+  addEventListener("keydown", (e) => {
+    if (!$("#lb").hidden) { if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") lbStep(1); if (e.key === "ArrowLeft") lbStep(-1); return; }
+    if (e.key === "Escape") return closePop();
+    if (!$("#pop").hidden || !$("#entry").hidden || !$(".pal").hidden) return;
+    if (cur && cur._keys && !e.target.closest("input,select,textarea")) cur._keys(e);
+  });
+  addEventListener("resize", closePop);
+
+  /* =================== lightbox =================== */
+  let LB = { items: [], i: 0, places: [] };
+  function lightbox(items, i, places = []) { LB = { items, i, places }; $("#lb").hidden = false; lbShow(); }
+  function lbShow() { const m = LB.items[LB.i], d = LB.places[LB.i];
+    $("#lb-media").innerHTML = m.type === "video" ? `<video controls autoplay muted loop playsinline poster="${m.poster}" src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(m.caption)}">`;
+    $("#lb-cap").textContent = m.caption; $("#lb-n").textContent = `${LB.i + 1} / ${LB.items.length}`;
+    const b = $("#lb-place"); b.hidden = !d || parse().a === d.id; if (d) { b.innerHTML = `${esc(d.label)} ${ico("arrow")}`; b.dataset.go = "#/place/" + d.id; } }
+  function lbStep(k) { LB.i = (LB.i + k + LB.items.length) % LB.items.length; lbShow(); }
+  function closeLb() { $("#lb").hidden = true; $("#lb-media").textContent = ""; }
+  $("#lb-place").addEventListener("click", () => closeLb());
+  let sx = null; $("#lb").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true }); $("#lb").addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); });
+  $("#lb").addEventListener("click", (e) => { if (e.target.id === "lb" || e.target.id === "lb-media") closeLb(); });
+
+  /* =================== welcome screens — the same four ways in =================== */
+  const DOORS4 = [
+    { k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", m: () => vid(M["cutting-08"], true) },
+    { k: "office", n: "02", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: () => vid(M["showroom-09"], true) },
+    { k: "people", n: "03", l: "People", d: "The team behind production.", m: () => `<img src="${M["people-02"].src}" alt="">` },
+    { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} styles for women and men.`, pr: true, m: () => `<span class="trio3">${["p13", "p01", "p11"].map((i) => `<img src="${PR[i].src}" alt="">`).join("")}</span>` } ];
+  const ebrand = `<div class="e-brand">${window.CS_MARK}<span><b>Istanbul Tekstil</b><small>Cut &amp; sew knitwear · Bağcılar, Istanbul · since 1985</small></span></div>`;
+  const door = (x, cls) => `<button class="${cls}${x.pr ? " pr" : ""}" type="button" data-enter="${x.k}"><span class="dm">${x.m()}</span><span class="dt"><small>${x.n}</small><b>${esc(x.l)}</b><em>${esc(x.d)}</em><span class="e-go">Enter ${ico("arrow")}</span></span></button>`;
+  const R = {};
+  R.doors = () => `<div class="ev-doors">${ebrand}<div class="doors4">${DOORS4.map((x) => door(x, "dr4")).join("")}</div></div>`;
+  const REEL = [["cutting-08", "Cutting"], ["sewing-07", "Sewing"], ["prints-05", "Prints"], ["finishing-07", "Finishing"], ["showroom-09", "Showroom"]];
+  R.reel = () => `<div class="ev-reel">${REEL.map(([id], i) => `<div class="slide${i ? "" : " on"}">${vid(M[id], i === 0)}</div>`).join("")}${ebrand}
+      <div class="reel-h"><h1>Istanbul Tekstil</h1><p>Garment production since 1985 — knit tops, polos, sweats and dresses, made under one roof.</p>
+        <div class="ticks">${REEL.map(([, l], i) => `<span class="${i ? "" : "on"}" style="--t:6s"><i><b></b></i>${l}</span>`).join("")}</div></div>
+      <div class="reel-doors">${DOORS4.map((x) => door(x, "rd")).join("")}</div></div>`;
+  R.type = () => `<div class="ev-type">${DOORS4.map((x, i) => `<div class="layer${i ? "" : " on"}${x.pr ? " pr" : ""}" data-l="${i}">${x.m()}</div>`).join("")}${ebrand}
+      <div class="ev-c"><span class="eyebrow">What brings you here?</span>${DOORS4.map((x, i) => `<button class="tline" type="button" data-enter="${x.k}" data-i="${i}"><small>${x.n}</small>${esc(x.l)}${ico("arrow")}</button>`).join("")}<p class="sub">${esc(DOORS4[0].d)}</p></div></div>`;
+  let reelT = null;
+  function showEntry(mode) {
+    clearInterval(reelT); closePop(); const el = $("#entry"); if (mode === "none") return enter(null);
+    el.innerHTML = R[mode](); el.hidden = false; el.classList.remove("out"); el.dataset.mode = mode;
+    $$("video[autoplay]", el).forEach((v) => v.play().catch(() => {}));
+    if (mode === "type") $$(".tline", el).forEach((b) => { const f = () => { const i = +b.dataset.i; $$(".layer", el).forEach((l) => { const on = +l.dataset.l === i, v = $("video", l); l.classList.toggle("on", on); if (v) on ? v.play().catch(() => {}) : v.pause(); }); $(".sub", el).textContent = DOORS4[i].d; };
+      b.addEventListener("pointerenter", f); b.addEventListener("focus", f); });
+    if (mode === "reel") { let i = 0; const sl = $$(".slide", el), tk = $$(".ticks span", el);
+      reelT = setInterval(() => { const pv = sl[i]; i = (i + 1) % sl.length; sl.forEach((s, k) => s.classList.toggle("on", k === i)); const v = $("video", sl[i]); v.currentTime = 0; v.play().catch(() => {}); setTimeout(() => $("video", pv)?.pause(), 1300);
+        tk.forEach((t, k) => { t.classList.toggle("on", k === i); t.classList.toggle("done", k < i); }); }, 6000); }
+  }
+  function enter(sec) {
+    clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : "#/home");
+    const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
+    $("#app").hidden = false; if (location.hash !== h) history.replaceState(null, "", h); route();
+  }
+  /* every load starts on the welcome screen (unless it is switched off) */
+  if (S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState(null, "", location.pathname); showEntry(S.entry); }
+})();

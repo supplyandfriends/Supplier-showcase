@@ -1,0 +1,9 @@
+body { background: var(--bg1); }
+.a4 { position: fixed; inset: 0; overflow: hidden; }
+.a4-lane { position: absolute; inset: 0; }
+.a4-c { position: absolute; left: 0; top: 0; border-radius: 14px; background: var(--bg2); cursor: zoom-in; will-change: transform, width, height; }
+.a4-c img { width: 100%; height: 100%; object-fit: contain; padding: 8%; filter: drop-shadow(0 18px 16px var(--shadow-g)); }
+.a4-c.is-feat { background: transparent; } .a4-c.is-feat img { padding: 4% 6% 14%; filter: drop-shadow(0 34px 32px var(--shadow-g)); }
+.a4-info { position: absolute; z-index: 5; display: grid; gap: 6px; pointer-events: none; max-width: 40ch; }
+.a4-info small { font-size: 11px; color: var(--c3); letter-spacing: .04em; text-transform: uppercase; }
+.a4-info b { font: 700 clamp(18px, 2vw, 28px)/1.1 var(--display); letter-spacing: -.02em; }

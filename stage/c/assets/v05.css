@@ -1,0 +1,7 @@
+body { background: radial-gradient(ellipse at 50% 45%, var(--bg1), var(--bg3) 85%); }
+.hx { position: fixed; inset: 0; overflow: hidden; perspective: 1400px; perspective-origin: 50% 40%; touch-action: none; cursor: grab; }
+.hx-w { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; will-change: transform; }
+.hx-c { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity .35s; cursor: pointer; }
+.hx-c img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 26px 22px var(--shadow-g)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.hx-c.is-front { cursor: zoom-in; } .hx-c.is-front:hover img { transform: scale(1.04); }
+.hx-lab { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); font: 600 13px/1 var(--display); white-space: nowrap; }

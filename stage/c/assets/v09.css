@@ -1,0 +1,9 @@
+body { background: radial-gradient(ellipse at 50% 40%, var(--bg1), var(--bg3) 85%); }
+.s9 { position: fixed; inset: 0; overflow: hidden; perspective: 1200px; }
+.s9-w { position: absolute; left: 50%; top: 47%; transform-style: preserve-3d; will-change: transform; }
+.s9-c { position: absolute; left: 0; top: 0; cursor: zoom-in; transform-style: preserve-3d; transition: filter .3s; }
+.s9-c img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 24px var(--shadow-g)); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.s9-c:hover img { transform: scale(1.08) translateZ(40px); }
+.s9-c span { position: absolute; left: 0; right: 0; top: 100%; font-size: 11.5px; color: var(--c2); text-align: center; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+.s9-c:hover span { opacity: 1; }
+@media (max-width: 760px) { .s9-w { scale: .62; } }

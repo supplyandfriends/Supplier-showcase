@@ -1,0 +1,81 @@
+/* =================== Explore nav item =================== */
+.s-ext { display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--deco); } .s-ext svg { width: 13px !important; height: 13px !important; }
+
+/* =================== Library — dark visual index treatment (masonry, 14px gaps, trailing columns) =================== */
+.lx { display: flex; gap: var(--g, 14px); align-items: flex-start; padding-bottom: var(--s8); }
+.lx-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--g, 14px); will-change: transform; }
+.lx-c { position: relative; border-radius: 6px; overflow: hidden; background: var(--sh2); animation: cin .7s var(--ease) both; animation-delay: calc(min(var(--k), 18) * 28ms); }
+@keyframes cin { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+.lx-i { display: block; width: 100%; aspect-ratio: var(--ar); position: relative; cursor: zoom-in; }
+.lx-i img, .lx-i video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity .5s; }
+.lx-i video { opacity: 0; } .lx-c.playing video { opacity: 1; }
+.lx-c:hover .lx-i img, .lx-c:hover .lx-i video { transform: scale(1.03); }
+.lx-film { position: absolute; left: 10px; bottom: 10px; height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: rgba(40,40,40,.72); color: #ddd; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 10px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; transition: opacity .25s; }
+.lx-c:hover .lx-film { opacity: 0; }
+.lx-sh { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 55%, rgba(0,0,0,.6)); opacity: 0; transition: opacity .3s; }
+.lx-cap { position: absolute; left: 12px; right: 12px; bottom: 11px; margin: 0; font: 400 12px/1.35 var(--font); color: #fff; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); pointer-events: none; }
+.lx-cap small { display: block; font: 500 10.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.72); margin-bottom: 5px; }
+.lx-c:hover .lx-sh, .lx-c:focus-within .lx-sh, .lx-c:hover .lx-cap, .lx-c:focus-within .lx-cap { opacity: 1; transform: none; }
+.lx-page .chips { margin-bottom: var(--s5); }
+
+/* =================== Carousel — curved, colour follows the photo in front =================== */
+.cr { position: relative; flex: 1; min-height: 480px; border-radius: var(--r-door); overflow: hidden; perspective: 1400px; outline: none; touch-action: pan-y; cursor: grab; background: #222; isolation: isolate; }
+.cr.is-drag { cursor: grabbing; } .cr.is-drag .cr-card { pointer-events: none; }
+.cr-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; filter: blur(30px) saturate(1.05); transform: scale(1.2); }
+.cr::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,.35)); pointer-events: none; }
+.cr-ring { position: absolute; left: 50%; top: 45%; transform-style: preserve-3d; }
+.cr-card { position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.2); box-shadow: 0 30px 60px rgba(0,0,0,.35); will-change: transform; cursor: pointer; transition: box-shadow .4s; }
+.cr-card img, .cr-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .cr-card video { opacity: 0; transition: opacity .4s; } .cr-card.playing video { opacity: 1; }
+.cr-card.is-front { cursor: zoom-in; box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.25); }
+.cr-card .tag-film { position: absolute; left: 10px; top: 10px; }
+.cr-cap { position: absolute; left: 0; right: 0; bottom: 84px; text-align: center; color: #fff; pointer-events: none; padding: 0 var(--s6); }
+.cr-cap .eyebrow { color: rgba(255,255,255,.75); } .cr-cap p { margin: 6px auto 0; max-width: 60ch; font: 400 14px/1.45 var(--font); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.cr-bar { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(20,20,20,.42); backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3); box-shadow: 0 0 0 1px rgba(255,255,255,.1) inset; color: #fff; max-width: calc(100% - 32px); }
+.cr-bar .ib { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1) !important; color: #fff; display: grid; place-items: center; flex: none; } .cr-bar .ib:hover { background: rgba(255,255,255,.2) !important; } .cr-bar .ib svg { width: 18px; height: 18px; }
+.cr-pl { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.cr-pl button { height: 32px; padding: 0 12px; border-radius: 999px; font: 400 13px/1 var(--font); color: rgba(255,255,255,.7); white-space: nowrap; transition: background .2s, color .2s; }
+.cr-pl button:hover { color: #fff; } .cr-pl button[aria-current="true"] { background: #fff; color: #111; }
+.cr-n { font: 500 11px/1 var(--font); color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; padding: 0 6px; }
+@media (max-width: 760px) { .page.cr-page { display: flex; overflow: hidden; } .cr { min-height: 0; } .cr-n { display: none; } .cr-cap { bottom: 76px; } }
+
+/* =================== Explore — full screen, elastic columns, its own tab =================== */
+html.ex-mode .side, html.ex-mode .dock, html.ex-mode .topnav, html.ex-mode #side, html.ex-mode #dock, html.ex-mode #topnav { display: none !important; }
+.page.ex { position: fixed; inset: 0; z-index: 120; padding: 0; overflow: hidden; background: var(--page); animation: none; }
+html[data-theme="dark"] .page.ex { background: #0b0b0b; }
+.ex-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; outline: none; }
+.ex-stage.is-drag { cursor: grabbing; } .ex-stage.is-drag .ex-i { pointer-events: none; }
+.ex-grid { position: absolute; inset: 0; }
+.ex-col { position: absolute; top: 0; will-change: transform; }
+.ex-i { position: relative; display: block; width: 100%; border-radius: 6px; overflow: hidden; background: var(--sh2); cursor: zoom-in; }
+html[data-theme="dark"] .ex-i { background: #161616; }
+.ex-i { transition: transform .45s cubic-bezier(.34,1.4,.64,1), box-shadow .45s; } .ex-i:hover { transform: scale(1.06); z-index: 2; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+.ex-i img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); } .ex-i:hover img { transform: scale(1.05); }
+.ex-ph { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s1); } .ex-ph b { font: 500 15px/1 var(--font); color: var(--ink); } .ex-ph .ex-auto { margin: 0; padding: 0 10px; }
+.ex-cols { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--sh1); }
+.ex-cols button { height: 32px; border-radius: 9px; font: 500 13px/1 var(--font); color: var(--label); font-variant-numeric: tabular-nums; } .ex-cols button:hover { color: var(--ink); }
+.ex-cols button[aria-pressed="true"] { background: var(--page); color: var(--ink); box-shadow: var(--sel); }
+.ex-gl { display: flex; justify-content: space-between; } .ex-gl b { font-weight: 500; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.ex-gap { width: 100%; accent-color: var(--rust); margin: 2px 0 0; }
+.ex-panel { width: 268px; }
+.ex-i .tag-film { position: absolute; left: 8px; top: 8px; }
+.ex-tl, .ex-tr { position: fixed; z-index: 3; top: 14px; display: flex; align-items: center; gap: 10px; }
+.ex-tl { left: 14px; } .ex-tr { right: 14px; }
+.ex-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: color-mix(in srgb, var(--page) 72%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 0 0 1px var(--hair) inset, 0 10px 30px rgba(0,0,0,.18); transition: transform .3s cubic-bezier(.34,1.5,.64,1); }
+.ex-btn:hover { transform: scale(1.06); } .ex-btn svg { width: 20px; height: 20px; }
+.ex-t { display: grid; gap: 3px; padding: 7px 14px; border-radius: 999px; background: color-mix(in srgb, var(--page) 72%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 0 0 1px var(--hair) inset; }
+.ex-t b { font: 500 14px/1 var(--font); color: var(--ink); } .ex-t small { font: 400 11px/1 var(--font); color: var(--label); }
+.ex-panel { position: absolute; top: 54px; right: 0; width: 240px; padding: var(--s4); border-radius: var(--r-door); display: grid; gap: var(--s2); background: color-mix(in srgb, var(--page) 86%, transparent); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 0 0 1px var(--hair) inset, var(--float); animation: fade .2s both; }
+.ex-panel[hidden] { display: none; }
+.ex-panel .eyebrow:not(:first-child) { margin-top: var(--s2); }
+.ex-step { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 4px; border-radius: 999px; background: var(--sh1); }
+.ex-step button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); } .ex-step button:hover { background: var(--sh2); } .ex-step svg { width: 16px; height: 16px; }
+.ex-step b { font: 500 14px/1 var(--font); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ex-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--sh1); }
+.ex-seg button { height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 400 13px/1 var(--font); color: var(--label); }
+.ex-seg button svg { width: 16px; height: 16px; } .ex-seg button[aria-pressed="true"] { background: var(--page); color: var(--ink); box-shadow: var(--sel); }
+.ex-auto { margin-top: var(--s1); height: 32px; border-radius: 999px; font: 400 12px/1 var(--font); color: var(--label); } .ex-auto:hover { color: var(--ink); background: var(--sh1); }
+@media (max-width: 760px) { .ex-t small { display: none; } }
+
+/* Explore: edge to edge, square corners */
+.ex-i, .ex-i:hover { border-radius: 0; }
+.ex-t { padding: 0 16px; height: 44px; align-content: center; }

@@ -1,0 +1,9 @@
+body { background: linear-gradient(var(--bg1) 55%, var(--bg3)); }
+.cf { position: fixed; inset: 0; overflow: hidden; perspective: 1300px; touch-action: none; cursor: grab; }
+.cf-row { position: absolute; left: 50%; top: 45%; transform-style: preserve-3d; }
+.cf-c { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transition: opacity .3s; cursor: pointer; }
+.cf-c img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 20px 18px var(--shadow-g)); -webkit-box-reflect: below 4px linear-gradient(transparent 72%, rgba(127,127,127,.22)); }
+.cf-lab { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); display: grid; justify-items: center; gap: 5px; text-align: center; }
+.cf-lab small { font-size: 11px; color: var(--c3); } .cf-lab b { font: 700 17px/1.1 var(--display); letter-spacing: -.01em; }
+.cf-dots { position: fixed; left: 50%; top: 52px; transform: translateX(-50%); display: flex; gap: 4px; }
+.cf-dots i { width: 4px; height: 4px; border-radius: 2px; background: var(--b1); transition: width .3s, background .3s; } .cf-dots i.on { width: 16px; background: var(--c1); }

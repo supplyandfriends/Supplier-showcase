@@ -1,0 +1,105 @@
+/* =====================================================================================
+   The whole experience, seven ways. Each variant only re-tunes primitives:
+   navigation · margins (--pad) · header height (--hd) · title scale · corner roles · density (--g)
+   ===================================================================================== */
+:root { --top: 0px; --g: var(--s2); --gg: var(--s4); }
+.main { inset: var(--top) 0 0 var(--side); }
+.s-grp, .s-num { display: none; }
+.mi-n { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sh2); font: 500 10px/1 var(--font); color: var(--label); }
+.mi[aria-checked="true"] .mi-n { background: var(--inv); color: var(--invc); }
+
+/* density: one gap variable for tight surfaces (--g) and one for card grids (--gg) */
+.rooms, .pmos, .bento { gap: var(--g); } .cards3d, .c-hero, .cats, .edits, .pcards { gap: var(--gg); } .grid { gap: calc(var(--gg) * 1.5) var(--gg); } .reel-doors { gap: var(--s3); }
+
+/* ---------- top bar (Atelier) and floating pill (Gallery) ---------- */
+.topnav { display: none; }
+html[data-nav="top"], html[data-nav="pill"] { --side: 0px; } html[data-nav="top"] .side, html[data-nav="pill"] .side { display: none; }
+html[data-nav="top"] { --top: 76px; }
+html[data-nav="top"] .topnav { position: fixed; z-index: 35; left: 0; right: 0; top: 0; height: var(--top); display: flex; align-items: center; gap: var(--s6); padding: 0 var(--pad); background: var(--page); }
+html[data-nav="pill"] .topnav { position: fixed; z-index: 35; top: var(--s4); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: var(--s1); padding: 6px; border-radius: var(--r-face); background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--float); }
+.t-brand { display: flex; align-items: center; gap: var(--s3); flex: none; } .t-brand .cs-mark { width: 36px; height: 36px; } .t-brand > span { display: grid; gap: 5px; } .t-brand small { font: 400 11.5px/1 var(--font); color: var(--label); }
+.t-brand:hover .cs-mark { transform: scale(1.05); }
+.t-nav { display: flex; gap: 2px; }
+.t-i { height: 36px; padding: 0 var(--s4); border-radius: var(--r-face); font: 500 14px/1 var(--font); letter-spacing: -.006em; color: var(--label); transition: background .2s, color .2s; white-space: nowrap; }
+.t-i:hover { color: var(--ink); } .t-i[aria-current="page"] { color: var(--ink); background: var(--sh2); }
+.t-r { margin-left: auto; display: flex; align-items: center; gap: var(--s2); }
+.t-ic { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--label); transition: background .2s, color .2s; } .t-ic:hover, .t-ic[aria-current="page"] { color: var(--ink); background: var(--sh2); }
+.t-ic .badge { position: absolute; top: 1px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: var(--r-face); background: var(--ink); color: var(--page); font: 500 9.5px/15px var(--font); text-align: center; }
+html[data-nav="pill"] .t-brand > span, html[data-nav="pill"] .topnav .theme-t { display: none; } html[data-nav="pill"] .t-brand { margin-right: var(--s2); }
+html[data-nav="pill"] .t-nav { gap: 0; } html[data-nav="pill"] .t-i[aria-current="page"] { background: var(--inv); color: var(--invc); } html[data-nav="pill"] .t-r { margin-left: var(--s2); gap: 2px; }
+
+/* ---------- 1 · Studio — the base (collapsible icon rail, 32 margins, Display 24) ---------- */
+
+/* ---------- 2 · Console — full sidebar with groups, compact header, dense ---------- */
+html[data-skin="console"] { --side: 232px; --pad: var(--s5); --hd: 64px; --r-door: 16px; --g: var(--s1); --gg: var(--s3); }
+html[data-skin="console"] .s-tog { display: none; }
+html[data-skin="console"] .s-top { margin-bottom: var(--s2); }
+html[data-skin="console"] .s-grp { display: block; padding: var(--s4) 10px 6px; font: 500 11.5px/1.5 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--deco); }
+html[data-skin="console"] .s-i { height: 36px; padding: 0 10px; border-radius: var(--r-garment); font-size: 13.5px; }
+html[data-skin="console"] .s-i svg { width: 18px; height: 18px; } html[data-skin="console"] .s-i .badge { position: static; margin-left: auto; }
+html[data-skin="console"] .s-sub { margin: 2px 0 var(--s2) 30px; } html[data-skin="console"] .s-sub button { height: 30px; border-radius: var(--r-garment); font-size: 13px; }
+html[data-skin="console"] .theme-t { flex-direction: row; margin: 0; }
+html[data-skin="console"] .ph { align-items: center; padding: var(--s4) var(--pad) var(--s3); }
+html[data-skin="console"] .ph-t { display: flex; align-items: center; gap: var(--s3); } html[data-skin="console"] .crumbs { display: none; }
+html[data-skin="console"] .ph h1 { font: 500 18px/1.25 var(--font); letter-spacing: -.014em; }
+html[data-skin="console"] .lay, html[data-skin="console"] .btn, html[data-skin="console"] .ib { height: 32px; } html[data-skin="console"] .ib { width: 32px; }
+html[data-skin="console"] .chips button { height: 30px; font-size: 13px; } html[data-skin="console"] .chips { margin-bottom: var(--s4); }
+html[data-skin="console"] .room-t b, html[data-skin="console"] .c3-t b { font-size: 20px; letter-spacing: -.014em; }
+
+/* ---------- 3 · Inset — sidebar on shade, content in a raised panel ---------- */
+html[data-skin="inset"] { --side: 248px; --pad: 40px; }
+html[data-skin="inset"], html[data-skin="inset"] body { background: var(--sh1); }
+html[data-skin="inset"] .side { background: transparent; } html[data-skin="inset"] .s-tog { display: none; }
+html[data-skin="inset"] .s-grp { display: block; padding: var(--s4) 13px 6px; font: 500 11.5px/1.5 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--deco); }
+html[data-skin="inset"] .theme-t { flex-direction: row; margin: 0; background: var(--sh2); }
+html[data-skin="inset"] .main { inset: var(--s3) var(--s3) var(--s3) var(--side); border-radius: var(--r-door); background: var(--page); box-shadow: var(--soft); overflow: hidden; }
+html[data-theme="dark"][data-skin="inset"] .main { background: #121212; }
+html[data-theme="dark"][data-skin="inset"] { --page: #121212; } html[data-theme="dark"][data-skin="inset"], html[data-theme="dark"][data-skin="inset"] body { background: #0a0a0a; }
+html[data-skin="inset"] .ph { padding-top: var(--s6); }
+
+/* ---------- 4 · Atelier — top bar, wide editorial margins, crisp corners ---------- */
+html[data-skin="atelier"] { --pad: clamp(32px, 6vw, 96px); --hd: 128px; --r-door: 8px; --r-group: 8px; --r-garment: 0px; --g: var(--s3); --gg: var(--s5); }
+html[data-skin="atelier"] .ph { align-items: flex-end; padding: var(--s6) var(--pad) var(--s5); }
+html[data-skin="atelier"] .crumbs, html[data-skin="atelier"] .crumbs b, html[data-skin="atelier"] .crumbs button { font: 500 10px/1.4 var(--font); letter-spacing: .15em; text-transform: uppercase; }
+html[data-skin="atelier"] .ph h1 { font: 400 44px/1.08 var(--font); letter-spacing: -.032em; }
+html[data-skin="atelier"] .room-t b, html[data-skin="atelier"] .c3-t b { font: 400 32px/1.1 var(--font); letter-spacing: -.032em; }
+html[data-skin="atelier"] .sec { margin-top: var(--s8); } html[data-skin="atelier"] .tile .tt b { font: 400 24px/1.15 var(--font); letter-spacing: -.024em; }
+
+/* ---------- 5 · Gallery — floating pill, edge-to-edge imagery ---------- */
+html[data-skin="gallery"] { --pad: var(--s3); --hd: 124px; --g: var(--s1); --gg: var(--s1); }
+html[data-skin="gallery"] .ph { padding: 88px calc(var(--pad) + var(--s3)) var(--s4); }
+html[data-skin="gallery"] .ph h1 { font: 500 20px/1.25 var(--font); letter-spacing: -.014em; }
+html[data-skin="gallery"] .page:not(.fs) .ph::before { background: linear-gradient(var(--page) 72%, transparent); }
+html[data-skin="gallery"] .fs .ph { padding-top: 88px; }
+html[data-skin="gallery"] .chips { padding: 0 var(--s3); } html[data-skin="gallery"] .ed, html[data-skin="gallery"] .narrow { padding-inline: var(--s5); }
+html[data-skin="gallery"] .card .ct { padding-inline: var(--s3); } html[data-skin="gallery"] .card .cp { border-radius: var(--r-garment); }
+html[data-skin="gallery"] .grid { gap: var(--s5) var(--s1); }
+
+/* ---------- 6 · App — bottom dock, large titles ---------- */
+html[data-skin="app"] { --pad: var(--s5); --hd: 112px; }
+html[data-skin="app"] .ph { padding: var(--s6) var(--pad) var(--s4); } html[data-skin="app"] .ph h1 { font: 400 32px/1.1 var(--font); letter-spacing: -.032em; }
+html[data-skin="app"] .crumbs { font-weight: 400; }
+
+/* ---------- 7 · Index — numbered text navigation, square corners, big type ---------- */
+html[data-skin="index"] { --side: 232px; --pad: var(--s7); --hd: 132px; --r-door: 0px; --r-group: 0px; --r-garment: 0px; --g: var(--s2); --gg: var(--s5); }
+html[data-skin="index"] .side { background: var(--page); padding: var(--s6) var(--s5); }
+html[data-skin="index"] .s-tog { display: none; } html[data-skin="index"] .s-top { margin-bottom: var(--s7); }
+html[data-skin="index"] .s-i svg { display: none; } html[data-skin="index"] .s-num { display: inline; width: 22px; font: 500 10px/1 var(--font); letter-spacing: .15em; color: var(--deco); }
+html[data-skin="index"] .s-i { height: 38px; padding: 0; border-radius: 0; background: none !important; box-shadow: none !important; font: 400 16px/1.25 var(--font); color: var(--label); }
+html[data-skin="index"] .s-i:hover, html[data-skin="index"] .s-i[aria-current="page"] { color: var(--ink); } html[data-skin="index"] .s-i[aria-current="page"] .s-num { color: var(--ink); }
+html[data-skin="index"] .s-i .badge { position: static; margin-left: var(--s2); }
+html[data-skin="index"] .s-sub { margin: 2px 0 var(--s3) 34px; } html[data-skin="index"] .s-sub button { height: 28px; padding: 0; border-radius: 0; background: none !important; font-size: 13px; }
+html[data-skin="index"] .s-foot .s-i { font-size: 13px; } html[data-skin="index"] .theme-t { flex-direction: row; margin: 0; }
+html[data-skin="index"] .ph { padding: var(--s7) var(--pad) var(--s5); }
+html[data-skin="index"] .ph h1 { font: 400 44px/1.08 var(--font); letter-spacing: -.032em; }
+html[data-skin="index"] .room-t b, html[data-skin="index"] .c3-t b { font: 400 32px/1.1 var(--font); letter-spacing: -.032em; }
+html[data-skin="index"] .c3 { box-shadow: none; } html[data-skin="index"] .tile:hover, html[data-skin="index"] .pcd:hover { box-shadow: none; }
+html[data-skin="index"] .tile .tt b { font: 400 24px/1.15 var(--font); letter-spacing: -.024em; }
+
+/* phones: every variant falls back to the dock */
+@media (max-width: 760px) {
+  html[data-nav] { --top: 0px; } html[data-nav] .topnav { display: none; }
+  html[data-skin="inset"] .main { inset: 0; border-radius: 0; box-shadow: none; }
+  html[data-skin] .ph { padding: var(--s4) var(--pad) var(--s3); } html[data-skin] .ph h1 { font: 400 24px/1.15 var(--font); letter-spacing: -.024em; }
+  html[data-skin="atelier"], html[data-skin="index"] { --pad: var(--s4); }
+}

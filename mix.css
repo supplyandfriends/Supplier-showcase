@@ -90,3 +90,20 @@ html[data-theme="light"] .sm-t5 .tc::after { display: none; } html[data-theme="l
 .sm-cap b { font: 500 20px/1.25 var(--font); letter-spacing: -.014em; transition: color .2s; }
 .sm-cap small { font: 400 14px/1.45 var(--font); color: var(--label); }
 @media (max-width: 760px) { .sm-team .sm-tg { gap: var(--s6); } }
+
+/* ===== Stream doors: a soft, warm gradient per card, so the row has some life ===== */
+.sm-doors .h-end-g button { --a: #ffd9c2; --b: #f6e9dc; --mix: 100%; isolation: isolate; overflow: hidden; background: var(--sh1); }
+.sm-doors .h-end-g button:nth-child(2) { --a: #f3dfc4; --b: #ece6f3; }
+.sm-doors .h-end-g button:nth-child(3) { --a: #f7d3d0; --b: #fbe8d6; }
+.sm-doors .h-end-g button:nth-child(4) { --a: #dde6d6; --b: #f5e3d3; }
+.sm-doors .h-end-g button::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(75% 90% at 90% 0%, color-mix(in srgb, var(--a) var(--mix), transparent), transparent 70%),
+              radial-gradient(85% 95% at 0% 100%, color-mix(in srgb, var(--b) var(--mix), transparent), transparent 72%);
+  transition: transform 1.2s var(--ease), opacity .4s; }
+.sm-doors .h-end-g button:hover { background: var(--sh1); }
+.sm-doors .h-end-g button:hover::before { transform: translate(-4%, 4%) scale(1.08); }
+html[data-theme="dark"] .sm-doors .h-end-g button { --mix: 30%; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(1) { --a: #ff8a5c; --b: #c0604a; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(2) { --a: #e0a96a; --b: #8f7bc4; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(3) { --a: #e7797a; --b: #d99a5b; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(4) { --a: #8fb389; --b: #c98a5e; }

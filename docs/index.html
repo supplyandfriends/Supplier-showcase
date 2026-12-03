@@ -1218,6 +1218,23 @@ html[data-theme="light"] .sm-t5 .tc::after { display: none; } html[data-theme="l
 .sm-cap small { font: 400 14px/1.45 var(--font); color: var(--label); }
 @media (max-width: 760px) { .sm-team .sm-tg { gap: var(--s6); } }
 
+/* ===== Stream doors: a soft, warm gradient per card, so the row has some life ===== */
+.sm-doors .h-end-g button { --a: #ffd9c2; --b: #f6e9dc; --mix: 100%; isolation: isolate; overflow: hidden; background: var(--sh1); }
+.sm-doors .h-end-g button:nth-child(2) { --a: #f3dfc4; --b: #ece6f3; }
+.sm-doors .h-end-g button:nth-child(3) { --a: #f7d3d0; --b: #fbe8d6; }
+.sm-doors .h-end-g button:nth-child(4) { --a: #dde6d6; --b: #f5e3d3; }
+.sm-doors .h-end-g button::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(75% 90% at 90% 0%, color-mix(in srgb, var(--a) var(--mix), transparent), transparent 70%),
+              radial-gradient(85% 95% at 0% 100%, color-mix(in srgb, var(--b) var(--mix), transparent), transparent 72%);
+  transition: transform 1.2s var(--ease), opacity .4s; }
+.sm-doors .h-end-g button:hover { background: var(--sh1); }
+.sm-doors .h-end-g button:hover::before { transform: translate(-4%, 4%) scale(1.08); }
+html[data-theme="dark"] .sm-doors .h-end-g button { --mix: 30%; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(1) { --a: #ff8a5c; --b: #c0604a; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(2) { --a: #e0a96a; --b: #8f7bc4; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(3) { --a: #e7797a; --b: #d99a5b; }
+html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(4) { --a: #8fb389; --b: #c98a5e; }
+
 /* =================== Explore nav item =================== */
 .s-ext { display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--deco); } .s-ext svg { width: 13px !important; height: 13px !important; }
 
@@ -2219,7 +2236,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       { e: "Product", t: "The collection", meta: ["Product", `${PRODUCTS.length} styles`, "Women & men"], d: "Cut & sew knit tops, dresses, hoodies, polos and knit jackets — shown as photographed for the catalogue.", pr: ["p13", "p08", "p16"], go: "#/collection" } ];
     const land = (d) => `<button class="tc land" type="button" data-go="#/place/${d.id}"><span class="tc-m">${img(cover(d))}${d.video ? vid(M[d.video]) : ""}</span>${hasFilm(d) ? filmTag : ""}
       <span class="tc-i"><b>${esc(d.label)}</b><small>${esc(SEC[d.sec].short)} · ${media(d).length} photos</small><em>${esc(notes(d)[0])}</em></span></button>`;
-    const style = (p, n) => `<div class="tc-wrap"><button class="tc port pr" type="button" data-go="#/product/${p.id}/all"><span class="tc-m"><img src="${p.src}" alt="" loading="lazy"></span><span class="tc-rank">${n}</span><span class="tc-i"><b>${esc(p.name)}</b><small>${gname(p)} · ${esc(p.cat)}</small></span></button>
+    const style = (p, n) => `<div class="tc-wrap"><button class="tc port pr" type="button" data-go="#/product/${p.id}/all"><span class="tc-m"><img src="${p.src}" alt="" loading="lazy"></span><span class="tc-i"><b>${esc(p.name)}</b><small>${gname(p)} · ${esc(p.cat)}</small></span></button>
       <button type="button" class="heart${S.saved.includes(p.id) ? " on" : ""}" data-save="${p.id}" aria-label="Save">${ico("heart")}</button></div>`;
     const tray = (id, title, body, h, cls = "") => `<section class="tray ${cls}" id="${id}"><header><h3>${title}</h3>${h ? `<button class="link" type="button" data-go="${h}">View all ${ico("r")}</button>` : ""}</header>
       <div class="tray-w"><button class="tray-a l" type="button" aria-label="Scroll left">${ico("l")}</button><div class="tray-r">${body}</div><button class="tray-a r" type="button" aria-label="Scroll right">${ico("r")}</button></div></section>`;

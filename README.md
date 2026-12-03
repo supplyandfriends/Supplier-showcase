@@ -8,7 +8,7 @@ A single-file supplier showcase app for Istanbul Tekstil on the cutandsold platf
 
 ## What's inside
 
-- **Home**: seven layouts. Stream (the default), Bento, Story, Tabs, Keynote, Feed and Discover.
+- **Home**: six layouts. Stream (the default), Story, Tabs, Keynote, Feed and Discover.
 - **Production**: sampling, cutting, sewing, finishing and packing.
 - **Office & pre-production**: office, showroom, materials, prints and trims.
   - Both sections have three layouts: Rooms, Library and Carousel.

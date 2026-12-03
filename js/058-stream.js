@@ -60,5 +60,5 @@
     pg._keys = (e) => { if (e.key === "ArrowRight" && !e.target.closest(".tray")) { show(k + 1); auto(); } if (e.key === "ArrowLeft" && !e.target.closest(".tray")) { show(k - 1); auto(); } };
     return pg; };
 
-  /* the Home layouts kept: Stream (default), Bento, Story, Tabs, Keynote, Feed, Discover */
-  { const keep = ["stream", "bento", "story", "tabs", "keynote", "feed", "discover"]; const all = LAYOUTS.home.slice(); LAYOUTS.home.length = 0; keep.forEach((k) => { const o = all.find((x) => x[0] === k); if (o) LAYOUTS.home.push(o); }); }
+  /* the Home layouts kept: Stream (default), Story, Tabs, Keynote, Feed, Discover */
+  { const keep = ["stream", "story", "tabs", "keynote", "feed", "discover"]; const all = LAYOUTS.home.slice(); LAYOUTS.home.length = 0; keep.forEach((k) => { const o = all.find((x) => x[0] === k); if (o) LAYOUTS.home.push(o); }); }

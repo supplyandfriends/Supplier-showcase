@@ -499,3 +499,8 @@ html[data-theme="dark"] .gb-p img { filter: drop-shadow(0 18px 24px rgba(0,0,0,.
 .gpage .gph .ib svg { width: 16px; height: 16px; }
 @media (max-width: 760px) { html .gpage .gph h1 { font-size: 17px !important; } .ctb { font-size: 13.5px; height: 28px; } }
 .gpage .frame { background: transparent; border-radius: 0; }
+
+/* Takeover: 16px either side, the list dimmed and blurred behind */
+.ov-take { left: 16px; right: 16px; top: 16px; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 60px rgba(0,0,0,.25); }
+.ov-scrim { background: rgba(0,0,0,.5); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+html[data-theme="dark"] .ov-scrim { background: rgba(0,0,0,.62); }

@@ -1,8 +1,10 @@
 body { background: radial-gradient(ellipse at 50% 55%, var(--bg1), var(--bg3) 95%); }
-.a1 { position: fixed; inset: 52px 0 0; overflow: hidden; }
-.a1-t { position: absolute; left: 0; top: 46%; display: flex; gap: 0; will-change: transform; transform-origin: 0 0; translate: 0 -50%; }
-.a1-c { flex: none; cursor: zoom-in; will-change: transform, opacity; }
-.a1-c img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 28px var(--shadow-g)); }
-.a1-cap { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); display: grid; justify-items: center; gap: 5px; text-align: center; pointer-events: none; }
-.a1-cap small { font-size: 11px; color: var(--c3); letter-spacing: .04em; text-transform: uppercase; }
-.a1-cap b { font: 700 20px/1.1 var(--display); letter-spacing: -.015em; }
+.a1 { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; }
+.a1-c { position: absolute; left: 0; top: 46%; cursor: zoom-in; will-change: transform, opacity; transform-origin: 50% 50%; }
+.a1-c img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 28px var(--shadow-g)); pointer-events: none; }
+.a1-cap { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; }
+.a1-cap small { font: 500 10px/1 var(--body); color: var(--c2); letter-spacing: .15em; text-transform: uppercase; }
+.a1-cap b { font: 500 20px/1.15 var(--display); letter-spacing: -.015em; }
+.a1-hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 11px; color: var(--c3); transition: opacity .4s; pointer-events: none; }
+.a1-hint.off { opacity: 0; }
+.g-nobg body { background: var(--bg1); } .g-notext .a1-cap { display: none; }

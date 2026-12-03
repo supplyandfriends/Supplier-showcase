@@ -62,7 +62,7 @@
     if (id === "women") return { id, title: "Women's", sub: "Tops and dresses", list: PRODUCTS.filter((p) => p.group === "Womens") };
     if (id === "men") return { id, title: "Men's", sub: "Hoodies, polos and knit jackets", list: PRODUCTS.filter((p) => p.group === "Mens") };
     if (id && id.startsWith("cat-")) { const c = CATS.find((c) => "cat-" + slug(c) === id); if (c) { const l = PRODUCTS.filter((p) => p.cat === c); return { id, title: c, sub: [...new Set(l.map(gname))].join(" & "), list: l, cat: true }; } }
-    if (id && id.startsWith("edit-")) { const e = EDITS.find((e) => "edit-" + e.id === id); if (e) return { id, title: e.label, sub: e.note, list: e.ids.map((i) => PR[i]) }; }
+    if (id && id.startsWith("edit-")) { const e = EDITS.find((e) => "edit-" + e.id === id); if (e) return { id, title: e.label, sub: e.note, list: PRODUCTS.filter((p) => e.ids.includes(p.rep || p.id)) }; }
     return { id: "all", title: "All styles", sub: "The full collection", list: PRODUCTS };
   }
 
@@ -88,7 +88,7 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "grid" }, saved: [], team: "all", fill: "fill", names: "show" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "even" }, saved: [], team: "all", fill: "fill", names: "show", gtext: "on", gbg: "on" };
   let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { if (!SKINS.some((x) => x[0] === S.skin)) S.skin = "stream"; root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
@@ -120,7 +120,7 @@
     const f = document.createElement("iframe"); f.title = page; f.allow = "autoplay; fullscreen";
     f.addEventListener("load", () => { f.classList.add("in"); setTimeout(() => wrap.querySelector(".spin")?.remove(), 400);
       try { f.contentWindow.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); }); f.contentWindow.addEventListener("pointerdown", closePop); } catch (e) {} });
-    f.srcdoc = frameDoc(page); wrap.append(f); return wrap;
+    f.srcdoc = frameDoc(page).replace(/<html([^>]*)>/, (m, at) => `<html${at} class="${window.__GOPT ? window.__GOPT() : ""}">`); wrap.append(f); return wrap;
   }
 
   /* ---------- routing ---------- */

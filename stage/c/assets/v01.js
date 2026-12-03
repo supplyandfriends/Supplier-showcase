@@ -1,28 +1,18 @@
-/* 01 Stage — products stand on a lit stage. 1 = a single hero, 5 = a line-up, 10 = two rows. Layout morphs (FLIP),
-   pages slide, every piece tilts toward the cursor, and the room takes the colour of what you look at. */
+/* 01 Stage — the collection stands on a lit stage, five across. Scroll down for more; each piece rises into place,
+   leans toward the cursor, and the room takes the colour of what you point at. */
 (() => {
-  const { LIST, h, img, tilt, Inspector, counter, slice, brand, ready, flip, SM } = P;
+  const { LIST, h, img, tilt, Inspector, brand, ready, RM } = P;
   brand("Stage");
-  document.body.append(h("p", { class: "s1-hint" }, "Scroll up, down or sideways to see more"));
   const glow = h("div", { class: "s1-glow", "aria-hidden": "true" });
-  const stage = h("main", { class: "s1", "aria-label": "Product stage" });
+  const stage = h("main", { class: "s1", "aria-label": "Product stage. Scroll for more." });
   document.body.append(glow, stage);
-  const cards = new Map();
-  const card = (p) => { if (cards.has(p.id)) { const c = cards.get(p.id); c.getAnimations().forEach((x) => x.cancel()); return c; } const b = h("button", { class: "s1-c", type: "button", "aria-label": `Open ${p.name}` }, img(p, false), h("span", { class: "s1-n" }, p.name));
-    tilt(b, { max: 9 }); b.addEventListener("click", () => Inspector.open(LIST, LIST.indexOf(p), b));
-    b.addEventListener("pointerenter", () => tint(p)); cards.set(p.id, b); return b; };
   const tint = (p) => glow.style.setProperty("--c", p.color);
-  function render(st, dir) {
-    const items = slice(st), n = items.length;
-    stage.dataset.n = n > 10 ? "all" : n; stage.style.setProperty("--n", n);
-    const els = () => [...stage.children];
-    if (dir) { // slide the old page out, new one in
-      const old = els(); old.forEach((e, k) => e.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 120}px) rotateY(${dir * 25}deg)`, opacity: 0 }], { duration: 300, easing: "cubic-bezier(.6,0,.4,1)", delay: k * 15, fill: "forwards" }));
-      setTimeout(() => { stage.textContent = ""; items.forEach((p) => stage.append(card(p))); stage.querySelectorAll(".s1-c").forEach((e, k) => e.animate([{ transform: `translateX(${dir * 140}px) rotateY(${-dir * 25}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 620, easing: "cubic-bezier(.2,.8,.2,1)", delay: k * 35, fill: "backwards" })); }, 240 + old.length * 8);
-    } else flip(els, () => { stage.textContent = ""; items.forEach((p) => stage.append(card(p))); });
-    tint(items[0]);
-  }
-  const C = counter(render, { start: 5 });
-  let busy = 0; P.scrollPager((d) => { if (C.st.n >= LIST.length) return; const now = performance.now(); if (now < busy) return; busy = now + 650; C.page(d); }, { cool: 650 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in"); }), { root: stage, rootMargin: "0px 0px -6% 0px" });
+  LIST.forEach((p, k) => { const im = img(p, false); im.loading = "lazy";
+    const b = h("button", { class: "s1-c", type: "button", "aria-label": `Open ${p.name}` }, im, h("span", { class: "s1-n" }, p.name));
+    if (!RM.matches) tilt(b, { max: 8 }); else b.classList.add("in");
+    b.addEventListener("click", () => Inspector.open(LIST, k, b)); b.addEventListener("pointerenter", () => tint(p));
+    stage.append(b); io.observe(b); });
+  if (LIST[0]) tint(LIST[0]);
   ready();
 })();

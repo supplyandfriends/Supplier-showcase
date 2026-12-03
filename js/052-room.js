@@ -78,7 +78,7 @@
     const own = M["people-01"] ? `<div class="du-own"><img src="${thumb(M["people-01"])}" alt=""><b>Mike Ariti</b>${FLAG_TR}<small>Owner &amp; General Manager</small></div>` : "";
     const doors = [["Menswear", "men", PR.p11], ["Womenswear", "women", PR.p01]];
     return page(`${layBtn}<div class="du-in"><div class="du-top"><h1>Explore the intricate blend of textures, <br>vibrant colours, and skilled craftsmanship.</h1>${own}</div>
-      <div class="du-g">${doors.map(([t, g, p], i) => `<button type="button" class="du-p" data-go="#/set/${g}" style="--i:${i}" aria-label="${t}, ${setOf(g).list.length} styles"><span class="du-bg" aria-hidden="true"><i class="du-t"></i>${DRAPE(i)}</span><img class="du-im" src="${p.src}" alt="" loading="eager"><b>${t}</b></button>`).join("")}</div>${duoCats()}${duoCols()}</div>`, "du"); };
+      <div class="du-g">${doors.map(([t, g, p], i) => `<button type="button" class="du-p" data-go="#/set/${g}" style="--i:${i}" aria-label="${t}, ${setOf(g).list.length} styles"><span class="du-bg" aria-hidden="true"><i class="du-t"></i>${DRAPE(i)}</span>${duRow(g, p)}<b>${t}</b></button>`).join("")}</div>${duoCats()}${duoCols()}</div>`, "du"); };
 
   P.collection = () => {
     const v = curLayout("prodHome");

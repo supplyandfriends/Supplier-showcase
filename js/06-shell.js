@@ -4,7 +4,7 @@
     const r = parse(); if (!P[r.name]) r.name = "home";
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });
@@ -33,7 +33,7 @@
 
   /* =================== global events =================== */
   let tT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 1800); }
-  document.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => { const lk = e.target.closest(".lock[aria-disabled]"); if (lk) { e.preventDefault(); e.stopPropagation(); closePop(); return toast("Coming soon"); }
     const pv = e.target.closest("[data-preview]"); if (pv) { e.stopPropagation(); closePop(); return showEntry(pv.dataset.preview); }
     const t = e.target.closest("[data-go],[data-act],[data-lay],[data-setlay],[data-save],[data-enter],[data-lb],[data-set],[data-team],[data-theme-set]");
     if (!e.target.closest(".pop") && !(t && (t.dataset.lay || t.dataset.act === "settings"))) closePop();

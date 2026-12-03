@@ -1,10 +1,10 @@
-  /* =================== Product home: Room (default), Showroom, Glass =================== */
+  /* =================== Product home: Showroom (default), Room, Glass =================== */
   /* Room follows the reference: the welcome on the left, six cards in three staggered columns, the owner at the top
      right, and on the right a loop of the supplier's own photos and films that cut into each other with a soft fade.
      Every garment card takes its colour from the garment: the same photo sits behind it, blurred. */
   LAYOUTS.prodHome = [
-    ["room", "Room", "Staggered cards, films on the right, the owner"],
     ["showroom", "Showroom", "Three big photo doors, then rows to browse"],
+    ["room", "Room", "Staggered cards, films on the right, the owner"],
     ["glass", "Glass", "Full-bleed garment cards with frosted labels"]];
   const firstOf = (l, n = 4) => { const seen = new Set(), out = []; for (const p of l) { if (!p || seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
   /* a garment with its own colour behind it: the same photo, blurred */
@@ -20,8 +20,9 @@
   /* the owner, from the supplied portrait and caption */
   const FLAG_TR = `<svg class="flag" viewBox="0 0 30 20" aria-label="Türkiye"><rect width="30" height="20" rx="2" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m16.6 10 3.5-1.2-2.1 3V8.2l2.1 3z"/></svg>`;
   const owner = () => { const m = M["people-01"]; return m ? `<div class="own"><img src="${thumb(m)}" alt=""><span><b>Mahir Mike Ariti ${FLAG_TR}</b><small>Managing Partner</small></span></div>` : ""; };
-  /* the loop on the right: the supplier's photos and films, cutting into each other with a fade */
-  const HREEL = ["prints-04", "prints-05", "fabrics-03", "showroom-09", "prints-01", "cutting-07", "fabrics-01", "prints-06", "sewing-07", "showroom-03"].map((id) => M[id]).filter(Boolean);
+  /* the loop on the right: the most colourful of the supplier's photos and the garments' own prints, cutting into each other with a fade */
+  const crop = (id) => PR[id] && PR[id].crops && PR[id].crops.fabric ? { type: "image", src: PR[id].crops.fabric } : null;
+  const HREEL = [M["prints-02"], crop("p09"), M["fabrics-05"], crop("p04"), M["showroom-02"], crop("p08"), M["fabrics-01"], crop("p13"), M["fabrics-04"], crop("p07"), M["showroom-08"], crop("p11")].filter(Boolean);
   const reel = (cls = "") => `<div class="reel ${cls}" aria-hidden="true"><div class="reel-l"></div><div class="reel-l"></div></div>`;
   function runReel(pg) { const el = $(".reel", pg); if (!el || !HREEL.length) return; const L = $$(".reel-l", el), RMm = matchMedia("(prefers-reduced-motion: reduce)").matches; let k = 0, a = 0;
     const show = () => { if (!pg.isConnected) return; const m = HREEL[k % HREEL.length], ly = L[a]; k++;

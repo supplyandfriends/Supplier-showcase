@@ -74,16 +74,25 @@
   /* ---------- the layouts: garments straight on the page, no pads, no text ---------- */
   const hrt = (p) => { const sv = S.saved.includes(p.id); return `<button type="button" class="heart${sv ? " on" : ""}" data-save="${p.id}" aria-label="${sv ? "Remove from saved" : "Save"}">${ico("heart")}</button>`; };
   const bcard = (p, sid, cls, d) => `<div class="gc gb rv ${cls}" style="--d:${d}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
-  /* Non-uniform: a large piece with four (or two) small ones, a full row, then the large piece on the other side */
-  const NU = { n4: ["B", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "B", "s", "s"], n3: ["B", "s", "s", "s", "s", "s", "s", "B", "s"] };
   /* three close-ups per style: recorded ones, else crops of the catalogue photo (sleeve, neck, print) */
   const CORD = ["sleeve", "neck", "fabric", "hem"];
   const shots3 = (p) => { const L = p.spec ? p.spec.shots.map((d) => d.src) : CORD.filter((k) => p.crops && p.crops[k]).map((k) => p.crops[k]); return L.slice(0, 3); };
   const RL = {};
   RL.u4 = (L, sid) => `<div class="gx gx-u gx-u4">${L.map((p, i) => bcard(p, sid, "", i % 4)).join("")}</div>`;
   RL.u3 = (L, sid) => `<div class="gx gx-u gx-u3">${L.map((p, i) => bcard(p, sid, "", i % 3)).join("")}</div>`;
-  const nu = (k) => (L, sid) => `<div class="gx gx-n gx-${k}">${L.map((p, i) => { const t = NU[k][i % NU[k].length]; return bcard(p, sid, t === "B" ? "nb" : "ns", i % (k === "n4" ? 4 : 3)); }).join("")}</div>`;
+  /* Non-uniform: a Pinterest grid. Every column the same width, tiles of different heights,
+     each one dropped into the shortest column so nothing lines up across */
+  const PINR = [1.32, 1, 1.18, 1.46, 1.08, 1.26, .96, 1.4, 1.12, 1.22, 1.04, 1.34];
+  const nu = (k) => (L, sid) => `<div class="gx gx-pin gx-${k}" data-pin="${k}">${L.map((p, i) => bcard(p, sid, "pinc", 0).replace('style="--d:0"', `style="--d:0;--r:${PINR[(i * 7) % PINR.length]}"`)).join("")}</div>`;
   RL.n4 = nu("n4"); RL.n3 = nu("n3");
+  function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
+    const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
+    if (+g.dataset.n === n) return; g.dataset.n = n;
+    const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = new Array(n).fill(0);
+    items.forEach((x, i) => { let j = 0; for (let q = 1; q < n; q++) if (h[q] < h[j] - .01) j = q; cols[j].append(x); h[j] += parseFloat(x.style.getPropertyValue("--r")) || 1; x.style.setProperty("--d", j); });
+    g.textContent = ""; cols.forEach((c) => g.append(c)); }
+  addEventListener("resize", () => { const b = cur && $(".gx-pin", cur); if (b) pinLay(b.parentNode); });
   const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);
     const dets = [0, 1, 2].map((j) => sh[j] ? `<span><img src="${sh[j]}" alt="" loading="lazy" decoding="async"></span>` : `<span class="mz-x mz-x${j}" style="background-image:url('${p.src}')"></span>`).join("");
     return `<div class="gc mz rv" style="--d:${k === "mz2" ? i % 2 : 0}"><button class="gc-o mz-u" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="mz-m"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="mz-d">${dets}</span></button>${hrt(p)}</div>`; }).join("")}</div>`;
@@ -166,7 +175,7 @@
       if (key === lastKey) return; lastKey = key; pg._stopGlide && pg._stopGlide();
       if (!L.length) body.innerHTML = `<div class="empty"><b>No styles match</b><p>Try another category or remove a filter.</p><button class="btn" type="button" data-fx="all">Clear filters</button></div>`;
       else if (isF(v)) { body.textContent = ""; body.append(frameEl(v, L.length === PRODUCTS.length ? null : L)); }
-      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); reveal(pg, body); }
+      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); if (v === "n4" || v === "n3") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
       if (anim && !RMQ.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
     draw(false);
     requestAnimationFrame(() => { pg.scrollTop = SCR[s.id] || 0; });

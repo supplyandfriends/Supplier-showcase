@@ -86,8 +86,8 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "u4" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } } catch (e) {}
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "showroom", prodList: "u4" }, saved: [], team: "all", fill: "fill", names: "show" };
+  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.srDefault) { S.L.prodHome = "showroom"; S.srDefault = 1; } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { if (!SKINS.some((x) => x[0] === S.skin)) S.skin = "stream"; root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}
@@ -155,7 +155,7 @@
       `<button class="d-i" type="button" data-act="explore" aria-label="Explore (new tab)" data-tip="Explore">${ico("compass")}</button><button class="d-i d-set" type="button" data-act="settings" aria-label="Settings" data-tip="Settings">${ico("gear")}</button>`;
     /* product-only: every section stays in view, only Product and Saved can be opened */
     if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];
-      if (b.dataset.act === "explore" || (k && !OPEN.includes(k))) { b.disabled = true; b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Not available yet"; } });
+      if (b.dataset.act === "explore" || (k && !OPEN.includes(k))) { b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Coming soon"; } });
   }
 
   /* ---------- page header: breadcrumb + title on the left, the page's own controls on the right ---------- */

@@ -2353,8 +2353,6 @@ html[data-theme="dark"] .dk-p .dk-cd { box-shadow: 0 18px 50px rgba(0, 0, 0, .35
 .du-row img { height: calc(100% * var(--h, .86)); width: auto; max-width: none; margin-left: -3%; object-fit: contain; -webkit-box-reflect: below 2px linear-gradient(transparent 58%, rgba(255, 255, 255, .3)); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .12)); transform-origin: 50% 100%; transition: transform .6s var(--ease), opacity .5s, filter .5s; }
 .du-row img:nth-child(3n) { --h: .74; } .du-row img:nth-child(3n + 1) { --h: .94; } .du-row img:nth-child(5) { --h: 1; }
 .du-row img:first-child { margin-left: 0; }
-.du-p:hover .du-row img { opacity: .82; }
-.du-p:hover .du-row img.up { opacity: 1; transform: translateY(-5%) scale(1.07); filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .18)); }
 html[data-theme="dark"] .du-row img { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgba(255, 255, 255, .16)); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45)); }
 .du-rw.touch { overflow-x: auto; scrollbar-width: none; } .du-rw.touch::-webkit-scrollbar { display: none; }
 @media (max-width: 760px) { .du-rw { top: 12%; height: 66%; } }
@@ -3487,7 +3485,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dcl]")) return; e.stopPropagation(); colSheet(pg); }, true); }
 
 
-  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts, follows the pointer, and the one under it lifts */
+  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts slowly on its own; hovering changes nothing */
   const duRow = (g, lead) => { const L = setOf(g).list, by = {}; L.forEach((p) => { if (!p.rep) (by[p.cat] = by[p.cat] || []).push(p); });
     const cats = Object.values(by), out = [lead]; for (let k = 0; out.length < 9 && cats.some((c) => c[k]); k++) cats.forEach((c) => { if (c[k] && out.length < 9 && !out.includes(c[k])) out.push(c[k]); });
     const ord = [...out.slice(1, 5).reverse(), out[0], ...out.slice(5)];
@@ -3497,16 +3495,13 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
     const P = $$(".du-p", pg).map((el, i) => { const rw = $(".du-rw", el), row = $(".du-row", el); if (!row) return null;
       const st = { el, rw, row, cur: .5, tgt: .5, over: false, ph: i * 2.1 };
-      el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); st.over = true; st.tgt = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width * 1.2 - .1));
-        $$("img", row).forEach((im) => { const b = im.getBoundingClientRect(); im.classList.toggle("up", e.clientX >= b.left && e.clientX <= b.right); }); });
-      el.addEventListener("pointerleave", () => { st.over = false; $$("img", row).forEach((im) => im.classList.toggle("up", false)); });
       return st; }).filter(Boolean);
     if (!P.length) return;
     if (coarse) { P.forEach((s) => { s.rw.classList.add("touch"); requestAnimationFrame(() => { const le = s.row.lastElementChild; s.rw.scrollLeft = (le.offsetLeft + le.offsetWidth - s.rw.clientWidth) / 2; }); }); return; }
     cancelAnimationFrame(duRAF); const t0 = performance.now();
     const tick = (now) => { if (!pg.isConnected) return;
-      P.forEach((s) => { if (!s.over) s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
-        s.cur += (s.tgt - s.cur) * (s.over ? .08 : .03); const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
+      P.forEach((s) => { s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
+        s.cur += (s.tgt - s.cur) * .03; const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
         s.row.style.transform = `translate3d(${(-s.cur * span).toFixed(1)}px,0,0)`; });
       duRAF = requestAnimationFrame(tick); };
     duRAF = requestAnimationFrame(tick); }

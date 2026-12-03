@@ -120,7 +120,7 @@
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dcl]")) return; e.stopPropagation(); colSheet(pg); }, true); }
 
 
-  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts, follows the pointer, and the one under it lifts */
+  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts slowly on its own; hovering changes nothing */
   const duRow = (g, lead) => { const L = setOf(g).list, by = {}; L.forEach((p) => { if (!p.rep) (by[p.cat] = by[p.cat] || []).push(p); });
     const cats = Object.values(by), out = [lead]; for (let k = 0; out.length < 9 && cats.some((c) => c[k]); k++) cats.forEach((c) => { if (c[k] && out.length < 9 && !out.includes(c[k])) out.push(c[k]); });
     const ord = [...out.slice(1, 5).reverse(), out[0], ...out.slice(5)];
@@ -130,16 +130,13 @@
     const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
     const P = $$(".du-p", pg).map((el, i) => { const rw = $(".du-rw", el), row = $(".du-row", el); if (!row) return null;
       const st = { el, rw, row, cur: .5, tgt: .5, over: false, ph: i * 2.1 };
-      el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); st.over = true; st.tgt = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width * 1.2 - .1));
-        $$("img", row).forEach((im) => { const b = im.getBoundingClientRect(); im.classList.toggle("up", e.clientX >= b.left && e.clientX <= b.right); }); });
-      el.addEventListener("pointerleave", () => { st.over = false; $$("img", row).forEach((im) => im.classList.toggle("up", false)); });
       return st; }).filter(Boolean);
     if (!P.length) return;
     if (coarse) { P.forEach((s) => { s.rw.classList.add("touch"); requestAnimationFrame(() => { const le = s.row.lastElementChild; s.rw.scrollLeft = (le.offsetLeft + le.offsetWidth - s.rw.clientWidth) / 2; }); }); return; }
     cancelAnimationFrame(duRAF); const t0 = performance.now();
     const tick = (now) => { if (!pg.isConnected) return;
-      P.forEach((s) => { if (!s.over) s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
-        s.cur += (s.tgt - s.cur) * (s.over ? .08 : .03); const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
+      P.forEach((s) => { s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
+        s.cur += (s.tgt - s.cur) * .03; const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
         s.row.style.transform = `translate3d(${(-s.cur * span).toFixed(1)}px,0,0)`; });
       duRAF = requestAnimationFrame(tick); };
     duRAF = requestAnimationFrame(tick); }

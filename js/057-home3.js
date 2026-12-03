@@ -60,6 +60,7 @@
     const pg = page(homeHead(false) + `<div class="fd"><div class="fd-bar"><div class="seg fd-tabs">${["Trending", "Places", "People", "Styles"].map((t, i) => `<button type="button" data-t="${t}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div>
       <div class="chips sm fd-tags">${TAGS.map((t) => `<button type="button" data-tag="${t}" aria-pressed="false">${t}</button>`).join("")}</div></div><div class="fd-g"></div></div>`);
     let tab = "Trending", tag = null; const box = $(".fd-g", pg);
+    { pg.classList.add("fd-page"); const ph = $(".ph", pg), bar = $(".fd-bar", pg); const fit = () => bar.style.setProperty("--fdt", ph.offsetHeight + "px"); fit(); new ResizeObserver(fit).observe(ph); }
     const draw = () => { let L = tab === "Trending" ? trending : items.filter((x) => x.type === tab); if (tag) L = L.filter((x) => x.tags.some((t) => t.toLowerCase().startsWith(tag.toLowerCase())));
       box.innerHTML = L.length ? L.map((x) => `<article class="fc2"><button class="fc2-m${x.pr ? " pr" : ""}${x.portrait ? " pt" : ""}" type="button" data-go="${x.h}">${x.pr ? `<img src="${x.pr.src}" alt="" loading="lazy">` : img(x.m)}${x.v ? vid(x.v) : ""}${x.v ? filmTag : ""}</button>
           ${x.pr ? `<button type="button" class="heart${S.saved.includes(x.pr.id) ? " on" : ""}" data-save="${x.pr.id}" aria-label="Save">${ico("heart")}</button>` : ""}

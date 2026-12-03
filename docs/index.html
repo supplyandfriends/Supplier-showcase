@@ -1119,6 +1119,12 @@ html[data-skin="gallery"] .smw .tray > header, html[data-skin="gallery"] .smw .s
 .pe-faces .fc-p { width: 100%; height: auto; aspect-ratio: 1; }
 @media (max-width: 760px) { .pe { padding-inline: 0; } .pe-mosaic .pmos { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; } .pe-faces .faces { grid-template-columns: repeat(2, 1fr); } }
 
+/* ---- Feed: the filter bar pins flush under the header, nothing shows through the gap ---- */
+.fd-page .ph::before { background: var(--page); inset: 0; }
+.fd-page .fd-bar { top: var(--fdt, var(--hd)); margin: 0 calc(-1 * var(--pad)); padding: var(--s2) var(--pad) var(--s4); overflow: visible; }
+.fd-page .fd-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; pointer-events: none; background: linear-gradient(var(--page), transparent); }
+.fd-page .fd-tags { overflow-x: auto; scrollbar-width: none; min-width: 0; }
+
 /* =================== Stream Home · mix of Stream and Story =================== */
 .smw { --rail: 0px; padding: 0 var(--pad) var(--s7) calc(var(--pad) + var(--rail)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 104px; margin-top: var(--s7); } .smw > * { min-width: 0; }
 html[data-skin="stream"]:not([data-theme="light"]) .smw { --rail: 88px; }
@@ -2139,6 +2145,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     const pg = page(homeHead(false) + `<div class="fd"><div class="fd-bar"><div class="seg fd-tabs">${["Trending", "Places", "People", "Styles"].map((t, i) => `<button type="button" data-t="${t}" aria-pressed="${i === 0}">${t}</button>`).join("")}</div>
       <div class="chips sm fd-tags">${TAGS.map((t) => `<button type="button" data-tag="${t}" aria-pressed="false">${t}</button>`).join("")}</div></div><div class="fd-g"></div></div>`);
     let tab = "Trending", tag = null; const box = $(".fd-g", pg);
+    { pg.classList.add("fd-page"); const ph = $(".ph", pg), bar = $(".fd-bar", pg); const fit = () => bar.style.setProperty("--fdt", ph.offsetHeight + "px"); fit(); new ResizeObserver(fit).observe(ph); }
     const draw = () => { let L = tab === "Trending" ? trending : items.filter((x) => x.type === tab); if (tag) L = L.filter((x) => x.tags.some((t) => t.toLowerCase().startsWith(tag.toLowerCase())));
       box.innerHTML = L.length ? L.map((x) => `<article class="fc2"><button class="fc2-m${x.pr ? " pr" : ""}${x.portrait ? " pt" : ""}" type="button" data-go="${x.h}">${x.pr ? `<img src="${x.pr.src}" alt="" loading="lazy">` : img(x.m)}${x.v ? vid(x.v) : ""}${x.v ? filmTag : ""}</button>
           ${x.pr ? `<button type="button" class="heart${S.saved.includes(x.pr.id) ? " on" : ""}" data-save="${x.pr.id}" aria-label="Save">${ico("heart")}</button>` : ""}

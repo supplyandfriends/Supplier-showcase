@@ -49,6 +49,7 @@
     if (ds.lb) { if (ds.lb === "x") closeLb(); else lbStep(+ds.lb); return; }
     if (ds.go) return go(ds.go);
     const a = ds.act;
+    if (a === "theme") return setOpt("theme", S.theme === "dark" ? "light" : "dark");
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);

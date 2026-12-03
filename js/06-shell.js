@@ -65,16 +65,21 @@
 
   /* =================== lightbox =================== */
   let LB = { items: [], i: 0, places: [] };
-  function lightbox(items, i, places = []) { LB = { items, i, places }; $("#lb").hidden = false; lbShow(); }
+  function lightbox(items, i, places = []) { LB = { items, i, places }; const lb = $("#lb"); lb.hidden = false; lb.classList.toggle("one", items.length < 2);
+    $("#lb-th").innerHTML = items.length < 2 ? "" : items.map((m, j) => `<button type="button" data-j="${j}" aria-label="${esc(m.caption)}">${img(m, { small: true })}${m.type === "video" ? `<i>${ico("play")}</i>` : ""}</button>`).join("");
+    lbShow(); }
   function lbShow() { const m = LB.items[LB.i], d = LB.places[LB.i];
     $("#lb-media").innerHTML = m.type === "video" ? `<video controls autoplay muted loop playsinline poster="${m.poster}" src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(m.caption)}">`;
-    $("#lb-cap").textContent = m.caption; $("#lb-n").textContent = `${LB.i + 1} / ${LB.items.length}`;
+    $("#lb-amb").style.backgroundImage = `url("${thumb(m)}")`;
+    $("#lb-cap").textContent = m.caption || ""; $("#lb-n").textContent = LB.items.length > 1 ? `${LB.i + 1} / ${LB.items.length}` : "";
+    $$("#lb-th button").forEach((t, j) => { const on = j === LB.i; t.classList.toggle("on", on); if (on) { const r = t.parentNode; r.scrollTo({ left: t.offsetLeft - r.clientWidth / 2 + t.offsetWidth / 2, behavior: RM ? "auto" : "smooth" }); } });
     const b = $("#lb-place"); b.hidden = !d || parse().a === d.id; if (d) { b.innerHTML = `${esc(d.label)} ${ico("arrow")}`; b.dataset.go = "#/place/" + d.id; } }
   function lbStep(k) { LB.i = (LB.i + k + LB.items.length) % LB.items.length; lbShow(); }
-  function closeLb() { $("#lb").hidden = true; $("#lb-media").textContent = ""; }
+  function closeLb() { $("#lb").hidden = true; $("#lb-media").textContent = ""; $("#lb-th").textContent = ""; }
   $("#lb-place").addEventListener("click", () => closeLb());
-  let sx = null; $("#lb").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true }); $("#lb").addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); });
-  $("#lb").addEventListener("click", (e) => { if (e.target.id === "lb" || e.target.id === "lb-media") closeLb(); });
+  $("#lb-th").addEventListener("click", (e) => { const t = e.target.closest("[data-j]"); if (t) { LB.i = +t.dataset.j; lbShow(); } });
+  let sx = null; $("#lb-stage").addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true }); $("#lb-stage").addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); });
+  $("#lb").addEventListener("click", (e) => { if (["lb", "lb-stage", "lb-media"].includes(e.target.id)) closeLb(); });
 
   /* =================== welcome screens — the same four ways in =================== */
   const DOORS4 = [

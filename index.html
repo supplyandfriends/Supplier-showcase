@@ -22,11 +22,15 @@
 <div class="pop" id="pop" hidden><div class="pop-in" id="pop-in"></div></div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
-  <div class="lb-media" id="lb-media"></div>
-  <div class="lb-bar"><p id="lb-cap"></p><span id="lb-n"></span><button class="lb-place" id="lb-place" type="button" hidden></button></div>
-  <button class="lb-b lb-x" type="button" data-lb="x" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
-  <button class="lb-b lb-p" type="button" data-lb="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><use href="#i-l"/></svg></button>
-  <button class="lb-b lb-n" type="button" data-lb="1" aria-label="Next"><svg viewBox="0 0 24 24"><use href="#i-r"/></svg></button>
+  <div class="lb-amb" id="lb-amb" aria-hidden="true"></div>
+  <div class="lb-top"><span class="lb-ct" id="lb-n"></span><button class="lb-place" id="lb-place" type="button" hidden></button>
+    <button class="lb-b lb-x" type="button" data-lb="x" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+  <div class="lb-stage" id="lb-stage">
+    <button class="lb-b lb-p" type="button" data-lb="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><use href="#i-l"/></svg></button>
+    <div class="lb-media" id="lb-media"></div>
+    <button class="lb-b lb-n" type="button" data-lb="1" aria-label="Next"><svg viewBox="0 0 24 24"><use href="#i-r"/></svg></button>
+  </div>
+  <div class="lb-foot"><p class="lb-cap" id="lb-cap"></p><div class="lb-th" id="lb-th"></div></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

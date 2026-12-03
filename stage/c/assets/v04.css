@@ -1,4 +1,4 @@
-body { background: var(--bg1); }
+html, body { background: transparent !important; }
 .s4 { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; display: flex; align-items: center; }
 .s4-t { display: flex; will-change: transform; height: calc(100vh - 190px); }
 .s4[data-n="1"] .s4-t { height: 100vh; }

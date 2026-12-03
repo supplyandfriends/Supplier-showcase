@@ -1,5 +1,5 @@
-:root[data-theme="light"] { --at-g: #eeeeee; --at-g2: #e6e6e6; } :root[data-theme="dark"] { --at-g: #232323; --at-g2: #2c2c2c; }
-body { background: var(--at-g); }
+:root { --at-g: var(--bg1); --at-g2: var(--bg2); }
+html, body { background: transparent !important; }
 .at { position: fixed; inset: 0; overflow: hidden; }
 .at-t { position: absolute; left: 0; right: 0; top: 0; padding: 70px 48px 140px; display: grid; gap: 40px 28px; grid-template-columns: repeat(var(--per, 1), minmax(0, 1fr)); will-change: transform; }
 .at-t[data-per="1"] { --per: 1; } .at-t[data-per="2"] { --per: 2; } .at-t[data-per="3"] { --per: 3; } .at-t[data-per="4"] { --per: 4; }

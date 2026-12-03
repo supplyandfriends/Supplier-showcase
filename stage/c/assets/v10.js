@@ -2,7 +2,7 @@
    move over it and a round magnifier follows your cursor so the fabric reads up close, while three close-ups
    (neck, body, hem) slide past at their own pace. Count = pieces per row (1 = one per screen). */
 (() => {
-  const { LIST, h, img, Inspector, counter, brand, ready, clamp, RM } = P;
+  const { LIST, h, img, Inspector, brand, ready, clamp, RM } = P;
   brand("Atelier");
   const stage = h("main", { class: "at", tabindex: "0", "aria-label": "Atelier. Scroll to move through the garments." });
   const track = h("div", { class: "at-t" }); stage.append(track); document.body.append(stage);
@@ -41,6 +41,6 @@
   addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); ty = clamp(ty + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1), 0, max); kick(); }, { passive: false });
   let sy = null; stage.addEventListener("touchstart", (e) => (sy = e.touches[0].clientY), { passive: true }); stage.addEventListener("touchmove", (e) => { if (sy == null) return; const yy = e.touches[0].clientY; ty = clamp(ty + (sy - yy) * 1.3, 0, max); sy = yy; kick(); }, { passive: true });
   document.addEventListener("keydown", (e) => { if (Inspector.isOpen()) return; const st = innerHeight * 0.8; if (["ArrowDown", "PageDown", " ", "ArrowRight"].includes(e.key)) { e.preventDefault(); ty = clamp(ty + st, 0, max); kick(); } if (["ArrowUp", "PageUp", "ArrowLeft"].includes(e.key)) { e.preventDefault(); ty = clamp(ty - st, 0, max); kick(); } });
-  counter((st) => build(st), { start: 1, label: "Size" }); document.querySelector(".cnt__pg").hidden = true; document.querySelectorAll(".cnt__arr").forEach((b) => (b.hidden = true));
+  build({ n: 1, off: 0 });
   addEventListener("resize", () => { measure(); draw(); }); ready();
 })();

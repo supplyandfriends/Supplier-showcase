@@ -30,8 +30,8 @@
           <div class="sm-t5">${PRODUCTS.slice(0, 5).map((p, i) => style(p, i + 1)).join("")}</div></section>
 
         <section class="sm-team"><header class="sm-h"><div><h3>Meet the team</h3><p class="sm-sub">The people behind day-to-day production, and where you'll find them.</p></div><button class="link" type="button" data-go="#/people">All ${PEOPLE.length} people ${ico("r")}</button></header>
-          <div class="sm-tg">${team.map((p) => `<button class="sm-card" type="button" data-go="#/person/${p.id}"><span class="sm-ph">${face(p, "sm-tp")}</span>
-            <span class="sm-cap"><span class="eyebrow">${esc(placesOf(p).map((d) => d.label).join(" · "))}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div></section>
+          <div class="sm-tg">${team.map((p) => `<button class="sm-card" type="button" data-go="#/person/${p.id}"><span class="sm-ph">${face(p, "sm-tp")}
+            <span class="sm-cap"><span class="eyebrow">${esc(placesOf(p).map((d) => d.label).join(" · "))}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></span></button>`).join("")}</div></section>
 
         <section class="sm-coll"><header class="sm-h"><h3>View by collection</h3><button class="link" type="button" data-go="#/collection">All ${PRODUCTS.length} styles ${ico("r")}</button></header>${PH.tiles(WAYS(), { edits: false })}</section>
       </div>`, "flush sh sm-page");

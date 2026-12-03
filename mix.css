@@ -107,3 +107,11 @@ html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(1) { --a: #ff8a5c; -
 html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(2) { --a: #e0a96a; --b: #8f7bc4; }
 html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(3) { --a: #e7797a; --b: #d99a5b; }
 html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(4) { --a: #8fb389; --b: #c98a5e; }
+
+/* ===== Meet the team: name sits on the photo over a dark fade ===== */
+.sm-ph::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgba(0,0,0,.35) 40%, rgba(0,0,0,.78)); }
+.sm-ph .sm-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: var(--s6) var(--s5) var(--s5); color: #fff; }
+.sm-ph .sm-cap .eyebrow { color: rgba(255,255,255,.72); }
+.sm-ph .sm-cap b { color: #fff; font-size: 24px; }
+.sm-ph .sm-cap small { color: rgba(255,255,255,.8); }
+@media (max-width: 760px) { .sm-ph .sm-cap { padding: var(--s5) var(--s4) var(--s4); } .sm-ph .sm-cap b { font-size: 20px; } }

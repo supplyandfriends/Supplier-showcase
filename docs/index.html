@@ -1235,6 +1235,14 @@ html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(2) { --a: #e0a96a; -
 html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(3) { --a: #e7797a; --b: #d99a5b; }
 html[data-theme="dark"] .sm-doors .h-end-g button:nth-child(4) { --a: #8fb389; --b: #c98a5e; }
 
+/* ===== Meet the team: name sits on the photo over a dark fade ===== */
+.sm-ph::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgba(0,0,0,.35) 40%, rgba(0,0,0,.78)); }
+.sm-ph .sm-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: var(--s6) var(--s5) var(--s5); color: #fff; }
+.sm-ph .sm-cap .eyebrow { color: rgba(255,255,255,.72); }
+.sm-ph .sm-cap b { color: #fff; font-size: 24px; }
+.sm-ph .sm-cap small { color: rgba(255,255,255,.8); }
+@media (max-width: 760px) { .sm-ph .sm-cap { padding: var(--s5) var(--s4) var(--s4); } .sm-ph .sm-cap b { font-size: 20px; } }
+
 /* =================== Explore nav item =================== */
 .s-ext { display: inline-flex; margin-left: 6px; vertical-align: -2px; color: var(--deco); } .s-ext svg { width: 13px !important; height: 13px !important; }
 
@@ -2256,8 +2264,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
           <div class="sm-t5">${PRODUCTS.slice(0, 5).map((p, i) => style(p, i + 1)).join("")}</div></section>
 
         <section class="sm-team"><header class="sm-h"><div><h3>Meet the team</h3><p class="sm-sub">The people behind day-to-day production, and where you'll find them.</p></div><button class="link" type="button" data-go="#/people">All ${PEOPLE.length} people ${ico("r")}</button></header>
-          <div class="sm-tg">${team.map((p) => `<button class="sm-card" type="button" data-go="#/person/${p.id}"><span class="sm-ph">${face(p, "sm-tp")}</span>
-            <span class="sm-cap"><span class="eyebrow">${esc(placesOf(p).map((d) => d.label).join(" · "))}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div></section>
+          <div class="sm-tg">${team.map((p) => `<button class="sm-card" type="button" data-go="#/person/${p.id}"><span class="sm-ph">${face(p, "sm-tp")}
+            <span class="sm-cap"><span class="eyebrow">${esc(placesOf(p).map((d) => d.label).join(" · "))}</span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></span></button>`).join("")}</div></section>
 
         <section class="sm-coll"><header class="sm-h"><h3>View by collection</h3><button class="link" type="button" data-go="#/collection">All ${PRODUCTS.length} styles ${ico("r")}</button></header>${PH.tiles(WAYS(), { edits: false })}</section>
       </div>`, "flush sh sm-page");

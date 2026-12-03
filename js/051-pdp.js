@@ -94,7 +94,7 @@
     if (v === "sheet" || v === "takeover") {
       const again = lastOv === v; pg = P.set({ a: s.id }); lastOv = v; pg.classList.add("has-ov");
       if (again) pg.style.animation = "none";
-      const lb = $('.ph-r [data-lay="prodList"]', pg); if (lb) lb.parentNode.removeChild(lb); $(".ph-r", pg).insertAdjacentHTML("afterbegin", vsw());
+      $$('.ph-r [data-lay="prodList"], .ph-r .gvs, .ph-r .nmt', pg).forEach((x) => x.parentNode.removeChild(x)); $(".ph-r", pg).insertAdjacentHTML("afterbegin", vsw());
       const w = document.createElement("div"); w.className = "ov-wrap ovw-" + v + (again ? " still" : ""); w.innerHTML = PD[v](p, [s, k, L, pv, nx]); pg.append(w);
       $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
       pg._esc = () => go("#/set/" + s.id);

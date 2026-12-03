@@ -41,7 +41,7 @@ J = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 bundle = f"<script>window.__MEDIA = {J(media)};\nwindow.__PRODUCTS = {J(prods)};\nwindow.__LIB = {J(lib)};\nwindow.__PAGES = {J(pages)};</script>"
 app = "\n".join(rd(f"{H}/js/{f}") for f in sorted(os.listdir(f"{H}/js")) if f.endswith(".js"))
 html = rd(f"{H}/index.html")
-html = html.replace('<link rel="stylesheet" href="app.css">', "<style>\n" + rd(f"{H}/app.css") + "\n" + rd(f"{H}/skins.css") + "\n" + rd(f"{H}/home.css") + "\n" + rd(f"{H}/home2.css") + "\n" + rd(f"{H}/home3.css") + "\n" + rd(f"{H}/stream.css") + "\n" + rd(f"{H}/polish.css") + "\n" + rd(f"{H}/mix.css") + "\n" + rd(f"{H}/explore.css") + "\n" + rd(f"{H}/pdp.css") + "\n</style>")
+html = html.replace('<link rel="stylesheet" href="app.css">', "<style>\n" + rd(f"{H}/app.css") + "\n" + rd(f"{H}/skins.css") + "\n" + rd(f"{H}/home.css") + "\n" + rd(f"{H}/home2.css") + "\n" + rd(f"{H}/home3.css") + "\n" + rd(f"{H}/stream.css") + "\n" + rd(f"{H}/polish.css") + "\n" + rd(f"{H}/mix.css") + "\n" + rd(f"{H}/explore.css") + "\n" + rd(f"{H}/pdp.css") + "\n" + rd(f"{H}/grid.css") + "\n</style>")
 html = html.replace('<script src="supplier.js"></script>', bundle + "\n<script>\n" + rd(f"{H}/supplier.js") + "\n</script>")
 html = html.replace('<script src="logo.js"></script>', "<script>\n" + rd(f"{H}/logo.js") + "\n</script>")
 html = html.replace('<script src="app.js"></script>', "<script>\n" + app.replace("</script", "<\\/script") + "\n</script>")

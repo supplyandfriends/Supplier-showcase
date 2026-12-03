@@ -1526,6 +1526,88 @@ html[data-theme="dark"] .ov-sheet, html[data-theme="dark"] .ov-take { background
 }
 @media (prefers-reduced-motion: reduce) { .pov, .ov-scrim, .stage-b img { animation: none !important; } }
 
+/* ===== Product grids: four variants, names on/off, filters (CUT&SOLD primitives) ===== */
+
+/* ---- Product home: two doors ---- */
+.gdoors .tile { aspect-ratio: auto; height: max(420px, calc(100vh - 150px - var(--dock))); }
+.gdoors .fan { inset: 8% 4% 30%; }
+.gdoors .tt b { font-size: 44px; }
+
+/* ---- header controls ---- */
+.gvs button[aria-checked="true"] i { opacity: .6; }
+.nmt { height: 36px; display: inline-flex; align-items: center; gap: var(--s2); padding: 0 14px 0 var(--s2); border-radius: var(--r-face); background: var(--sh2); font: 500 12px/1 var(--font); color: var(--ink); transition: background .2s, opacity .2s; }
+.nmt:hover { background: var(--hair); } .nmt:disabled { opacity: .4; cursor: default; }
+.nmt .sw { position: relative; width: 30px; height: 18px; border-radius: 9px; background: var(--hair); transition: background .24s var(--ease); }
+.nmt .sw i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--page); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .24s var(--ease); }
+.nmt[aria-pressed="true"] .sw { background: var(--ink); } .nmt[aria-pressed="true"] .sw i { transform: translateX(12px); }
+.gpage .ph-r { flex-wrap: wrap; justify-content: flex-end; }
+
+/* ---- filters ---- */
+.fbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: 0 0 var(--s5); }
+.page.fp .fbar { padding: 0 var(--pad) var(--s4); }
+.fg { display: flex; align-items: center; gap: var(--s2); }
+.fg > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.fc { height: 32px; padding: 0 var(--s3); border-radius: var(--r-face); display: inline-flex; align-items: center; gap: 6px; background: var(--sh2); font: 500 12px/1 var(--font); color: var(--ink); white-space: nowrap; transition: background .2s, color .2s, opacity .2s; }
+.fc:hover { background: var(--hair); }
+.fc small { font-size: 11.5px; color: var(--label); font-variant-numeric: tabular-nums; }
+.fc.on { background: var(--inv); color: var(--invc); } .fc.on small { display: none; }
+.fc:disabled { opacity: .35; cursor: default; }
+.tn { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(128,128,128,.5); }
+.tn-dark { background: #1d1d1d; } .tn-mid { background: #8a8580; } .tn-light { background: #ece5d8; }
+.fclr { height: 32px; padding: 0 var(--s2); font: 500 12px/1 var(--font); color: var(--label); text-decoration: underline; text-underline-offset: 3px; }
+.fclr:hover { color: var(--ink); }
+.page.fp .gbody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* ---- a grid card ---- */
+.gc { position: relative; }
+.gc-o { display: block; width: 100%; text-align: left; }
+.gc-p { display: grid; place-items: center; overflow: hidden; }
+.gc-p img { object-fit: contain; transition: transform .8s var(--ease); }
+.gc:hover .gc-p img { transform: scale(1.04); }
+.gc-t { display: grid; gap: 2px; padding: var(--s3) 2px 0; }
+.gc-t b { font: 500 14px/1.32 var(--font); letter-spacing: -.006em; color: var(--ink); }
+.gc-t small { font: 400 12px/1.45 var(--font); color: var(--label); }
+.gx.no-names .gc-t { display: none; }
+.gc .heart { opacity: 0; transition: opacity .2s, transform .3s var(--ease); } .gc:hover .heart, .gc .heart.on, .gc .heart:focus-visible { opacity: 1; }
+@media (hover: none) { .gc .heart { opacity: 1; } }
+
+/* 01 · Card — the reference: each style on its pad */
+.gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s5) var(--s4); }
+.gx-grid .gc-p { aspect-ratio: 4 / 5; border-radius: var(--r-group); background: var(--sh2); }
+.gx-grid .gc-p img { max-width: 76%; max-height: 80%; filter: drop-shadow(0 18px 18px rgba(0,0,0,.1)); }
+.gx-grid.no-names { gap: var(--s4); }
+
+/* 02 · Even — a uniform square grid, equal gaps both ways */
+.gx-even { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s4); }
+.gx-even .gc-p { aspect-ratio: 1; border-radius: var(--r-garment); background: var(--sh2); }
+.gx-even .gc-p img { width: 78%; height: 78%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.1)); }
+.gx-even .gc-t { padding-top: var(--s2); } .gx-even .gc-t b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gx-even .gc-t small { display: none; }
+.gx-even .heart { top: var(--s2); right: var(--s2); width: 28px; height: 28px; } .gx-even .heart svg { width: 14px; height: 14px; }
+
+/* 03 · Image only — no pads, no text, the garments float */
+.gx-bare { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--s6) var(--s5); padding-top: var(--s4); }
+.gx-bare .gc-p { aspect-ratio: 4 / 5; background: none; overflow: visible; }
+.gx-bare .gc-p img { max-width: 94%; max-height: 94%; filter: drop-shadow(0 22px 22px rgba(0,0,0,.22)); transition: transform .6s var(--ease), filter .6s var(--ease); }
+.gx-bare .gc:hover .gc-p img { transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 30px 28px rgba(0,0,0,.28)); }
+
+/* 04 · Large — three big images across, scroll for more */
+.gx-large { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
+.gx-large .gc-p { aspect-ratio: 4 / 5; max-height: calc(100vh - 220px); width: 100%; border-radius: var(--r-door); background: var(--sh2); }
+.gx-large .gc-p img { max-width: 84%; max-height: 86%; filter: drop-shadow(0 30px 30px rgba(0,0,0,.14)); }
+.gx-large .gc-t { padding-top: var(--s4); } .gx-large .gc-t b { font-size: 16px; } .gx-large .gc-t small { font-size: 14px; }
+.gx-large .heart { top: var(--s4); right: var(--s4); }
+
+@media (max-width: 900px) { .gx-large { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gdoors .tile { height: auto; aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) {
+  .fbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding-inline: var(--pad); }
+  .fg > div { flex-wrap: nowrap; }
+  .gx-grid { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); }
+  .gx-even { grid-template-columns: repeat(3, 1fr); gap: var(--s2); } .gx-even .gc-t b { font-size: 11.5px; }
+  .gx-bare { grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s3); }
+  .gx-large { grid-template-columns: 1fr; } .gx-large .gc-p { max-height: none; }
+  .gvs button i { display: none; } .gvs button { padding: 0 var(--s2); }
+}
+
 </style>
 </head>
 <body>
@@ -1741,8 +1823,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const gname = (p) => p.group === "Mens" ? "Men" : "Women";
   function setOf(id) {
-    if (id === "women") return { id, title: "Women", sub: "Tops and dresses", list: PRODUCTS.filter((p) => p.group === "Womens") };
-    if (id === "men") return { id, title: "Men", sub: "Hoodies, polos and knit jackets", list: PRODUCTS.filter((p) => p.group === "Mens") };
+    if (id === "women") return { id, title: "Women's", sub: "Tops and dresses", list: PRODUCTS.filter((p) => p.group === "Womens") };
+    if (id === "men") return { id, title: "Men's", sub: "Hoodies, polos and knit jackets", list: PRODUCTS.filter((p) => p.group === "Mens") };
     if (id && id.startsWith("cat-")) { const c = CATS.find((c) => "cat-" + slug(c) === id); if (c) { const l = PRODUCTS.filter((p) => p.cat === c); return { id, title: c, sub: [...new Set(l.map(gname))].join(" & "), list: l, cat: true }; } }
     if (id && id.startsWith("edit-")) { const e = EDITS.find((e) => "edit-" + e.id === id); if (e) return { id, title: e.label, sub: e.note, list: e.ids.map((i) => PR[i]) }; }
     return { id: "all", title: "All styles", sub: "The full collection", list: PRODUCTS };
@@ -1754,7 +1836,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     place: [["grid", "Grid", "Large photo and film grid"], ["strip", "Film strip", "One at a time, with a strip below"], ["wall", "Wall", "Explainer on the left, photos on the right"], ["scroll", "Full bleed", "One photo per screen, scroll down"]],
     people: [["mosaic", "Mosaic", "Big and small portrait tiles"], ["faces", "Faces", "Round portraits, centred"]],
     prodHome: [["tiles", "Tiles", "Ways in as picture tiles"]],
-    prodList: [["grid", "Grid", "Clean grid with details"], ["shelves", "Shelves", "A shelf for each category", (s) => !s.cat], ["c/v10", "Atelier", "One per screen with a fabric magnifier"],
+    prodList: [["grid", "Card", "The reference grid: each style on its pad"], ["even", "Even", "A uniform square grid, more at a glance"], ["bare", "Image only", "No pads, no text: just the garments"], ["large", "Large", "Three big images across, scroll for more"], ["shelves", "Shelves", "A shelf for each category", (s) => !s.cat], ["c/v10", "Atelier", "One per screen with a fabric magnifier"],
       ["c/v02", "Ring", "A 3D ring — for smaller collections", (s) => s.list.length <= 12], ["c/v01", "Stage", "Line-ups of 1, 5 or 10 — for smaller collections", (s) => s.list.length <= 12],
       ["c/v04", "Rail", "One sideways rail — for smaller collections", (s) => s.list.length <= 12], ["c/a1", "Runway", "Plays by itself, 3× to 6×"]],
   };
@@ -1770,7 +1852,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "grid" }, saved: [], team: "all", fill: "fill" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "tiles", prodList: "grid" }, saved: [], team: "all", fill: "fill", names: "show" };
   let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { if (!SKINS.some((x) => x[0] === S.skin)) S.skin = "stream"; root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
@@ -1812,7 +1894,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
   const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["saved", "Saved", "heart"]];
-  const PROD_SUB = [["women", "Women"], ["men", "Men"], ["edit-prints", "Prints & graphics"], ["edit-texture", "Texture & detail"], ["edit-stripes", "Stripes & colour-block"], ["all", "All styles"]];
+  const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   function renderNav(r) {
     const cur = secOf(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
     const sub = (k) => {
@@ -2050,8 +2132,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
 
   /* =================== Product =================== */
   const WAYS = () => [
-    { h: "#/set/women", t: "Women", s: PRODUCTS.filter((p) => p.group === "Womens").length + " styles", d: "Tops and dresses", ids: ["p04", "p09", "p05"], k: "g" },
-    { h: "#/set/men", t: "Men", s: PRODUCTS.filter((p) => p.group === "Mens").length + " styles", d: "Hoodies, polos and knit jackets", ids: ["p10", "p14", "p19"], k: "g" },
+    { h: "#/set/women", t: "Women's", s: PRODUCTS.filter((p) => p.group === "Womens").length + " styles", d: "Tops and dresses", ids: ["p04", "p09", "p05"], k: "g" },
+    { h: "#/set/men", t: "Men's", s: PRODUCTS.filter((p) => p.group === "Mens").length + " styles", d: "Hoodies, polos and knit jackets", ids: ["p10", "p14", "p19"], k: "g" },
     ...CATS.map((c) => { const l = PRODUCTS.filter((p) => p.cat === c); return { h: "#/set/cat-" + slug(c), t: c, s: l.length + " styles", d: [...new Set(l.map(gname))].join(" & "), ids: l.slice(0, 3).map((p) => p.id), k: "c" }; }),
     ...EDITS.map((e) => ({ h: "#/set/edit-" + e.id, t: e.label, s: e.ids.length + " styles", d: e.note, ids: e.show, k: "e" })) ];
   const trio = (ids) => `<span class="trio">${ids.map((i) => `<img src="${PR[i].src}" alt="" loading="lazy">`).join("")}</span>`;
@@ -2103,6 +2185,64 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   P.saved = () => { const l = S.saved.map((i) => PR[i]).filter(Boolean), h = head({ crumb: [["Home", "#/home"], ["Saved"]], title: "Saved", meta: l.length ? `${l.length} style${l.length > 1 ? "s" : ""}` : "", right: l.length ? `<button class="btn" type="button" data-act="copy">Copy list</button><button class="btn ghost" type="button" data-act="clear">Clear</button>` : "" });
     if (!l.length) return page(h + `<div class="empty"><span class="empty-i">${ico("heart")}</span><b>Nothing saved yet</b><p>Tap the heart on any style to keep it here.</p><button class="btn pri" type="button" data-go="#/collection">Browse product</button></div>`);
     return page(h + `<div class="grid">${l.map((p) => card(p, "all")).join("")}</div>`); };
+
+  /* =================== Product: Women's / Men's, four grid variants, names on or off, filters =================== */
+  const GRIDS = ["grid", "even", "bare", "large"];
+  const TONES = [["dark", "Dark"], ["mid", "Mid"], ["light", "Light"]];
+  const toneOf = (p) => { const h = (p.color || "#888").replace("#", ""), [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), L = .2126 * r + .7152 * g + .0722 * b; return L < .28 ? "dark" : L > .62 ? "light" : "mid"; };
+  const orig = (p) => p.rep || p.id;
+  const LOOKS = EDITS.map((e) => [e.id, e.label, new Set(e.ids)]);
+  /* filters live per list, for this visit */
+  const FL = {};
+  const fOf = (id) => (FL[id] = FL[id] || { cat: null, look: null, tone: null, spec: false });
+  const applyF = (s) => { const f = fOf(s.id); return s.list.filter((p) => (!f.cat || p.cat === f.cat) && (!f.look || LOOKS.find((l) => l[0] === f.look)[2].has(orig(p))) && (!f.tone || toneOf(p) === f.tone) && (!f.spec || p.spec)); };
+  const count = (s, k, v) => { const f = { ...fOf(s.id), [k]: v }; return s.list.filter((p) => (!f.cat || p.cat === f.cat) && (!f.look || LOOKS.find((l) => l[0] === f.look)[2].has(orig(p))) && (!f.tone || toneOf(p) === f.tone) && (!f.spec || p.spec)).length; };
+  const fbar = (s) => { const f = fOf(s.id), cats = [...new Set(s.list.map((p) => p.cat))];
+    const chip = (k, v, label, extra = "") => { const on = f[k] === v, n = count(s, k, on ? (k === "spec" ? false : null) : v);
+      return `<button type="button" class="fc${on ? " on" : ""}" data-flt="${k}" data-fv="${v}" aria-pressed="${on}" ${!on && !count(s, k, v) ? "disabled" : ""}>${extra}${esc(label)}<small>${on ? "" : count(s, k, v)}</small></button>`; };
+    const grp = (h, body) => `<div class="fg"><span class="eyebrow">${h}</span><div>${body}</div></div>`;
+    const any = f.cat || f.look || f.tone || f.spec;
+    return `<div class="fbar" role="toolbar" aria-label="Filter">
+      ${cats.length > 1 ? grp("Category", cats.map((c) => chip("cat", c, c)).join("")) : ""}
+      ${grp("Look", LOOKS.map(([id, l]) => chip("look", id, l)).join(""))}
+      ${grp("Tone", TONES.map(([id, l]) => chip("tone", id, l, `<i class="tn tn-${id}"></i>`)).join(""))}
+      ${grp("Details", chip("spec", true, "Spec recorded"))}
+      ${any ? `<button type="button" class="fclr" data-flt="clear">Clear</button>` : ""}</div>`; };
+  const gHead = (s, fl, v) => { const nm = S.names !== "hide", txt = ["grid", "even", "large"].includes(v);
+    return head({ crumb: [["Product", "#/collection"], [s.title]], title: s.title, meta: fl.length === s.list.length ? `${s.list.length} styles` : `${fl.length} of ${s.list.length} styles`,
+      right: `<div class="vsw gvs" role="radiogroup" aria-label="Grid">${GRIDS.map((k, i) => `<button type="button" role="radio" aria-checked="${k === v}" data-setlay="prodList" data-v="${k}" title="${esc(LAYOUTS.prodList.find((x) => x[0] === k)[2])}"><i>0${i + 1}</i>${esc(lname("prodList", k))}</button>`).join("")}</div>
+        <button type="button" class="nmt" data-names aria-pressed="${nm && txt}" ${txt ? "" : `disabled title="${v === "bare" ? "Image only never shows text" : "Names on or off works with the four grids"}"`}><span class="sw"><i></i></span>Names</button>
+        <button class="lay" type="button" data-lay="prodList" aria-haspopup="menu" aria-expanded="false">${ico("layout")}<span>${GRIDS.includes(v) ? "More layouts" : "Layout"}</span>${GRIDS.includes(v) ? "" : `<b>${esc(lname("prodList", v))}</b>`}${ico("d")}</button>` }); };
+  const gcard = (p, set, v) => { const sv = S.saved.includes(p.id);
+    const heart = v === "bare" ? "" : `<button type="button" class="heart${sv ? " on" : ""}" data-save="${p.id}" aria-label="${sv ? "Remove from saved" : "Save"}">${ico("heart")}</button>`;
+    return `<div class="gc">${heart}<button class="gc-o" type="button" data-go="#/product/${p.id}/${set}" aria-label="${esc(p.name)}"><span class="gc-p"><img src="${v === "even" ? p.thumb : p.src}" alt="${v === "bare" ? esc(p.name) : ""}" loading="lazy" decoding="async"></span>${v === "bare" ? "" : `<span class="gc-t"><b>${esc(p.name)}</b><small>${gname(p)}'s · ${esc(p.cat)}</small></span>`}</button></div>`; };
+  const gBody = (s, fl, v) => !fl.length ? `<div class="empty"><b>No styles match</b><p>Try removing a filter.</p><button class="btn" type="button" data-flt="clear">Clear filters</button></div>`
+    : `<div class="gx gx-${v}${S.names === "hide" ? " no-names" : ""}">${fl.map((p) => gcard(p, s.id, v)).join("")}</div>`;
+
+  /* Product home: two doors, Women's and Men's */
+  P.collection = () => { const W = WAYS().filter((w) => w.k === "g");
+    return page(head({ crumb: [["Home", "#/home"], ["Product"]], title: "Product", meta: `${PRODUCTS.length} styles`, right: `<button class="btn" type="button" data-go="#/set/all">All styles</button>` }) +
+      `<div class="c-hero gdoors">${W.map((w, i) => tile(w, fan(setOf(w.h.split("/").pop()).list), "t-g t-g" + i)).join("")}</div>`); };
+
+  P.set = (r) => {
+    const s = setOf(r.a), v = curLayout("prodList", s); ctxOf.prodList = s;
+    const fl = applyF(s), sub = fl.length === s.list.length && s.id === "all" ? null : fl;
+    const pg = page(gHead(s, fl, v) + fbar(s) + `<div class="gbody"></div>`, v.startsWith("c/") ? "fp gpage" : "gpage");
+    const body = $(".gbody", pg);
+    const draw = () => { const f2 = applyF(s);
+      if (v.startsWith("c/")) { body.textContent = ""; body.append(frameEl(v, f2.length === s.list.length && s.id === "all" ? null : f2)); }
+      else if (v === "shelves") { const groups = CATS.map((c) => ({ c, l: f2.filter((p) => p.cat === c) })).filter((g) => g.l.length);
+        body.innerHTML = groups.map((g) => `<section class="shelf-s"><header><h3>${esc(g.c)}</h3><small>${g.l.length} styles</small></header><div class="shelf">${g.l.map((p) => card(p, s.id)).join("")}</div></section>`).join(""); $$(".shelf", body).forEach(hscroll); }
+      else body.innerHTML = gBody(s, f2, GRIDS.includes(v) ? v : "grid");
+      const m = $(".ph h1 small", pg); if (m) m.textContent = f2.length === s.list.length ? `${s.list.length} styles` : `${f2.length} of ${s.list.length} styles`; };
+    draw(); void sub;
+    pg.addEventListener("click", (e) => {
+      const n = e.target.closest("[data-names]"); if (n) { S.names = S.names === "hide" ? "show" : "hide"; save(); n.setAttribute("aria-pressed", S.names !== "hide"); const g = $(".gx", pg); if (g) g.classList.toggle("no-names", S.names === "hide"); return; }
+      const t = e.target.closest("[data-flt]"); if (!t || t.disabled) return; const f = fOf(s.id), k = t.dataset.flt;
+      if (k === "clear") Object.assign(f, { cat: null, look: null, tone: null, spec: false });
+      else if (k === "spec") f.spec = !f.spec; else f[k] = f[k] === t.dataset.fv ? null : t.dataset.fv;
+      $(".fbar", pg).outerHTML = fbar(s); draw(); });
+    return pg; };
 
   /* =================== Product detail: six one-screen views =================== */
   /* Built on the Expansion & detail primitives and composed after the catalogue's "View details" frames:
@@ -2200,7 +2340,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     if (v === "sheet" || v === "takeover") {
       const again = lastOv === v; pg = P.set({ a: s.id }); lastOv = v; pg.classList.add("has-ov");
       if (again) pg.style.animation = "none";
-      const lb = $('.ph-r [data-lay="prodList"]', pg); if (lb) lb.parentNode.removeChild(lb); $(".ph-r", pg).insertAdjacentHTML("afterbegin", vsw());
+      $$('.ph-r [data-lay="prodList"], .ph-r .gvs, .ph-r .nmt', pg).forEach((x) => x.parentNode.removeChild(x)); $(".ph-r", pg).insertAdjacentHTML("afterbegin", vsw());
       const w = document.createElement("div"); w.className = "ov-wrap ovw-" + v + (again ? " still" : ""); w.innerHTML = PD[v](p, [s, k, L, pv, nx]); pg.append(w);
       $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
       pg._esc = () => go("#/set/" + s.id);

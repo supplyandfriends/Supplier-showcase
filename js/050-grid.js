@@ -33,7 +33,7 @@
 
   /* Product home: two doors, Women's and Men's */
   P.collection = () => { const W = WAYS().filter((w) => w.k === "g");
-    return page(head({ crumb: [["Home", "#/home"], ["Product"]], title: "Product", meta: `${PRODUCTS.length} styles`, right: `<button class="btn" type="button" data-go="#/set/all">All styles</button>` }) +
+    return page(head({ crumb: PRODUCT_ONLY ? [] : [["Home", "#/home"], ["Product"]], title: "Product", meta: `${PRODUCTS.length} styles`, right: `<button class="btn" type="button" data-go="#/set/all">All styles</button>` }) +
       `<div class="c-hero gdoors">${W.map((w, i) => tile(w, fan(setOf(w.h.split("/").pop()).list), "t-g t-g" + i)).join("")}</div>`); };
 
   P.set = (r) => {

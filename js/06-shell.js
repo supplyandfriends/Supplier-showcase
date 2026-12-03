@@ -2,6 +2,7 @@
   let cur = null;
   function route() {
     const r = parse(); if (!P[r.name]) r.name = "home";
+    if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
     closePop(); root.classList.toggle("ex-mode", r.name === "explore"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
@@ -24,7 +25,7 @@
       <p class="menu-f">Your choice is remembered for every ${({ sec: "section", place: "place", people: "visit to People", prodHome: "visit to Product", prodList: "product list", pdp: "product you open", home: "visit to Home" })[kind]}.</p></div>`; };
   const settingsHtml = () => { const ENT = [["none", "Straight in", "Open straight on Home"], ["doors", "Four doors", "Four panels; the one you point at widens"], ["reel", "Film reel", "Factory films, four doors below"], ["type", "What brings you here?", "Four big lines; the background follows"]];
     const seg = (key, o) => `<div class="seg">${o.map(([v, l]) => `<button type="button" data-set="${key}" data-val="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("")}</div>`;
-    return `<div class="menu set"><b class="menu-h">Settings</b><span class="eyebrow">Experience</span>${SKINS.map(([v, l, d], i) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.skin === v}" data-set="skin" data-val="${v}"><span class="mi-n">${i + 1}</span><span><b>${l}</b><small>${d}</small></span>${ico("check")}</button>`).join("")}<span class="eyebrow">Welcome screen</span>${ENT.map(([v, l, d]) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.entry === v}" data-set="entry" data-val="${v}"><span><b>${l}</b><small>${d}</small></span>${v !== "none" ? `<span class="pv" data-preview="${v}">Preview</span>` : ""}${ico("check")}</button>`).join("")}
+    return `<div class="menu set"><b class="menu-h">Settings</b><span class="eyebrow">Experience</span>${SKINS.map(([v, l, d], i) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.skin === v}" data-set="skin" data-val="${v}"><span class="mi-n">${i + 1}</span><span><b>${l}</b><small>${d}</small></span>${ico("check")}</button>`).join("")}${PRODUCT_ONLY ? "" : `<span class="eyebrow">Welcome screen</span>${ENT.map(([v, l, d]) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.entry === v}" data-set="entry" data-val="${v}"><span><b>${l}</b><small>${d}</small></span>${v !== "none" ? `<span class="pv" data-preview="${v}">Preview</span>` : ""}${ico("check")}</button>`).join("")}`}
       <span class="eyebrow">Theme</span>${seg("theme", [["light", "Light"], ["dark", "Dark"]])}
       <span class="eyebrow">Catalogue</span>${seg("fill", [["fill", "50 per category"], ["real", `Real ${window.__REAL}`]])}
       <p class="menu-f">Layouts are chosen on each page, from the Layout button at the top right.</p></div>`; };
@@ -50,7 +51,7 @@
     const a = ds.act;
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
-    if (a === "entry") return showEntry(S.entry === "none" ? "doors" : S.entry);
+    if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
     if (a === "side") { root.classList.toggle("side-open"); renderNav(parse()); return; }
     if (a === "copy") { const txt = S.saved.map((i) => `${i.toUpperCase()} — ${PR[i].name} (${gname(PR[i])} · ${PR[i].cat})`).join("\n"); navigator.clipboard?.writeText(txt).then(() => toast("List copied"), () => toast("Couldn't copy")); }
     if (a === "clear") { S.saved = []; save(); route(); }
@@ -111,10 +112,10 @@
         tk.forEach((t, k) => { t.classList.toggle("on", k === i); t.classList.toggle("done", k < i); }); }, 6000); }
   }
   function enter(sec) {
-    clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : "#/home");
+    clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : PRODUCT_ONLY ? "#/collection" : "#/home");
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
     $("#app").hidden = false; if (location.hash !== h) history.replaceState(null, "", h); route();
   }
   /* every load starts on the welcome screen (unless it is switched off) */
-  if (S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState(null, "", location.pathname); showEntry(S.entry); }
+  if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState(null, "", location.pathname); showEntry(S.entry); }
 })();

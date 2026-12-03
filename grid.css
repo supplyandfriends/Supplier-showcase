@@ -79,3 +79,6 @@
   .gx-large { grid-template-columns: 1fr; } .gx-large .gc-p { max-height: none; }
   .gvs button i { display: none; } .gvs button { padding: 0 var(--s2); }
 }
+
+/* ---- Product-only mode: no Explore, no section groups ---- */
+html.prod-only [data-act="explore"], html.prod-only .s-grp { display: none !important; }

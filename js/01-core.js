@@ -129,7 +129,11 @@
   const secOf = (r) => r.name === "place" ? (D[r.a] || PLACES[0]).sec : ({ set: "collection", product: "collection", person: "people" })[r.name] || r.name;
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
-  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["saved", "Saved", "heart"]];
+  /* Product-only: the other sections are switched off for now (set to false to bring them back) */
+  const PRODUCT_ONLY = true, OPEN = ["collection", "set", "product", "saved"];
+  if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
+  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["saved", "Saved", "heart"]]
+    .filter(([k]) => !PRODUCT_ONLY || OPEN.includes(k));
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   function renderNav(r) {
     const cur = secOf(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
@@ -140,7 +144,7 @@
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}<span class="s-grp">Explore</span><div class="s-g"><button class="s-i s-ex" type="button" data-act="explore" data-tip="Explore · opens in a new tab"><span class="s-num">${pad2(NAV.length)}</span>${ico("compass")}<span class="s-lab">Explore<span class="s-ext">${ico("ext")}</span></span></button></div></nav>
+      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${PRODUCT_ONLY ? "" : n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}<span class="s-grp">Explore</span><div class="s-g"><button class="s-i s-ex" type="button" data-act="explore" data-tip="Explore · opens in a new tab"><span class="s-num">${pad2(NAV.length)}</span>${ico("compass")}<span class="s-lab">Explore<span class="s-ext">${ico("ext")}</span></span></button></div></nav>
       <div class="s-foot"><div class="theme-t" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="${S.theme === "light"}" title="Light">${ico("sun")}</button><button type="button" data-theme-set="dark" aria-pressed="${S.theme === "dark"}" title="Dark">${ico("moon")}</button></div>
         <button class="s-i" type="button" data-act="settings" data-tip="Settings">${ico("gear")}<span class="s-lab">Settings</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>

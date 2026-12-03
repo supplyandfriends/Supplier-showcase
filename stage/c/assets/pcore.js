@@ -92,6 +92,7 @@ window.P = (() => {
       bL.hidden = bR.hidden = list.length < 2; kick();
     }
     function openI(l, k, t) {
+      try { if (parent !== self && parent.__openProduct && l[k]) { parent.__openProduct(l[k].id); return; } } catch (e) {}
       list = l; trig = t; open = true; root.hidden = false; document.body.classList.add("ins-open");
       strip.textContent = ""; list.forEach((p, j) => strip.append(h("button", { type: "button", role: "listitem", "aria-label": p.name, onclick: () => show(j, j > i ? 1 : -1) }, img(p))));
       show(k);

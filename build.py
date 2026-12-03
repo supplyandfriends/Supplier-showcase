@@ -20,6 +20,7 @@ for m in media:
 prods = load(f"{ST}/c/assets/products.js")
 for p in prods:
     for k in ("src", "thumb"): p[k] = uri(f"{ST}/c/{p[k]}")
+    if "crops" in p: p["crops"] = {k: uri(f"{ST}/c/{v}") for k, v in p["crops"].items()}
     if "spec" in p:
         p["spec"]["swatch"] = uri(f"{ST}/c/{p['spec']['swatch']}")
         for d in p["spec"]["shots"]: d["src"] = uri(f"{ST}/c/{d['src']}")

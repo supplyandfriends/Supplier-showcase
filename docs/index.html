@@ -1662,6 +1662,44 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 .pk > span:nth-child(2) { flex: 1; display: grid; gap: 2px; } .pk b { font: 500 14px/1.3 var(--font); } .pk small { font: 400 12px/1.4 var(--font); color: var(--label); }
 .pk > svg { width: 16px; height: 16px; margin-right: var(--s2); color: var(--label); }
 
+/* ===== Product home: Showroom (film behind the top, three doors, rows to browse) ===== */
+.page.srm { padding: 0; isolation: isolate; }
+.sr-bg { position: absolute; left: 0; right: 0; top: 0; height: min(78vh, 720px); z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.2); transform: scale(1.12); opacity: .75; }
+.sr-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--page) 30%, transparent), var(--page)); }
+.srm .rm-lay { position: absolute; }
+.sr-in { width: min(1120px, 100%); margin: 0 auto; padding: clamp(56px, 12vh, 128px) var(--pad) calc(var(--s8) + var(--dock)); }
+.sr-h { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
+.sr-h h1 { font: 400 clamp(30px, 3.2vw, 44px)/1.1 var(--font); letter-spacing: -.03em; color: var(--ink); }
+.sr-h p { font: 400 13px/1.5 var(--font); color: var(--label); }
+.sr-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.sr-b { position: relative; aspect-ratio: 11 / 12; border-radius: var(--r-group); overflow: hidden; background: var(--sh2); text-align: left; animation: rdIn .7s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+.sr-b img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: srKen 24s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -7s); }
+@keyframes srKen { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -1%); } }
+.sr-b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 45%); transition: opacity .4s; }
+.sr-b > span { position: absolute; z-index: 1; left: var(--s5); right: var(--s5); bottom: var(--s5); display: flex; justify-content: space-between; align-items: baseline; color: #fff; }
+.sr-b b { font: 500 18px/1.2 var(--font); letter-spacing: -.012em; } .sr-b small { font: 400 12px/1 var(--font); opacity: .75; }
+.sr-b:hover img { animation-play-state: paused; }
+.sr-s { margin-top: var(--s8); }
+.sr-s h2 { font: 500 16px/1.25 var(--font); letter-spacing: -.01em; color: var(--ink); margin-bottom: var(--s4); }
+.sr-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.sr-cats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sr-sq, .sr-cat, .sr-col { display: grid; gap: var(--s2); text-align: left; }
+.sr-sq > span, .sr-col > span { position: relative; aspect-ratio: 1; border-radius: var(--r-garment); overflow: hidden; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 24%, var(--sh2)); }
+.sr-sq img { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 14px 14px rgba(0,0,0,.12)); transition: transform .7s var(--ease); }
+.sr-sq:hover img, .sr-cat:hover img { transform: scale(1.05); }
+.sr-sq small { font: 400 12.5px/1.35 var(--font); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 1; border-radius: var(--r-group); overflow: hidden; }
+.sr-4 i { display: grid; place-items: center; background: color-mix(in srgb, var(--c) 22%, var(--sh2)); overflow: hidden; } .sr-4 img { width: 80%; height: 80%; object-fit: contain; transition: transform .7s var(--ease); }
+.sr-cat b, .sr-col b { margin-top: 2px; font: 500 13.5px/1.3 var(--font); color: var(--ink); } .sr-cat small, .sr-col small { margin-top: -6px; font: 400 12px/1.3 var(--font); color: var(--label); }
+.sr-col img { position: absolute; width: 58%; height: 70%; object-fit: contain; filter: drop-shadow(0 12px 12px rgba(0,0,0,.16)); transition: transform .6s var(--ease); }
+.sr-col img:nth-child(1) { transform: translateX(-26%) rotate(-7deg) scale(.86); } .sr-col img:nth-child(3) { transform: translateX(26%) rotate(7deg) scale(.86); } .sr-col img:nth-child(2) { z-index: 1; }
+.sr-col:hover img:nth-child(1) { transform: translateX(-34%) rotate(-10deg) scale(.86); } .sr-col:hover img:nth-child(3) { transform: translateX(34%) rotate(10deg) scale(.86); }
+@media (prefers-reduced-motion: reduce) { .sr-b img { animation: none; } }
+@media (max-width: 900px) { .sr-big { grid-template-columns: 1fr; } .sr-b { aspect-ratio: 16 / 9; } .sr-row, .sr-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-in { padding-top: 72px; } }
+.sr-4 i:first-child:nth-last-child(3) { grid-row: span 2; }
+
 </style>
 </head>
 <body>
@@ -2454,6 +2492,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     const p = PR[rt.a] || PRODUCTS[0], s = setOf(rt.b), FLst = applyF(s), L = FLst.length ? FLst : s.list; let k = L.indexOf(p); if (k < 0) k = 0;
     const pv = L[(k - 1 + L.length) % L.length], nx = L[(k + 1) % L.length], SH0 = shotsOf(p), sp = p.spec, sv = S.saved.includes(p.id);
     const facts = FACTS.filter(([f]) => fval(p, f));
+    S.recent = [p.id, ...(S.recent || []).filter((x) => x !== p.id && orig(PR[x] || p) !== orig(p))].slice(0, 8); save();
     const pg = page(`<header class="ph pd-top"><div class="ph-t">${crumbs([["Product", "#/collection"], [s.title, "#/set/" + s.id], [p.name]])}</div><div class="ph-r"><small class="pd-k">${k + 1} / ${L.length}</small>${navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`])}</div></header>
       <div class="pd">
         <div class="pd-g">
@@ -2497,6 +2536,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
      The colours in the background are taken from the garments. Classic keeps the earlier two-door home. */
   const classicHome = P.collection;
   LAYOUTS.prodHome = [
+    ["showroom", "Showroom", "Film behind, three big doors, then rows to browse"],
     ["room", "Room", "Centred doors over drifting colour"],
     ["glass", "Glass", "Dark, full-bleed doors with frosted labels"],
     ["drift", "Drift", "One row of doors, garments float past"],
@@ -2516,7 +2556,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   const blobs = () => `<div class="rm-bg" aria-hidden="true">${BLOBS.map((id, i) => `<i style="--c:${PR[id].color};--i:${i}"></i>`).join("")}</div>`;
   const FLOAT = ["p01", "p14", "p06", "p18", "p10", "p09", "p15"];
   const floaters = (pics) => `<div class="rm-fl" aria-hidden="true">${FLOAT.map((id, i) => `<i style="--i:${i}">${pics ? `<img src="${PR[id].thumb}" alt="">` : ""}</i>`).join("")}</div>`;
-  const HSCH = { room: [0, 1, 2].map((c) => rc(17 + c * 11, 15, 9, 9) + rc(17 + c * 11, 28, 9, 9)).join("") + rc(24, 6, 16, 3, .6),
+  const HSCH = { showroom: rc(0, 0, 64, 14, .35) + rc(6, 5, 18, 3, .9) + [0, 1, 2].map((c) => rc(6 + c * 18, 11, 16, 12)).join("") + [0, 1, 2, 3].map((c) => rc(6 + c * 13.5, 27, 12, 6, .6) + rc(6 + c * 13.5, 36, 12, 6, .6)).join(""),
+    room: [0, 1, 2].map((c) => rc(17 + c * 11, 15, 9, 9) + rc(17 + c * 11, 28, 9, 9)).join("") + rc(24, 6, 16, 3, .6),
     glass: [0, 1, 2].map((c) => rc(10 + c * 15, 10, 13, 13) + rc(10 + c * 15, 25, 13, 13)).join(""),
     drift: [0, 1, 2, 3, 4, 5].map((c) => rc(5 + c * 9.2, 18 + (c % 2) * 3, 8, 8)).join("") + rc(24, 7, 16, 3, .6),
     mosaic: rc(10, 6, 21, 19) + rc(33, 6, 21, 19) + [0, 1, 2, 3].map((c) => rc(10 + c * 11.2, 28, 9.5, 9.5)).join(""),
@@ -2533,10 +2574,33 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       const c = e.target.closest("[data-pcat]"); if (c) { const [g, k] = c.dataset.pcat.split("|"); fOf(g).cat = k; go("#/set/" + g); }
       const t = e.target.closest("[data-ptone]"); if (t) { Object.assign(fOf("all"), { cat: null, tone: t.dataset.ptone }); go("#/set/all"); } } }); };
 
+  /* Showroom: the showroom film blurred behind the top, three large doors, then rows to browse */
+  const showroom = () => {
+    const bgm = M["showroom-09"], recent = (S.recent || []).map((id) => PR[id]).filter(Boolean).slice(0, 4);
+    const rows = recent.length ? recent : firstOf(EDITS.flatMap((e) => e.show.map((i) => PR[i])), 4);
+    const big = [["Menswear", "#/set/men", setOf("men").list.length, "showroom-01"], ["Womenswear", "#/set/women", setOf("women").list.length, "design-02"], ["Collections", "", EDITS.length, "showroom-02"]];
+    const sq = (p) => `<button type="button" class="sr-sq" data-go="#/product/${p.id}/all" aria-label="${esc(p.name)}" style="--c:${p.color}"><span><img src="${p.src}" alt="" loading="lazy"></span><small>${esc(p.name)}</small></button>`;
+    const cats = CATS.map((c) => { const l = PRODUCTS.filter((p) => p.cat === c), g = l[0].group === "Mens" ? "men" : "women";
+      return `<button type="button" class="sr-cat" data-pcat="${g}|${esc(c)}"><span class="sr-4">${firstOf(l, 4).map((p) => `<i style="--c:${p.color}"><img src="${p.thumb}" alt="" loading="lazy"></i>`).join("")}</span><b>${esc(c)}</b><small>${g === "men" ? "Men" : "Women"} · ${l.length} styles</small></button>`; }).join("");
+    const cols = EDITS.map((e) => { const s = setOf("edit-" + e.id), p = PR[e.show[0]]; return `<button type="button" class="sr-col" data-go="#/set/edit-${e.id}" style="--c:${p.color}"><span>${e.show.map((i, j) => `<img src="${PR[i].src}" alt="" loading="lazy" style="--j:${j}">`).join("")}</span><b>${esc(e.label)}</b><small>${s.list.length} styles</small></button>`; }).join("")
+      + `<button type="button" class="sr-col" data-go="#/set/all" style="--c:${PR.p12.color}"><span>${["p12", "p06", "p16"].map((i, j) => `<img src="${PR[i].src}" alt="" loading="lazy" style="--j:${j}">`).join("")}</span><b>All styles</b><small>${PRODUCTS.length} styles</small></button>`;
+    const pg = page(`<div class="sr-bg" aria-hidden="true">${bgm ? `<video muted loop playsinline autoplay preload="auto" poster="${bgm.poster}" src="${bgm.src}"></video>` : ""}</div>${layBtn}
+      <div class="sr-in">
+        <div class="sr-h"><h1>Welcome to Our<br>Digital Product Room</h1><p>Explore the intricate blend of textures, vibrant colours, and skilled craftsmanship.</p></div>
+        <div class="sr-big">${big.map(([t, h, n, mid], i) => { const m = M[mid]; return `<button type="button" class="sr-b" ${h ? `data-go="${h}"` : 'data-pick="edit"'} style="--i:${i}">${m ? `<img src="${still(m)}" alt="" loading="${i ? "lazy" : "eager"}">` : ""}<span><b>${t}</b><small>${n}</small></span></button>`; }).join("")}</div>
+        <section class="sr-s"><h2>${recent.length ? "Recently viewed" : "Featured"}</h2><div class="sr-row">${rows.map(sq).join("")}</div></section>
+        <section class="sr-s"><h2>By Categories</h2><div class="sr-row sr-cats">${cats}</div></section>
+        <section class="sr-s"><h2>By Collections</h2><div class="sr-row">${cols}</div></section>
+      </div>`, "srm");
+    const v = $(".sr-bg video", pg); if (v) { v.muted = true; v.play().catch(() => {}); }
+    pg.addEventListener("click", (e) => { const c = e.target.closest("[data-pcat]"); if (c) { const [g, k] = c.dataset.pcat.split("|"); fOf(g).cat = k; go("#/set/" + g); } });
+    return pg; };
+
   P.collection = (rt) => {
     const v = curLayout("prodHome");
     let pg;
-    if (v === "classic") { pg = classicHome(rt); $(".ph .ph-r", pg)?.insertAdjacentHTML("beforeend", layBtn); }
+    if (v === "showroom") pg = showroom();
+    else if (v === "classic") { pg = classicHome(rt); $(".ph .ph-r", pg)?.insertAdjacentHTML("beforeend", layBtn); }
     else {
       const D = DOORS(), title = `<div class="rm-h"><h1>Welcome to Our<br>Digital Product Room</h1><p>Explore the intricate blend of textures, vibrant colours, and skilled craftsmanship.</p></div>`;
       pg = page(`${blobs()}${floaters(v === "drift" || v === "glass")}${layBtn}<div class="rm-in">${title}<div class="rm-d">${D.map(rdoor).join("")}</div></div>`, `prm prm-${v}`);

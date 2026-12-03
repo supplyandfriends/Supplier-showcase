@@ -40,6 +40,7 @@
     const p = PR[rt.a] || PRODUCTS[0], s = setOf(rt.b), FLst = applyF(s), L = FLst.length ? FLst : s.list; let k = L.indexOf(p); if (k < 0) k = 0;
     const pv = L[(k - 1 + L.length) % L.length], nx = L[(k + 1) % L.length], SH0 = shotsOf(p), sp = p.spec, sv = S.saved.includes(p.id);
     const facts = FACTS.filter(([f]) => fval(p, f));
+    S.recent = [p.id, ...(S.recent || []).filter((x) => x !== p.id && orig(PR[x] || p) !== orig(p))].slice(0, 8); save();
     const pg = page(`<header class="ph pd-top"><div class="ph-t">${crumbs([["Product", "#/collection"], [s.title, "#/set/" + s.id], [p.name]])}</div><div class="ph-r"><small class="pd-k">${k + 1} / ${L.length}</small>${navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`])}</div></header>
       <div class="pd">
         <div class="pd-g">

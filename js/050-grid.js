@@ -9,42 +9,36 @@
   /* close-ups: recorded ones first, otherwise crops of the catalogue photo */
   const closeUps = (p) => p.spec ? p.spec.shots.map((d) => ({ src: d.src, label: d.label })) : Object.entries(p.crops || {}).map(([k, src]) => ({ src, label: CROPL[k] || k, crop: true }));
 
+
   LAYOUTS.prodList = [
-    ["grid", "Card", "The reference grid: each style on its pad"],
-    ["even", "Even", "A uniform grid, same size, same spacing"],
-    ["bare", "Image only", "No pads, no text: just the garments"],
-    ["large", "Large", "Three big images across, scroll for more"],
-    ["uneven", "Non-even grid", "Large and small, mixed proportions"],
-    ["motif", "Motif", "Editorial spreads: a hero, offsets and pairs"],
-    ["story", "Product story", "Flat-lay, on model and two close-ups as one unit"],
+    ["u4", "Uniform · 4", "Four across, one size, no backgrounds"],
+    ["u3", "Uniform · 3", "Three across, bigger, no backgrounds"],
+    ["n4", "Non-uniform · 4", "Large and small pieces, four across"],
+    ["n3", "Non-uniform · 3", "Large and small pieces, three across"],
+    ["mz2", "Mosaic · 2", "Each style with three close-ups, two across"],
+    ["mz1", "Mosaic · 1", "One style a row, with three close-ups"],
     ["shelves", "Shelves", "A shelf for each category, scroll sideways"],
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
-    ["c/v02", "Ring", "A rainbow arc; scroll to move along"],
-    ["c/v01", "Stage", "A lit stage, five across; scroll for more"],
-    ["c/v04", "Rail", "One sideways rail"],
+    ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
+    ["c/v04", "Rail", "Big images, two to a screen, scroll sideways"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  const GRIDK = ["grid", "even", "bare", "large", "uneven", "motif", "story", "shelves"];
+  const GRIDK = ["u4", "u3", "n4", "n3"], MOSK = ["mz2", "mz1"];
   /* small drawings of each layout for the sheet */
   const rc = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
+  const tee = (x, y, s = 1, o = .9) => `<path transform="translate(${x} ${y}) scale(${s})" d="M3 0h6l3 3-2 2v9H2V5L0 3z" opacity="${o}"/>`;
   const SCH = {
-    grid: [0, 1, 2].map((c) => rc(5 + c * 19, 4, 16, 20) + rc(5 + c * 19, 26, 12, 2.5, .6)).join("") + [0, 1, 2].map((c) => rc(5 + c * 19, 32, 16, 10, .5)).join(""),
-    bare: [0, 1, 2].flatMap((c) => [0, 1].map((rw) => `<path d="M${9 + c * 19} ${7 + rw * 19}h8l3 3-2 2v9h-10v-9l-2-2z" opacity=".9"/>`)).join(""),
-    large: [0, 1, 2].map((c) => rc(4 + c * 19.5, 5, 17, 26)).join("") + [0, 1, 2].map((c) => rc(4 + c * 19.5, 34, 12, 2.5, .6)).join(""),
-    "c/v04": [0, 1, 2, 3, 4].map((c) => rc(2 + c * 13, 11, 11, 18, c === 2 ? 1 : .55)).join(""),
-    even: [0, 1, 2, 3].flatMap((c) => [0, 1].map((rw) => rc(4 + c * 14.5, 5 + rw * 18, 12, 15, .9))).join(""),
-    uneven: rc(4, 5, 26, 34) + rc(33, 5, 12, 15) + rc(48, 5, 12, 21) + rc(33, 23, 12, 16) + rc(48, 29, 12, 10),
-    motif: rc(4, 5, 24, 32) + rc(32, 9, 13, 17) + rc(48, 18, 12, 15) + rc(34, 30, 11, 9, .6),
-    story: rc(4, 6, 20, 32) + rc(26, 6, 16, 32, .55) + rc(44, 6, 16, 15) + rc(44, 23, 16, 15),
+    u4: [0, 1, 2, 3].flatMap((c) => [0, 1].map((rw) => tee(6 + c * 14.5, 6 + rw * 18))).join(""),
+    u3: [0, 1, 2].flatMap((c) => [0, 1].map((rw) => tee(8 + c * 18.5, 4 + rw * 20, 1.25))).join(""),
+    n4: tee(5, 4, 2.2) + tee(36, 4, .9) + tee(50, 4, .9) + tee(36, 20, .9) + tee(50, 20, .9) + [0, 1, 2, 3].map((c) => tee(6 + c * 14.5, 36, .5, .5)).join(""),
+    n3: tee(6, 4, 2.6) + tee(46, 4, 1.05) + tee(46, 22, 1.05),
+    mz2: [0, 1].map((c) => rc(3 + c * 31, 6, 20, 30) + rc(24.5 + c * 31, 6, 7, 9.3, .55) + rc(24.5 + c * 31, 16.4, 7, 9.3, .55) + rc(24.5 + c * 31, 26.7, 7, 9.3, .55)).join(""),
+    mz1: rc(4, 4, 44, 36) + rc(50, 4, 10, 11.3, .55) + rc(50, 16.4, 10, 11.3, .55) + rc(50, 28.7, 10, 11.3, .55),
     shelves: [0, 1].map((rw) => [0, 1, 2, 3, 4].map((c) => rc(4 + c * 12.5, 6 + rw * 18, 10, 13, c > 3 ? .4 : .9)).join("")).join(""),
     "c/v10": rc(4, 5, 30, 34) + rc(38, 10, 20, 3, .7) + rc(38, 16, 14, 2, .5) + rc(38, 27, 6, 6, .6) + rc(46, 27, 6, 6, .6) + rc(54, 27, 6, 6, .6),
-    "c/v02": [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => { const a = k * Math.PI / 8, x = 32 + 24 * Math.sin(a), y = 34 - 26 * Math.cos(a); return `<rect x="${(x - 3).toFixed(1)}" y="${(y - 3.5).toFixed(1)}" width="6" height="7" rx="1" opacity="${k ? .55 : 1}" transform="rotate(${k * 22.5} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join("") + rc(25, 20, 14, 17),
-    "c/v01": [0, 1, 2, 3, 4].map((c) => rc(4 + c * 11.8, 9, 9.5, 12)).join("") + [0, 1, 2, 3, 4].map((c) => rc(4 + c * 11.8, 25, 9.5, 12, .45)).join(""),
+    "c/v01": [0, 1, 2, 3, 4].map((c) => rc(4 + c * 12, 6 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .9) + rc(4 + c * 12, 24 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .6)).join(""),
+    "c/v04": rc(3, 6, 27, 32) + rc(33, 6, 27, 32) + rc(61, 6, 3, 32, .4),
     "c/a1": rc(2, 12, 14, 19, .4) + rc(22, 8, 20, 27) + rc(48, 12, 14, 19, .4) };
   const sch = (k) => `<svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${SCH[k] || ""}</g></svg>`;
-
-  /* display options, remembered between visits */
-  const optText = () => S.gtext !== "off", optBg = () => S.gbg !== "off";
-  window.__GOPT = () => `${optText() ? "" : "g-notext "}${optBg() ? "" : "g-nobg"}`.trim();
 
   /* filters live per list, for this visit */
   const FL = {};
@@ -77,49 +71,54 @@
     return `<div class="gc ${cls}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gc-p"><img src="${big ? p.src : p.thumb}" alt="" loading="lazy" decoding="async"></span><span class="gc-t"><b>${esc(p.name)}</b><small>${esc(who(p))}</small></span></button><button type="button" class="heart${sv ? " on" : ""}" data-save="${p.id}" aria-label="${sv ? "Remove from saved" : "Save"}">${ico("heart")}</button></div>`; };
   const PERSON = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="5.5" r="2.6"/><path d="M8 21v-6.5L6.5 10.8C6 9.4 7 8.6 8.6 8.6h6.8c1.6 0 2.6.8 2.1 2.2L16 14.5V21M10.5 21v-5M13.5 21v-5"/></g></svg>`;
   const modelSlot = (p, cls = "") => `<span class="mslot ${cls}" style="--c:${p.color}">${PERSON}<small>On model</small><em>Photo not supplied yet</em></span>`;
-  /* Non-even and Motif: fixed rhythms, so the page reads as edited rather than random */
-  const UNEVEN = ["L", "P", "P", "Q", "W", "P", "Q", "L", "P", "Q", "W", "P"];
+  /* ---------- the layouts: garments straight on the page, no pads, no text ---------- */
+  const hrt = (p) => { const sv = S.saved.includes(p.id); return `<button type="button" class="heart${sv ? " on" : ""}" data-save="${p.id}" aria-label="${sv ? "Remove from saved" : "Save"}">${ico("heart")}</button>`; };
+  const bcard = (p, sid, cls, d) => `<div class="gc gb rv ${cls}" style="--d:${d}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
+  /* Non-uniform: a large piece with four (or two) small ones, a full row, then the large piece on the other side */
+  const NU = { n4: ["B", "s", "s", "s", "s", "s", "s", "s", "s", "s", "s", "B", "s", "s"], n3: ["B", "s", "s", "s", "s", "s", "s", "B", "s"] };
+  /* three close-ups per style: recorded ones, else crops of the catalogue photo (sleeve, neck, print) */
+  const CORD = ["sleeve", "neck", "fabric", "hem"];
+  const shots3 = (p) => { const L = p.spec ? p.spec.shots.map((d) => d.src) : CORD.filter((k) => p.crops && p.crops[k]).map((k) => p.crops[k]); return L.slice(0, 3); };
   const RL = {};
-  RL.grid = (L, sid) => `<div class="gx gx-grid">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
-  RL.bare = (L, sid) => `<div class="gx gx-bare">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
-  RL.large = (L, sid) => `<div class="gx gx-large">${L.map((p) => gcard(p, sid, "", true)).join("")}</div>`;
-  RL.even = (L, sid) => `<div class="gx gx-even">${L.map((p) => gcard(p, sid)).join("")}</div>`;
-  RL.uneven = (L, sid) => `<div class="gx gx-uneven">${L.map((p, i) => { const k = UNEVEN[i % UNEVEN.length]; return gcard(p, sid, "k-" + k, k === "L" || k === "W"); }).join("")}</div>`;
-  RL.motif = (L, sid) => { const out = []; for (let i = 0; i < L.length; i += 5) { const g = L.slice(i, i + 5), t = "abc"[(i / 5) % 3];
-      out.push(`<section class="mf mf-${t}">${g.map((p, j) => gcard(p, sid, "m" + j, j === 0)).join("")}</section>`); }
-    return `<div class="gx gx-motif">${out.join("")}</div>`; };
-  RL.story = (L, sid) => `<div class="gx gx-story">${L.map((p) => { const c = closeUps(p), sv = S.saved.includes(p.id);
-    const det = (d, n) => d ? `<span class="st-d st-d${n}"><img src="${d.src}" alt="" loading="lazy" decoding="async"><i>${esc(d.label)}${d.crop ? " · crop" : ""}</i></span>` : `<span class="st-d st-d${n} st-x" style="background-image:url('${p.src}')"></span>`;
-    return `<div class="gc st"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="st-u"><span class="st-f gc-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"><i>Flat-lay</i></span>${modelSlot(p, "st-m")}${det(c[0], 1)}${det(c[1], 2)}</span><span class="gc-t"><b>${esc(p.name)}</b><small>${esc(who(p))}</small></span></button><button type="button" class="heart${sv ? " on" : ""}" data-save="${p.id}" aria-label="${sv ? "Remove from saved" : "Save"}">${ico("heart")}</button></div>`; }).join("")}</div>`;
+  RL.u4 = (L, sid) => `<div class="gx gx-u gx-u4">${L.map((p, i) => bcard(p, sid, "", i % 4)).join("")}</div>`;
+  RL.u3 = (L, sid) => `<div class="gx gx-u gx-u3">${L.map((p, i) => bcard(p, sid, "", i % 3)).join("")}</div>`;
+  const nu = (k) => (L, sid) => `<div class="gx gx-n gx-${k}">${L.map((p, i) => { const t = NU[k][i % NU[k].length]; return bcard(p, sid, t === "B" ? "nb" : "ns", i % (k === "n4" ? 4 : 3)); }).join("")}</div>`;
+  RL.n4 = nu("n4"); RL.n3 = nu("n3");
+  const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);
+    const dets = [0, 1, 2].map((j) => sh[j] ? `<span><img src="${sh[j]}" alt="" loading="lazy" decoding="async"></span>` : `<span class="mz-x mz-x${j}" style="background-image:url('${p.src}')"></span>`).join("");
+    return `<div class="gc mz rv" style="--d:${k === "mz2" ? i % 2 : 0}"><button class="gc-o mz-u" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="mz-m"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="mz-d">${dets}</span></button>${hrt(p)}</div>`; }).join("")}</div>`;
+  RL.mz2 = mz("mz2"); RL.mz1 = mz("mz1");
   RL.shelves = (L, sid) => CATS.map((c) => ({ c, l: L.filter((p) => p.cat === c) })).filter((g) => g.l.length).map((g) =>
-    `<section class="gshelf"><header><h3>${esc(g.c)}</h3><small>${g.l.length} styles</small></header><div class="gx gx-shelf">${g.l.map((p) => gcard(p, sid)).join("")}</div></section>`).join("");
+    `<section class="gshelf rv"><header><h3>${esc(g.c)}</h3><small>${g.l.length} styles</small></header><div class="gx gx-shelf">${g.l.map((p) => gcard(p, sid)).join("")}</div></section>`).join("");
 
-  /* category navigation: square pictures, the name below, All first */
+  /* category navigation: plain words beside the title, All first */
   const repOf = (l, c) => l.find((p) => p.cat === c && !p.rep) || l.find((p) => p.cat === c);
-  const cnav = (s, f) => { const cats = CATS.filter((c) => s.list.some((p) => p.cat === c)); if (cats.length < 2) return "";
-    const four = cats.slice(0, 4).map((c) => repOf(s.list, c));
-    const b = (c, pic, label) => `<button type="button" class="cn${(f.cat || "") === c ? " on" : ""}" data-cat="${esc(c)}" aria-pressed="${(f.cat || "") === c}"><span class="cn-i">${pic}</span><b>${esc(label)}</b></button>`;
-    return `<nav class="cnav" aria-label="Categories">${b("", `<span class="cn-4">${four.map((p) => `<img src="${p.thumb}" alt="" loading="lazy">`).join("")}</span>`, "All")}${cats.map((c) => b(c, `<img src="${repOf(s.list, c).thumb}" alt="" loading="lazy">`, c)).join("")}</nav>`; };
-  /* the filters in use, each one removable, under the categories */
-  const actives = (s, f) => { const L = [];
+  const ctabs = (s, f) => { const cats = CATS.filter((c) => s.list.some((p) => p.cat === c)); if (cats.length < 2) return "";
+    const b = (c, label) => `<button type="button" class="ctb${(f.cat || "") === c ? " on" : ""}" data-cat="${esc(c)}" aria-pressed="${(f.cat || "") === c}">${esc(label)}</button>`;
+    return `<nav class="ctabs" aria-label="Categories">${b("", "All")}${cats.map((c) => b(c, c)).join("")}</nav>`; };
+  /* the filters in use, each one removable, under the header */
+  const actives = (s, f, n) => { const L = [];
     if (f.g) L.push(["g", f.g === "Mens" ? "Men" : "Women"]); if (f.look) L.push(["look", LOOKS.find((l) => l[0] === f.look)[1]]);
     if (f.tone) L.push(["tone", TONES.find((t) => t[0] === f.tone)[1] + " tones"]); if (f.spec) L.push(["spec", "Spec recorded"]);
-    return L.length ? `<div class="fact">${L.map(([k, l]) => `<button type="button" class="fc on" data-fx="${k}">${esc(l)}${ico("x")}</button>`).join("")}<button type="button" class="fclr" data-fx="all">Clear all</button></div>` : ""; };
+    return L.length ? `<div class="fact"><span class="fcount">${n} of ${s.list.length} styles</span>${L.map(([k, l]) => `<button type="button" class="fc on" data-fx="${k}">${esc(l)}${ico("x")}</button>`).join("")}<button type="button" class="fclr" data-fx="all">Clear all</button></div>` : ""; };
 
   const layoutSheet = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
-    const tg = (k, on, label, d) => `<button type="button" class="tgl" data-tg="${k}" aria-pressed="${on}"><span><b>${label}</b><small>${d}</small></span><span class="tgl-s"><span class="sw"><i></i></span><em>${on ? "On" : "Off"}</em></span></button>`;
     return `<span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
-      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>
-      <span class="eyebrow">Display</span><div class="tgls">${tg("text", optText(), "Text", "Name and category with each image")}${tg("bg", optBg(), "Background", "A soft pad behind each garment")}</div>`; };
+      <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
+      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0]) && !MOSK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>`; };
+  /* the filter sheet as a visual menu: every choice is a card with the garments it would show */
   const filterSheet = (s) => { const f = fOf(s.id), g2 = new Set(s.list.map((p) => p.group)).size > 1, cats = CATS.filter((c) => s.list.some((p) => p.cat === c));
-    const chip = (k, v, label, extra = "") => { const on = f[k] === v, n = countF(s, k, on ? (k === "spec" ? false : null) : v);
-      return `<button type="button" class="fc${on ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${on}" ${!on && !n ? "disabled" : ""}>${extra}${esc(label)}${on ? "" : `<small>${n}</small>`}</button>`; };
-    const grp = (h, body) => `<section class="fgp"><span class="eyebrow">${h}</span><div>${body}</div></section>`;
-    return (g2 ? grp("Gender", chip("g", "Womens", "Women") + chip("g", "Mens", "Men")) : "") +
-      (cats.length > 1 ? grp("Category", cats.map((c) => chip("cat", c, c)).join("")) : "") +
-      grp("Look", LOOKS.map(([id, l]) => chip("look", id, l)).join("")) +
-      grp("Tone", TONES.map(([id, l]) => chip("tone", id, l, `<i class="tn tn-${id}"></i>`)).join("")) +
-      grp("Details", chip("spec", true, "Spec recorded")); };
+    const pics = (L, n) => { const seen = new Set(), out = []; for (const p of L) { if (seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
+    const card = (k, v, label, L, cls = "", extra = "") => { const on = f[k] === v, n = countF(s, k, on ? (k === "spec" ? false : null) : v), ps = pics(L, 3);
+      return `<button type="button" class="fcd ${cls}${on ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${on}" ${!on && !n ? "disabled" : ""}><span class="fcd-p fcd-p${ps.length}">${extra}${ps.map((p) => `<img src="${p.thumb}" alt="" loading="lazy" decoding="async">`).join("")}</span><span class="fcd-t"><b>${esc(label)}</b><small>${on ? "Selected" : n + " styles"}</small></span><i class="fcd-k" aria-hidden="true">${ico("check")}</i></button>`; };
+    const grp = (h, body, cls = "") => `<section class="fgp"><span class="eyebrow">${h}</span><div class="fcds ${cls}">${body}</div></section>`;
+    const by = (fn) => s.list.filter(fn);
+    return (g2 ? grp("Gender", card("g", "Womens", "Women", by((p) => p.group === "Womens"), "big") + card("g", "Mens", "Men", by((p) => p.group === "Mens"), "big")) : "") +
+      (cats.length > 1 ? grp("Category", cats.map((c) => card("cat", c, c, by((p) => p.cat === c), "one")).join(""), "c3") : "") +
+      grp("Look", LOOKS.map(([id, l, ids]) => card("look", id, l, by((p) => ids.has(orig(p))))).join("")) +
+      grp("Tone", TONES.map(([id, l]) => card("tone", id, l, by((p) => toneOf(p) === id), "tone tone-" + id)).join(""), "c3") +
+      grp("Details", card("spec", true, "Spec recorded", by((p) => p.spec), "wide", p0spec(s))); };
+  const p0spec = (s) => { const p = s.list.find((x) => x.spec); return p && p.spec.swatch ? `<img class="fcd-sw" src="${p.spec.swatch}" alt="" loading="lazy">` : ""; };
 
   /* ---------- Product home: Women and Men, then categories, then collections ---------- */
   P.collection = () => { const W = WAYS().filter((w) => w.k === "g");
@@ -132,7 +131,20 @@
     pg.addEventListener("click", (e) => { const t = e.target.closest("[data-catgo]"); if (!t) return; const [g, c] = t.dataset.catgo.split("|"); fOf(g).cat = c; go("#/set/" + g); });
     return pg; };
 
-  /* ---------- Listing: title, layout and filter icons, categories, then the chosen layout ---------- */
+  /* ---------- smooth wheel scrolling and reveal-on-scroll for the listing ---------- */
+  const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), FINE = matchMedia("(hover: hover) and (pointer: fine)");
+  function gGlide(pg) { let y = 0, raf = 0, on = false;
+    const loop = () => { const d = y - pg.scrollTop; if (Math.abs(d) < .5) { pg.scrollTop = y; on = false; raf = 0; return; } pg.scrollTop += d * .12; raf = requestAnimationFrame(loop); };
+    pg.addEventListener("wheel", (e) => { if (e.defaultPrevented || e.ctrlKey || RMQ.matches || !FINE.matches || pg.classList.contains("fp") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault(); if (!on) y = pg.scrollTop; on = true;
+      y = Math.max(0, Math.min(pg.scrollHeight - pg.clientHeight, y + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+      if (!raf) raf = requestAnimationFrame(loop); }, { passive: false });
+    pg._stopGlide = () => { cancelAnimationFrame(raf); raf = 0; on = false; }; }
+  function reveal(pg, root) { if (RMQ.matches) { $$(".rv", root).forEach((x) => x.classList.add("in")); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: pg, rootMargin: "0px 0px -6% 0px" });
+    $$(".rv", root).forEach((x) => io.observe(x)); }
+
+  /* ---------- Listing: a sticky header (title, categories, layout and filter), then the chosen layout ---------- */
   const SCR = {};
   addEventListener("hashchange", () => { if (cur && cur._setId) SCR[cur._setId] = cur.scrollTop; });
   P.set = (rt) => {
@@ -140,38 +152,34 @@
     if (f.cat && !s.list.some((p) => p.cat === f.cat)) f.cat = null;
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
-    const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout and display" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
-    const pg = page(head({ crumb: [["Product", "#/collection"], [s.title]], title: s.title, meta: "", right }) + `<div class="gtop">${cnav(s, f)}<div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : ""));
+    const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
+    const pg = page(`<header class="ph gph"><h1>${esc(s.title)}</h1>${ctabs(s, f)}<div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : ""));
     pg._setId = s.id;
-    const body = $(".gbody", pg);
-    const opts = () => { body.classList.toggle("no-text", !optText()); body.classList.toggle("no-bg", !optBg());
-      const fr = $("iframe", body); try { const d = fr && fr.contentDocument && fr.contentDocument.documentElement; if (d) { d.classList.toggle("g-notext", !optText()); d.classList.toggle("g-nobg", !optBg()); } } catch (e) {} };
+    const body = $(".gbody", pg), hd = $(".gph", pg);
+    pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
+    gGlide(pg);
     let lastKey = "";
     const draw = (anim) => { const L = applyF(s), key = v + "|" + L.length + "|" + JSON.stringify(f);
-      const m = $(".ph h1 small", pg) || (() => { const x = document.createElement("small"); $(".ph h1", pg).append(x); return x; })();
-      m.textContent = L.length === s.list.length ? `${s.list.length} styles` : `${L.length} of ${s.list.length} styles`;
       const n = nActive(f), bd = $(".ib-n", pg); bd.hidden = !n; bd.textContent = n; $(".ib-flt", pg).classList.toggle("on", !!n);
-      $(".gact", pg).innerHTML = actives(s, f);
-      pg.classList.toggle("fp", isF(v));
-      if (key === lastKey) return opts(); lastKey = key;
+      $(".gact", pg).innerHTML = actives(s, f, L.length);
+      pg.classList.toggle("fp", isF(v)); pg.dataset.gview = v;
+      if (key === lastKey) return; lastKey = key; pg._stopGlide && pg._stopGlide();
       if (!L.length) body.innerHTML = `<div class="empty"><b>No styles match</b><p>Try another category or remove a filter.</p><button class="btn" type="button" data-fx="all">Clear filters</button></div>`;
-      else if (isF(v)) { body.textContent = ""; const fe = frameEl(v, L.length === PRODUCTS.length ? null : L); body.append(fe); const fr = $("iframe", fe); fr.addEventListener("load", opts); }
-      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); }
-      opts();
-      if (anim && !matchMedia("(prefers-reduced-motion: reduce)").matches) body.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }); };
+      else if (isF(v)) { body.textContent = ""; body.append(frameEl(v, L.length === PRODUCTS.length ? null : L)); }
+      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); reveal(pg, body); }
+      if (anim && !RMQ.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
     draw(false);
     requestAnimationFrame(() => { pg.scrollTop = SCR[s.id] || 0; });
     const refreshFilterSheet = () => { if (SH && SH.w._kind === "filter") { $(".gsh-b", SH.w).innerHTML = filterSheet(s); $(".gsh-go", SH.w).textContent = `Show ${applyF(s).length} styles`; $(".gsh-clr", SH.w).disabled = !nActive(f) && !f.cat; } };
-    const syncNav = () => { const nv = $(".cnav", pg); if (nv) $$(".cn", nv).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); };
+    const syncNav = () => $$(".ctb", pg).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const openLayout = () => { const w = sheet({ title: "Layout", body: layoutSheet(s, v), onClick: (e) => {
-        const o = e.target.closest("[data-gl]"); if (o) { if (o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); return; }
-        const t = e.target.closest("[data-tg]"); if (t) { const k = t.dataset.tg === "text" ? "gtext" : "gbg"; S[k] = S[k] === "off" ? "on" : "off"; save(); const on = S[k] !== "off"; t.setAttribute("aria-pressed", on); $("em", t).textContent = on ? "On" : "Off"; opts(); } } }); w._kind = "layout"; };
+        const o = e.target.closest("[data-gl]"); if (!o || o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); } }); w._kind = "layout"; };
     const openFilter = () => { const w = sheet({ title: "Filter", body: filterSheet(s), foot: `<button type="button" class="btn ghost gsh-clr" data-fx="all" ${!nActive(f) && !f.cat ? "disabled" : ""}>Clear all</button><button type="button" class="btn pri gsh-go" data-x>Show ${applyF(s).length} styles</button>`, onClick: (e) => {
         const c = e.target.closest("[data-fk]"); if (c && !c.disabled) { const k = c.dataset.fk; if (k === "spec") f.spec = !f.spec; else f[k] = f[k] === c.dataset.fv ? null : c.dataset.fv; syncNav(); draw(true); refreshFilterSheet(); return; }
         if (e.target.closest("[data-fx]")) { Object.assign(f, { cat: null, g: null, look: null, tone: null, spec: false }); syncNav(); draw(true); refreshFilterSheet(); } } }); w._kind = "filter"; };
     pg.addEventListener("click", (e) => {
       const sh = e.target.closest("[data-sheet]"); if (sh) return sh.dataset.sheet === "layout" ? openLayout() : openFilter();
-      const c = e.target.closest(".cn"); if (c) { const k = c.dataset.cat || null; if (f.cat === k) return; f.cat = k; syncNav(); c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); draw(true); return; }
+      const c = e.target.closest(".ctb"); if (c) { const k = c.dataset.cat || null; if (f.cat === k) return; f.cat = k; syncNav(); c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); pg.scrollTo({ top: 0, behavior: RMQ.matches ? "auto" : "smooth" }); draw(true); return; }
       const x = e.target.closest("[data-fx]"); if (x) { const k = x.dataset.fx; if (k === "all") Object.assign(f, { cat: null, g: null, look: null, tone: null, spec: false }); else if (k === "spec") f.spec = false; else f[k] = null; syncNav(); draw(true); } });
     return pg; };
   /* product views inside a frame open the same product page */

@@ -21,7 +21,7 @@
   const layoutMenu = (kind) => { const ctx = ctxOf[kind], v = curLayout(kind, ctx);
     return `<div class="menu"><span class="eyebrow">Layout</span>${LAYOUTS[kind].map(([k, n, d, ok]) => { const dis = ok && ctx && !ok(ctx);
       return `<button class="mi" type="button" role="menuitemradio" aria-checked="${k === v}" ${dis ? "disabled" : ""} data-setlay="${kind}" data-v="${k}"><span><b>${n}</b><small>${dis ? "Not for a collection this size" : d}</small></span>${ico("check")}</button>`; }).join("")}
-      <p class="menu-f">Your choice is remembered for every ${({ sec: "section", place: "place", people: "visit to People", prodHome: "visit to Product", prodList: "product list", home: "visit to Home" })[kind]}.</p></div>`; };
+      <p class="menu-f">Your choice is remembered for every ${({ sec: "section", place: "place", people: "visit to People", prodHome: "visit to Product", prodList: "product list", pdp: "product you open", home: "visit to Home" })[kind]}.</p></div>`; };
   const settingsHtml = () => { const ENT = [["none", "Straight in", "Open straight on Home"], ["doors", "Four doors", "Four panels; the one you point at widens"], ["reel", "Film reel", "Factory films, four doors below"], ["type", "What brings you here?", "Four big lines; the background follows"]];
     const seg = (key, o) => `<div class="seg">${o.map(([v, l]) => `<button type="button" data-set="${key}" data-val="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("")}</div>`;
     return `<div class="menu set"><b class="menu-h">Settings</b><span class="eyebrow">Experience</span>${SKINS.map(([v, l, d], i) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.skin === v}" data-set="skin" data-val="${v}"><span class="mi-n">${i + 1}</span><span><b>${l}</b><small>${d}</small></span>${ico("check")}</button>`).join("")}<span class="eyebrow">Welcome screen</span>${ENT.map(([v, l, d]) => `<button class="mi" type="button" role="menuitemradio" aria-checked="${S.entry === v}" data-set="entry" data-val="${v}"><span><b>${l}</b><small>${d}</small></span>${v !== "none" ? `<span class="pv" data-preview="${v}">Preview</span>` : ""}${ico("check")}</button>`).join("")}
@@ -57,7 +57,7 @@
   $("#fab").addEventListener("click", (e) => { e.stopPropagation(); openPop($("#fab"), settingsHtml(), { align: "left", up: true }); });
   addEventListener("keydown", (e) => {
     if (!$("#lb").hidden) { if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") lbStep(1); if (e.key === "ArrowLeft") lbStep(-1); return; }
-    if (e.key === "Escape") return closePop();
+    if (e.key === "Escape") { if (!$("#pop").hidden) return closePop(); if (cur && cur._esc) cur._esc(); return; }
     if (!$("#pop").hidden || !$("#entry").hidden || !$(".pal").hidden) return;
     if (cur && cur._keys && !e.target.closest("input,select,textarea")) cur._keys(e);
   });

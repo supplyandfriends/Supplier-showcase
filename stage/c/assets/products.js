@@ -166,7 +166,48 @@ window.PRODUCTS = [
   "h": 1329,
   "color": "#a2a6ae",
   "src": "img/p14.webp",
-  "thumb": "img/p14-s.webp"
+  "thumb": "img/p14-s.webp",
+  "spec": {
+   "status": "Development sample",
+   "gender": "Male",
+   "placket": "Button",
+   "collar": "Flat knit",
+   "collarDye": "Piece Dye (Solid)",
+   "bodyDye": "Yarn Dye",
+   "gsm": 230,
+   "comp": "100% Cotton",
+   "tags": [
+    "Sustainable"
+   ],
+   "swatch": "img/detail/p14-swatch.webp",
+   "shots": [
+    {
+     "k": "collar",
+     "label": "Collar and placket",
+     "src": "img/detail/p14-collar.webp",
+     "rows": [
+      "placket",
+      "collar",
+      "collarDye"
+     ]
+    },
+    {
+     "k": "stripe",
+     "label": "Textured stripe",
+     "src": "img/detail/p14-stripe.webp",
+     "rows": [
+      "bodyDye"
+     ]
+    },
+    {
+     "k": "sleeve",
+     "label": "Sleeve hem",
+     "src": "img/detail/p14-sleeve.webp",
+     "rows": []
+    }
+   ],
+   "source": "Detail view in the Istanbul Tekstil catalogue"
+  }
  },
  {
   "id": "p15",

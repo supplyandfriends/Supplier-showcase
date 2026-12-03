@@ -231,7 +231,7 @@
 }
 
 /* ---- Product-only mode: no Explore, no section groups ---- */
-html.prod-only [data-act="explore"], html.prod-only .s-grp { display: none !important; }
+html.prod-only .lock { opacity: .3; cursor: default; } html.prod-only .lock:hover { background: none; }
 
 /* ===== Product home: the Digital Product Room ===== */
 .page.prm { padding: 0; overflow-x: hidden; overflow-y: auto; isolation: isolate; }
@@ -303,11 +303,12 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 .pk > svg { width: 16px; height: 16px; margin-right: var(--s2); color: var(--label); }
 
 /* ===== Product home: Showroom (film behind the top, three doors, rows to browse) ===== */
-.page.srm { padding: 0; isolation: isolate; }
+.page.srm { padding: 0; isolation: isolate; background: #fff; color: #111; color-scheme: light;
+  --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --hair: #ececec; --inv: #111111; --invc: #ffffff; }
 .sr-bg { position: absolute; left: 0; right: 0; top: 0; height: min(78vh, 720px); z-index: -1; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
-.sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.2); transform: scale(1.12); opacity: .75; }
-.sr-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--page) 30%, transparent), var(--page)); }
+.sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(30px); transform: scale(1.15); opacity: .5; }
+
 .srm .rm-lay { position: absolute; }
 .sr-in { width: min(1120px, 100%); margin: 0 auto; padding: clamp(56px, 12vh, 128px) var(--pad) calc(var(--s8) + var(--dock)); }
 .sr-h { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
@@ -339,3 +340,9 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 @media (prefers-reduced-motion: reduce) { .sr-b img { animation: none; } }
 @media (max-width: 900px) { .sr-big { grid-template-columns: 1fr; } .sr-b { aspect-ratio: 16 / 9; } .sr-row, .sr-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-in { padding-top: 72px; } }
 .sr-4 i:first-child:nth-last-child(3) { grid-row: span 2; }
+/* the Showroom home is always white, whatever the theme */
+html.force-light[data-theme], html.force-light[data-skin][data-theme] { --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --wash: #ffe8d7; --hair: #ececec;
+  --inv: #111111; --invc: #ffffff; --glass: rgba(255,255,255,.72); --rail-fade: rgba(255,255,255,.97); --float: 0 4px 68px rgba(0,0,0,.1), 0 1px 1px rgba(0,0,0,.1); --sel: 0 4px 4px rgba(0,0,0,.05); --soft: 0 1px 1px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05); color-scheme: light; }
+html.force-light, html.force-light body { background: #fff; }
+html.force-light .s-i[aria-current="page"] svg { filter: none !important; }
+html.force-light .theme-t { visibility: hidden; }

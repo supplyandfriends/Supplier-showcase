@@ -1591,7 +1591,7 @@ html[data-theme="dark"] .ex-i { background: #161616; }
 }
 
 /* ---- Product-only mode: no Explore, no section groups ---- */
-html.prod-only [data-act="explore"], html.prod-only .s-grp { display: none !important; }
+html.prod-only .lock { opacity: .3; cursor: default; } html.prod-only .lock:hover { background: none; }
 
 /* ===== Product home: the Digital Product Room ===== */
 .page.prm { padding: 0; overflow-x: hidden; overflow-y: auto; isolation: isolate; }
@@ -1663,11 +1663,12 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 .pk > svg { width: 16px; height: 16px; margin-right: var(--s2); color: var(--label); }
 
 /* ===== Product home: Showroom (film behind the top, three doors, rows to browse) ===== */
-.page.srm { padding: 0; isolation: isolate; }
+.page.srm { padding: 0; isolation: isolate; background: #fff; color: #111; color-scheme: light;
+  --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --hair: #ececec; --inv: #111111; --invc: #ffffff; }
 .sr-bg { position: absolute; left: 0; right: 0; top: 0; height: min(78vh, 720px); z-index: -1; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
-.sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.2); transform: scale(1.12); opacity: .75; }
-.sr-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--page) 30%, transparent), var(--page)); }
+.sr-bg video { width: 100%; height: 100%; object-fit: cover; filter: blur(30px); transform: scale(1.15); opacity: .5; }
+
 .srm .rm-lay { position: absolute; }
 .sr-in { width: min(1120px, 100%); margin: 0 auto; padding: clamp(56px, 12vh, 128px) var(--pad) calc(var(--s8) + var(--dock)); }
 .sr-h { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
@@ -1699,6 +1700,12 @@ html[data-theme="dark"] .rm-bg i { opacity: .3; }
 @media (prefers-reduced-motion: reduce) { .sr-b img { animation: none; } }
 @media (max-width: 900px) { .sr-big { grid-template-columns: 1fr; } .sr-b { aspect-ratio: 16 / 9; } .sr-row, .sr-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-in { padding-top: 72px; } }
 .sr-4 i:first-child:nth-last-child(3) { grid-row: span 2; }
+/* the Showroom home is always white, whatever the theme */
+html.force-light[data-theme], html.force-light[data-skin][data-theme] { --ink: #111111; --body: #3d3d3d; --label: #6e6e6e; --deco: #9a9a9a; --page: #ffffff; --sh1: #f7f7f7; --sh2: #f2f2f2; --wash: #ffe8d7; --hair: #ececec;
+  --inv: #111111; --invc: #ffffff; --glass: rgba(255,255,255,.72); --rail-fade: rgba(255,255,255,.97); --float: 0 4px 68px rgba(0,0,0,.1), 0 1px 1px rgba(0,0,0,.1); --sel: 0 4px 4px rgba(0,0,0,.05); --soft: 0 1px 1px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05); color-scheme: light; }
+html.force-light, html.force-light body { background: #fff; }
+html.force-light .s-i[aria-current="page"] svg { filter: none !important; }
+html.force-light .theme-t { visibility: hidden; }
 
 </style>
 </head>
@@ -1989,7 +1996,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   const PRODUCT_ONLY = true, OPEN = ["collection", "set", "product", "saved"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
   const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["saved", "Saved", "heart"]]
-    .filter(([k]) => !PRODUCT_ONLY || OPEN.includes(k));
+;
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   function renderNav(r) {
     const cur = secOf(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
@@ -2000,7 +2007,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${PRODUCT_ONLY ? "" : n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}<span class="s-grp">Explore</span><div class="s-g"><button class="s-i s-ex" type="button" data-act="explore" data-tip="Explore · opens in a new tab"><span class="s-num">${pad2(NAV.length)}</span>${ico("compass")}<span class="s-lab">Explore<span class="s-ext">${ico("ext")}</span></span></button></div></nav>
+      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}<span class="s-grp">Explore</span><div class="s-g"><button class="s-i s-ex" type="button" data-act="explore" data-tip="Explore · opens in a new tab"><span class="s-num">${pad2(NAV.length)}</span>${ico("compass")}<span class="s-lab">Explore<span class="s-ext">${ico("ext")}</span></span></button></div></nav>
       <div class="s-foot"><div class="theme-t" role="group" aria-label="Theme"><button type="button" data-theme-set="light" aria-pressed="${S.theme === "light"}" title="Light">${ico("sun")}</button><button type="button" data-theme-set="dark" aria-pressed="${S.theme === "dark"}" title="Dark">${ico("moon")}</button></div>
         <button class="s-i" type="button" data-act="settings" data-tip="Settings">${ico("gear")}<span class="s-lab">Settings</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
@@ -2011,6 +2018,9 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     $("#dock").innerHTML = `<button class="d-i d-mark" type="button" data-act="entry" aria-label="Welcome screen" data-tip="Welcome">${window.CS_MARK}</button>` +
       NAV.map(([k, l, i]) => `<button class="d-i" type="button" data-go="#/${k}" aria-label="${esc(l)}" data-tip="${esc(l)}" ${ac(cur === k)}>${ico(i)}${badge(k)}</button>`).join("") +
       `<button class="d-i" type="button" data-act="explore" aria-label="Explore (new tab)" data-tip="Explore">${ico("compass")}</button><button class="d-i d-set" type="button" data-act="settings" aria-label="Settings" data-tip="Settings">${ico("gear")}</button>`;
+    /* product-only: every section stays in view, only Product and Saved can be opened */
+    if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];
+      if (b.dataset.act === "explore" || (k && !OPEN.includes(k))) { b.disabled = true; b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Not available yet"; } });
   }
 
   /* ---------- page header: breadcrumb + title on the left, the page's own controls on the right ---------- */
@@ -3164,7 +3174,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     const r = parse(); if (!P[r.name]) r.name = "home";
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("force-light", r.name === "collection" && curLayout("prodHome") === "showroom"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });

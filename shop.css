@@ -755,3 +755,9 @@ html.washing .dk-p { background: transparent; }
 @media (prefers-reduced-motion: reduce) { #wash { transition: none; } }
 
 .dtabs h2.dtab { margin: 0; font-size: 15px; }
+
+/* ---------- Collections: a full screen of its own; Rail moves sideways as the page scrolls ---------- */
+.dcw { margin-top: 0; padding-bottom: 0; position: relative; }
+.dcw-pin { position: sticky; top: 0; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 calc(24px + var(--dock, 0px)); box-sizing: border-box; }
+.dcw .cw-rail { overflow-x: hidden; scroll-snap-type: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ml, 0px), #000 calc(100% - 80px), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--ml, 0px), #000 calc(100% - 80px), transparent); }
+.dcw .cw-ri { flex-basis: min(440px, 76vw); }

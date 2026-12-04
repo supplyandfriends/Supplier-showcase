@@ -63,7 +63,7 @@
     bento: rc(4, 4, 28, 36, .5) + rc(34, 4, 26, 17, .35) + rc(34, 23, 12, 17, .3) + rc(48, 23, 12, 17, .25) + tee(12, 16, 1.1),
     ticker: [0, 1, 2, 3, 4].map((c) => tee(-4 + c * 15, 15, .95, c === 0 || c === 4 ? .3 : .9)).join("") + "<path d=\"M50 36h8l-2-2m2 2-2 2\" stroke=\"currentColor\" stroke-width=\".8\" fill=\"none\"/>" };
   const duoCols = () => { const v = DCOL.some((x) => x[0] === S.L.duCol) ? S.L.duCol : "rail";
-    return `<section class="dcw" data-dcw>${dTabs("col", `<button type="button" class="ib dtab-l" data-dcl aria-label="Collection layout" title="Layout">${ico("layout")}</button>`)}<div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></section>`; };
+    return `<section class="dcw" data-dcw><div class="dcw-pin">${dTabs("col", `<button type="button" class="ib dtab-l" data-dcl aria-label="Collection layout" title="Layout">${ico("layout")}</button>`)}<div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></div></section>`; };
 
   function duoWire(pg) {
     wireDoors(pg); wireCats(pg);
@@ -128,7 +128,19 @@
         const old = $(".dk-p", pg), t = document.createElement("div"); t.innerHTML = dkBody(dkv()); old.replaceWith(t.firstElementChild); wireCats(pg);
         const dk = $("[data-dk]", pg), y = pg.scrollTop + dk.getBoundingClientRect().top - pg.getBoundingClientRect().top; if (pg.scrollTop < y - 40 || pg.scrollTop > y + dk.offsetHeight - pg.clientHeight) pg.scrollTo({ top: y + 2, behavior: "smooth" }); } }); }
 
-  function wireCols(pg) { /* rail, index, bento and ticker need no wiring */ }
+  /* collections take the whole screen while in view; with Rail, scrolling down moves the row sideways */
+  let cwAC = null;
+  function wireCols(pg) {
+    if (cwAC) cwAC.abort(); cwAC = new AbortController(); const sig = cwAC.signal;
+    const sec = $("[data-dcw]", pg), pin = sec && $(".dcw-pin", sec); if (!pin) return;
+    const rail = $(".cw-rail", sec); let d = 0, tgt = 0, cur = 0, raf = 0;
+    const size = () => { d = rail ? Math.max(0, rail.scrollWidth - rail.clientWidth) : 0; sec.style.height = Math.ceil(pin.offsetHeight + d) + "px"; measure(); };
+    const loop = () => { cur += (tgt - cur) * .14; if (Math.abs(tgt - cur) < .5) cur = tgt; if (rail) { rail.scrollLeft = cur; rail.style.setProperty("--ml", Math.min(70, cur).toFixed(0) + "px"); } raf = cur === tgt ? 0 : requestAnimationFrame(loop); };
+    const measure = () => { if (!rail || !d) return; const r = sec.getBoundingClientRect(), pt = pg.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (pt - r.top) / Math.max(1, sec.offsetHeight - pin.offsetHeight))); tgt = p * d; if (!raf) raf = requestAnimationFrame(loop); };
+    pg.addEventListener("scroll", measure, { passive: true, signal: sig }); addEventListener("resize", size, { signal: sig });
+    if (rail) $$("img", rail).forEach((im) => { if (!im.complete) im.addEventListener("load", size, { once: true, signal: sig }); });
+    size(); requestAnimationFrame(size); }
 
   function colSheet(pg) {
     const v = () => $(".cw", pg)?.dataset.cwv || "rail";

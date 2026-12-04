@@ -23,7 +23,6 @@
   const stories = () => {
     const used = new Set(), men = fresh(used, vidsOf(setOf("men").list), 5), wom = fresh(used, vidsOf(setOf("women").list), 5);
     return page(`<div class="st-in">
-      <button class="ib st-lay" type="button" data-stlay aria-label="Home layout" title="Layout">${ico("layout")}</button>
       <header class="st-top rv"><h1>${HTITLE}</h1>${heroOwn()}</header>
       <section class="st-hero">${story("#/set/men", "Menswear", `${setOf("men").list.length} styles`, men, "sto-big", 0)}${story("#/set/women", "Womenswear", `${setOf("women").list.length} styles`, wom, "sto-big", 1)}</section>
       <section class="st-sec">${stHead("Categories", `${CATS.length} categories · ${PRODUCTS.length} styles`, `<button class="st-all" type="button" data-go="#/set/all">All styles ${ico("arrow")}</button>`)}${stCats()}</section>

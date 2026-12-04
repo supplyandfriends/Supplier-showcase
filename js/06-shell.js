@@ -1,7 +1,7 @@
   /* =================== routing =================== */
   let cur = null;
   /* the menu can be tucked away completely: a single menu button brings the same navigation back */
-  function navMode() { root.classList.toggle("nav-off", !!S.navOff); if (!S.navOff) root.classList.remove("nav-open"); const b = $("#burger"); if (b) b.setAttribute("aria-expanded", "false"); }
+  function navMode() { root.classList.toggle("nav-off", NAV_OFF.on); if (!NAV_OFF.on) root.classList.remove("nav-open"); const b = $("#burger"); if (b) b.setAttribute("aria-expanded", "false"); }
   navMode();
   addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("nav-open")) { root.classList.remove("nav-open"); $("#burger").setAttribute("aria-expanded", "false"); } });
   function route() {
@@ -58,7 +58,7 @@
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
-    if (a === "navoff") { S.navOff = !S.navOff; save(); navMode(); renderNav(parse()); return; }
+    if (a === "navoff") { NAV_OFF.on = !NAV_OFF.on; delete S.navOff; save(); navMode(); renderNav(parse()); return; }
     if (a === "burger") { root.classList.toggle("nav-open"); $("#burger").setAttribute("aria-expanded", String(root.classList.contains("nav-open"))); return; }
     if (a === "side") { root.classList.toggle("side-open"); renderNav(parse()); return; }
     if (a === "copy") { const txt = S.saved.map((i) => `${i.toUpperCase()} — ${PR[i].name} (${gname(PR[i])} · ${PR[i].cat})`).join("\n"); navigator.clipboard?.writeText(txt).then(() => toast("List copied"), () => toast("Couldn't copy")); }

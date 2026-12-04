@@ -75,7 +75,7 @@
     sec: [["rooms", "Rooms", "Every place fills the screen"], ["library", "Library", "Every photo in one tight grid"]],
     place: [["grid", "Grid", "Large photo and film grid"], ["strip", "Film strip", "One at a time, with a strip below"], ["wall", "Wall", "Explainer on the left, photos on the right"], ["scroll", "Full bleed", "One photo per screen, scroll down"]],
     people: [["mosaic", "Mosaic", "Big and small portrait tiles"], ["faces", "Faces", "Round portraits, centred"]],
-    prodHome: [["duo", "Duo", "Menswear and womenswear side by side"]],
+    prodHome: [["stories", "Stories", "Garment films as stories"], ["duo", "Duo", "Menswear and womenswear side by side"]],
     prodList: [["grid", "Card", "The reference grid: each style on its pad"], ["even", "Even", "A uniform square grid, more at a glance"], ["bare", "Image only", "No pads, no text: just the garments"], ["large", "Large", "Three big images across, scroll for more"], ["shelves", "Shelves", "A shelf for each category", (s) => !s.cat], ["c/v10", "Atelier", "One per screen with a fabric magnifier"],
       ["c/v02", "Ring", "A 3D ring — for smaller collections", (s) => s.list.length <= 12], ["c/v01", "Stage", "Line-ups of 1, 5 or 10 — for smaller collections", (s) => s.list.length <= 12],
       ["c/v04", "Rail", "One sideways rail — for smaller collections", (s) => s.list.length <= 12], ["c/a1", "Runway", "Plays by itself, 3× to 6×"]],
@@ -91,7 +91,7 @@
 
   /* ---------- state ---------- */
   const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "duo", prodList: "u4", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.flDefault) { S.L.duHero = "floor"; S.flDefault = 1; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
+  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.stDefault) { S.L.prodHome = "stories"; S.stDefault = 1; } if (!o.flDefault) { S.L.duHero = "floor"; S.flDefault = 1; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}
@@ -148,13 +148,14 @@
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
       <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
-      <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
+      <div class="s-foot"><button class="s-i s-hide" type="button" data-act="navoff" data-tip="${S.navOff ? "Keep menu visible" : "Hide menu"}" aria-label="${S.navOff ? "Keep menu visible" : "Hide menu"}">${ico(S.navOff ? "side" : "menu")}<span class="s-lab">${S.navOff ? "Keep menu visible" : "Hide menu"}</span></button><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
       <nav class="t-nav">${NAV.filter(([k]) => k !== "saved").map(([k, l]) => `<button class="t-i" type="button" data-go="#/${k}" ${ac(cur === k)}>${esc(l)}</button>`).join("")}</nav>
       <div class="t-r">
         <button class="t-ic" type="button" data-act="theme" aria-label="${thmL()}" title="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button></div>`;
     $("#dock").innerHTML = `<button class="d-i d-mark" type="button" data-act="entry" aria-label="Welcome screen" data-tip="Welcome">${window.CS_MARK}</button>` +
       NAV.map(([k, l, i]) => `<button class="d-i" type="button" data-go="#/${k}" aria-label="${esc(l)}" data-tip="${esc(l)}" ${ac(cur === k)}>${ico(i)}${badge(k)}</button>`).join("") +
+      `<button class="d-i d-hide" type="button" data-act="navoff" aria-label="Hide menu" data-tip="Hide menu">${ico("menu")}</button>` +
       `<button class="d-i d-set" type="button" data-act="theme" aria-label="${thmL()}" data-tip="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button>`;
     /* product-only: every section stays in view, only Product and Saved can be opened */
     if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];

@@ -66,7 +66,10 @@
     return `<section class="dcw" data-dcw><div class="dcw-pin">${dTabs("col", `<button type="button" class="ib dtab-l" data-dcl aria-label="Collection layout" title="Layout">${ico("layout")}</button>`)}<div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></div></section>`; };
 
   function duoWire(pg) {
-    wireDoors(pg); wireCats(pg);
+    const logo = () => { const m = $("#side .s-brand"), r = m && m.getBoundingClientRect(); if (r && r.height) pg.style.setProperty("--logoY", (r.top + r.height / 2).toFixed(1) + "px"); else pg.style.removeProperty("--logoY"); };
+    logo(); addEventListener("resize", logo);
+    wireHero(pg); wireCats(pg);
+    pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hero]")) return; e.stopPropagation(); heroSheet(pg); }, true);
     const dk = $("[data-dk]", pg), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dkl]")) return; e.stopPropagation(); catSheet(pg); }, true);
     /* tabs jump between the two sections */
@@ -75,27 +78,6 @@
     wireCols(pg);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dcl]")) return; e.stopPropagation(); colSheet(pg); }, true); }
 
-
-  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts slowly on its own; hovering changes nothing */
-  const duRow = (g, lead) => { const L = setOf(g).list, by = {}; L.forEach((p) => { if (!p.rep) (by[p.cat] = by[p.cat] || []).push(p); });
-    const cats = Object.values(by), out = [lead]; for (let k = 0; out.length < 9 && cats.some((c) => c[k]); k++) cats.forEach((c) => { if (c[k] && out.length < 9 && !out.includes(c[k])) out.push(c[k]); });
-    const ord = [...out.slice(1, 5).reverse(), out[0], ...out.slice(5)];
-    return `<span class="du-rw" aria-hidden="true"><span class="du-row">${ord.map((p, j) => `<img src="${p.src}" alt="" style="--j:${j}" loading="${j === 4 ? "eager" : "lazy"}">`).join("")}</span></span>`; };
-  let duRAF = 0;
-  function wireDoors(pg) {
-    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
-    const P = $$(".du-p", pg).map((el, i) => { const rw = $(".du-rw", el), row = $(".du-row", el); if (!row) return null;
-      const st = { el, rw, row, cur: .5, tgt: .5, over: false, ph: i * 2.1 };
-      return st; }).filter(Boolean);
-    if (!P.length) return;
-    if (coarse) { P.forEach((s) => { s.rw.classList.add("touch"); requestAnimationFrame(() => { const le = s.row.lastElementChild; s.rw.scrollLeft = (le.offsetLeft + le.offsetWidth - s.rw.clientWidth) / 2; }); }); return; }
-    cancelAnimationFrame(duRAF); const t0 = performance.now();
-    const tick = (now) => { if (!pg.isConnected) return;
-      P.forEach((s) => { s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
-        s.cur += (s.tgt - s.cur) * .03; const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
-        s.row.style.transform = `translate3d(${(-s.cur * span).toFixed(1)}px,0,0)`; });
-      duRAF = requestAnimationFrame(tick); };
-    duRAF = requestAnimationFrame(tick); }
 
   /* the page-wide wash: while the categories panel is in play the whole page takes its colours, then fades back */
   const washEl = () => { let w = document.getElementById("wash"); if (!w) { w = document.createElement("div"); w.id = "wash"; w.setAttribute("aria-hidden", "true"); document.body.prepend(w); } return w; };

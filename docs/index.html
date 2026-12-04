@@ -2129,8 +2129,8 @@ html[data-theme="dark"] .du { --dpan: #1a1a1a; }
 .dtab:hover { color: var(--body); }
 .dtab.on { color: var(--ink); font-weight: 500; cursor: default; }
 .dtab-l { margin-left: auto; width: 34px; height: 34px; }
-.dk { --pan: min(585px, calc(100dvh - 150px)); --ph: calc(var(--pan) + 58px); position: relative; margin-top: 56px; height: calc(var(--ph) + (var(--n) - 1) * 62dvh); }
-.dk-pin { position: sticky; top: max(16px, calc((100dvh - var(--ph)) / 2)); }
+.dk { --pan: min(820px, calc(100dvh - var(--hy) - 58px - 28px)); --ph: calc(var(--pan) + 58px); position: relative; margin-top: 56px; height: calc(var(--ph) + (var(--n) - 1) * 62dvh); }
+.dk-pin { position: sticky; top: var(--hy); }
 .dk-p { --c1: #ececf8; --c2: #f8f6c6; position: relative; height: var(--pan); overflow: hidden; isolation: isolate; background: linear-gradient(176deg, var(--c1) 8%, color-mix(in srgb, var(--c1) 55%, var(--c2)) 48%, var(--c2) 100%); }
 .dk-glow { position: absolute; z-index: 0; right: 10%; top: 10%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent); animation: dkBreath 9s ease-in-out infinite alternate; pointer-events: none; }
 html[data-theme="dark"] .dk-glow { background: radial-gradient(closest-side, rgba(255, 255, 255, .07), transparent); }
@@ -2258,16 +2258,6 @@ html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
   .dk-p:is([data-v="zoom"], [data-v="type"]) .dk-cd { inset: 10% 8% 22%; }
 }
 
-/* ---------- Duo doors: a row of garments on a glossy floor ---------- */
-.du-rw { position: absolute; z-index: 1; left: 0; right: 0; top: 17%; height: 62%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.du-row { position: absolute; left: 0; top: 0; height: 64%; display: flex; align-items: flex-end; padding: 0 9%; will-change: transform; }
-.du-row img { height: calc(100% * var(--h, .86)); width: auto; max-width: none; margin-left: -3%; object-fit: contain; -webkit-box-reflect: below 2px linear-gradient(transparent 58%, rgba(255, 255, 255, .3)); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .12)); transform-origin: 50% 100%; transition: transform .6s var(--ease), opacity .5s, filter .5s; }
-.du-row img:nth-child(3n) { --h: .74; } .du-row img:nth-child(3n + 1) { --h: .94; } .du-row img:nth-child(5) { --h: 1; }
-.du-row img:first-child { margin-left: 0; }
-html[data-theme="dark"] .du-row img { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgba(255, 255, 255, .16)); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45)); }
-.du-rw.touch { overflow-x: auto; scrollbar-width: none; } .du-rw.touch::-webkit-scrollbar { display: none; }
-@media (max-width: 760px) { .du-rw { top: 12%; height: 66%; } }
-
 /* owner: name with flag, role underneath, a little smaller */
 .du-own { gap: 10px; align-items: center; }
 .du-own img { width: 36px; height: 36px; }
@@ -2286,9 +2276,95 @@ html.washing .dk-p { background: transparent; }
 
 /* ---------- Collections: a full screen of its own; Rail moves sideways as the page scrolls ---------- */
 .dcw { margin-top: 0; padding-bottom: 0; position: relative; }
-.dcw-pin { position: sticky; top: 0; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 calc(24px + var(--dock, 0px)); box-sizing: border-box; }
+.dcw-pin { position: sticky; top: 0; min-height: 100dvh; display: flex; flex-direction: column; padding: var(--hy) 0 calc(24px + var(--dock, 0px)); box-sizing: border-box; }
+.dcw-pin > .cw { margin: auto 0; }
 .dcw .cw-rail { overflow-x: hidden; scroll-snap-type: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ml, 0px), #000 calc(100% - 80px), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--ml, 0px), #000 calc(100% - 80px), transparent); }
 .dcw .cw-ri { flex-basis: min(440px, 76vw); }
+
+/* ---------- Duo top: five calm layouts, no panels ---------- */
+.dh { position: relative; }
+.dh-lay { position: absolute; top: 24px; right: 0; z-index: 5; width: 34px; height: 34px; }
+.dh-head { display: grid; justify-items: center; text-align: center; gap: 18px; padding-top: 72px; margin-bottom: 36px; }
+.dh-head h1 { margin: 0; font-size: clamp(22px, 1.7vw + 4px, 30px); line-height: 1.25; font-weight: 400; letter-spacing: -.024em; color: var(--ink); animation: duUp .7s var(--ease) both; }
+.dh-head .du-own { padding: 0; animation: duUp .7s .08s var(--ease) both; }
+.dhv-cluster .du-top { padding-top: 84px; }
+.dh button { padding: 0; color: inherit; text-align: center; }
+.dh small { color: var(--label); }
+.dh img { -webkit-user-drag: none; user-select: none; }
+.dh-pair, .dh-floor, .dh-stage, .dh-words, .dh-cl { animation: duUp .8s .14s var(--ease) both; }
+/* 1 pair: one garment a side, quietly changing */
+.dh-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 120px); max-width: 1080px; margin: 0 auto; height: min(calc(100dvh - 330px), 640px); min-height: 360px; }
+.dh-pp { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 4px; min-height: 0; }
+.dh-fade { position: relative; width: 100%; height: 100%; min-height: 0; }
+.dh-fade::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 4%; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .12), transparent); }
+.dh-fade img { position: absolute; inset: 4% 8% 9%; width: 84%; height: 87%; object-fit: contain; opacity: 0; animation: dhFade 15s linear infinite; animation-delay: calc(var(--j) * 5s - .8s); transition: transform .8s var(--ease); }
+.dh-pp:nth-child(2) .dh-fade img { animation-delay: calc(var(--j) * 5s - .8s + 2.5s); }
+.dh-pp:nth-child(2) .dh-fade img:first-child { animation-delay: -.8s; }
+.dh-pp:hover .dh-fade img { transform: scale(1.03); }
+.dh-pp b { font-size: 19px; font-weight: 400; letter-spacing: -.01em; color: var(--ink); margin-top: 6px; }
+.dh-pp small { font-size: 12.5px; }
+@keyframes dhFade { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
+/* 2 words */
+.dh-words { display: grid; justify-items: center; gap: 4px; padding: 3vh 0 2vh; }
+.dh-w { position: relative; display: grid; justify-items: center; padding: 8px 40px !important; }
+.dh-w b { font-size: clamp(38px, 8.4vw, 150px); line-height: 1.02; font-weight: 500; letter-spacing: -.05em; color: var(--ink); transition: color .5s, letter-spacing .7s var(--ease); }
+.dh-w small { font-size: 13px; margin-top: 2px; opacity: 0; transition: opacity .4s; }
+.dh-wi { position: absolute; top: 50%; width: clamp(150px, 15vw, 260px); aspect-ratio: 1; transform: translateY(-50%) scale(.85) rotate(-6deg); opacity: 0; pointer-events: none; transition: opacity .5s, transform .8s var(--ease); z-index: 2; }
+.dh-w:nth-child(1) .dh-wi { right: calc(100% - 20px); } .dh-w:nth-child(2) .dh-wi { left: calc(100% - 20px); transform: translateY(-50%) scale(.85) rotate(6deg); }
+.dh-wi img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .14)); }
+.dh-words:hover .dh-w b { color: color-mix(in srgb, var(--ink) 22%, transparent); }
+.dh-words .dh-w:hover b, .dh-w:focus-visible b { color: var(--ink); letter-spacing: -.04em; }
+.dh-w:hover small, .dh-w:focus-visible small { opacity: 1; }
+.dh-w:hover .dh-wi, .dh-w:focus-visible .dh-wi { opacity: 1; transform: translateY(-50%) scale(1) rotate(0deg); }
+@media (hover: none) { .dh-wi { position: static; opacity: 1; transform: none; width: 120px; margin-bottom: -6px; order: -1; } .dh-w small { opacity: 1; } .dh-words:hover .dh-w b { color: var(--ink); } }
+/* 3 floor */
+.dh-floor { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 96px); max-width: 1180px; margin: 0 auto; }
+.dh-fl { display: grid; justify-items: center; gap: 4px; }
+.dh-fr { display: flex; align-items: flex-end; justify-content: center; height: min(calc(100dvh - 470px), 360px); min-height: 200px; margin-bottom: min(16vh, 150px); }
+.dh-fr img { height: 82%; width: auto; max-width: 46%; object-fit: contain; margin: 0 -4%; -webkit-box-reflect: below 2px linear-gradient(transparent 60%, rgba(255, 255, 255, .28)); transition: transform .7s var(--ease); }
+.dh-fr img:nth-child(2) { height: 100%; z-index: 1; }
+.dh-fl:hover .dh-fr img:nth-child(1) { transform: translateX(-6%); } .dh-fl:hover .dh-fr img:nth-child(3) { transform: translateX(6%); } .dh-fl:hover .dh-fr img:nth-child(2) { transform: translateY(-3%); }
+.dh-fl b { font-size: 19px; font-weight: 400; color: var(--ink); } .dh-fl small { font-size: 12.5px; }
+html[data-theme="dark"] .dh-fr img { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgba(255, 255, 255, .14)); }
+/* 4 stage */
+.dh-stage { display: grid; justify-items: center; }
+.dh-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.dh-tab { display: grid; justify-items: center; padding: 8px 18px !important; font-size: 17px; color: var(--deco) !important; transition: color .3s; }
+.dh-tab small { font-size: 12px; opacity: 0; transition: opacity .3s; }
+.dh-tab.on { color: var(--ink) !important; } .dh-tab.on small { opacity: 1; }
+.dh-st { position: relative; width: min(900px, 100%); height: min(calc(100dvh - 400px), 560px); min-height: 300px; }
+.dh-set { position: absolute !important; inset: 0; pointer-events: none; }
+.dh-set.on { pointer-events: auto; }
+.dh-set img { position: absolute; top: 10%; height: 80%; width: 38%; object-fit: contain; opacity: 0; filter: drop-shadow(0 20px 22px rgba(0, 0, 0, .14)); transition: opacity .6s, transform .9s var(--ease); }
+.dh-set img:nth-child(1) { left: 6%; transform: translateX(14%) rotate(-8deg) scale(.7); } .dh-set img:nth-child(2) { left: 31%; z-index: 2; transform: translateY(4%) scale(.9); } .dh-set img:nth-child(3) { right: 6%; transform: translateX(-14%) rotate(8deg) scale(.7); }
+.dh-set.on img { opacity: 1; } .dh-set.on img:nth-child(1) { transform: rotate(-6deg) scale(.78); } .dh-set.on img:nth-child(2) { transform: none; } .dh-set.on img:nth-child(3) { transform: rotate(6deg) scale(.78); }
+.dh-set.on img:nth-child(1), .dh-set.on img:nth-child(3) { opacity: .9; }
+/* 5 cluster */
+.dh-cl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dh-c { display: grid; gap: 14px; text-align: left !important; }
+.dh-cs { position: relative; display: block; height: min(calc(100dvh - 360px), 560px); min-height: 320px; }
+.dh-cs img { position: absolute; object-fit: contain; filter: drop-shadow(0 18px 20px rgba(0, 0, 0, .14)); transition: transform .9s var(--ease); }
+.dh-cs img:nth-child(1) { left: 22%; top: 8%; width: 56%; height: 70%; z-index: 2; }
+.dh-cs img:nth-child(2) { left: 2%; top: 46%; width: 32%; height: 42%; transform: rotate(-7deg); }
+.dh-cs img:nth-child(3) { right: 2%; top: 2%; width: 30%; height: 40%; transform: rotate(6deg); }
+.dh-c:hover .dh-cs img:nth-child(1) { transform: translateY(-2%) scale(1.03); } .dh-c:hover .dh-cs img:nth-child(2) { transform: rotate(-11deg) translate(-4%, 2%); } .dh-c:hover .dh-cs img:nth-child(3) { transform: rotate(10deg) translate(4%, -2%); }
+.dh-cc { display: flex; align-items: baseline; justify-content: space-between; padding: 0 8%; }
+.dh-cc b { font-size: 22px; font-weight: 400; letter-spacing: -.02em; color: var(--ink); }
+.dh-cc small { display: flex; align-items: center; gap: 6px; font-size: 13px; } .dh-cc svg { width: 15px; height: 15px; transition: transform .4s var(--ease); } .dh-c:hover .dh-cc svg { transform: translateX(4px); }
+html[data-theme="dark"] .dh img { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); }
+html[data-theme="dark"] .dh-fade::after { background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+@media (max-width: 760px) {
+  .dh-head { padding-top: 64px; gap: 14px; margin-bottom: 24px; } .dh-head h1 br { display: none; }
+  .dh-lay { top: 16px; }
+  .dh-pair, .dh-floor, .dh-cl { grid-template-columns: 1fr; height: auto; }
+  .dh-pp { height: 380px; } .dh-fr { height: 220px; margin-bottom: 90px; } .dh-cs { height: 340px; }
+  .dh-st { height: 340px; } .dh-set img { width: 44%; } .dh-set img:nth-child(2) { left: 28%; }
+  .dh-w { padding: 8px 0 !important; } .dh-w b { font-size: 11vw; }
+}
+@media (prefers-reduced-motion: reduce) { .dh-fade img { animation: none; } .dh-fade img:first-child { opacity: 1; } .dh-pair, .dh-floor, .dh-stage, .dh-words, .dh-cl, .dh-head h1, .dh-head .du-own { animation: none; } }
+
+/* section titles line up with the logo in the side nav (measured; 58px is the title row) */
+.du { --hy: max(12px, calc(var(--logoY, 45px) - 29px)); }
 
 </style>
 </head>
@@ -2576,7 +2652,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   /* Product-only: the other sections are switched off for now (set to false to bring them back) */
   const PRODUCT_ONLY = true, OPEN = ["collection", "set", "product", "saved"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
-  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["saved", "Saved", "heart"]]
+  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"]]
 ;
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   const thmL = () => S.theme === "dark" ? "Light mode" : "Dark mode";
@@ -2589,15 +2665,15 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}<span class="s-grp">Explore</span><div class="s-g"><button class="s-i s-ex" type="button" data-act="explore" data-tip="Explore · opens in a new tab"><span class="s-num">${pad2(NAV.length)}</span>${ico("compass")}<span class="s-lab">Explore<span class="s-ext">${ico("ext")}</span></span></button></div></nav>
+      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
       <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
       <nav class="t-nav">${NAV.filter(([k]) => k !== "saved").map(([k, l]) => `<button class="t-i" type="button" data-go="#/${k}" ${ac(cur === k)}>${esc(l)}</button>`).join("")}</nav>
-      <div class="t-r"><button class="t-ic" type="button" data-act="explore" aria-label="Explore (new tab)" title="Explore · new tab">${ico("compass")}</button><button class="t-ic" type="button" data-go="#/saved" aria-label="Saved" title="Saved" ${ac(cur === "saved")}>${ico("heart")}${badge("saved")}</button>
+      <div class="t-r">
         <button class="t-ic" type="button" data-act="theme" aria-label="${thmL()}" title="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button></div>`;
     $("#dock").innerHTML = `<button class="d-i d-mark" type="button" data-act="entry" aria-label="Welcome screen" data-tip="Welcome">${window.CS_MARK}</button>` +
       NAV.map(([k, l, i]) => `<button class="d-i" type="button" data-go="#/${k}" aria-label="${esc(l)}" data-tip="${esc(l)}" ${ac(cur === k)}>${ico(i)}${badge(k)}</button>`).join("") +
-      `<button class="d-i" type="button" data-act="explore" aria-label="Explore (new tab)" data-tip="Explore">${ico("compass")}</button><button class="d-i d-set" type="button" data-act="theme" aria-label="${thmL()}" data-tip="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button>`;
+      `<button class="d-i d-set" type="button" data-act="theme" aria-label="${thmL()}" data-tip="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button>`;
     /* product-only: every section stays in view, only Product and Saved can be opened */
     if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];
       if (b.dataset.act === "explore" || (k && !OPEN.includes(k))) { b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Coming soon"; } });
@@ -3272,14 +3348,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   /* =================== Product home: Duo (the only layout) =================== */
   LAYOUTS.prodHome = [["duo", "Duo", "Menswear and womenswear side by side, then categories and collections"]];
   const FLAG_TR = `<svg class="flag" viewBox="0 0 30 20" aria-label="Türkiye"><rect width="30" height="20" rx="2" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m16.6 10 3.5-1.2-2.1 3V8.2l2.1 3z"/></svg>`;
-  /* Duo: a line of welcome, the owner on the right, and two tall panels, Menswear and Womenswear.
-     Behind each garment a sheet of cloth drifts and a soft tint breathes; both are drawn once and only moved. */
-  const DRAPE = (n) => `<svg class="du-dr" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><filter id="du-f${n}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${n ? ".0026 .011" : ".011 .0024"}" numOctaves="2" seed="${n ? 7 : 3}"/><feColorMatrix type="saturate" values="0"/><feDiffuseLighting surfaceScale="${n ? 26 : 22}" lighting-color="#fff" diffuseConstant="1.1"><feDistantLight azimuth="${n ? 235 : 300}" elevation="38"/></feDiffuseLighting></filter><rect width="600" height="700" filter="url(#du-f${n})"/></svg>`;
-  const duo = () => {
-    const own = M["people-01"] ? `<div class="du-own"><img src="${thumb(M["people-01"])}" alt=""><span><b>Mike Ariti ${FLAG_TR}</b><small>Owner &amp; General Manager</small></span></div>` : "";
-    const doors = [["Menswear", "men", PR.p11], ["Womenswear", "women", PR.p01]];
-    return page(`<div class="du-in"><div class="du-top"><h1>Explore the intricate blend of textures, <br>vibrant colours, and skilled craftsmanship.</h1>${own}</div>
-      <div class="du-g">${doors.map(([t, g, p], i) => `<button type="button" class="du-p" data-go="#/set/${g}" style="--i:${i}" aria-label="${t}, ${setOf(g).list.length} styles"><span class="du-bg" aria-hidden="true"><i class="du-t"></i>${DRAPE(i)}</span>${duRow(g, p)}<b>${t}</b></button>`).join("")}</div>${duoCats()}${duoCols()}</div>`, "du"); };
+  /* Duo: the top (five layouts, see 0526-hero), then categories and collections */
+  const duo = () => page(`<div class="du-in">${heroHtml(heroV())}${duoCats()}${duoCols()}</div>`, "du");
 
   P.collection = () => {
     const pg = duo();
@@ -3356,7 +3426,10 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     return `<section class="dcw" data-dcw><div class="dcw-pin">${dTabs("col", `<button type="button" class="ib dtab-l" data-dcl aria-label="Collection layout" title="Layout">${ico("layout")}</button>`)}<div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></div></section>`; };
 
   function duoWire(pg) {
-    wireDoors(pg); wireCats(pg);
+    const logo = () => { const m = $("#side .s-brand"), r = m && m.getBoundingClientRect(); if (r && r.height) pg.style.setProperty("--logoY", (r.top + r.height / 2).toFixed(1) + "px"); else pg.style.removeProperty("--logoY"); };
+    logo(); addEventListener("resize", logo);
+    wireHero(pg); wireCats(pg);
+    pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hero]")) return; e.stopPropagation(); heroSheet(pg); }, true);
     const dk = $("[data-dk]", pg), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dkl]")) return; e.stopPropagation(); catSheet(pg); }, true);
     /* tabs jump between the two sections */
@@ -3365,27 +3438,6 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     wireCols(pg);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dcl]")) return; e.stopPropagation(); colSheet(pg); }, true); }
 
-
-  /* the two doors: every garment of that side in a row standing on a glossy floor; the row drifts slowly on its own; hovering changes nothing */
-  const duRow = (g, lead) => { const L = setOf(g).list, by = {}; L.forEach((p) => { if (!p.rep) (by[p.cat] = by[p.cat] || []).push(p); });
-    const cats = Object.values(by), out = [lead]; for (let k = 0; out.length < 9 && cats.some((c) => c[k]); k++) cats.forEach((c) => { if (c[k] && out.length < 9 && !out.includes(c[k])) out.push(c[k]); });
-    const ord = [...out.slice(1, 5).reverse(), out[0], ...out.slice(5)];
-    return `<span class="du-rw" aria-hidden="true"><span class="du-row">${ord.map((p, j) => `<img src="${p.src}" alt="" style="--j:${j}" loading="${j === 4 ? "eager" : "lazy"}">`).join("")}</span></span>`; };
-  let duRAF = 0;
-  function wireDoors(pg) {
-    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
-    const P = $$(".du-p", pg).map((el, i) => { const rw = $(".du-rw", el), row = $(".du-row", el); if (!row) return null;
-      const st = { el, rw, row, cur: .5, tgt: .5, over: false, ph: i * 2.1 };
-      return st; }).filter(Boolean);
-    if (!P.length) return;
-    if (coarse) { P.forEach((s) => { s.rw.classList.add("touch"); requestAnimationFrame(() => { const le = s.row.lastElementChild; s.rw.scrollLeft = (le.offsetLeft + le.offsetWidth - s.rw.clientWidth) / 2; }); }); return; }
-    cancelAnimationFrame(duRAF); const t0 = performance.now();
-    const tick = (now) => { if (!pg.isConnected) return;
-      P.forEach((s) => { s.tgt = RM ? .5 : .5 + .5 * Math.sin((now - t0) / 7000 + s.ph);
-        s.cur += (s.tgt - s.cur) * .03; const le = s.row.lastElementChild, span = Math.max(0, le.offsetLeft + le.offsetWidth + s.rw.clientWidth * .09 - s.rw.clientWidth);
-        s.row.style.transform = `translate3d(${(-s.cur * span).toFixed(1)}px,0,0)`; });
-      duRAF = requestAnimationFrame(tick); };
-    duRAF = requestAnimationFrame(tick); }
 
   /* the page-wide wash: while the categories panel is in play the whole page takes its colours, then fades back */
   const washEl = () => { let w = document.getElementById("wash"); if (!w) { w = document.createElement("div"); w.id = "wash"; w.setAttribute("aria-hidden", "true"); document.body.prepend(w); } return w; };
@@ -3440,6 +3492,49 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
         const sec = $("[data-dcw]", pg), old = $(".cw", sec); const t = document.createElement("div"); t.innerHTML = `<div class="cw cwv-${o.dataset.dcv}" data-cwv="${o.dataset.dcv}">${CV[o.dataset.dcv](colItems())}</div>`;
         old.replaceWith(t.firstElementChild); wireCols(pg);
         pg.scrollTo({ top: pg.scrollTop + sec.getBoundingClientRect().top - pg.getBoundingClientRect().top - 24, behavior: "smooth" }); } }); }
+
+  /* =================== Duo home, the top: five calm ways in to Menswear and Womenswear ===================
+     No panels, no borders, no busy rows. Four of them centre the line of welcome with the owner under it.
+     Every garment or name opens that side's product list. */
+  const HERO = [
+    ["pair", "Pair", "Title centred, owner below; one garment each side, quietly changing"],
+    ["words", "Words", "Two big words; the garment shows beside the one you point at"],
+    ["floor", "Floor", "Three garments a side standing on a glossy floor"],
+    ["stage", "Stage", "One stage, two tabs; point at a side to see its garments"],
+    ["cluster", "Cluster", "Title left, owner right; a loose cluster of garments for each side"]];
+  const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "pair";
+  const heroSides = () => [["Menswear", "men", "p11"], ["Womenswear", "women", "p01"]].map(([t, g, lead]) => {
+    const L = setOf(g).list.filter((p) => !p.rep), ps = [PR[lead]]; const cats = [...new Set(L.map((p) => p.cat))];
+    cats.forEach((c) => { const p = L.find((q) => q.cat === c && !ps.includes(q)); if (p && ps.length < 3) ps.push(p); });
+    L.forEach((p) => { if (ps.length < 3 && !ps.includes(p)) ps.push(p); });
+    return { t, g, n: setOf(g).list.length, ps }; });
+  const heroOwn = () => M["people-01"] ? `<div class="du-own"><img src="${thumb(M["people-01"])}" alt=""><span><b>Mike Ariti ${FLAG_TR}</b><small>Owner &amp; General Manager</small></span></div>` : "";
+  const HTITLE = `Explore the intricate blend of textures, <br>vibrant colours, and skilled craftsmanship.`;
+  const hImg = (p, j = 0, eager = false) => `<img src="${p.src}" alt="" style="--j:${j}" loading="${eager ? "eager" : "lazy"}">`;
+  const HV = {
+    pair: (G) => `<div class="dh-pair">${G.map((x) => `<button type="button" class="dh-pp" data-go="#/set/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="dh-fade">${x.ps.map((p, j) => hImg(p, j, !j)).join("")}</span><b>${x.t}</b><small>${x.n} styles</small></button>`).join("")}</div>`,
+    words: (G) => `<div class="dh-words">${G.map((x, i) => `<button type="button" class="dh-w" data-go="#/set/${x.g}" style="--i:${i}"><span class="dh-wi" aria-hidden="true">${hImg(x.ps[0], 0, true)}</span><b>${x.t}</b><small>${x.n} styles</small></button>`).join("")}</div>`,
+    floor: (G) => `<div class="dh-floor">${G.map((x) => `<button type="button" class="dh-fl" data-go="#/set/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="dh-fr">${[x.ps[1], x.ps[0], x.ps[2]].filter(Boolean).map((p, j) => hImg(p, j, true)).join("")}</span><b>${x.t}</b><small>${x.n} styles</small></button>`).join("")}</div>`,
+    stage: (G) => `<div class="dh-stage"><nav class="dh-tabs">${G.map((x, i) => `<button type="button" class="dh-tab${i ? "" : " on"}" data-go="#/set/${x.g}" data-st="${i}">${x.t}<small>${x.n} styles</small></button>`).join("")}</nav>
+      <div class="dh-st">${G.map((x, i) => `<button type="button" class="dh-set${i ? "" : " on"}" data-go="#/set/${x.g}" data-ss="${i}" aria-label="${x.t}" ${i ? 'tabindex="-1"' : ""}>${[x.ps[1], x.ps[0], x.ps[2]].filter(Boolean).map((p, j) => hImg(p, j, true)).join("")}</button>`).join("")}</div></div>`,
+    cluster: (G) => `<div class="dh-cl">${G.map((x) => `<button type="button" class="dh-c" data-go="#/set/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="dh-cs">${x.ps.map((p, j) => hImg(p, j, true)).join("")}</span><span class="dh-cc"><b>${x.t}</b><small>${x.n} styles ${ico("arrow")}</small></span></button>`).join("")}</div>` };
+  const HSK = {
+    pair: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + tee(10, 16, 1.4) + tee(38, 16, 1.4) + rc(12, 38, 14, 2, .6) + rc(39, 38, 14, 2, .6),
+    words: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + rc(10, 17, 34, 7, .85) + rc(10, 29, 40, 7, .85) + tee(48, 15, .8, .5),
+    floor: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + [0, 1, 2].map((k) => tee(3 + k * 8, 18, .8) + tee(35 + k * 8, 18, .8)).join("") + rc(2, 33, 60, .8, .3),
+    stage: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + rc(18, 14, 12, 2.4, .9) + rc(34, 14, 12, 2.4, .4) + tee(16, 22, .9, .45) + tee(25, 19, 1.3) + tee(38, 22, .9, .45),
+    cluster: rc(4, 4, 26, 3, .9) + rc(4, 9, 18, 2, .5) + rc(48, 5, 12, 3, .5) + tee(6, 18, 1.1) + tee(16, 24, .8, .5) + tee(36, 18, 1.1) + tee(46, 24, .8, .5) };
+  const heroHtml = (v) => { const G = heroSides(), centred = v !== "cluster";
+    return `<div class="dh dhv-${v}" data-dh="${v}"><button class="ib dh-lay" type="button" data-hero aria-label="Top layout" title="Layout">${ico("layout")}</button>
+      ${centred ? `<div class="dh-head"><h1>${HTITLE}</h1>${heroOwn()}</div>` : `<div class="du-top"><h1>${HTITLE}</h1>${heroOwn()}</div>`}${HV[v](G)}</div>`; };
+  function wireHero(pg) {
+    const st = $(".dh-stage", pg); if (st) { const set = (i) => { $$(".dh-tab", st).forEach((b) => b.classList.toggle("on", b.dataset.st === i)); $$(".dh-set", st).forEach((b) => { const on = b.dataset.ss === i; b.classList.toggle("on", on); b.tabIndex = on ? 0 : -1; }); };
+      st.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-st]"); if (b) set(b.dataset.st); }); st.addEventListener("focusin", (e) => { const b = e.target.closest("[data-st]"); if (b) set(b.dataset.st); }); } }
+  function heroSheet(pg) {
+    sheet({ title: "Top layout", body: `<div class="los">${HERO.map(([k, nm, d]) => `<button type="button" class="lo${k === heroV() ? " on" : ""}" data-hv="${k}" aria-pressed="${k === heroV()}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${HSK[k]}</g></svg><b>${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div>`,
+      onClick: (ev, sw) => { const o = ev.target.closest("[data-hv]"); if (!o) return; S.L.duHero = o.dataset.hv; save();
+        $$("[data-hv]", sw).forEach((b) => { b.classList.toggle("on", b === o); b.setAttribute("aria-pressed", String(b === o)); });
+        const old = $(".dh", pg), t = document.createElement("div"); t.innerHTML = heroHtml(heroV()); old.replaceWith(t.firstElementChild); wireHero(pg); pg.scrollTo({ top: 0, behavior: "smooth" }); } }); }
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

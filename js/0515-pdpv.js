@@ -18,11 +18,12 @@
   const factList = (p) => FACTS.filter(([k]) => fval(p, k));
   /* the front, then close-ups: recorded ones, or crops of the catalogue photo */
   const shotsOf = (p) => { const L = [{ k: "front", label: "Front", src: p.src, front: true, rows: [] }];
-    if (p.spec) p.spec.shots.forEach((d) => L.push({ ...d }));
+    if (p.shots) p.shots.forEach((d, i) => L.push({ k: "d" + i, label: d.label, src: d.type === "video" ? d.poster : d.src, video: d.type === "video" ? d.src : null, rows: [] }));
+    else if (p.spec) p.spec.shots.forEach((d) => L.push({ ...d }));
     else if (p.crops) Object.entries(p.crops).forEach(([k, src]) => L.push({ k, label: CROP[k] || k, src, crop: true, rows: [] }));
     return L; };
-  const lbItems = (p) => shotsOf(p).map((d) => ({ type: "image", src: d.src, thumb: d.src, caption: `${p.name} — ${d.label}${d.crop ? " (crop of the catalogue photo)" : ""}` }));
-  const ptile = (d, i, cls = "") => `<button class="pt ${d.front ? "pt-front" : ""} ${cls}" type="button" data-shot="${i}" aria-label="${esc(d.label)}"><img src="${d.src}" alt="" loading="lazy" decoding="async"></button>`;
+  const lbItems = (p) => shotsOf(p).map((d) => d.video ? { type: "video", src: d.video, poster: d.src, thumb: d.src, caption: `${p.name} — ${d.label}` } : { type: "image", src: d.src, thumb: d.src, caption: `${p.name} — ${d.label}${d.crop ? " (crop of the catalogue photo)" : ""}` });
+  const ptile = (d, i, cls = "") => `<button class="pt ${d.front ? "pt-front" : ""} ${cls}" type="button" data-shot="${i}" aria-label="${esc(d.label)}"><img src="${d.src}" alt="" loading="lazy" decoding="async">${d.video ? `<i class="pt-play">${ico("play")}</i>` : ""}</button>`;
   const fx = (p, { cls = "" } = {}) => `<dl class="fx ${cls}">${factList(p).map(([k, l]) => `<div data-f="${k}"><dt>${esc(l)}</dt><dd>${esc(fval(p, k))}</dd></div>`).join("")}</dl>`;
   const fabric = (p) => p.spec ? `<div class="fbk">${p.spec.swatch ? `<button class="fbk-sw" type="button" data-sw aria-label="Fabric swatch"><img src="${p.spec.swatch}" alt=""></button>` : ""}<p><b>${esc(String(p.spec.gsm))}</b><small>GSM</small><span>${esc(p.spec.comp)}</span></p></div>` : `<p class="norec">${NOREC}</p>`;
   const tags = (p) => (p.spec?.tags || []).map((t) => `<span class="tagl">#${esc(t)}</span>`).join("");

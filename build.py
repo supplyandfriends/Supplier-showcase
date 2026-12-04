@@ -4,12 +4,20 @@ rd = lambda p: open(p, encoding="utf-8").read()
 # "web": media stay as files in docs/media and load on demand (the hosted site).
 # "single": every photo and film is embedded, so one HTML file works offline.
 MODE = sys.argv[1] if len(sys.argv) > 1 else "web"
+SITE = "https://supplier-showcase.vercel.app/"
+def MODE_WEB_COPY(p):
+    rel = "media/" + os.path.relpath(p, ST).replace(os.sep, "/"); dst = f"{OUT}/{rel}"
+    if not os.path.exists(dst): os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(p, dst)
 def uri(p):
     if MODE == "web":
         rel = "media/" + os.path.relpath(p, ST).replace(os.sep, "/"); dst = f"{OUT}/{rel}"
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(p) or os.path.getsize(dst) != os.path.getsize(p):
             os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(p, dst)
         return rel
+    # one file: films stream from the hosted site; photos use their lighter copy when there is one
+    if p.endswith(".mp4"): MODE_WEB_COPY(p); return SITE + "media/" + os.path.relpath(p, ST).replace(os.sep, "/")
+    lite = p[:-5] + ".lite.webp" if p.endswith(".webp") else None
+    if lite and os.path.exists(lite): p = lite
     t = {"webp": "image/webp", "mp4": "video/mp4", "jpg": "image/jpeg"}[p.rsplit(".", 1)[1]]
     return f"data:{t};base64," + base64.b64encode(open(p, "rb").read()).decode()
 def load(path): s = rd(path); return json.loads(s[s.index("["):s.rindex("]") + 1])
@@ -20,6 +28,9 @@ for m in media:
 prods = load(f"{ST}/c/assets/products.js")
 for p in prods:
     for k in ("src", "thumb"): p[k] = uri(f"{ST}/c/{p[k]}")
+    for d in p.get("shots", []):
+        for k in ("src", "poster"):
+            if k in d: d[k] = uri(f"{ST}/c/{d[k]}")
     if "crops" in p: p["crops"] = {k: uri(f"{ST}/c/{v}") for k, v in p["crops"].items()}
     if "spec" in p:
         p["spec"]["swatch"] = uri(f"{ST}/c/{p['spec']['swatch']}")

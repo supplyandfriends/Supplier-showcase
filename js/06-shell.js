@@ -89,7 +89,7 @@
     { k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", m: () => vid(M["cutting-08"], true) },
     { k: "office", n: "02", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: () => vid(M["showroom-09"], true) },
     { k: "people", n: "03", l: "People", d: "The team behind production.", m: () => `<img src="${M["people-02"].src}" alt="">` },
-    { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} styles for women and men.`, pr: true, m: () => `<span class="trio3">${["p13", "p01", "p11"].map((i) => `<img src="${PR[i].src}" alt="">`).join("")}</span>` } ];
+    { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} styles for women and men.`, pr: true, m: () => `<span class="trio3">${PICK.trio.map((i) => `<img src="${PR[i].src}" alt="">`).join("")}</span>` } ];
   const ebrand = `<div class="e-brand">${window.CS_MARK}<span><b>Istanbul Tekstil</b><small>Cut &amp; sew knitwear · Bağcılar, Istanbul · since 1985</small></span></div>`;
   const door = (x, cls) => `<button class="${cls}${x.pr ? " pr" : ""}" type="button" data-enter="${x.k}"><span class="dm">${x.m()}</span><span class="dt"><small>${x.n}</small><b>${esc(x.l)}</b><em>${esc(x.d)}</em><span class="e-go">Enter ${ico("arrow")}</span></span></button>`;
   const R = {};

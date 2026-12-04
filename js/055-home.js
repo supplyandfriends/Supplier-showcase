@@ -1,7 +1,7 @@
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {
     const prod = inSec("production"), off = inSec("office"), FL = ["cutting-08", "sewing-07", "finishing-07"].map((id) => M[id]);
-    const SHOW = ["p13", "p08", "p11", "p05", "p16", "p09", "p20", "p01"].map((i) => PR[i]);
+    const SHOW = PICK.feat.map((i) => PR[i]);
     const facts = window.FACTS;
     const portrait = (p) => `<button class="h-pc" type="button" data-go="#/person/${p.id}">${face(p, "h-pp")}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`;
     const row = (L) => `<div class="h-row">${[...L, ...L].map(portrait).join("")}</div>`;

@@ -6,7 +6,7 @@
   /* Catalogue fill: each category's styles repeat until it holds FILL items, so layouts can be judged and browsed
      at catalogue scale. Repeats copy the original's record (rep = original id). Settings → Catalogue switches back to the real 20. */
   const FILL = 50;
-  { let on = true; try { on = JSON.parse(localStorage.getItem("cs-it-8") || "{}").fill !== "real"; } catch (e) {}
+  { const on = false; /* the real catalogue is large enough now: no repeats */
     const base = window.__PRODUCTS; window.__REAL = base.length;
     if (on) { const by = {}; base.forEach((p) => (by[p.cat] = by[p.cat] || []).push(p));
       const lists = Object.values(by).map((o) => Array.from({ length: Math.max(FILL, o.length) }, (_, i) => i < o.length ? o[i] : { ...o[i % o.length], id: `${o[i % o.length].id}r${Math.floor(i / o.length) + 1}`, rep: o[i % o.length].id }));
@@ -50,11 +50,15 @@
   const secMedia = (sec) => inSec(sec).flatMap((d) => media(d).map((m) => ({ m, d })));
   const TEAMS = PLACES.filter((d) => crew(d).length).map((d) => ({ id: d.id, label: d.label, people: crew(d) }));
 
+  /* hand-picked faces for home and section covers (product ids from the gallery build) */
+  const PICK = window.__PICK;
+  /* collections come from the gallery's hashtag folders; "show" = the three faces used on the home page */
+  const tagged = (t) => PRODUCTS.filter((p) => (p.tags || []).includes(t)).map((p) => p.id);
   const EDITS = [
-    { id: "prints", label: "Prints & graphics", note: "Placement prints, slogans and all-over patterns.", ids: ["p01", "p04", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p17"], show: ["p11", "p01", "p13"] },
-    { id: "texture", label: "Texture & detail", note: "Ruching, sequins, ruffles and knitted surfaces.", ids: ["p02", "p03", "p05", "p06", "p20", "p18"], show: ["p03", "p05", "p20"] },
-    { id: "stripes", label: "Stripes & colour-block", note: "Stripes, panels and contrast trims.", ids: ["p06", "p14", "p15", "p16", "p19"], show: ["p14", "p16", "p19"] },
-  ];
+    { id: "prints", label: "Prints & patterns", note: "Placement prints, graphics and all-over patterns.", ids: tagged("prints"), show: PICK.prints },
+    { id: "texture", label: "Textured", note: "Knitted, ribbed and textured surfaces.", ids: tagged("textured"), show: PICK.textured },
+    { id: "embellished", label: "Embellished", note: "Sequins, studs, embroidery and other embellishment.", ids: tagged("embellished"), show: PICK.embellished },
+  ].filter((e) => e.ids.length);
   const CATS = [...new Set(PRODUCTS.map((p) => p.cat))];
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const gname = (p) => p.group === "Mens" ? "Men" : "Women";

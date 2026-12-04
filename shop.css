@@ -881,3 +881,8 @@ html.washing .dbar { background: transparent; }
   .dhv-floor .dh-fr { height: clamp(190px, calc(100dvh - 520px), 380px); min-height: 0; margin-bottom: clamp(56px, 10vh, 120px); }
 }
 @media (max-width: 760px) { .dh-floor::before { left: 10%; right: 10%; top: 50%; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 14%, transparent) 20%, color-mix(in srgb, var(--ink) 14%, transparent) 80%, transparent); } }
+
+/* a video among the close-ups */
+.pt { position: relative; }
+.pt-play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.pt-play svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: rgba(0, 0, 0, .45); color: #fff; backdrop-filter: blur(6px); }

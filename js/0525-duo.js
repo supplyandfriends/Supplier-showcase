@@ -48,7 +48,7 @@
     ["bento", "Bento", "One big tile and smaller ones, each in colour"],
     ["ticker", "Ticker", "An endless moving line of every garment"]];
   const colItems = () => [...EDITS.map((e) => ({ h: `#/set/edit-${e.id}`, label: e.label, note: e.note, n: setOf("edit-" + e.id).list.length, ids: e.show })),
-    { h: "#/set/all", label: "All styles", note: "Every style in the catalogue.", n: PRODUCTS.length, ids: ["p12", "p06", "p16"] }];
+    { h: "#/set/all", label: "All styles", note: "Every style in the catalogue.", n: PRODUCTS.length, ids: PICK.all3 }];
   const cim = (id, cls = "") => PR[id] ? `<img${cls ? ` class="${cls}"` : ""} src="${PR[id].src}" alt="" loading="lazy">` : "";
   const ccap = (c) => `<span class="cw-c"><b>${esc(c.label)}</b><small>${c.n} styles</small></span>`;
   const cbtn = (c, inner, cls, i, extra = "") => `<button type="button" class="${cls}" data-go="${c.h}" style="--i:${i}" aria-label="${esc(c.label)}, ${c.n} styles"${extra}>${inner}</button>`;

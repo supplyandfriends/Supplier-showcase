@@ -9,7 +9,7 @@
     ["stage", "Stage", "One stage, two tabs; point at a side to see its garments"],
     ["cluster", "Cluster", "Title left, owner right; a loose cluster of garments for each side"]];
   const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "floor";
-  const heroSides = () => [["Menswear", "men", "p11"], ["Womenswear", "women", "p01"]].map(([t, g, lead]) => {
+  const heroSides = () => [["Menswear", "men", PICK.manLead], ["Womenswear", "women", PICK.womanLead]].map(([t, g, lead]) => {
     const L = setOf(g).list.filter((p) => !p.rep), ps = [PR[lead]]; const cats = [...new Set(L.map((p) => p.cat))];
     cats.forEach((c) => { const p = L.find((q) => q.cat === c && !ps.includes(q)); if (p && ps.length < 3) ps.push(p); });
     L.forEach((p) => { if (ps.length < 3 && !ps.includes(p)) ps.push(p); });

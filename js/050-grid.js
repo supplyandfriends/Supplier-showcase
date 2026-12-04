@@ -7,7 +7,7 @@
   const LOOKS = EDITS.map((e) => [e.id, e.label, new Set(e.ids)]);
   const CROPL = { neck: "Neckline", sleeve: "Shoulder & sleeve", fabric: "Fabric & print", hem: "Hem" };
   /* close-ups: recorded ones first, otherwise crops of the catalogue photo */
-  const closeUps = (p) => p.spec ? p.spec.shots.map((d) => ({ src: d.src, label: d.label })) : Object.entries(p.crops || {}).map(([k, src]) => ({ src, label: CROPL[k] || k, crop: true }));
+  const closeUps = (p) => p.shots ? p.shots.filter((d) => d.type !== "video").map((d) => ({ src: d.src, label: d.label })) : p.spec ? p.spec.shots.map((d) => ({ src: d.src, label: d.label })) : Object.entries(p.crops || {}).map(([k, src]) => ({ src, label: CROPL[k] || k, crop: true }));
 
 
   LAYOUTS.prodList = [
@@ -76,7 +76,7 @@
   const bcard = (p, sid, cls, d) => `<div class="gc gb rv ${cls}" style="--d:${d}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
   /* three close-ups per style: recorded ones, else crops of the catalogue photo (sleeve, neck, print) */
   const CORD = ["sleeve", "neck", "fabric", "hem"];
-  const shots3 = (p) => { const L = p.spec ? p.spec.shots.map((d) => d.src) : CORD.filter((k) => p.crops && p.crops[k]).map((k) => p.crops[k]); return L.slice(0, 3); };
+  const shots3 = (p) => { const L = p.shots ? p.shots.filter((d) => d.type !== "video").map((d) => d.src) : p.spec ? p.spec.shots.map((d) => d.src) : CORD.filter((k) => p.crops && p.crops[k]).map((k) => p.crops[k]); return L.slice(0, 3); };
   const RL = {};
   RL.u4 = (L, sid) => `<div class="gx gx-u gx-u4">${L.map((p, i) => bcard(p, sid, "", i % 4)).join("")}</div>`;
   RL.u3 = (L, sid) => `<div class="gx gx-u gx-u3">${L.map((p, i) => bcard(p, sid, "", i % 3)).join("")}</div>`;

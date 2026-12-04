@@ -1,7 +1,7 @@
   /* =================== Product =================== */
   const WAYS = () => [
-    { h: "#/set/women", t: "Women's", s: PRODUCTS.filter((p) => p.group === "Womens").length + " styles", d: "Tops and dresses", ids: ["p04", "p09", "p05"], k: "g" },
-    { h: "#/set/men", t: "Men's", s: PRODUCTS.filter((p) => p.group === "Mens").length + " styles", d: "Hoodies, polos and knit jackets", ids: ["p10", "p14", "p19"], k: "g" },
+    { h: "#/set/women", t: "Women's", s: PRODUCTS.filter((p) => p.group === "Womens").length + " styles", d: "Tops and dresses", ids: PICK.women3, k: "g" },
+    { h: "#/set/men", t: "Men's", s: PRODUCTS.filter((p) => p.group === "Mens").length + " styles", d: "Hoodies, polos and knit jackets", ids: PICK.men3, k: "g" },
     ...CATS.map((c) => { const l = PRODUCTS.filter((p) => p.cat === c); return { h: "#/set/cat-" + slug(c), t: c, s: l.length + " styles", d: [...new Set(l.map(gname))].join(" & "), ids: l.slice(0, 3).map((p) => p.id), k: "c" }; }),
     ...EDITS.map((e) => ({ h: "#/set/edit-" + e.id, t: e.label, s: e.ids.length + " styles", d: e.note, ids: e.show, k: "e" })) ];
   const trio = (ids) => `<span class="trio">${ids.map((i) => `<img src="${PR[i].src}" alt="" loading="lazy">`).join("")}</span>`;

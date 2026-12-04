@@ -87,7 +87,7 @@
 
   /* ---------- state ---------- */
   const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "duo", prodList: "u4", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.cdDefault) { S.L.duHero = "cards"; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
+  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.flDefault) { S.L.duHero = "floor"; S.flDefault = 1; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}

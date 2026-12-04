@@ -2398,6 +2398,18 @@ html.washing .dbar { background: transparent; }
 /* section change motion (set from the scroll) */
 .dh, .dk-pin, .dcw-pin > .cw { will-change: opacity, transform; transform-origin: 50% 0; }
 
+/* Floor is the default top: centred in the first screen, names always in view, a quiet line between the sides */
+.dh-floor { position: relative; }
+.dh-floor::before { content: ""; position: absolute; left: 50%; top: 6%; bottom: 4%; width: 1px; background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 14%, transparent) 18%, color-mix(in srgb, var(--ink) 14%, transparent) 82%, transparent); pointer-events: none; }
+@media (min-width: 761px) {
+  .dhv-floor { display: flex; flex-direction: column; justify-content: center; min-height: 100dvh; margin-top: -84px; padding: 32px 0; box-sizing: border-box; }
+  .dhv-floor .dh-head { padding-top: 0; }
+  .dhv-floor .dh-lay { top: calc(var(--hy, 16px) + 12px); }
+  .dhv-floor .dh-floor { width: 100%; }
+  .dhv-floor .dh-fr { height: clamp(190px, calc(100dvh - 520px), 380px); min-height: 0; margin-bottom: clamp(56px, 10vh, 120px); }
+}
+@media (max-width: 760px) { .dh-floor::before { left: 10%; right: 10%; top: 50%; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 14%, transparent) 20%, color-mix(in srgb, var(--ink) 14%, transparent) 80%, transparent); } }
+
 </style>
 </head>
 <body>
@@ -2641,7 +2653,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
 
   /* ---------- state ---------- */
   const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "duo", prodList: "u4", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.cdDefault) { S.L.duHero = "cards"; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
+  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.flDefault) { S.L.duHero = "floor"; S.flDefault = 1; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}
@@ -3547,13 +3559,13 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
      No panels, no borders, no busy rows. Four of them centre the line of welcome with the owner under it.
      Every garment or name opens that side's product list. */
   const HERO = [
+    ["floor", "Floor", "Three garments a side standing on a glossy floor"],
     ["cards", "Cards", "Title centred, owner below; a soft card for each side"],
     ["pair", "Pair", "Title centred, owner below; one garment each side, quietly changing"],
     ["words", "Words", "Two big words; the garment shows beside the one you point at"],
-    ["floor", "Floor", "Three garments a side standing on a glossy floor"],
     ["stage", "Stage", "One stage, two tabs; point at a side to see its garments"],
     ["cluster", "Cluster", "Title left, owner right; a loose cluster of garments for each side"]];
-  const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "cards";
+  const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "floor";
   const heroSides = () => [["Menswear", "men", "p11"], ["Womenswear", "women", "p01"]].map(([t, g, lead]) => {
     const L = setOf(g).list.filter((p) => !p.rep), ps = [PR[lead]]; const cats = [...new Set(L.map((p) => p.cat))];
     cats.forEach((c) => { const p = L.find((q) => q.cat === c && !ps.includes(q)); if (p && ps.length < 3) ps.push(p); });

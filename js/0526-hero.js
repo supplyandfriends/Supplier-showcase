@@ -2,13 +2,13 @@
      No panels, no borders, no busy rows. Four of them centre the line of welcome with the owner under it.
      Every garment or name opens that side's product list. */
   const HERO = [
+    ["floor", "Floor", "Three garments a side standing on a glossy floor"],
     ["cards", "Cards", "Title centred, owner below; a soft card for each side"],
     ["pair", "Pair", "Title centred, owner below; one garment each side, quietly changing"],
     ["words", "Words", "Two big words; the garment shows beside the one you point at"],
-    ["floor", "Floor", "Three garments a side standing on a glossy floor"],
     ["stage", "Stage", "One stage, two tabs; point at a side to see its garments"],
     ["cluster", "Cluster", "Title left, owner right; a loose cluster of garments for each side"]];
-  const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "cards";
+  const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "floor";
   const heroSides = () => [["Menswear", "men", "p11"], ["Womenswear", "women", "p01"]].map(([t, g, lead]) => {
     const L = setOf(g).list.filter((p) => !p.rep), ps = [PR[lead]]; const cats = [...new Set(L.map((p) => p.cat))];
     cats.forEach((c) => { const p = L.find((q) => q.cat === c && !ps.includes(q)); if (p && ps.length < 3) ps.push(p); });

@@ -756,7 +756,7 @@ html[data-skin="stream"] .s-thm { color: var(--label); }
 html[data-skin="stream"] .s-thm:hover { color: var(--ink); }
 .d-set svg { width: 20px; height: 20px; }
 
-/* ---------- Duo categories: 14 scroll variants ---------- */
+/* ---------- Duo categories: five scroll variants ---------- */
 .dk-p { --dkcard: #fff; }
 html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
 .dk-cd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; }
@@ -765,58 +765,20 @@ html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
 .dk-cap small { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--label); margin-bottom: 6px; }
 .dk-cap b { font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
 .dk-cap.in { animation: duUp .55s var(--ease) both; }
-.dk-p:is([data-v="carousel"], [data-v="zoom"], [data-v="type"], [data-v="orbit"], [data-v="fan"], [data-v="scatter"]) .dk-cap { display: block; }
-.dk-p:not([data-v="reel"]):not([data-v="slide"]):not([data-v="flip"]):not([data-v="wheel"]):not([data-v="deck"]):not([data-v="spin"]) .dk-l { display: none; }
-.dk-p:is([data-v="carousel"], [data-v="zoom"], [data-v="split"], [data-v="type"], [data-v="orbit"], [data-v="fan"], [data-v="wipe"], [data-v="scatter"]) .dk-r { left: 0; right: 0; width: auto; }
-/* cards */
-.dk-p:is([data-v="carousel"], [data-v="flip"], [data-v="deck"], [data-v="fan"], [data-v="scatter"]) .dk-cd { background: var(--dkcard); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .08); }
-.dk-p:is([data-v="carousel"], [data-v="flip"], [data-v="deck"], [data-v="fan"], [data-v="scatter"]) .dk-cd img { max-width: 76%; max-height: 76%; }
-html[data-theme="dark"] .dk-p .dk-cd { box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
-/* carousel (the reference) */
-.dk-p[data-v="carousel"] .dk-r { perspective: 1600px; }
-.dk-p[data-v="carousel"] .dk-it { left: 33%; right: 33%; top: 6%; height: 72%; }
+.dk-p:is([data-v="zoom"], [data-v="type"]) .dk-cap { display: block; }
+.dk-p:not([data-v="reel"]):not([data-v="slide"]):not([data-v="spin"]) .dk-l { display: none; }
+.dk-p:is([data-v="zoom"], [data-v="type"]) .dk-r { left: 0; right: 0; width: auto; }
 /* slide */
 .dk-p[data-v="slide"] .dk-r { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 /* zoom + big type: the name huge behind */
 .dk-p:is([data-v="zoom"], [data-v="type"]) .dk-big { display: block; position: absolute; left: -50%; right: -50%; top: 42%; margin-top: -.55em; text-align: center; white-space: nowrap; font-size: clamp(80px, 12vw, 210px); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; color: var(--ink); opacity: .07; pointer-events: none; }
 .dk-p[data-v="zoom"] .dk-cd, .dk-p[data-v="type"] .dk-cd { inset: 4% 28% 18%; }
 .dk-p[data-v="zoom"] .dk-it, .dk-p[data-v="type"] .dk-it { top: 0; height: 100%; }
-/* flip + spin: cards that turn */
-.dk-p:is([data-v="flip"], [data-v="spin"]) .dk-r { perspective: 1400px; }
-.dk-p:is([data-v="flip"], [data-v="spin"]) .dk-it { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.dk-p[data-v="flip"] .dk-it { left: 14%; right: 14%; top: 9%; height: 82%; }
+.dk-p:is([data-v="spin"]) .dk-r { perspective: 1400px; }
+.dk-p:is([data-v="spin"]) .dk-it { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .dk-p[data-v="spin"] .dk-r::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 7%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .14), transparent); }
-/* wheel */
-.dk-p[data-v="wheel"] .dk-it { transform-origin: 50% 250%; top: 10%; height: 78%; }
-/* deck */
-.dk-p[data-v="deck"] .dk-it { left: 16%; right: 16%; top: 9%; height: 80%; }
-/* split: names and garments move opposite ways */
-.dk-p[data-v="split"] .dk-it { top: 0; height: 100%; overflow: visible; }
-.dk-p[data-v="split"] .dk-big { display: block; position: absolute; left: 8.6%; top: calc(50% - .62em); font-size: clamp(36px, 4.6vw, 76px); font-weight: 500; letter-spacing: -.035em; line-height: 1.2; color: var(--ink); white-space: nowrap; }
-.dk-p[data-v="split"] .dk-cd { left: 48%; right: 4%; top: 6%; bottom: 8%; }
-.dk-p[data-v="split"] .dk-r { overflow: hidden; }
-/* orbit */
-.dk-p[data-v="orbit"] .dk-it { left: 36%; right: 36%; top: 8%; height: 66%; }
-/* fan */
-.dk-p[data-v="fan"] .dk-it { left: 36%; right: 36%; top: 7%; height: 64%; transform-origin: 50% 200%; }
-/* wipe: each category a full layer in its own colour */
-.dk-p[data-v="wipe"] .dk-it { inset: 0; height: auto; background: linear-gradient(176deg, var(--w1) 8%, var(--w2)); will-change: clip-path; }
-.dk-p[data-v="wipe"] .dk-cd { left: 46%; right: 4%; top: 6%; bottom: 6%; }
-.dk-p[data-v="wipe"] .dk-ic { display: grid; position: absolute; left: 8.6%; top: 50%; transform: translateY(-50%); text-align: left; gap: 6px; }
-.dk-p[data-v="wipe"] .dk-ic b { order: -1; font-size: clamp(34px, 3.6vw, 56px); font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
-.dk-p[data-v="wipe"] .dk-ic small { font-size: 13px; color: var(--label); }
-.dk-p[data-v="wipe"] .dk-s { z-index: 60; }
-/* scatter: prints on a table */
-.dk-p[data-v="scatter"] .dk-it { left: 37%; right: 37%; top: 9%; height: 66%; }
-.dk-p[data-v="scatter"] .dk-cd { border-radius: 4px; padding-bottom: 12%; }
 @media (max-width: 760px) {
-  .dk-p[data-v="carousel"] .dk-it { left: 18%; right: 18%; top: 12%; height: 62%; }
-  .dk-p[data-v="orbit"] .dk-it, .dk-p[data-v="fan"] .dk-it, .dk-p[data-v="scatter"] .dk-it { left: 24%; right: 24%; top: 14%; height: 56%; }
   .dk-p:is([data-v="zoom"], [data-v="type"]) .dk-cd { inset: 10% 8% 22%; }
-  .dk-p[data-v="split"] .dk-big { left: 20px; top: 22px; font-size: 32px; }
-  .dk-p[data-v="split"] .dk-cd, .dk-p[data-v="wipe"] .dk-cd { left: 6%; right: 6%; top: 30%; bottom: 4%; }
-  .dk-p[data-v="wipe"] .dk-ic { left: 20px; top: 24px; transform: none; } .dk-p[data-v="wipe"] .dk-ic b { font-size: 30px; }
-  .dk-p:is([data-v="flip"], [data-v="deck"]) .dk-it { left: 8%; right: 8%; }
 }
 
 /* ---------- Duo doors: a row of garments on a glossy floor ---------- */
@@ -836,3 +798,11 @@ html[data-theme="dark"] .du-row img { -webkit-box-reflect: below 2px linear-grad
 .du-own b { font-size: 15px; display: flex; align-items: center; gap: 7px; }
 .du-own .flag { width: 17px; height: 12px; }
 .du-own small { font-size: 12px; margin-left: 0; }
+
+/* ---------- page-wide wash behind the categories panel ---------- */
+#wash { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s linear; background: linear-gradient(176deg, var(--w1, transparent) 6%, color-mix(in srgb, var(--w1, transparent) 50%, var(--w2, transparent)) 50%, var(--w2, transparent) 100%); }
+html.washing .side:not(:hover) { background: transparent !important; }
+html.washing .dk-p { background: transparent; }
+@media (prefers-reduced-motion: reduce) { #wash { transition: none; } }
+
+.dtabs h2.dtab { margin: 0; font-size: 15px; }

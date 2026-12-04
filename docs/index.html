@@ -2284,7 +2284,7 @@ html[data-skin="stream"] .s-thm { color: var(--label); }
 html[data-skin="stream"] .s-thm:hover { color: var(--ink); }
 .d-set svg { width: 20px; height: 20px; }
 
-/* ---------- Duo categories: 14 scroll variants ---------- */
+/* ---------- Duo categories: five scroll variants ---------- */
 .dk-p { --dkcard: #fff; }
 html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
 .dk-cd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform; }
@@ -2293,58 +2293,20 @@ html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
 .dk-cap small { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--label); margin-bottom: 6px; }
 .dk-cap b { font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
 .dk-cap.in { animation: duUp .55s var(--ease) both; }
-.dk-p:is([data-v="carousel"], [data-v="zoom"], [data-v="type"], [data-v="orbit"], [data-v="fan"], [data-v="scatter"]) .dk-cap { display: block; }
-.dk-p:not([data-v="reel"]):not([data-v="slide"]):not([data-v="flip"]):not([data-v="wheel"]):not([data-v="deck"]):not([data-v="spin"]) .dk-l { display: none; }
-.dk-p:is([data-v="carousel"], [data-v="zoom"], [data-v="split"], [data-v="type"], [data-v="orbit"], [data-v="fan"], [data-v="wipe"], [data-v="scatter"]) .dk-r { left: 0; right: 0; width: auto; }
-/* cards */
-.dk-p:is([data-v="carousel"], [data-v="flip"], [data-v="deck"], [data-v="fan"], [data-v="scatter"]) .dk-cd { background: var(--dkcard); border-radius: 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, .08); }
-.dk-p:is([data-v="carousel"], [data-v="flip"], [data-v="deck"], [data-v="fan"], [data-v="scatter"]) .dk-cd img { max-width: 76%; max-height: 76%; }
-html[data-theme="dark"] .dk-p .dk-cd { box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
-/* carousel (the reference) */
-.dk-p[data-v="carousel"] .dk-r { perspective: 1600px; }
-.dk-p[data-v="carousel"] .dk-it { left: 33%; right: 33%; top: 6%; height: 72%; }
+.dk-p:is([data-v="zoom"], [data-v="type"]) .dk-cap { display: block; }
+.dk-p:not([data-v="reel"]):not([data-v="slide"]):not([data-v="spin"]) .dk-l { display: none; }
+.dk-p:is([data-v="zoom"], [data-v="type"]) .dk-r { left: 0; right: 0; width: auto; }
 /* slide */
 .dk-p[data-v="slide"] .dk-r { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 /* zoom + big type: the name huge behind */
 .dk-p:is([data-v="zoom"], [data-v="type"]) .dk-big { display: block; position: absolute; left: -50%; right: -50%; top: 42%; margin-top: -.55em; text-align: center; white-space: nowrap; font-size: clamp(80px, 12vw, 210px); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; color: var(--ink); opacity: .07; pointer-events: none; }
 .dk-p[data-v="zoom"] .dk-cd, .dk-p[data-v="type"] .dk-cd { inset: 4% 28% 18%; }
 .dk-p[data-v="zoom"] .dk-it, .dk-p[data-v="type"] .dk-it { top: 0; height: 100%; }
-/* flip + spin: cards that turn */
-.dk-p:is([data-v="flip"], [data-v="spin"]) .dk-r { perspective: 1400px; }
-.dk-p:is([data-v="flip"], [data-v="spin"]) .dk-it { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.dk-p[data-v="flip"] .dk-it { left: 14%; right: 14%; top: 9%; height: 82%; }
+.dk-p:is([data-v="spin"]) .dk-r { perspective: 1400px; }
+.dk-p:is([data-v="spin"]) .dk-it { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .dk-p[data-v="spin"] .dk-r::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 7%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .14), transparent); }
-/* wheel */
-.dk-p[data-v="wheel"] .dk-it { transform-origin: 50% 250%; top: 10%; height: 78%; }
-/* deck */
-.dk-p[data-v="deck"] .dk-it { left: 16%; right: 16%; top: 9%; height: 80%; }
-/* split: names and garments move opposite ways */
-.dk-p[data-v="split"] .dk-it { top: 0; height: 100%; overflow: visible; }
-.dk-p[data-v="split"] .dk-big { display: block; position: absolute; left: 8.6%; top: calc(50% - .62em); font-size: clamp(36px, 4.6vw, 76px); font-weight: 500; letter-spacing: -.035em; line-height: 1.2; color: var(--ink); white-space: nowrap; }
-.dk-p[data-v="split"] .dk-cd { left: 48%; right: 4%; top: 6%; bottom: 8%; }
-.dk-p[data-v="split"] .dk-r { overflow: hidden; }
-/* orbit */
-.dk-p[data-v="orbit"] .dk-it { left: 36%; right: 36%; top: 8%; height: 66%; }
-/* fan */
-.dk-p[data-v="fan"] .dk-it { left: 36%; right: 36%; top: 7%; height: 64%; transform-origin: 50% 200%; }
-/* wipe: each category a full layer in its own colour */
-.dk-p[data-v="wipe"] .dk-it { inset: 0; height: auto; background: linear-gradient(176deg, var(--w1) 8%, var(--w2)); will-change: clip-path; }
-.dk-p[data-v="wipe"] .dk-cd { left: 46%; right: 4%; top: 6%; bottom: 6%; }
-.dk-p[data-v="wipe"] .dk-ic { display: grid; position: absolute; left: 8.6%; top: 50%; transform: translateY(-50%); text-align: left; gap: 6px; }
-.dk-p[data-v="wipe"] .dk-ic b { order: -1; font-size: clamp(34px, 3.6vw, 56px); font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
-.dk-p[data-v="wipe"] .dk-ic small { font-size: 13px; color: var(--label); }
-.dk-p[data-v="wipe"] .dk-s { z-index: 60; }
-/* scatter: prints on a table */
-.dk-p[data-v="scatter"] .dk-it { left: 37%; right: 37%; top: 9%; height: 66%; }
-.dk-p[data-v="scatter"] .dk-cd { border-radius: 4px; padding-bottom: 12%; }
 @media (max-width: 760px) {
-  .dk-p[data-v="carousel"] .dk-it { left: 18%; right: 18%; top: 12%; height: 62%; }
-  .dk-p[data-v="orbit"] .dk-it, .dk-p[data-v="fan"] .dk-it, .dk-p[data-v="scatter"] .dk-it { left: 24%; right: 24%; top: 14%; height: 56%; }
   .dk-p:is([data-v="zoom"], [data-v="type"]) .dk-cd { inset: 10% 8% 22%; }
-  .dk-p[data-v="split"] .dk-big { left: 20px; top: 22px; font-size: 32px; }
-  .dk-p[data-v="split"] .dk-cd, .dk-p[data-v="wipe"] .dk-cd { left: 6%; right: 6%; top: 30%; bottom: 4%; }
-  .dk-p[data-v="wipe"] .dk-ic { left: 20px; top: 24px; transform: none; } .dk-p[data-v="wipe"] .dk-ic b { font-size: 30px; }
-  .dk-p:is([data-v="flip"], [data-v="deck"]) .dk-it { left: 8%; right: 8%; }
 }
 
 /* ---------- Duo doors: a row of garments on a glossy floor ---------- */
@@ -2364,6 +2326,14 @@ html[data-theme="dark"] .du-row img { -webkit-box-reflect: below 2px linear-grad
 .du-own b { font-size: 15px; display: flex; align-items: center; gap: 7px; }
 .du-own .flag { width: 17px; height: 12px; }
 .du-own small { font-size: 12px; margin-left: 0; }
+
+/* ---------- page-wide wash behind the categories panel ---------- */
+#wash { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s linear; background: linear-gradient(176deg, var(--w1, transparent) 6%, color-mix(in srgb, var(--w1, transparent) 50%, var(--w2, transparent)) 50%, var(--w2, transparent) 100%); }
+html.washing .side:not(:hover) { background: transparent !important; }
+html.washing .dk-p { background: transparent; }
+@media (prefers-reduced-motion: reduce) { #wash { transition: none; } }
+
+.dtabs h2.dtab { margin: 0; font-size: 15px; }
 
 </style>
 </head>
@@ -2608,7 +2578,7 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
 
   /* ---------- state ---------- */
   const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "duo", prodList: "u4", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; } } catch (e) {}
+  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; } if (!o.btDefault) { S.L.dkv = "type"; S.btDefault = 1; } } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}
@@ -3373,37 +3343,22 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     dark: [["#1f1e33", "#2c2a12"], ["#331d27", "#271d36"], ["#2e2519", "#1c2a1b"], ["#18243a", "#132e26"], ["#28231f", "#33281a"]] };
   const hexMix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`; };
   const dkCats = () => CATS.map((c) => { const l = PRODUCTS.filter((p) => p.cat === c); return { c, g: l[0].group === "Mens" ? "men" : "women", n: l.length, p: repOf(l, c) || l[0] }; });
-  const dTabs = (on, extra = "") => `<div class="dtabs"><button type="button" class="dtab${on === "cat" ? " on" : ""}" data-dto="cat">By Categories</button><button type="button" class="dtab${on === "col" ? " on" : ""}" data-dto="col">By Collections</button>${extra}</div>`;
+  const dTabs = (on, extra = "") => `<div class="dtabs"><h2 class="dtab on">${on === "cat" ? "By Categories" : "By Collections"}</h2>${extra}</div>`;
   const STAR = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10C5.2 9.4 9.4 5.2 10 0z"/></svg>`;
-  /* fourteen ways for the pinned categories panel to move; each paints every item from d = its distance to the scroll position */
+  /* five ways for the pinned categories panel to move; each paints every item from d = its distance to the scroll position */
   const DKV = [
-    ["reel", "Reel", "Names left; garments ride up, the next peeks in"],
-    ["carousel", "Carousel", "Cards turning in 3D, name under the middle one"],
-    ["slide", "Slide", "Names left; garments slide across"],
-    ["zoom", "Zoom", "The next garment flies in from far away"],
-    ["flip", "Flip", "A card that flips over to the next category"],
-    ["wheel", "Wheel", "Garments turn on a big wheel"],
-    ["deck", "Deck", "The top card lifts away to show the next"],
-    ["split", "Split", "Big names and garments move in opposite ways"],
     ["type", "Big type", "Huge names slide behind the garment"],
-    ["orbit", "Orbit", "Garments circle round, the front one in focus"],
-    ["fan", "Fan", "A hand of cards; the one in play stands up"],
-    ["wipe", "Wipe", "Each category wipes up over the last, in its own colour"],
-    ["scatter", "Scatter", "Prints on a table; the one in play comes forward"],
+    ["zoom", "Zoom", "The next garment flies in from far away"],
+    ["slide", "Slide", "Names left; garments slide across"],
+    ["reel", "Reel", "Names left; garments ride up, the next peeks in"],
     ["spin", "Spin", "The garment turns on the spot into the next"]];
-  const DKLIST = ["reel", "slide", "flip", "wheel", "deck", "spin"];
+  const DKLIST = ["reel", "slide", "spin"];
   const DKS = (k) => { const r = (x, y, w, h, o = 1) => rc(x, y, w, h, o), T = (x, y, s, o) => tee(x, y, s, o), L = [0, 1, 2, 3].map((i) => r(5, 10 + i * 6, i ? 12 : 16, i ? 2.4 : 3.4, i ? .45 : .9)).join("");
-    return ({ reel: L + T(40, 6, 1.3) + T(42, 32, 1, .35), carousel: r(4, 10, 14, 20, .3) + r(22, 7, 20, 26, .9) + r(46, 10, 14, 20, .3) + r(26, 37, 12, 2.4, .7),
+    return ({ reel: L + T(40, 6, 1.3) + T(42, 32, 1, .35),
       slide: L + T(30, 14, 1.1, .3) + T(42, 12, 1.3) + T(56, 14, 1.1, .3), zoom: T(18, 6, 2.2) + T(28, 14, .6, .3) + r(24, 37, 16, 2.4, .7),
-      flip: L + r(36, 6, 22, 30, .3) + `<path d="M47 4v36" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/>` + T(40, 13, 1.1),
-      wheel: L + `<path d="M28 40a24 24 0 0 1 34-20" fill="none" stroke="currentColor" stroke-width=".7" opacity=".4"/>` + T(30, 22, .8, .4) + T(42, 9, 1.1) + T(54, 22, .8, .4),
-      deck: L + r(40, 12, 18, 24, .25) + r(37, 9, 18, 24, .5) + r(34, 6, 18, 24, .9), split: r(4, 6, 24, 6, .9) + r(4, 16, 18, 4, .35) + r(4, 26, 18, 4, .35) + T(40, 8, 1.2) + T(42, 32, .9, .35),
-      type: r(2, 14, 60, 12, .2) + T(23, 8, 1.5), orbit: `<ellipse cx="32" cy="24" rx="26" ry="9" fill="none" stroke="currentColor" stroke-width=".7" opacity=".4"/>` + T(8, 16, .6, .35) + T(50, 16, .6, .35) + T(25, 14, 1.2),
-      fan: [-2, -1, 0, 1, 2].map((d) => `<rect x="${27 + d * 9}" y="${10 + Math.abs(d) * 3}" width="10" height="16" rx="1.6" opacity="${d ? .4 : .9}" transform="rotate(${d * 12} ${32 + d * 9} 40)"/>`).join(""),
-      wipe: r(0, 0, 64, 22, .25) + r(0, 22, 64, 22, .55) + r(5, 30, 14, 3, .9) + T(42, 25, 1),
-      scatter: `<g opacity=".4"><rect x="6" y="6" width="12" height="15" rx="1" transform="rotate(-12 12 13)"/><rect x="46" y="20" width="12" height="15" rx="1" transform="rotate(14 52 27)"/><rect x="44" y="4" width="12" height="15" rx="1" transform="rotate(8 50 11)"/></g>` + r(24, 10, 16, 22, .9),
+      type: r(2, 14, 60, 12, .2) + T(23, 8, 1.5),
       spin: L + T(42, 10, 1.3) + `<ellipse cx="49" cy="38" rx="9" ry="2" opacity=".3"/><path d="M38 6a12 4 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width=".7"/>` })[k] || ""; };
-  const dkv = () => DKV.some((x) => x[0] === S.L.dkv) ? S.L.dkv : "reel";
+  const dkv = () => DKV.some((x) => x[0] === S.L.dkv) ? S.L.dkv : "type";
   const dkBody = (v) => { const K = dkCats(), pal = DKPAL[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
     return `<div class="dk-p" data-v="${v}"><span class="dk-glow" aria-hidden="true"></span><i class="dk-s dk-s1" aria-hidden="true">${STAR}</i><i class="dk-s dk-s2" aria-hidden="true">${STAR}</i>
         <nav class="dk-l" aria-label="Categories">${K.map((k, i) => `<button type="button" class="dk-n${i ? "" : " on"}" data-pcat="${k.g}|${esc(k.c)}" style="--i:${i}"><span>${esc(k.c)}</span><small>${k.g === "men" ? "Men" : "Women"} · ${k.n} styles</small></button>`).join("")}</nav>
@@ -3415,18 +3370,9 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
   /* each returns { t: transform, o: opacity, b: blur px, z, cd: transform for the card, big: transform for the big name, clip } */
   const DKP = {
     reel: (d, ad) => ({ t: `translate3d(0,${f2(d * 92)}%,0) rotate(${f2(d * -7)}deg) scale(${f2(1 - Math.min(ad, 1.4) * .2)})`, o: d < 0 ? 1 + d * 1.6 : ad > 1.25 ? 1 - (ad - 1.25) * 3 : 1, b: Math.min(ad * 2.5, 4) }),
-    carousel: (d, ad) => ({ t: `translateX(${f2(d * 104)}%) translateZ(${f2(-Math.min(ad, 2.5) * 140)}px) rotateY(${f2(cl(d, -1.6, 1.6) * -36)}deg)`, o: 1 - Math.min(ad, 2.2) * .36, b: Math.min(ad, 2) * 1.2 }),
     slide: (d, ad) => ({ t: `translateX(${f2(d * 105)}%) rotate(${f2(d * 5)}deg) scale(${f2(1 - Math.min(ad, 1.5) * .28)})`, o: 1 - Math.min(ad, 1.4) * .7, b: Math.min(ad * 2, 3) }),
     zoom: (d, ad) => ({ t: d >= 0 ? `scale(${f2(Math.pow(.42, d))}) translateY(${f2(-d * 14)}%)` : `scale(${f2(1 - d * 1.3)})`, o: d >= 0 ? 1 - Math.max(0, d - 1.2) * 1.5 : 1 + d * 2, b: Math.min(ad * 5, 10), big: `scale(${f2(1 + -d * .25)})` }),
-    flip: (d) => ({ t: `rotateY(${f2(cl(d, -1, 1) * 180)}deg)`, o: Math.abs(d) < 1 ? 1 : 0 }),
-    wheel: (d, ad) => ({ t: `rotate(${f2(d * 26)}deg) scale(${f2(1 - Math.min(ad, 2) * .14)})`, o: 1 - Math.min(ad, 2.5) * .4, b: Math.min(ad * 1.5, 3) }),
-    deck: (d, ad) => d < 0 ? ({ t: `translate(${f2(d * 20)}%,${f2(d * 120)}%) rotate(${f2(d * 16)}deg)`, o: 1 + d * 1.2 }) : ({ t: `translate(${f2(Math.min(d, 3) * 5)}%,${f2(-Math.min(d, 3) * 4)}%) scale(${f2(1 - Math.min(d, 3) * .07)})`, o: 1 - Math.max(0, d - 2) }),
-    split: (d, ad) => ({ t: "none", cd: `translateY(${f2(d * 110)}%) rotate(${f2(d * -6)}deg)`, big: `translateY(${f2(-d * 140)}%)`, bo: 1 - Math.min(ad, 1) * .8, o: 1 - Math.max(0, ad - 1.2) * 2, b: Math.min(ad * 2, 3) }),
     type: (d, ad) => ({ t: "none", cd: `scale(${f2(1 - Math.min(ad, 1) * .45)}) rotate(${f2(d * -24)}deg) translateY(${f2(ad * 8)}%)`, big: `translateX(${f2(d * 90)}%)`, o: 1 - Math.min(ad, 1) * 1.1, b: Math.min(ad * 6, 8) }),
-    orbit: (d, ad, n) => { const a = d * (2 * Math.PI / n), z = Math.cos(a); return { t: `translateX(${f2(Math.sin(a) * 125)}%) scale(${f2(.5 + .5 * (z + 1) / 2)})`, o: .3 + .7 * (z + 1) / 2, b: (1 - z) * 1.6, z: Math.round(10 + z * 10) }; },
-    fan: (d, ad) => ({ t: `rotate(${f2(cl(d, -3, 3) * 15)}deg) translateY(${f2(Math.min(ad, 1) * 8)}%) scale(${f2(1 - Math.min(ad, 3) * .06)})`, o: 1 - Math.max(0, ad - 2.3) * 1.5 }),
-    wipe: (d, ad, n, i) => { const r = cl(1 - d); return { t: "none", o: 1, clip: `inset(${f2((1 - r) * 100)}% 0 0 0)`, cd: `translateY(${f2((1 - r) * 30)}%)`, z: 20 + i }; },
-    scatter: (d, ad, n, i) => { const k = cl(1 - ad), s = SCAT[i % SCAT.length]; return { t: `translate(${f2(s[0] * (1 - k) * 4.2)}%,${f2(s[1] * (1 - k) * 2.4)}%) rotate(${f2(s[2] * (1 - k))}deg) scale(${f2(.62 + .43 * k)})`, o: .55 + .45 * k, z: Math.round(10 + k * 10) }; },
     spin: (d) => ({ t: `rotateY(${f2(cl(d, -1, 1) * 90)}deg)`, o: Math.abs(d) < .5 ? 1 : 0 }) };
 
   /* ---- collections ---- */
@@ -3506,6 +3452,9 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       duRAF = requestAnimationFrame(tick); };
     duRAF = requestAnimationFrame(tick); }
 
+  /* the page-wide wash: while the categories panel is in play the whole page takes its colours, then fades back */
+  const washEl = () => { let w = document.getElementById("wash"); if (!w) { w = document.createElement("div"); w.id = "wash"; w.setAttribute("aria-hidden", "true"); document.body.prepend(w); } return w; };
+  const washSet = (a) => { const w = washEl(), on = a > .002; w.style.opacity = on ? a.toFixed(3) : "0"; root.classList.toggle("washing", on); };
   let dkAC = null;
   function wireCats(pg) {
     if (dkAC) dkAC.abort(); dkAC = new AbortController(); const sig = dkAC.signal;
@@ -3514,8 +3463,8 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
     let tgt = 0, cur = 0, raf = 0, last = -1;
     const paint = () => {
       const pal = DKPAL[document.documentElement.dataset.theme === "dark" ? "dark" : "light"], a = Math.floor(cur), f = cur - a, A = pal[a % pal.length], B = pal[Math.min(a + 1, n - 1) % pal.length];
-      panel.style.setProperty("--c1", hexMix(A[0], B[0], f)); panel.style.setProperty("--c2", hexMix(A[1], B[1], f)); panel.style.setProperty("--t", cur.toFixed(3));
-      const P = DKP[panel.dataset.v] || DKP.reel;
+      const c1 = hexMix(A[0], B[0], f), c2 = hexMix(A[1], B[1], f); panel.style.setProperty("--c1", c1); panel.style.setProperty("--c2", c2); const wv = washEl().style; wv.setProperty("--w1", c1); wv.setProperty("--w2", c2); panel.style.setProperty("--t", cur.toFixed(3));
+      const P = DKP[panel.dataset.v] || DKP.type;
       its.forEach((el, i) => { const d = i - cur, ad = Math.abs(d), q = P(d, ad, n, i), o = cl(q.o == null ? 1 : q.o), cd = el.firstElementChild.nextElementSibling, big = el.firstElementChild;
         el.style.transform = q.t || "none"; el.style.opacity = o.toFixed(3); el.style.filter = q.b > .1 ? `blur(${q.b.toFixed(1)}px)` : "none";
         el.style.zIndex = String(q.z != null ? q.z : 10 - Math.round(ad * 2)); el.style.pointerEvents = o < .15 ? "none" : ""; el.style.clipPath = q.clip || "";
@@ -3523,9 +3472,9 @@ window.CS_MARK = '<svg class="cs-mark" viewBox="0 0 33 33" aria-hidden="true"><c
       const r = Math.round(cur); if (r !== last) { last = r; names.forEach((b, i) => b.classList.toggle("on", i === r)); const cap = $(".dk-cap", panel), K = its[r]; if (cap && K) { $("small", cap).textContent = $(".dk-ic small", K).textContent; $("b", cap).textContent = $(".dk-ic b", K).textContent; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); } its.forEach((b, i) => b.tabIndex = i === r ? 0 : -1); panel.dataset.k = String(r % 5); } };
     const loop = () => { cur += (tgt - cur) * (RM ? 1 : .12); if (Math.abs(tgt - cur) < .0008) cur = tgt; paint(); raf = cur === tgt ? 0 : requestAnimationFrame(loop); };
     const measure = () => { if (!dk) return; const pin = $(".dk-pin", dk), r = dk.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0, total = dk.offsetHeight - pin.offsetHeight;
-      const t = Math.min(1, Math.max(0, (top - r.top + pg.getBoundingClientRect().top) / Math.max(1, total))); const x = t * (n - 1), i = Math.min(Math.floor(x), n - 2), u = Math.min(1, Math.max(0, (x - i - .3) / .4)); tgt = i + u * u * (3 - 2 * u); if (!raf) raf = requestAnimationFrame(loop); };
+      const t = Math.min(1, Math.max(0, (top - r.top + pg.getBoundingClientRect().top) / Math.max(1, total))); const x = t * (n - 1), i = Math.min(Math.floor(x), n - 2), u = Math.min(1, Math.max(0, (x - i - .3) / .4)); tgt = i + u * u * (3 - 2 * u); const vh = pg.clientHeight, pr = pin.getBoundingClientRect(), pt = pg.getBoundingClientRect().top; const inA = Math.min(1, Math.max(0, (vh * .85 - (pr.top - pt)) / (vh * .45))), outA = Math.min(1, Math.max(0, (pr.bottom - pt - vh * .5) / (vh * .3))); washSet(Math.min(inA, outA)); if (!raf) raf = requestAnimationFrame(loop); };
     if (dk) { pg.addEventListener("scroll", measure, { passive: true, signal: sig }); addEventListener("resize", measure, { signal: sig }); paint(); measure();
-      const mo = new MutationObserver(() => { if (pg.isConnected) paint(); else mo.disconnect(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); sig.addEventListener("abort", () => mo.disconnect()); }
+      const mo = new MutationObserver(() => { if (pg.isConnected) paint(); else mo.disconnect(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); sig.addEventListener("abort", () => { mo.disconnect(); washSet(0); }); addEventListener("hashchange", () => { if (!pg.isConnected || !$(".dk-p", pg)) washSet(0); setTimeout(() => { if (!pg.isConnected) washSet(0); }, 60); }, { signal: sig }); }
   }
   function catSheet(pg) {
     sheet({ title: "Categories layout", body: `<div class="los">${DKV.map(([k, nm, d]) => `<button type="button" class="lo${k === dkv() ? " on" : ""}" data-dkv="${k}" aria-pressed="${k === dkv()}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${DKS(k)}</g></svg><b>${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div>`,

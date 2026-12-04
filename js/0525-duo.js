@@ -12,8 +12,8 @@
   const STAR = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10C5.2 9.4 9.4 5.2 10 0z"/></svg>`;
   /* five ways for the pinned categories panel to move; each paints every item from d = its distance to the scroll position */
   const DKV = [
-    ["type", "Big type", "Huge names slide behind the garment"],
     ["zoom", "Zoom", "The next garment flies in from far away"],
+    ["type", "Big type", "Huge names slide behind the garment"],
     ["slide", "Slide", "Names left; garments slide across"],
     ["reel", "Reel", "Names left; garments ride up, the next peeks in"],
     ["spin", "Spin", "The garment turns on the spot into the next"]];
@@ -23,7 +23,7 @@
       slide: L + T(30, 14, 1.1, .3) + T(42, 12, 1.3) + T(56, 14, 1.1, .3), zoom: T(18, 6, 2.2) + T(28, 14, .6, .3) + r(24, 37, 16, 2.4, .7),
       type: r(2, 14, 60, 12, .2) + T(23, 8, 1.5),
       spin: L + T(42, 10, 1.3) + `<ellipse cx="49" cy="38" rx="9" ry="2" opacity=".3"/><path d="M38 6a12 4 0 0 1 22 0" fill="none" stroke="currentColor" stroke-width=".7"/>` })[k] || ""; };
-  const dkv = () => DKV.some((x) => x[0] === S.L.dkv) ? S.L.dkv : "type";
+  const dkv = () => DKV.some((x) => x[0] === S.L.dkv) ? S.L.dkv : "zoom";
   const dkBody = (v) => { const K = dkCats(), pal = DKPAL[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
     return `<div class="dk-p" data-v="${v}"><span class="dk-glow" aria-hidden="true"></span><i class="dk-s dk-s1" aria-hidden="true">${STAR}</i><i class="dk-s dk-s2" aria-hidden="true">${STAR}</i>
         <nav class="dk-l" aria-label="Categories">${K.map((k, i) => `<button type="button" class="dk-n${i ? "" : " on"}" data-pcat="${k.g}|${esc(k.c)}" style="--i:${i}"><span>${esc(k.c)}</span><small>${k.g === "men" ? "Men" : "Women"} · ${k.n} styles</small></button>`).join("")}</nav>
@@ -109,7 +109,7 @@
     const paint = () => {
       const pal = DKPAL[document.documentElement.dataset.theme === "dark" ? "dark" : "light"], a = Math.floor(cur), f = cur - a, A = pal[a % pal.length], B = pal[Math.min(a + 1, n - 1) % pal.length];
       const c1 = hexMix(A[0], B[0], f), c2 = hexMix(A[1], B[1], f); panel.style.setProperty("--c1", c1); panel.style.setProperty("--c2", c2); const wv = washEl().style; wv.setProperty("--w1", c1); wv.setProperty("--w2", c2); panel.style.setProperty("--t", cur.toFixed(3));
-      const P = DKP[panel.dataset.v] || DKP.type;
+      const P = DKP[panel.dataset.v] || DKP.zoom;
       its.forEach((el, i) => { const d = i - cur, ad = Math.abs(d), q = P(d, ad, n, i), o = cl(q.o == null ? 1 : q.o), cd = el.firstElementChild.nextElementSibling, big = el.firstElementChild;
         el.style.transform = q.t || "none"; el.style.opacity = o.toFixed(3); el.style.filter = q.b > .1 ? `blur(${q.b.toFixed(1)}px)` : "none";
         el.style.zIndex = String(q.z != null ? q.z : 10 - Math.round(ad * 2)); el.style.pointerEvents = o < .15 ? "none" : ""; el.style.clipPath = q.clip || "";

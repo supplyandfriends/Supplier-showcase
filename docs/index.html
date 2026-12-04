@@ -2844,6 +2844,23 @@ html.nav-off .n2-skt { left: max(var(--gut), 84px); }
 /* the earlier row sits under the main switch */
 .hsw button[data-hfam] { color: var(--label); } .hsw button[data-hfam].on { color: var(--page); }
 
+/* =================== Background shapes (a variant of every product layout) =================== */
+.page.has-bgs { isolation: isolate; }
+.bgs { position: absolute; top: 0; left: 0; right: 0; z-index: 0; overflow: hidden; pointer-events: none; --y: 0; }
+.page.has-bgs > :not(.bgs) { position: relative; z-index: 1; }
+.bgs-s { position: absolute; display: block; width: var(--w); aspect-ratio: 1; background: color-mix(in srgb, color-mix(in srgb, var(--c) 45%, var(--ink)) 8%, transparent);
+  transform: translate3d(0, calc(var(--y) * var(--d) * 1px), 0); will-change: transform; animation: bgsIn 1.6s var(--ease) both; }
+html[data-theme="light"] .bgs-s { background: color-mix(in srgb, color-mix(in srgb, var(--c) 70%, var(--ink)) 9%, transparent); }
+.bgs-circle { border-radius: 50%; }
+.bgs-arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+.bgs-pill { aspect-ratio: 5 / 2; border-radius: 999px; }
+.bgs-square { border-radius: 6%; }
+.bgs-half { aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0; }
+.bgs-drop { border-radius: 50% 50% 50% 0; }
+@keyframes bgsIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .bgs-s { width: calc(var(--w) * 1.7); } }
+@media (prefers-reduced-motion: reduce) { .bgs-s { transform: none; animation: none; } }
+
 </style>
 </head>
 <body>
@@ -4178,13 +4195,13 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* a visible switch between the home layouts, at the bottom of the screen */
   /* layouts marked as a variant (4th field) sit in a second row that opens with their family */
-  const hswClick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.hfam) { const f = LAYOUTS.prodHome.find((x) => x[3] === b.dataset.hfam); if (f && S.L.prodHome !== f[0] && !b.classList.contains("on")) { S.L.prodHome = f[0]; save(); route(); } } else if (b.dataset.hl) { if (S.L.prodHome === b.dataset.hl) return; S.L.prodHome = b.dataset.hl; save(); route(); } else if (b.dataset.htop) { const pg = $("#main .page"); if (pg) heroSheet(pg); } };
+  const hswClick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.hshape !== undefined) { S.L.shapes = !S.L.shapes; save(); b.classList.toggle("on", !!S.L.shapes); b.setAttribute("aria-pressed", !!S.L.shapes); const pg = $("#main .page"); if (pg) bgShapes(pg); } else if (b.dataset.hfam) { const f = LAYOUTS.prodHome.find((x) => x[3] === b.dataset.hfam); if (f && S.L.prodHome !== f[0] && !b.classList.contains("on")) { S.L.prodHome = f[0]; save(); route(); } } else if (b.dataset.hl) { if (S.L.prodHome === b.dataset.hl) return; S.L.prodHome = b.dataset.hl; save(); route(); } else if (b.dataset.htop) { const pg = $("#main .page"); if (pg) heroSheet(pg); } };
   const hswEl = (id, cls) => { let w = $("#" + id); if (!w) { w = document.createElement("div"); w.id = id; w.className = cls; w.setAttribute("role", "group"); w.setAttribute("aria-label", "Home layout"); document.body.append(w); w.addEventListener("click", hswClick); } return w; };
   const hsw = () => { const w = hswEl("hsw", "hsw"), w2 = hswEl("hsw2", "hsw hsw2"), v = curHome();
     const fam = LAYOUTS.prodHome.find((x) => x[0] === v); const famK = fam && fam[3] ? fam[3] : v;
     const btn = ([k, nm], on) => `<button type="button" data-hl="${k}" class="${on ? "on" : ""}" aria-pressed="${on}">${esc(nm)}</button>`;
     const keys = LAYOUTS.prodHome.map((x) => x[0]), fams = [...new Set(LAYOUTS.prodHome.map((x) => x[3]).filter((f) => f && !keys.includes(f)))];
-    w.innerHTML = LAYOUTS.prodHome.filter((x) => !x[3]).map((x) => btn(x, x[0] === famK)).join("") + fams.map((f) => `<i></i><button type="button" data-hfam="${f}" class="${f === famK ? "on" : ""}" aria-pressed="${f === famK}">${esc(f[0].toUpperCase() + f.slice(1))}</button>`).join("") + (v === "duo" ? `<i></i><button type="button" data-htop>Top: ${esc((HERO.find((x) => x[0] === heroV()) || HERO[0])[1])}</button>` : "");
+    w.innerHTML = LAYOUTS.prodHome.filter((x) => !x[3]).map((x) => btn(x, x[0] === famK)).join("") + fams.map((f) => `<i></i><button type="button" data-hfam="${f}" class="${f === famK ? "on" : ""}" aria-pressed="${f === famK}">${esc(f[0].toUpperCase() + f.slice(1))}</button>`).join("") + `<i></i><button type="button" data-hshape class="hsw-sh${S.L.shapes ? " on" : ""}" aria-pressed="${!!S.L.shapes}">Shapes</button>` + (v === "duo" ? `<i></i><button type="button" data-htop>Top: ${esc((HERO.find((x) => x[0] === heroV()) || HERO[0])[1])}</button>` : "");
     const subs = LAYOUTS.prodHome.filter((x) => x[3] === famK);
     w2.innerHTML = subs.length ? (keys.includes(famK) ? btn([famK, "Original"], v === famK) : "") + subs.map((x) => btn(x, x[0] === v)).join("") : "";
     root.classList.toggle("hsw2-on", !!subs.length);
@@ -4417,6 +4434,44 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const pg = page(ERL[k](), `lk${k === "jcover" ? " st" : ""}`);
     requestAnimationFrame(() => { looksWire(pg); if (k === "scroll") scrollWire(pg); else { storiesWire(pg); editorialWire(pg); } });
     requestAnimationFrame(hswSync); return pg; };
+
+  /* =================== Product home: background shapes, a variant of every layout ===================
+     A switch in the layout bar lays a few large, quiet shapes behind whichever layout is showing.
+     The shapes take their tint from the garments, sit well apart (one every screen or so, alternating
+     sides) and drift a little slower than the page as you scroll. Nothing turns or spins. */
+  const SHAPES = ["circle", "arch", "pill", "square", "half", "drop"];
+  const shapesOn = () => !!S.L.shapes;
+  let bgAC = null;
+  function bgShapes(pg) {
+    if (bgAC) { bgAC.abort(); bgAC = null; }
+    $$(".bgs", pg).forEach((x) => x.remove()); pg.classList.remove("has-bgs");
+    if (!shapesOn() || !pg.isConnected) return;
+    bgAC = new AbortController(); const sig = bgAC.signal;
+    const box = document.createElement("div"); box.className = "bgs"; box.setAttribute("aria-hidden", "true");
+    pg.prepend(box); pg.classList.add("has-bgs");
+    const cols = [...new Set([...pick(PICK.feat), ...PRODUCTS.slice(0, 24)].map((p) => p.color).filter(Boolean))];
+    let seed = [...curHome()].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    let built = 0;
+    const lay = () => { box.style.height = "0px"; const H = pg.scrollHeight, vh = pg.clientHeight || innerHeight; box.style.height = H + "px";
+      const want = Math.max(2, Math.round(H / (vh * 1.15)));
+      for (let i = built; i < want; i++) {
+        const s = document.createElement("i"), kind = SHAPES[(i + Math.floor(rnd() * 3)) % SHAPES.length], left = i % 2 === 0;
+        const size = 26 + rnd() * 16; /* vw */
+        s.className = "bgs-s bgs-" + kind;
+        s.style.cssText = `--c:${cols[(i * 5 + Math.floor(rnd() * 4)) % Math.max(1, cols.length)] || "#888"};--w:${size.toFixed(1)}vw;--d:${(.04 + rnd() * .06).toFixed(3)};`
+          + `top:${(i * 1.15 + .25 + rnd() * .35) * vh}px;${left ? "left" : "right"}:${(-size * (.12 + rnd() * .2)).toFixed(1)}vw`;
+        box.append(s); }
+      built = Math.max(built, want); };
+    lay();
+    const content = $(".lk-in", pg) || pg.children[1];
+    if (content) { const ro = new ResizeObserver(() => lay()); ro.observe(content); sig.addEventListener("abort", () => ro.disconnect()); }
+    if (!SRM) { let raf = 0; const run = () => { raf = 0; box.style.setProperty("--y", pg.scrollTop.toFixed(0)); };
+      pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig }); run(); }
+    new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); if (bgAC) bgAC.abort(); } }).observe($("#main"), { childList: true }); }
+
+  const shPrev = P.collection;
+  P.collection = (r) => { const pg = shPrev(r); requestAnimationFrame(() => requestAnimationFrame(() => bgShapes(pg))); return pg; };
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

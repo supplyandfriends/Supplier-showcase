@@ -1315,3 +1315,20 @@ html.nav-off .n2-skt { left: max(var(--gut), 84px); }
 @media (prefers-reduced-motion: reduce) { .sc-open { height: auto; } .sc-open .sc-pin { position: relative; } .sc-t { opacity: 1; transform: none; } }
 /* the earlier row sits under the main switch */
 .hsw button[data-hfam] { color: var(--label); } .hsw button[data-hfam].on { color: var(--page); }
+
+/* =================== Background shapes (a variant of every product layout) =================== */
+.page.has-bgs { isolation: isolate; }
+.bgs { position: absolute; top: 0; left: 0; right: 0; z-index: 0; overflow: hidden; pointer-events: none; --y: 0; }
+.page.has-bgs > :not(.bgs) { position: relative; z-index: 1; }
+.bgs-s { position: absolute; display: block; width: var(--w); aspect-ratio: 1; background: color-mix(in srgb, color-mix(in srgb, var(--c) 45%, var(--ink)) 8%, transparent);
+  transform: translate3d(0, calc(var(--y) * var(--d) * 1px), 0); will-change: transform; animation: bgsIn 1.6s var(--ease) both; }
+html[data-theme="light"] .bgs-s { background: color-mix(in srgb, color-mix(in srgb, var(--c) 70%, var(--ink)) 9%, transparent); }
+.bgs-circle { border-radius: 50%; }
+.bgs-arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
+.bgs-pill { aspect-ratio: 5 / 2; border-radius: 999px; }
+.bgs-square { border-radius: 6%; }
+.bgs-half { aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0; }
+.bgs-drop { border-radius: 50% 50% 50% 0; }
+@keyframes bgsIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .bgs-s { width: calc(var(--w) * 1.7); } }
+@media (prefers-reduced-motion: reduce) { .bgs-s { transform: none; animation: none; } }

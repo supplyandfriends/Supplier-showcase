@@ -29,7 +29,8 @@
         <nav class="dk-l" aria-label="Categories">${K.map((k, i) => `<button type="button" class="dk-n${i ? "" : " on"}" data-pcat="${k.g}|${esc(k.c)}" style="--i:${i}"><span>${esc(k.c)}</span><small>${k.g === "men" ? "Men" : "Women"} · ${k.n} styles</small></button>`).join("")}</nav>
         <div class="dk-r">${K.map((k, i) => `<button type="button" class="dk-it" data-pcat="${k.g}|${esc(k.c)}" aria-label="${esc(k.c)}, ${k.n} styles" tabindex="-1" style="--w1:${pal[i % 5][0]};--w2:${pal[i % 5][1]}"><span class="dk-big" aria-hidden="true">${esc(k.c)}</span><span class="dk-cd"><img src="${k.p.src}" alt="" loading="lazy"></span><span class="dk-ic"><small>${k.g === "men" ? "Men" : "Women"} · ${k.n} styles</small><b>${esc(k.c)}</b></span></button>`).join("")}</div>
         <div class="dk-cap" aria-hidden="true"><small></small><b></b></div></div>`; };
-  const duoCats = () => `<section class="dk" data-dk style="--n:${CATS.length}"><div class="dk-pin">${dTabs("cat", `<button type="button" class="ib dtab-l" data-dkl aria-label="Categories layout" title="Layout">${ico("layout")}</button>`)}${dkBody(dkv())}</div></section>`;
+  const duoBar = () => `<div class="dbar" data-dbar data-m="cat"><h2 class="dbar-t"><span class="on" data-t="cat">By Categories</span><span data-t="col" aria-hidden="true">By Collections</span></h2><button type="button" class="ib dtab-l" data-dbl aria-label="Categories layout" title="Layout">${ico("layout")}</button></div>`;
+  const duoCats = () => `${duoBar()}<section class="dk" data-dk style="--n:${CATS.length}"><div class="dk-pin">${dkBody(dkv())}</div></section>`;
   const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), f2 = (x) => x.toFixed(2);
   const SCAT = [[-30, -10, -12], [28, 12, 9], [-20, 22, -6], [32, -16, 14], [-4, 26, -3], [12, -24, 6]];
   /* each returns { t: transform, o: opacity, b: blur px, z, cd: transform for the card, big: transform for the big name, clip } */
@@ -63,7 +64,7 @@
     bento: rc(4, 4, 28, 36, .5) + rc(34, 4, 26, 17, .35) + rc(34, 23, 12, 17, .3) + rc(48, 23, 12, 17, .25) + tee(12, 16, 1.1),
     ticker: [0, 1, 2, 3, 4].map((c) => tee(-4 + c * 15, 15, .95, c === 0 || c === 4 ? .3 : .9)).join("") + "<path d=\"M50 36h8l-2-2m2 2-2 2\" stroke=\"currentColor\" stroke-width=\".8\" fill=\"none\"/>" };
   const duoCols = () => { const v = DCOL.some((x) => x[0] === S.L.duCol) ? S.L.duCol : "rail";
-    return `<section class="dcw" data-dcw><div class="dcw-pin">${dTabs("col", `<button type="button" class="ib dtab-l" data-dcl aria-label="Collection layout" title="Layout">${ico("layout")}</button>`)}<div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></div></section>`; };
+    return `<section class="dcw" data-dcw><div class="dcw-pin"><div class="cw cwv-${v}" data-cwv="${v}">${CV[v](colItems())}</div></div></section>`; };
 
   function duoWire(pg) {
     const logo = () => { const m = $("#side .s-brand"), r = m && m.getBoundingClientRect(); if (r && r.height) pg.style.setProperty("--logoY", (r.top + r.height / 2).toFixed(1) + "px"); else pg.style.removeProperty("--logoY"); };
@@ -71,7 +72,12 @@
     wireHero(pg); wireCats(pg);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hero]")) return; e.stopPropagation(); heroSheet(pg); }, true);
     const dk = $("[data-dk]", pg), RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dkl]")) return; e.stopPropagation(); catSheet(pg); }, true);
+    pg.addEventListener("click", (e) => { const b = e.target.closest("[data-dbl]"); if (!b) return; e.stopPropagation(); const bar = b.closest("[data-dbar]"); if (bar.dataset.m === "col") colSheet(pg); else catSheet(pg); }, true);
+    const bar = $("[data-dbar]", pg), cw = $("[data-dcw]", pg);
+    if (bar && cw) { const mode = () => { const m = cw.getBoundingClientRect().top - pg.getBoundingClientRect().top < pg.clientHeight * .5 ? "col" : "cat"; if (bar.dataset.m === m) return; bar.dataset.m = m;
+        $$("[data-t]", bar).forEach((x) => { const on = x.dataset.t === m; x.classList.toggle("on", on); x.setAttribute("aria-hidden", String(!on)); });
+        $("[data-dbl]", bar).setAttribute("aria-label", m === "col" ? "Collections layout" : "Categories layout"); };
+      pg.addEventListener("scroll", mode, { passive: true }); mode(); }
     /* tabs jump between the two sections */
     pg.addEventListener("click", (e) => { const t = e.target.closest("[data-dto]"); if (!t || t.classList.contains("on")) return;
       const s = t.dataset.dto === "cat" ? dk : $("[data-dcw]", pg); if (s) pg.scrollTo({ top: pg.scrollTop + s.getBoundingClientRect().top - pg.getBoundingClientRect().top - (t.dataset.dto === "cat" ? 0 : 24), behavior: RM ? "auto" : "smooth" }); });

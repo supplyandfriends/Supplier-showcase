@@ -6,6 +6,7 @@
     ["words", "Words", "Two big words; the garment shows beside the one you point at"],
     ["floor", "Floor", "Three garments a side standing on a glossy floor"],
     ["stage", "Stage", "One stage, two tabs; point at a side to see its garments"],
+    ["cards", "Cards", "Title centred, owner below; a soft card for each side"],
     ["cluster", "Cluster", "Title left, owner right; a loose cluster of garments for each side"]];
   const heroV = () => HERO.some((x) => x[0] === S.L.duHero) ? S.L.duHero : "pair";
   const heroSides = () => [["Menswear", "men", "p11"], ["Womenswear", "women", "p01"]].map(([t, g, lead]) => {
@@ -22,12 +23,14 @@
     floor: (G) => `<div class="dh-floor">${G.map((x) => `<button type="button" class="dh-fl" data-go="#/set/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="dh-fr">${[x.ps[1], x.ps[0], x.ps[2]].filter(Boolean).map((p, j) => hImg(p, j, true)).join("")}</span><b>${x.t}</b><small>${x.n} styles</small></button>`).join("")}</div>`,
     stage: (G) => `<div class="dh-stage"><nav class="dh-tabs">${G.map((x, i) => `<button type="button" class="dh-tab${i ? "" : " on"}" data-go="#/set/${x.g}" data-st="${i}">${x.t}<small>${x.n} styles</small></button>`).join("")}</nav>
       <div class="dh-st">${G.map((x, i) => `<button type="button" class="dh-set${i ? "" : " on"}" data-go="#/set/${x.g}" data-ss="${i}" aria-label="${x.t}" ${i ? 'tabindex="-1"' : ""}>${[x.ps[1], x.ps[0], x.ps[2]].filter(Boolean).map((p, j) => hImg(p, j, true)).join("")}</button>`).join("")}</div></div>`,
+    cards: (G) => `<div class="dh-cards">${G.map((x, i) => `<button type="button" class="dh-cd" data-go="#/set/${x.g}" style="--i:${i}" aria-label="${x.t}, ${x.n} styles"><span class="dh-ct">${[x.ps[1], x.ps[0], x.ps[2]].filter(Boolean).map((p, j) => hImg(p, j, true)).join("")}</span><span class="dh-cc"><b>${x.t}</b><small>${x.n} styles ${ico("arrow")}</small></span></button>`).join("")}</div>`,
     cluster: (G) => `<div class="dh-cl">${G.map((x) => `<button type="button" class="dh-c" data-go="#/set/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="dh-cs">${x.ps.map((p, j) => hImg(p, j, true)).join("")}</span><span class="dh-cc"><b>${x.t}</b><small>${x.n} styles ${ico("arrow")}</small></span></button>`).join("")}</div>` };
   const HSK = {
     pair: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + tee(10, 16, 1.4) + tee(38, 16, 1.4) + rc(12, 38, 14, 2, .6) + rc(39, 38, 14, 2, .6),
     words: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + rc(10, 17, 34, 7, .85) + rc(10, 29, 40, 7, .85) + tee(48, 15, .8, .5),
     floor: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + [0, 1, 2].map((k) => tee(3 + k * 8, 18, .8) + tee(35 + k * 8, 18, .8)).join("") + rc(2, 33, 60, .8, .3),
     stage: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + rc(18, 14, 12, 2.4, .9) + rc(34, 14, 12, 2.4, .4) + tee(16, 22, .9, .45) + tee(25, 19, 1.3) + tee(38, 22, .9, .45),
+    cards: rc(16, 3, 32, 3, .9) + rc(26, 8, 12, 2, .5) + rc(6, 14, 25, 26, .25) + rc(33, 14, 25, 26, .25) + tee(12, 20, 1) + tee(39, 20, 1),
     cluster: rc(4, 4, 26, 3, .9) + rc(4, 9, 18, 2, .5) + rc(48, 5, 12, 3, .5) + tee(6, 18, 1.1) + tee(16, 24, .8, .5) + tee(36, 18, 1.1) + tee(46, 24, .8, .5) };
   const heroHtml = (v) => { const G = heroSides(), centred = v !== "cluster";
     return `<div class="dh dhv-${v}" data-dh="${v}"><button class="ib dh-lay" type="button" data-hero aria-label="Top layout" title="Layout">${ico("layout")}</button>

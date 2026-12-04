@@ -858,3 +858,11 @@ html.washing .dbar { background: transparent; }
 .dbar-t span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .5s var(--ease); }
 .dbar-t span.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .dbar-t span { transition: none; } }
+
+/* Cards is the default top: heading, owner and both cards sit centred in the first screen */
+@media (min-width: 761px) {
+  .dhv-cards { display: flex; flex-direction: column; justify-content: center; min-height: 100dvh; margin-top: -84px; padding: 32px 0; box-sizing: border-box; }
+  .dhv-cards .dh-head { padding-top: 0; }
+  .dhv-cards .dh-lay { top: calc(var(--hy, 16px) + 12px); }
+  .dhv-cards .dh-cards { width: 100%; height: min(calc(100dvh - 300px), 600px); min-height: 300px; }
+}

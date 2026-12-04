@@ -28,15 +28,15 @@
   const fab = AREAS.fabrics.notes;
   const PLACES = [
     { id: "sampling", sec: "production", label: "Sampling", area: "design" },
-    { id: "cutting", sec: "production", label: "Cutting", area: "cutting", video: "cutting-08" },
-    { id: "sewing", sec: "production", label: "Sewing", area: "sewing", video: "sewing-07" },
-    { id: "finishing", sec: "production", label: "Finishing", items: ["finishing-02", "finishing-01", "finishing-07", "finishing-03", "finishing-04"], cover: "finishing-01", video: "finishing-07", notes: AREAS.finishing.notes, people: ["nuran", "selda"] },
-    { id: "packing", sec: "production", label: "Packing", items: ["finishing-06", "finishing-05"], cover: "finishing-06", notes: ["Tagged, packed and boxed for export to the UK, Europe and the US."], people: ["ferhat"] },
-    { id: "office", sec: "office", label: "Office", area: "offices", people: ["mike"] },
-    { id: "showroom", sec: "office", label: "Showroom", area: "showroom", video: "showroom-09" },
-    { id: "materials", sec: "office", label: "Materials", items: ["fabrics-01", "fabrics-02", "fabrics-03", "fabrics-04", "fabrics-05"], cover: "fabrics-01", notes: [fab[0], fab[1], fab[2]], people: ["oguzhan", "halil", "bilal"] },
-    { id: "prints", sec: "office", label: "Prints", items: ["prints-02", "prints-01", "prints-05", "prints-03", "prints-04"], cover: "prints-02", video: "prints-05", notes: AREAS.prints.notes },
-    { id: "trims", sec: "office", label: "Trims", items: ["fabrics-08", "fabrics-07", "fabrics-06", "prints-06"], cover: "fabrics-08", video: "prints-06", notes: [fab[0]] },
+    { id: "cutting", sec: "production", label: "Cutting", area: "cutting", video: "cutting-17" },
+    { id: "sewing", sec: "production", label: "Sewing", area: "sewing", video: "sewing-14" },
+    { id: "finishing", sec: "production", label: "Finishing", area: "finishing", video: "finishing-10", people: ["nuran", "selda"] },
+    { id: "packing", sec: "production", label: "Packing", area: "packing", people: ["ferhat"] },
+    { id: "office", sec: "office", label: "Office", area: "offices", video: "offices-10", people: ["mike"] },
+    { id: "showroom", sec: "office", label: "Showroom", area: "showroom" },
+    { id: "materials", sec: "office", label: "Materials", area: "fabrics", video: "fabrics-53", notes: [fab[0], fab[1], fab[2]], people: ["oguzhan", "halil", "bilal"] },
+    { id: "prints", sec: "office", label: "Prints", items: AREAS.prints.order, cover: "showroom-04", video: "prints-01", notes: AREAS.prints.notes },
+    { id: "trims", sec: "office", label: "Trims", area: "trims", video: "fabrics-01" },
   ];
   const D = Object.fromEntries(PLACES.map((d) => [d.id, d]));
   const inSec = (sec) => PLACES.filter((d) => d.sec === sec);

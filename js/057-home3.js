@@ -6,16 +6,16 @@
 
   /* 8 · Keynote — Apple-style product page */
   HL.keynote = () => { const tiles = [
-      { k: "production", l: "Production", d: "From sampling to packing, under one roof.", m: M["cutting-08"], dark: true, a: [["Learn more", "#/production"], ["See cutting", "#/place/cutting"]] },
-      { k: "office", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: M["showroom-04"], a: [["Learn more", "#/office"], ["See trims", "#/place/trims"]] },
+      { k: "production", l: "Production", d: "From sampling to packing, under one roof.", m: M["cutting-17"], dark: true, a: [["Learn more", "#/production"], ["See cutting", "#/place/cutting"]] },
+      { k: "office", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: M["showroom-02"], a: [["Learn more", "#/office"], ["See trims", "#/place/trims"]] },
       { k: "people", l: "People", d: `${PEOPLE.length} people you'll meet on the floor.`, people: true, a: [["Meet the team", "#/people"], ["Sewing team", null, "sewing"]] },
       { k: "collection", l: "Product", d: `${PRODUCTS.length} styles for women and men.`, pr: true, a: [["Shop by", "#/collection"], ["Women", "#/set/women"]] } ];
-    const HLT = [["sewing-07", "A sewing line in operation."], ["cutting-07", "Straight-knife cutting through a striped lay."], ["prints-05", "Floral print on a dark ground."], ["showroom-09", "A slow pass along the display niches."], ["finishing-07", "Handling printed T-shirts at a finishing table."]].map(([id, c]) => ({ m: M[id], c }));
+    const HLT = [["sewing-14", "A sewing line in operation."], ["cutting-17", "Cut striped panels on the cutting table."], ["fabrics-53", "Fabric running through the inspection machine."], ["offices-10", "A display niche in the office."], ["finishing-10", "Finished garments at a finishing table."]].map(([id, c]) => ({ m: M[id], c }));
     const pg = page(`<nav class="kn-sub"><b>Istanbul Tekstil</b><div class="kn-sl">${[["kn-top", "Overview"], ["kn-tiles", "Explore"], ["kn-hl", "Highlights"]].map(([id, l]) => `<button type="button" data-jump="${id}">${l}</button>`).join("")}</div>
         <div class="kn-sr">${searchBtn()}${layoutBtn("home")}<button class="btn pri sm" type="button" data-go="#/production">Visit</button></div></nav>
       <section class="kn-hero" id="kn-top"><span class="kn-ey">Cut &amp; sew knitwear</span><h1>Made in Istanbul.<br>Since 1985.</h1><p>Knit tops, polos, sweats and dresses — sampled, cut, sewn, finished and packed in one building in Bağcılar.</p>
-        <div class="kn-links"><button type="button" data-go="#/production">Walk the factory ${ico("r")}</button><button type="button" data-film="sewing-07">Watch the film ${ico("r")}</button></div>
-        <div class="kn-media kn-rv">${vid(M["sewing-07"], true)}</div></section>
+        <div class="kn-links"><button type="button" data-go="#/production">Walk the factory ${ico("r")}</button><button type="button" data-film="sewing-14">Watch the film ${ico("r")}</button></div>
+        <div class="kn-media kn-rv">${vid(M["sewing-14"], true)}</div></section>
       <section class="kn-stats kn-rv"><b>2.4M</b><span>pieces a year of production capacity.</span><div>${window.FACTS.slice(0, 5).filter((f) => f.v !== "2.4M").map((f) => `<p><b>${esc(f.v)}</b><small>${esc(f.l)}</small></p>`).join("")}</div></section>
       <section class="kn-tiles" id="kn-tiles">${tiles.map((t) => `<article class="kn-t${t.dark ? " dark" : ""} kn-rv"><h3>${esc(t.l)}</h3><p>${esc(t.d)}</p>
         <div class="kn-links sm">${t.a.map(([l, h, team]) => `<button type="button" ${h ? `data-go="${h}"` : `data-team="${team}"`}>${l} ${ico("r")}</button>`).join("")}</div>

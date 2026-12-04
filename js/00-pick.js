@@ -1,0 +1,2 @@
+/* Hand-picked lead garments for the hero, collections and home tiles (product ids from the Aug 21 Gallery Build). */
+window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168", "p252"], "women3": ["p201", "p144", "p019"], "all3": ["p319", "p202", "p272"], "feat": ["p150", "p201", "p168", "p144", "p252", "p019", "p030", "p021"], "trio": ["p226", "p056", "p319"], "trio2": ["p202", "p242", "p145"], "prints": ["p019", "p168", "p173"], "textured": ["p266", "p021", "p287"], "embellished": ["p011", "p116", "p298"]};

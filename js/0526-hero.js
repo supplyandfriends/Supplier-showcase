@@ -14,7 +14,7 @@
     cats.forEach((c) => { const p = L.find((q) => q.cat === c && !ps.includes(q)); if (p && ps.length < 3) ps.push(p); });
     L.forEach((p) => { if (ps.length < 3 && !ps.includes(p)) ps.push(p); });
     return { t, g, n: setOf(g).list.length, ps }; });
-  const heroOwn = () => M["people-01"] ? `<div class="du-own"><img src="${thumb(M["people-01"])}" alt=""><span><b>Mike Ariti ${FLAG_TR}</b><small>Owner &amp; General Manager</small></span></div>` : "";
+  const heroOwn = () => M[PP.mike.photo] ? `<div class="du-own"><img src="${thumb(M[PP.mike.photo])}" alt=""><span><b>Mike Ariti ${FLAG_TR}</b><small>Owner &amp; General Manager</small></span></div>` : "";
   const HTITLE = `Explore the intricate blend of textures, <br>vibrant colours, and skilled craftsmanship.`;
   const hImg = (p, j = 0, eager = false) => `<img src="${p.src}" alt="" style="--j:${j}" loading="${eager ? "eager" : "lazy"}">`;
   const HV = {

@@ -2,11 +2,11 @@
   LAYOUTS.home.push(["stream", "Stream", "Spotlight carousel and rows, streaming-style"]);
   HL.stream = () => {
     const SPOT = [
-      { e: "Production", t: "On the cutting floor", meta: ["Production", "Cutting", `${media(D.cutting).length} photos & films`], d: notes(D.cutting).join(" "), m: M["cutting-08"], go: "#/place/cutting", film: "cutting-08" },
-      { e: "Production", t: "The sewing lines", meta: ["Production", "3–4 lines", "~150 machines"], d: notes(D.sewing).join(" "), m: M["sewing-07"], go: "#/place/sewing", film: "sewing-07" },
-      { e: OFFICE.title, t: "Inside the showroom", meta: [OFFICE.short, "Showroom", `${media(D.showroom).length} photos & films`], d: notes(D.showroom).join(" "), m: M["showroom-09"], go: "#/place/showroom", film: "showroom-09" },
-      { e: OFFICE.title, t: "Prints & embellishment", meta: [OFFICE.short, "Prints", "Partner facilities"], d: notes(D.prints).join(" "), m: M["prints-05"], go: "#/place/prints", film: "prints-05" },
-      { e: "People", t: "Meet the team", meta: ["People", `${PEOPLE.length} people`, `${TEAMS.length} teams`], d: "Some of the people behind day-to-day production, and where you'll find them in the factory.", m: M["people-02"], go: "#/people" },
+      { e: "Production", t: "On the cutting floor", meta: ["Production", "Cutting", `${media(D.cutting).length} photos & films`], d: notes(D.cutting).join(" "), m: M["cutting-17"], go: "#/place/cutting", film: "cutting-17" },
+      { e: "Production", t: "The sewing lines", meta: ["Production", "3–4 lines", "~150 machines"], d: notes(D.sewing).join(" "), m: M["sewing-14"], go: "#/place/sewing", film: "sewing-14" },
+      { e: OFFICE.title, t: "Inside the showroom", meta: [OFFICE.short, "Showroom", `${media(D.showroom).length} photos & films`], d: notes(D.showroom).join(" "), m: M["showroom-02"], go: "#/place/showroom" },
+      { e: OFFICE.title, t: "Prints & embellishment", meta: [OFFICE.short, "Prints", "Partner facilities"], d: notes(D.prints).join(" "), m: M["prints-01"], go: "#/place/prints", film: "prints-01" },
+      { e: "People", t: "Meet the team", meta: ["People", `${PEOPLE.length} people`, `${TEAMS.length} teams`], d: "Some of the people behind day-to-day production, and where you'll find them in the factory.", m: M["people-08"], go: "#/people" },
       { e: "Product", t: "The collection", meta: ["Product", `${PRODUCTS.length} styles`, "Women & men"], d: "Cut & sew knit tops, dresses, hoodies, polos and knit jackets — shown as photographed for the catalogue.", pr: PICK.trio2, go: "#/collection" } ];
     const land = (d) => `<button class="tc land" type="button" data-go="#/place/${d.id}"><span class="tc-m">${img(cover(d))}${d.video ? vid(M[d.video]) : ""}</span>${hasFilm(d) ? filmTag : ""}
       <span class="tc-i"><b>${esc(d.label)}</b><small>${esc(SEC[d.sec].short)} · ${media(d).length} photos</small><em>${esc(notes(d)[0])}</em></span></button>`;

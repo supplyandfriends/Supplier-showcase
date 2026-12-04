@@ -126,7 +126,7 @@
       (cats.length > 1 ? grp("Category", cats.map((c) => card("cat", c, c, by((p) => p.cat === c), "one")).join(""), "c3") : "") +
       grp("Look", LOOKS.map(([id, l, ids]) => card("look", id, l, by((p) => ids.has(orig(p))))).join("")) +
       grp("Tone", TONES.map(([id, l]) => card("tone", id, l, by((p) => toneOf(p) === id), "tone tone-" + id)).join(""), "c3") +
-      grp("Details", card("spec", true, "Spec recorded", by((p) => p.spec), "wide", p0spec(s))); };
+      (s.list.some((p) => p.spec) ? grp("Details", card("spec", true, "Spec recorded", by((p) => p.spec), "wide", p0spec(s))) : ""); };
   const p0spec = (s) => { const p = s.list.find((x) => x.spec); return p && p.spec.swatch ? `<img class="fcd-sw" src="${p.spec.swatch}" alt="" loading="lazy">` : ""; };
 
   /* ---------- Product home: Women and Men, then categories, then collections ---------- */

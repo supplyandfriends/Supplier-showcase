@@ -33,9 +33,9 @@
     ["split", "Split", "Pinned index on the left, chapters on the right"], ["tabs", "Tabs", "Switch sections in place"], ["directory", "Directory", "Search first — find anything"], ["cinema", "Cinematic", "Full-screen chapters that snap"]];
   const prodP = inSec("production"), offP = inSec("office"), FEAT = PICK.feat.map((i) => PR[i]);
   const totalMedia = (L) => L.reduce((n, d) => n + media(d).length, 0);
-  const SECS = [{ k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", c: `${prodP.length} places · ${totalMedia(prodP)} photos & films`, m: M["cutting-08"], icon: "factory" },
-    { k: "office", n: "02", l: OFFICE.title, d: "Office, showroom, materials, prints and trims.", c: `${offP.length} places · ${totalMedia(offP)} photos & films`, m: M["showroom-04"], icon: "office" },
-    { k: "people", n: "03", l: "People", d: "The team behind day-to-day production.", c: `${PEOPLE.length} people · ${TEAMS.length} teams`, m: M["people-02"], icon: "team" },
+  const SECS = [{ k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", c: `${prodP.length} places · ${totalMedia(prodP)} photos & films`, m: M["cutting-17"], icon: "factory" },
+    { k: "office", n: "02", l: OFFICE.title, d: "Office, showroom, materials, prints and trims.", c: `${offP.length} places · ${totalMedia(offP)} photos & films`, m: M["showroom-02"], icon: "office" },
+    { k: "people", n: "03", l: "People", d: "The team behind day-to-day production.", c: `${PEOPLE.length} people · ${TEAMS.length} teams`, m: M["people-08"], icon: "team" },
     { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} cut & sew styles for women and men.`, c: `${PRODUCTS.length} styles · ${CATS.length} categories`, pr: true, icon: "coll" }];
   const homeHead = (wideSearch = true) => head({ crumb: [["cutandsold", "#/home"], ["Istanbul Tekstil"]], title: "Istanbul Tekstil", meta: "Cut & sew knitwear · Bağcılar, Istanbul · since 1985", right: (wideSearch ? searchBtn(true) : searchBtn()) + layoutBtn("home") });
   const floatCtl = () => `<div class="h-ctl">${searchBtn()}${layoutBtn("home")}</div>`;
@@ -62,7 +62,7 @@
         <section class="pan span2"><header><span class="dotc ink"></span><h3>Featured styles</h3><small>${PRODUCTS.length} in the collection</small><button class="link" type="button" data-go="#/collection">Open ${ico("arrow")}</button></header>
           <div class="grid six">${FEAT.slice(0, 6).map(prodCard).join("")}</div></section>
         <section class="pan warm"><header><h3>Your shortlist</h3></header>${savedBlock()}</section>
-        <section class="pan film"><button class="flm" type="button" data-film="cutting-08">${vid(M["cutting-08"])}<span class="flm-t"><span class="flm-p">${ico("play")}</span><b>On the cutting floor</b><small>${esc(M["cutting-08"].caption)}</small></span></button></section>
+        <section class="pan film"><button class="flm" type="button" data-film="cutting-17">${vid(M["cutting-17"])}<span class="flm-t"><span class="flm-p">${ico("play")}</span><b>On the cutting floor</b><small>${esc(M["cutting-17"].caption)}</small></span></button></section>
       </div></div>`);
     const ln = $$(".ln", pg); ln.forEach((b, i) => b.addEventListener("pointerenter", () => { ln.forEach((x) => x.classList.toggle("on", x === b)); $(".line-note", pg).textContent = notes(prodP[i])[0]; })); ln[0].classList.add("on");
     $$("[data-film]", pg).forEach((b) => { const v = $("video", b); b.addEventListener("pointerenter", () => { v.preload = "auto"; v.play().catch(() => {}); }); b.addEventListener("pointerleave", () => v.pause()); b.addEventListener("click", () => lightbox([M[b.dataset.film]], 0, [D.cutting])); });
@@ -70,7 +70,7 @@
 
   /* 2 · Bento — a visual board */
   HL.bento = () => { const pg = page(homeHead(false) + `<div class="hb">
-      <section class="hb-t hb-hero">${vid(M["sewing-07"], true)}<div class="hb-hero-t"><span class="eyebrow">Garment production since 1985</span><h2>Made under<br>one roof.</h2><div class="btns"><button class="btn inv" type="button" data-go="#/production">Walk the factory ${ico("arrow")}</button>${searchBtn()}</div></div></section>
+      <section class="hb-t hb-hero">${vid(M["sewing-14"], true)}<div class="hb-hero-t"><span class="eyebrow">Garment production since 1985</span><h2>Made under<br>one roof.</h2><div class="btns"><button class="btn inv" type="button" data-go="#/production">Walk the factory ${ico("arrow")}</button>${searchBtn()}</div></div></section>
       <section class="hb-t hb-facts">${window.FACTS.slice(0, 4).map((f) => `<div><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</section>
       <section class="hb-t hb-team"><header><span class="eyebrow">People</span><button class="link" type="button" data-go="#/people">${PEOPLE.length} people ${ico("arrow")}</button></header><div class="stack">${PEOPLE.map((p) => face(p, "av")).join("")}</div><b class="hb-big">The team behind production.</b></section>
       <section class="hb-t hb-steps"><header><span class="eyebrow">Production</span><button class="link" type="button" data-go="#/production">Open ${ico("arrow")}</button></header><div class="hb-row">${prodP.map((d, i) => `<button type="button" data-go="#/place/${d.id}">${img(cover(d), { small: true })}<span><small>${pad2(i + 1)}</small><b>${esc(d.label)}</b></span></button>`).join("")}</div></section>
@@ -99,7 +99,7 @@
     $$(".hs-m", pg).forEach(hoverFilm); return pg; };
 
   /* 5 · Tabs — switch sections in place */
-  HL.tabs = () => { const pg = page(homeHead(true) + `<div class="ht"><div class="ht-hero">${vid(M["finishing-07"], true)}<div><span class="eyebrow">Supplier showcase</span><h2>Everything about the factory,<br>in four tabs.</h2></div></div>
+  HL.tabs = () => { const pg = page(homeHead(true) + `<div class="ht"><div class="ht-hero">${vid(M["finishing-10"], true)}<div><span class="eyebrow">Supplier showcase</span><h2>Everything about the factory,<br>in four tabs.</h2></div></div>
       <div class="ht-tabs" role="tablist">${SECS.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === 0}"><span class="ht-ic">${ico(s.icon)}</span><span><b>${esc(s.l)}</b><small>${esc(s.c)}</small></span></button>`).join("")}</div>
       <div class="ht-panel"></div></div>`);
     const panel = $(".ht-panel", pg), tabs = $$(".ht-tabs button", pg);
@@ -122,7 +122,7 @@
     draw(); return pg; };
 
   /* 7 · Cinematic — full-screen chapters that snap */
-  HL.cinema = () => { const CH = [{ n: "", l: "Istanbul Tekstil", d: "Cut & sew knitwear from Bağcılar, Istanbul — garment production since 1985.", m: M["cutting-08"], k: null }, ...SECS];
+  HL.cinema = () => { const CH = [{ n: "", l: "Istanbul Tekstil", d: "Cut & sew knitwear from Bağcılar, Istanbul — garment production since 1985.", m: M["cutting-17"], k: null }, ...SECS];
     const links = (s) => s.k === "production" ? prodP.map((d) => [d.label, "#/place/" + d.id]) : s.k === "office" ? offP.map((d) => [d.label, "#/place/" + d.id]) : s.k === "people" ? PEOPLE.slice(0, 5).map((p) => [p.name.split(" ")[0], "#/person/" + p.id]) : s.k ? [["Women", "#/set/women"], ["Men", "#/set/men"], ["Prints", "#/set/edit-prints"], ["Stripes", "#/set/edit-stripes"]] : [];
     const pg = page(floatCtl() + `<div class="hc">${CH.map((s, i) => `<section class="hc-s${s.pr ? " pr" : ""}" data-i="${i}">${s.pr ? `<span class="trio big">${PICK.trio2.map((id) => `<img src="${PR[id].src}" alt="">`).join("")}</span>` : s.m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${s.m.poster}" src="${s.m.src}"></video>` : img(s.m)}
         <div class="hc-t">${s.n ? `<span class="hc-n">${s.n}</span>` : `<span class="eyebrow">Supplier showcase</span>`}<h2>${esc(s.l)}</h2><p>${esc(s.d)}</p>${s.c ? `<small>${esc(s.c)}</small>` : ""}

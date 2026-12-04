@@ -86,15 +86,15 @@
 
   /* =================== welcome screens — the same four ways in =================== */
   const DOORS4 = [
-    { k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", m: () => vid(M["cutting-08"], true) },
-    { k: "office", n: "02", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: () => vid(M["showroom-09"], true) },
-    { k: "people", n: "03", l: "People", d: "The team behind production.", m: () => `<img src="${M["people-02"].src}" alt="">` },
+    { k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", m: () => vid(M["cutting-17"], true) },
+    { k: "office", n: "02", l: OFFICE.short, d: "Showroom, materials, prints and trims.", m: () => vid(M["offices-10"], true) },
+    { k: "people", n: "03", l: "People", d: "The team behind production.", m: () => `<img src="${M["people-08"].src}" alt="">` },
     { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} styles for women and men.`, pr: true, m: () => `<span class="trio3">${PICK.trio.map((i) => `<img src="${PR[i].src}" alt="">`).join("")}</span>` } ];
   const ebrand = `<div class="e-brand">${window.CS_MARK}<span><b>Istanbul Tekstil</b><small>Cut &amp; sew knitwear · Bağcılar, Istanbul · since 1985</small></span></div>`;
   const door = (x, cls) => `<button class="${cls}${x.pr ? " pr" : ""}" type="button" data-enter="${x.k}"><span class="dm">${x.m()}</span><span class="dt"><small>${x.n}</small><b>${esc(x.l)}</b><em>${esc(x.d)}</em><span class="e-go">Enter ${ico("arrow")}</span></span></button>`;
   const R = {};
   R.doors = () => `<div class="ev-doors">${ebrand}<div class="doors4">${DOORS4.map((x) => door(x, "dr4")).join("")}</div></div>`;
-  const REEL = [["cutting-08", "Cutting"], ["sewing-07", "Sewing"], ["prints-05", "Prints"], ["finishing-07", "Finishing"], ["showroom-09", "Showroom"]];
+  const REEL = [["cutting-17", "Cutting"], ["sewing-14", "Sewing"], ["prints-01", "Prints"], ["finishing-10", "Finishing"], ["fabrics-53", "Materials"]];
   R.reel = () => `<div class="ev-reel">${REEL.map(([id], i) => `<div class="slide${i ? "" : " on"}">${vid(M[id], i === 0)}</div>`).join("")}${ebrand}
       <div class="reel-h"><h1>Istanbul Tekstil</h1><p>Garment production since 1985 — knit tops, polos, sweats and dresses, made under one roof.</p>
         <div class="ticks">${REEL.map(([, l], i) => `<span class="${i ? "" : "on"}" style="--t:6s"><i><b></b></i>${l}</span>`).join("")}</div></div>

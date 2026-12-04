@@ -866,3 +866,6 @@ html.washing .dbar { background: transparent; }
   .dhv-cards .dh-lay { top: calc(var(--hy, 16px) + 12px); }
   .dhv-cards .dh-cards { width: 100%; height: min(calc(100dvh - 300px), 600px); min-height: 300px; }
 }
+
+/* section change motion (set from the scroll) */
+.dh, .dk-pin, .dcw-pin > .cw { will-change: opacity, transform; transform-origin: 50% 0; }

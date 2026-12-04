@@ -81,7 +81,7 @@
     /* tabs jump between the two sections */
     pg.addEventListener("click", (e) => { const t = e.target.closest("[data-dto]"); if (!t || t.classList.contains("on")) return;
       const s = t.dataset.dto === "cat" ? dk : $("[data-dcw]", pg); if (s) pg.scrollTo({ top: pg.scrollTop + s.getBoundingClientRect().top - pg.getBoundingClientRect().top - (t.dataset.dto === "cat" ? 0 : 24), behavior: RM ? "auto" : "smooth" }); });
-    wireCols(pg);
+    wireCols(pg); wireFlow(pg);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-dcl]")) return; e.stopPropagation(); colSheet(pg); }, true); }
 
 
@@ -105,7 +105,7 @@
       const r = Math.round(cur); if (r !== last) { last = r; names.forEach((b, i) => b.classList.toggle("on", i === r)); const cap = $(".dk-cap", panel), K = its[r]; if (cap && K) { $("small", cap).textContent = $(".dk-ic small", K).textContent; $("b", cap).textContent = $(".dk-ic b", K).textContent; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); } its.forEach((b, i) => b.tabIndex = i === r ? 0 : -1); panel.dataset.k = String(r % 5); } };
     const loop = () => { cur += (tgt - cur) * (RM ? 1 : .12); if (Math.abs(tgt - cur) < .0008) cur = tgt; paint(); raf = cur === tgt ? 0 : requestAnimationFrame(loop); };
     const measure = () => { if (!dk) return; const pin = $(".dk-pin", dk), r = dk.getBoundingClientRect(), top = parseFloat(getComputedStyle(pin).top) || 0, total = dk.offsetHeight - pin.offsetHeight;
-      const t = Math.min(1, Math.max(0, (top - r.top + pg.getBoundingClientRect().top) / Math.max(1, total))); const x = t * (n - 1), i = Math.min(Math.floor(x), n - 2), u = Math.min(1, Math.max(0, (x - i - .3) / .4)); tgt = i + u * u * (3 - 2 * u); const vh = pg.clientHeight, pr = pin.getBoundingClientRect(), pt = pg.getBoundingClientRect().top; const inA = Math.min(1, Math.max(0, (vh * .85 - (pr.top - pt)) / (vh * .45))), outA = Math.min(1, Math.max(0, (pr.bottom - pt - vh * .5) / (vh * .3))); washSet(Math.min(inA, outA)); pin.style.opacity = outA < 1 ? outA.toFixed(3) : ""; if (!raf) raf = requestAnimationFrame(loop); };
+      const t = Math.min(1, Math.max(0, (top - r.top + pg.getBoundingClientRect().top) / Math.max(1, total))); const x = t * (n - 1), i = Math.min(Math.floor(x), n - 2), u = Math.min(1, Math.max(0, (x - i - .3) / .4)); tgt = i + u * u * (3 - 2 * u); const vh = pg.clientHeight, pr = pin.getBoundingClientRect(), pt = pg.getBoundingClientRect().top; const inA = Math.min(1, Math.max(0, (vh * .85 - (pr.top - pt)) / (vh * .45))), outA = Math.min(1, Math.max(0, (pr.bottom - pt - vh * .5) / (vh * .3))); washSet(Math.min(inA, outA)); const pa = Math.min(inA * 1.15, outA); pin.style.opacity = pa < 1 ? Math.max(0, pa).toFixed(3) : ""; pin.style.transform = inA < 1 && outA >= 1 ? `translateY(${((1 - inA) * 70).toFixed(1)}px)` : ""; if (!raf) raf = requestAnimationFrame(loop); };
     if (dk) { pg.addEventListener("scroll", measure, { passive: true, signal: sig }); addEventListener("resize", measure, { signal: sig }); paint(); measure();
       const mo = new MutationObserver(() => { if (pg.isConnected) paint(); else mo.disconnect(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); sig.addEventListener("abort", () => { mo.disconnect(); washSet(0); }); addEventListener("hashchange", () => { if (!pg.isConnected || !$(".dk-p", pg)) washSet(0); setTimeout(() => { if (!pg.isConnected) washSet(0); }, 60); }, { signal: sig }); }
   }
@@ -138,3 +138,15 @@
         const sec = $("[data-dcw]", pg), old = $(".cw", sec); const t = document.createElement("div"); t.innerHTML = `<div class="cw cwv-${o.dataset.dcv}" data-cwv="${o.dataset.dcv}">${CV[o.dataset.dcv](colItems())}</div>`;
         old.replaceWith(t.firstElementChild); wireCols(pg);
         pg.scrollTo({ top: pg.scrollTop + sec.getBoundingClientRect().top - pg.getBoundingClientRect().top - 24, behavior: "smooth" }); } }); }
+
+  /* section change: the top sinks and fades away; collections rise in as they arrive */
+  let flAC = null;
+  function wireFlow(pg) {
+    if (flAC) flAC.abort(); flAC = new AbortController(); const sig = flAC.signal, RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let raf = 0;
+    const cl = (x) => Math.min(1, Math.max(0, x));
+    const run = () => { raf = 0; const pt = pg.getBoundingClientRect().top, vh = pg.clientHeight;
+      const dh = $(".dh", pg); if (dh) { const r = dh.getBoundingClientRect(), p = cl((pt - r.top) / (dh.offsetHeight * .3));
+        dh.style.opacity = p ? (1 - p).toFixed(3) : ""; dh.style.transform = p && !RM ? `translateY(${(p * dh.offsetHeight * .3).toFixed(1)}px) scale(${(1 - p * .06).toFixed(4)})` : ""; dh.style.filter = p > .02 && !RM ? `blur(${(p * 6).toFixed(2)}px)` : ""; }
+      const cw = $(".dcw-pin > .cw", pg), sec = $("[data-dcw]", pg); if (cw && sec) { const q = cl((vh - (sec.getBoundingClientRect().top - pt)) / (vh * .7));
+        cw.style.opacity = q < 1 ? q.toFixed(3) : ""; cw.style.transform = q < 1 && !RM ? `translateY(${((1 - q) * 80).toFixed(1)}px) scale(${(.96 + q * .04).toFixed(4)})` : ""; } };
+    pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig }); addEventListener("resize", run, { signal: sig }); run(); }

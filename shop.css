@@ -741,7 +741,7 @@ html[data-theme="dark"] .dk-p { --dkcard: #1c1c1c; }
 /* ---------- page-wide wash behind the categories panel ---------- */
 #wash { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s linear; background: linear-gradient(176deg, var(--w1, transparent) 6%, color-mix(in srgb, var(--w1, transparent) 50%, var(--w2, transparent)) 50%, var(--w2, transparent) 100%); }
 html.washing .side:not(:hover) { background: transparent !important; }
-html.washing .dk-p { background: transparent; }
+.du .dk-p, html.washing .dk-p { background: transparent; }
 @media (prefers-reduced-motion: reduce) { #wash { transition: none; } }
 
 .dtabs h2.dtab { margin: 0; font-size: 15px; }

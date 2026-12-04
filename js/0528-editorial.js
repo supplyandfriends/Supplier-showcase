@@ -56,10 +56,17 @@
     new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); io.disconnect(); edAC.abort(); } }).observe($("#main"), { childList: true }); }
 
   /* a visible switch between the home layouts, at the bottom of the screen */
-  const hsw = () => { let w = $("#hsw"); if (!w) { w = document.createElement("div"); w.id = "hsw"; w.className = "hsw"; w.setAttribute("role", "group"); w.setAttribute("aria-label", "Home layout"); document.body.append(w);
-      w.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.hl) { if (S.L.prodHome === b.dataset.hl) return; S.L.prodHome = b.dataset.hl; save(); route(); } else if (b.dataset.htop) { const pg = $("#main .page"); if (pg) heroSheet(pg); } }); }
-    const v = curHome();
-    w.innerHTML = LAYOUTS.prodHome.map(([k, nm]) => `<button type="button" data-hl="${k}" class="${k === v ? "on" : ""}" aria-pressed="${k === v}">${esc(nm)}</button>`).join("") + (v === "duo" ? `<i></i><button type="button" data-htop>Top: ${esc((HERO.find((x) => x[0] === heroV()) || HERO[0])[1])}</button>` : "");
+  /* layouts marked as a variant (4th field) sit in a second row that opens with their family */
+  const hswClick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.hl) { if (S.L.prodHome === b.dataset.hl) return; S.L.prodHome = b.dataset.hl; save(); route(); } else if (b.dataset.htop) { const pg = $("#main .page"); if (pg) heroSheet(pg); } };
+  const hswEl = (id, cls) => { let w = $("#" + id); if (!w) { w = document.createElement("div"); w.id = id; w.className = cls; w.setAttribute("role", "group"); w.setAttribute("aria-label", "Home layout"); document.body.append(w); w.addEventListener("click", hswClick); } return w; };
+  const hsw = () => { const w = hswEl("hsw", "hsw"), w2 = hswEl("hsw2", "hsw hsw2"), v = curHome();
+    const fam = LAYOUTS.prodHome.find((x) => x[0] === v); const famK = fam && fam[3] ? fam[3] : v;
+    const btn = ([k, nm], on) => `<button type="button" data-hl="${k}" class="${on ? "on" : ""}" aria-pressed="${on}">${esc(nm)}</button>`;
+    w.innerHTML = LAYOUTS.prodHome.filter((x) => !x[3]).map((x) => btn(x, x[0] === famK)).join("") + (v === "duo" ? `<i></i><button type="button" data-htop>Top: ${esc((HERO.find((x) => x[0] === heroV()) || HERO[0])[1])}</button>` : "");
+    const subs = LAYOUTS.prodHome.filter((x) => x[3] === famK);
+    w2.innerHTML = subs.length ? btn([famK, "Original"], v === famK) + subs.map((x) => btn(x, x[0] === v)).join("") : "";
+    root.classList.toggle("hsw2-on", !!subs.length);
+    const on = w2.querySelector(".on"); if (on) requestAnimationFrame(() => { w2.scrollLeft = on.offsetLeft - w2.clientWidth / 2 + on.offsetWidth / 2; });
     return w; };
   const hswSync = () => { const on = parse().name === "collection" && !$("#app").hidden; root.classList.toggle("hsw-on", on); if (on) hsw(); };
   addEventListener("hashchange", () => requestAnimationFrame(hswSync));

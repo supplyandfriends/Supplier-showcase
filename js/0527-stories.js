@@ -56,7 +56,7 @@
   function homeSheet() {
     sheet({ title: "Home layout", body: `<div class="los">${LAYOUTS.prodHome.map(([k, nm, d]) => `<button type="button" class="lo${k === curHome() ? " on" : ""}" data-hl="${k}" aria-pressed="${k === curHome()}"><b>${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div>`,
       onClick: (ev) => { const o = ev.target.closest("[data-hl]"); if (!o) return; S.L.prodHome = o.dataset.hl; save(); closeSheet(); route(); } }); }
-  const curHome = () => LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) ? S.L.prodHome : "stories";
+  const curHome = () => LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) ? S.L.prodHome : LAYOUTS.prodHome[0][0];
 
   const duoCollection = P.collection;
   P.collection = (r) => { if (curHome() !== "stories") return duoCollection(r);

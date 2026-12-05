@@ -6,11 +6,12 @@
   /* Layout 01 is the only home now, in four mixes of the same parts */
   LAYOUTS.prodHome.splice(0, LAYOUTS.prodHome.length,
     ["l1split", "01 · Split", "Menswear and Womenswear side by side; categories; collections move sideways; Featured rises over them"],
-    ["l1type", "02 · Index", "Type first: giant names with a picture that follows the pointer; numbered lists; Featured as a passing ribbon"],
-    ["l1atlas", "03 · Atlas", "One dark board of everything at once, tiles of different sizes, tabs to sort it"],
-    ["l1reel", "04 · Reel", "The page turns sideways into chapters: Menswear, Womenswear, Categories, Collections"]);
+    ["l1type", "02 · Index", "Giant names; categories fall into place; collections one at a time, full screen; a masonry wall to end"],
+    ["l1words", "03 · Words", "Four huge words with pictures inside the letters; then every kind of card flowing in mirrored columns"],
+    ["l1stack", "04 · Stack", "Menswear, Womenswear, Categories and Collections as large cards stacking over each other"],
+    ["l1lens", "05 · Lens", "Every name in one list; the one in the middle comes into focus and fills the screen behind it"]);
   if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) || !S.L.l1def) { S.L.prodHome = "l1split"; S.L.l1def = 1; save(); }
-  const L1MODE = { l1split: "split", l1type: "type", l1atlas: "atlas", l1reel: "reel" };
+  const L1MODE = { l1split: "split", l1type: "type", l1words: "words", l1stack: "stack", l1lens: "lens" };
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
@@ -23,6 +24,9 @@
     const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` },
       { g: "cols", t: "Collections", L: EDITS.map((e) => PR[e.show[0]]).filter(Boolean), h: "#/hub/collections", s: `${hubItems("collections").length} collections` }];
     const peek = (x) => { const F = x.g === "cats" || x.g === "cols" ? x.L : (PICK.feat || []).map((id) => PR[id]).filter((p) => p && p.group === (x.g === "men" ? "Mens" : "Womens")), L = [...F, ...x.L.filter((p) => !F.includes(p))].slice(0, 3);
+      /* categories and collections show their own names inside the cards; collections show close-up detail shots only */
+      if (x.g === "cats") return `<div class="l1-peek pk-n" data-peek="cats" aria-hidden="true">${hxCats().slice(0, 3).map((k, i) => { const p = facesOf(k, 1)[0]; return `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"><em>${esc(k.t)}</em></span>`; }).join("")}</div>`;
+      if (x.g === "cols") return `<div class="l1-peek pk-n pk-d" data-peek="cols" aria-hidden="true">${hxCols().filter((k) => k.h !== "#/set/all").map((k) => ({ k, f: bFrames(k).find((q) => !q.z) })).filter((o) => o.f).slice(0, 3).map((o, i) => `<span style="--i:${i}"><img src="${o.f.src}" alt="" loading="lazy"><em>${esc(o.k.t)}</em></span>`).join("")}</div>`;
       return `<div class="l1-peek" data-peek="${x.g}" aria-hidden="true">${L.map((p, i) => `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"></span>`).join("")}</div>`; };
     l1E = E;
     return `<section class="l1-hero" data-l1hero><div class="l1-films" aria-hidden="true">${V.map((v, i) => `<video class="${i ? "" : "on"}" muted loop playsinline ${i ? "" : "autoplay"} preload="${i ? "none" : "auto"}" poster="${v.s.poster}" src="${v.s.src}"></video>`).join("")}</div>
@@ -97,7 +101,7 @@
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType(), atlas: () => hxAtlas(), reel: () => hxReel() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k] === "words" ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField() + l1Sel(), stack: () => hxStackL() + l1Sel(), lens: () => hxLens() + l1Sel() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -151,7 +155,7 @@
     crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
-    if (mode === "type") wireType(pg, sig); if (mode === "atlas") wireAtlas(pg, sig); if (mode === "reel") wireReel(pg, sig);
+    ({ type: wireType, words: wireWords, stack: wireStack, lens: wireLens }[mode] || (() => {}))(pg, sig);
     /* section titles and category tiles rise in from below as they come into view */
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".l1-st, .cg-c", pg).forEach((x, i) => { x.style.setProperty("--ri", x.classList.contains("cg-c") ? i % 6 : 0); rio.observe(x); }); sig.addEventListener("abort", () => rio.disconnect());

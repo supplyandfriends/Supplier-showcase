@@ -60,7 +60,7 @@
   const HL5 = {};
   const pic = (p, cls = "") => `<span class="hx-f ${cls}" style="--c:${p.color}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span>`;
   const cap = (x, n = true) => `<span class="hx-c"><b>${esc(x.t)}</b><small>${n ? `${x.L.length} styles` : esc(x.sub || "")}</small></span>`;
-  HL5.plates = (I) => `<div class="hx-pl">${I.map((x, i) => `<button type="button" class="hx-pi lv" style="--i:${i % 5}" data-go="${x.h}">${pic(facesOf(x, 1)[0])}${cap(x)}</button>`).join("")}</div>`;
+  HL5.plates = (I) => `<div class="hx-pl">${I.map((x, i) => `<button type="button" class="hx-pi lv" style="--i:${i % 5}" data-go="${x.h}">${pic(facesOf(x, 1)[0])}<span class="hx-pc"><b>${esc(x.t)}</b><small>${x.sub && !I.every((y) => y.sub === I[0].sub) ? esc(x.sub.replace(/Menswear/g, "Men").replace(/Womenswear/g, "Women")) + " · " : ""}${x.L.length} styles</small></span></button>`).join("")}</div>`;
   HL5.shelves = (I) => I.map((x) => `<section class="hx-sh lv"><header><button type="button" class="hx-sht" data-go="${x.h}"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></button><button type="button" class="hx-all" data-go="${x.h}">View all ${ico("arrow")}</button></header>
       <div class="hx-row">${x.L.slice(0, 14).map((p) => `<button type="button" class="hx-g" data-go="#/product/${p.id}/${x.h.split("/").pop()}" aria-label="${esc(p.name)}">${pic(p)}</button>`).join("")}<button type="button" class="hx-more" data-go="${x.h}"><span>All ${x.L.length}</span>${ico("arrow")}</button></div></section>`).join("");
   HL5.rail = (I) => `<div class="hx-rail">${I.map((x) => `<button type="button" class="hx-ri" data-go="${x.h}">${pic(facesOf(x, 1)[0])}${cap(x)}</button>`).join("")}</div>`;

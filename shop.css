@@ -1887,8 +1887,7 @@ html.nav-off .burger:hover { opacity: .7; }
 /* Layout 01: more air between the collections and the wall */
 .l1 .l1-body > .l1-sec:has(.l1-cols) { padding-bottom: clamp(120px, 18vh, 220px); }
 /* Layout 01: every caption centred under its picture */
-.l1 .l1-cats figcaption, .l1 .l1-cols figcaption, .l1 .l1-it .l1-cap { text-align: center; align-items: center; justify-content: center; justify-items: center; }
-.l1 .l1-cols figcaption > * { margin-left: auto; margin-right: auto; }
+.l1 .l1-cats figcaption, .l1 .l1-it .l1-cap { text-align: center; align-items: center; justify-content: center; justify-items: center; }
 
 /* Layout 01 wall: some frames hold a close-up or two and turn to them slowly */
 .l1-cy img { opacity: 0; transition: opacity 1.4s var(--ease), transform 1.2s var(--ease); }
@@ -1904,3 +1903,5 @@ html .l1 .n2-w.l1-sec { max-width: none; padding-left: clamp(16px, 2.2vw, 36px);
 .l1 .l1-cg { gap: clamp(20px, 2.4vw, 40px); }
 @media (min-width: 1500px) { .l1 .l1-pg { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (min-width: 1900px) { .l1 .l1-pg { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Layout 01 collections: captions sit left, name and note only */
+.l1 .l1-cols figcaption { text-align: left; justify-items: start; }

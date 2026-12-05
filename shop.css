@@ -1435,3 +1435,17 @@ html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }
   html.nav-auto:not(.nav-peek) .side { visibility: hidden; pointer-events: none; transition: transform .4s var(--ease), width .35s var(--ease), background .35s, visibility 0s .4s; }
   html.nav-auto.nav-peek .side { visibility: visible; transition: transform .4s var(--ease), width .35s var(--ease), background .35s, visibility 0s; }
 }
+
+/* product lists: title in the middle, plain icons on both sides */
+html .gpage .gph { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: none; }
+html .gpage .gph h1 { grid-area: auto; margin: 0 !important; text-align: center; }
+html .gpage .gph .ph-r { grid-area: auto; justify-self: end; display: flex; gap: 2px; }
+.gpage .gph .ib, .gpage .gph .ib:hover, .gpage .gph .ib.on { border-radius: 0; background: none; color: var(--ink); }
+.gpage .gph .ib { opacity: .72; transition: opacity .2s, background .2s; }
+.gpage .gph .ib:hover, .gpage .gph .ib:focus-visible { opacity: 1; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gpage .gph .ib.on { opacity: 1; }
+.gpage .gph .ib svg { width: 18px; height: 18px; }
+@media (max-width: 760px) { html .gpage .gph { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: none; } .gph-l { grid-area: auto; } }
+.gpage .gph .ib.on .ib-n { background: var(--ink); color: var(--page); box-shadow: none; top: 2px; right: 2px; }
+html[data-skin][data-theme] .gpage .gph .ib { background: none; border-radius: 0; }
+html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .gpage .gph .ib:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }

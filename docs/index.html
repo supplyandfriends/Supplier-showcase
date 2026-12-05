@@ -3926,7 +3926,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     ["uni", "Uniform grid", "Every garment the same size, no backgrounds"],
     ["mas", "Masonry grid", "Garments of different heights, packed into columns"],
     ["funi", "Uniform framed", "Each garment on its own frame, all one size"],
-    ["fmas", "Masonry framed", "Same-size frames, each column set at a different height"],
+    ["fmas", "Masonry framed", "Frames of different heights; tops in one line, columns end unevenly"],
     ["mosaic", "Mosaic", "Each garment with three close-ups beside it"],
     ["shelves", "Shelves", "A shelf for each category, scroll sideways"],
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
@@ -3961,7 +3961,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     "c/v01": [0, 1, 2, 3, 4].map((c) => rc(4 + c * 12, 6 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .9) + rc(4 + c * 12, 24 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .6)).join(""),
     "c/v04": rc(3, 6, 27, 32) + rc(33, 6, 27, 32) + rc(61, 6, 3, 32, .4),
     "c/a1": rc(2, 12, 14, 19, .4) + rc(22, 8, 20, 27) + rc(48, 12, 14, 19, .4) };
-  SCH.uni = SCH.u4; SCH.funi = SCH.feven; SCH.fmas = SCH.fpin; SCH.mosaic = SCH.mz2;
+  SCH.uni = SCH.u4; SCH.funi = SCH.feven; SCH.fmas = [[4, 4, 18], [4, 24, 16], [22, 4, 13], [22, 19, 21], [40, 4, 21], [40, 27, 13]].map(([x, y, h]) => rc(x, y, 16, h, .45) + tee(x + 2.5, y + h / 2 - 7, .92)).join(""); SCH.mosaic = SCH.mz2;
   SCH.mas = [[6, 3, 1.25], [6, 25, .95], [22, 3, .8], [22, 17, 1.35], [38, 3, 1.4], [38, 27, .8], [54, 3, .7], [54, 15, 1.1]].map(([x, y, k]) => tee(x, y, k * .78)).join("");
   const sch = (k) => `<svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${SCH[k] || ""}</g></svg>`;
 
@@ -4017,7 +4017,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
   RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
   RL.funi = (L, sid) => { const n = GC(); return `<div class="gx gx-f gx-c gx-fc${n >= 5 ? " gx-fs" : ""}" style="${gcVars(n)}">${L.map((p, i) => fcard(p, sid, i % n)).join("")}</div>`; };
-  RL.fmas = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fmas" data-gc="${GC()}">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
+  RL.fmas = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fmas" data-gc="${GC()}">${L.map((p, i) => fcard(p, sid, 0, FRR[(i * 5) % FRR.length])).join("")}</div>`;
   RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
   /* shelves: the page keeps vertical scrolling; a shelf moves sideways with a trackpad swipe, shift + wheel, or a mouse drag */
   function shelfDrag(el) { let d = null, moved = false;
@@ -4026,14 +4026,14 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     addEventListener("pointerup", () => { if (!d) return; d = null; el.classList.remove("drag"); });
     el.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     el.addEventListener("dragstart", (e) => e.preventDefault()); }
-  const POFF = [0, .42, .16, .58, .3, .5, .08, .36];
+  /* masonry framed: tops in one line, frames of a few heights so the columns end unevenly */
+  const FRR = [1, .82, 1.12, .9, 1.2, .86, 1.06, .94];
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
     const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, gc = +g.dataset.gc || 4, n = gc ? (W > 1000 ? gc : W > 700 ? Math.min(gc, 4) : Math.min(gc, 2)) : 2;
     if (+g.dataset.n === n) return; g.dataset.n = n;
     const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
-    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, (_, j) => k === "fmas" ? POFF[j] : 0);
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, () => 0);
     items.forEach((x, i) => { let j = 0; for (let q = 1; q < n; q++) if (h[q] < h[j] - .01) j = q; cols[j].append(x); h[j] += parseFloat(x.style.getPropertyValue("--r")) || 1; x.style.setProperty("--d", j); });
-    if (k === "fmas") { const OFF = POFF; cols.forEach((c, j) => { if (OFF[j]) { const sp = document.createElement("i"); sp.className = "pin-sp"; sp.style.aspectRatio = `4 / ${(5 * OFF[j]).toFixed(2)}`; c.prepend(sp); } }); }
     g.textContent = ""; cols.forEach((c) => g.append(c)); }
   addEventListener("resize", () => { const b = cur && $(".gx-pin", cur); if (b) pinLay(b.parentNode); });
   const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);

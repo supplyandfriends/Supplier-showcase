@@ -101,7 +101,7 @@
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out") + l1Sel(), wordsin: () => hxField("in") + l1Sel(), stack: () => hxStackL() + l1Sel() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {

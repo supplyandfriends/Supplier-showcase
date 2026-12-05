@@ -29,7 +29,7 @@
   const titleBlock = (p, h = "h2") => `<div class="tb"><span class="eyebrow">${gname(p)} · ${esc(p.cat)}${p.spec ? ` · ${esc(p.spec.status)}` : ""}</span><div class="tb-r"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
   const cropNote = (p) => !p.spec && p.crops ? `<small class="cropn">Close-ups are crops of the catalogue photo</small>` : "";
   /* the view picker: a button in the header opens a sheet of drawn views (a bottom sheet on phones) */
-  const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change">${ico("layout")}<span>${esc(o[1])}</span></button>`; };
+  const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change" title="View: ${esc(o[1])}">${ico("layout")}</button>`; };
   const pr = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const PSCH = {
     studio: pr(3, 6, 14, 3, .7) + pr(3, 12, 10, 2, .5) + pr(3, 17, 12, 2, .5) + pr(20, 4, 26, 30) + pr(49, 4, 12, 9, .6) + pr(49, 15, 12, 9, .6) + pr(49, 26, 12, 9, .6) + [0, 1, 2, 3, 4].map((i) => pr(20 + i * 8, 37, 6, 5, .35)).join(""),
@@ -52,7 +52,7 @@
       <div class="st-r">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}${cropNote(p)}</div>
       <div class="st-more"><span class="eyebrow">More ${esc(p.cat.toLowerCase())} &amp; ${gname(p).toLowerCase()}'s styles</span><div class="mrow">${R.map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy"></button>`).join("")}</div></div>`; };
   /* 05 · Side sheet and 06 · Takeover — over the list */
-  const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div>`;
+  const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div>`;
   PD.sheet = (p, c) => { const S0 = shotsOf(p);
     return `<div class="ov-scrim" data-go="#/set/${c[0].id}"></div><aside class="pov ov-sheet" role="dialog" aria-label="${esc(p.name)}">${ovBar(...c)}<div class="ov-in">
       <div class="sh-img" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button></div>
@@ -96,8 +96,8 @@
         head({ title: p.name, meta: `${k + 1} of ${L}`, right: vsw() + navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`]) }) +
         `<div class="pdx-b pdx-${v}">${PD[v](p, s)}</div>`, "fit pdx");
       dp.classList.add("pfull"); dp.setAttribute("role", "dialog"); dp.setAttribute("aria-label", p.name);
-      $(".ph", dp).insertAdjacentHTML("afterbegin", `<button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>`);
-      $(".ph-r", dp).insertAdjacentHTML("beforeend", `<button class="ib pf-x" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button>`);
+      $(".ph", dp).insertAdjacentHTML("afterbegin", `<button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button>`);
+      $(".ph-r", dp).insertAdjacentHTML("beforeend", `<button class="ib pf-x" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button>`);
       w.append(dp); }
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });

@@ -1754,3 +1754,22 @@ html[data-theme="dark"] .gcol-pop { background: var(--sh1); }
 .gcol-t { display: flex; justify-content: space-between; margin: -4px -3px 0; }
 .gcol-t i { width: 14px; text-align: center; font: 400 11px/1 var(--font); font-style: normal; color: var(--label); cursor: pointer; font-variant-numeric: tabular-nums; }
 .gcol-t i.on { color: var(--ink); font-weight: 500; }
+
+/* ---- one icon style everywhere: line icons on nothing, a round backdrop on hover ---- */
+html[data-skin][data-theme] .gpage .gph .ib, html[data-skin][data-theme] .gpage .gph .gnav,
+html[data-skin][data-theme] .ov-bar .ib, html[data-skin][data-theme] .ov-bar .vsw-b,
+html[data-skin][data-theme] .pfull .ph .ib, html[data-skin][data-theme] .pfull .ph .vsw-b {
+  width: 38px !important; height: 38px !important; min-width: 0; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  background: none; color: var(--ink); opacity: .85; transition: background .2s, opacity .2s; }
+html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .gpage .gph .ib:focus-visible, html[data-skin][data-theme] .gpage .gph .gnav:hover, html[data-skin][data-theme] .gpage .gph .gnav:focus-visible,
+html[data-skin][data-theme] .ov-bar .ib:hover, html[data-skin][data-theme] .ov-bar .vsw-b:hover, html[data-skin][data-theme] .pfull .ph .ib:hover, html[data-skin][data-theme] .pfull .ph .vsw-b:hover,
+html[data-skin][data-theme] .gcol.on .ib-col {
+  background: color-mix(in srgb, var(--ink) 9%, transparent); opacity: 1; }
+html[data-skin][data-theme] .gpage.gh-inv .gph .ib:hover, html[data-skin][data-theme] .gpage.gh-inv .gph .gnav:hover, html[data-skin][data-theme] .gpage.gh-inv .gcol.on .ib-col { background: rgba(255,255,255,.16); }
+html[data-skin][data-theme] .gpage .gph .ib svg, html[data-skin][data-theme] .gpage .gph .gnav svg,
+html[data-skin][data-theme] .ov-bar .ib svg, html[data-skin][data-theme] .ov-bar .vsw-b svg, html[data-skin][data-theme] .pfull .ph .ib svg, html[data-skin][data-theme] .pfull .ph .vsw-b svg { width: 20px; height: 20px; }
+.gnav-back:hover svg { transform: none; }
+.ph-r .pn, .ov-bar .pn, .tk1-r { gap: 2px; }
+html[data-skin][data-theme] .gpage .gph .ph-r { gap: 4px; }
+.ib-col b { display: none; }
+.gnav-fab { border-radius: 50%; }

@@ -3283,6 +3283,25 @@ html[data-theme="dark"] .gcol-pop { background: var(--sh1); }
 .gcol-t i { width: 14px; text-align: center; font: 400 11px/1 var(--font); font-style: normal; color: var(--label); cursor: pointer; font-variant-numeric: tabular-nums; }
 .gcol-t i.on { color: var(--ink); font-weight: 500; }
 
+/* ---- one icon style everywhere: line icons on nothing, a round backdrop on hover ---- */
+html[data-skin][data-theme] .gpage .gph .ib, html[data-skin][data-theme] .gpage .gph .gnav,
+html[data-skin][data-theme] .ov-bar .ib, html[data-skin][data-theme] .ov-bar .vsw-b,
+html[data-skin][data-theme] .pfull .ph .ib, html[data-skin][data-theme] .pfull .ph .vsw-b {
+  width: 38px !important; height: 38px !important; min-width: 0; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  background: none; color: var(--ink); opacity: .85; transition: background .2s, opacity .2s; }
+html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .gpage .gph .ib:focus-visible, html[data-skin][data-theme] .gpage .gph .gnav:hover, html[data-skin][data-theme] .gpage .gph .gnav:focus-visible,
+html[data-skin][data-theme] .ov-bar .ib:hover, html[data-skin][data-theme] .ov-bar .vsw-b:hover, html[data-skin][data-theme] .pfull .ph .ib:hover, html[data-skin][data-theme] .pfull .ph .vsw-b:hover,
+html[data-skin][data-theme] .gcol.on .ib-col {
+  background: color-mix(in srgb, var(--ink) 9%, transparent); opacity: 1; }
+html[data-skin][data-theme] .gpage.gh-inv .gph .ib:hover, html[data-skin][data-theme] .gpage.gh-inv .gph .gnav:hover, html[data-skin][data-theme] .gpage.gh-inv .gcol.on .ib-col { background: rgba(255,255,255,.16); }
+html[data-skin][data-theme] .gpage .gph .ib svg, html[data-skin][data-theme] .gpage .gph .gnav svg,
+html[data-skin][data-theme] .ov-bar .ib svg, html[data-skin][data-theme] .ov-bar .vsw-b svg, html[data-skin][data-theme] .pfull .ph .ib svg, html[data-skin][data-theme] .pfull .ph .vsw-b svg { width: 20px; height: 20px; }
+.gnav-back:hover svg { transform: none; }
+.ph-r .pn, .ov-bar .pn, .tk1-r { gap: 2px; }
+html[data-skin][data-theme] .gpage .gph .ph-r { gap: 4px; }
+.ib-col b { display: none; }
+.gnav-fab { border-radius: 50%; }
+
 </style>
 </head>
 <body>
@@ -3325,15 +3344,17 @@ html[data-theme="dark"] .gcol-pop { background: var(--sh1); }
   <symbol id="i-coll" viewBox="0 0 24 24"><path d="M8.5 3.5 4 6l1.6 4.2L7 9.6V20.5h10V9.6l1.4.6L20 6l-4.5-2.5c-.6 1.6-2 2.6-3.5 2.6s-2.9-1-3.5-2.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10.3 3.5h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9L6 12.9V11L4.2 9.4l1.7-2.9 2.3.8 1.6-.9z"/><circle cx="12" cy="12" r="2.6"/></g></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   <symbol id="i-d" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M10 4.5v15M10 12h10.5"/></g></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><path d="M4.5 5.5h15v13h-15zM10.5 5.5v13M10.5 12h9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19.5 12H5.5M11 6.5 5.5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24"><path d="M4.5 5.5h15v13h-15zM9.5 5.5v13M14.5 5.5v13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-side" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></g></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></g></symbol>
@@ -3341,7 +3362,7 @@ html[data-theme="dark"] .gcol-pop { background: var(--sh1); }
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></g></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4.5 8.5h7M16.5 8.5h3M4.5 15.5h2M11.5 15.5h8M14 6v5M9 13v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 6h9v9M18 6 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-even" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></symbol>
   <symbol id="i-uneven" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="10" rx="1.5"/><rect x="13" y="4" width="7" height="6" rx="1.5"/><rect x="4" y="16" width="7" height="4" rx="1.5"/><rect x="13" y="12" width="7" height="8" rx="1.5"/></g></symbol>
@@ -4077,8 +4098,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (f.cat && !s.list.some((p) => p.cat === f.cat)) f.cat = null;
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
-    const right = `<div class="gcol"><button class="ib ib-col" type="button" data-gcol aria-haspopup="true" aria-expanded="false" aria-label="Columns" title="Columns"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z"/></g></svg><b>${GC()}</b></button><div class="gcol-pop" hidden><span class="gcol-h">Columns<em>${GC()}</em></span><small class="gcol-x" hidden></small><input type="range" min="2" max="8" step="1" value="${GC()}" aria-label="Columns"><span class="gcol-t">${[2, 3, 4, 5, 6, 7, 8].map((x) => `<i>${x}</i>`).join("")}</span></div></div><button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
-    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div><button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
+    const right = `<div class="gcol"><button class="ib ib-col" type="button" data-gcol aria-haspopup="true" aria-expanded="false" aria-label="Columns" title="Columns">${ico("cols")}</button><div class="gcol-pop" hidden><span class="gcol-h">Columns<em>${GC()}</em></span><small class="gcol-x" hidden></small><input type="range" min="2" max="8" step="1" value="${GC()}" aria-label="Columns"><span class="gcol-t">${[2, 3, 4, 5, 6, 7, 8].map((x) => `<i>${x}</i>`).join("")}</span></div></div><button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
+    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div><button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
     /* the header steps out of the way while the list moves, and comes back once scrolling stops */
@@ -4113,7 +4134,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const cw = $(".gcol", pg), cb = $(".ib-col", pg), cp = $(".gcol-pop", pg), cr = $("input", cp);
     pg.append(cp);
     const colOpen = (on) => { if (on) { const r = cb.getBoundingClientRect(); cp.style.top = (r.bottom + 10) + "px"; cp.style.right = Math.max(8, innerWidth - r.right) + "px"; } cp.hidden = !on; cb.setAttribute("aria-expanded", on); cw.classList.toggle("on", on); if (on) cr.focus({ preventScroll: true }); };
-    const setCols = (n) => { S.L.gcols = String(n); $("b", cb).textContent = n; $(".gcol-h em", cp).textContent = n; cr.style.setProperty("--p", ((n - 2) / 6 * 100) + "%");
+    const setCols = (n) => { S.L.gcols = String(n); cb.title = `Columns: ${n}`; $(".gcol-h em", cp).textContent = n; cr.style.setProperty("--p", ((n - 2) / 6 * 100) + "%");
       $$(".gcol-t i", cp).forEach((x) => x.classList.toggle("on", +x.textContent === n));
       const g = $(".gx", body); if (!g) return;
       if (v === "mas" || v === "fmas") { g.dataset.gc = n; delete g.dataset.n; pinLay(body); }
@@ -4247,7 +4268,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const titleBlock = (p, h = "h2") => `<div class="tb"><span class="eyebrow">${gname(p)} · ${esc(p.cat)}${p.spec ? ` · ${esc(p.spec.status)}` : ""}</span><div class="tb-r"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
   const cropNote = (p) => !p.spec && p.crops ? `<small class="cropn">Close-ups are crops of the catalogue photo</small>` : "";
   /* the view picker: a button in the header opens a sheet of drawn views (a bottom sheet on phones) */
-  const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change">${ico("layout")}<span>${esc(o[1])}</span></button>`; };
+  const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change" title="View: ${esc(o[1])}">${ico("layout")}</button>`; };
   const pr = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const PSCH = {
     studio: pr(3, 6, 14, 3, .7) + pr(3, 12, 10, 2, .5) + pr(3, 17, 12, 2, .5) + pr(20, 4, 26, 30) + pr(49, 4, 12, 9, .6) + pr(49, 15, 12, 9, .6) + pr(49, 26, 12, 9, .6) + [0, 1, 2, 3, 4].map((i) => pr(20 + i * 8, 37, 6, 5, .35)).join(""),
@@ -4270,7 +4291,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="st-r">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}${cropNote(p)}</div>
       <div class="st-more"><span class="eyebrow">More ${esc(p.cat.toLowerCase())} &amp; ${gname(p).toLowerCase()}'s styles</span><div class="mrow">${R.map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy"></button>`).join("")}</div></div>`; };
   /* 05 · Side sheet and 06 · Takeover — over the list */
-  const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div>`;
+  const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div>`;
   PD.sheet = (p, c) => { const S0 = shotsOf(p);
     return `<div class="ov-scrim" data-go="#/set/${c[0].id}"></div><aside class="pov ov-sheet" role="dialog" aria-label="${esc(p.name)}">${ovBar(...c)}<div class="ov-in">
       <div class="sh-img" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button></div>
@@ -4314,8 +4335,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         head({ title: p.name, meta: `${k + 1} of ${L}`, right: vsw() + navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`]) }) +
         `<div class="pdx-b pdx-${v}">${PD[v](p, s)}</div>`, "fit pdx");
       dp.classList.add("pfull"); dp.setAttribute("role", "dialog"); dp.setAttribute("aria-label", p.name);
-      $(".ph", dp).insertAdjacentHTML("afterbegin", `<button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>`);
-      $(".ph-r", dp).insertAdjacentHTML("beforeend", `<button class="ib pf-x" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button>`);
+      $(".ph", dp).insertAdjacentHTML("afterbegin", `<button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button>`);
+      $(".ph-r", dp).insertAdjacentHTML("beforeend", `<button class="ib pf-x" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button>`);
       w.append(dp); }
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
@@ -5017,9 +5038,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
      (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
-  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button>
     <div class="tk1-t"><span>${gname(p)} · ${esc(p.cat)}</span><b>${esc(p.name)}</b></div>
-    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div></div>`;
+    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];
     return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${tkBar(p, ...c)}<div class="ov-in">
       <div class="tk1-rail">${S0.map((d, i) => sq(d, i, i ? "" : "tk1-f")).join("")}</div>

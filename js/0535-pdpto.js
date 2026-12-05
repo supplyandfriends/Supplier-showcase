@@ -14,9 +14,9 @@
 
   /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
      (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
-  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button>
     <div class="tk1-t"><span>${gname(p)} · ${esc(p.cat)}</span><b>${esc(p.name)}</b></div>
-    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div></div>`;
+    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];
     return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${tkBar(p, ...c)}<div class="ov-in">
       <div class="tk1-rail">${S0.map((d, i) => sq(d, i, i ? "" : "tk1-f")).join("")}</div>

@@ -1514,3 +1514,7 @@ html .page.gpage.gsp.gh-inv .gph, html .page.gpage.gsp.gh-inv .gph.stuck { margi
   .page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { padding-top: calc(48px + var(--gt)); } }
 .lo-ss { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gp); height: 44px; padding: var(--t) var(--s) 0; margin-bottom: 4px; border-radius: 8px; background: var(--page); overflow: hidden; }
 .lo-ss i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+/* edge to edge: 1px between pictures */
+.page.gpage.gsp-0 .gbody .gx:not(.gx-uneven) { gap: 1px; }
+.page.gpage.gsp-0 .gbody .gx-pin .pin-c, .page.gpage.gsp-0 .gbody .mz-u { gap: 1px; }
+.page.gpage.gsp-0 .gbody .gx-uneven { --g: 1px; row-gap: 1px; }

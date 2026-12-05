@@ -3042,6 +3042,10 @@ html .page.gpage.gsp.gh-inv .gph, html .page.gpage.gsp.gh-inv .gph.stuck { margi
   .page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { padding-top: calc(48px + var(--gt)); } }
 .lo-ss { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gp); height: 44px; padding: var(--t) var(--s) 0; margin-bottom: 4px; border-radius: 8px; background: var(--page); overflow: hidden; }
 .lo-ss i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
+/* edge to edge: 1px between pictures */
+.page.gpage.gsp-0 .gbody .gx:not(.gx-uneven) { gap: 1px; }
+.page.gpage.gsp-0 .gbody .gx-pin .pin-c, .page.gpage.gsp-0 .gbody .mz-u { gap: 1px; }
+.page.gpage.gsp-0 .gbody .gx-uneven { --g: 1px; row-gap: 1px; }
 
 </style>
 </head>
@@ -3776,7 +3780,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const hd = (k, nm, d) => `<button type="button" class="lo lo-h${(S.L.ghd || "solid") === k ? " on" : ""}" data-ghd="${k}" aria-pressed="${(S.L.ghd || "solid") === k}"><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><b>${nm}</b><small>${d}</small></button>`;
     const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : Math.max(1, +k / 2.6)}px;--t:${k === "" ? 6 : k === "0" ? 6 : Math.max(1, +k / 2.6)}px;--gp:${k === "" || k === "0" ? 5 : Math.max(1, +k / 2.6)}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
     return `<span class="eyebrow">Header</span><div class="los">${hd("solid", "Solid", "Plain icons on the page colour")}${hd("invert", "Inverted", "No background; the icons and title flip colour over the pictures")}</div>
-      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins; top and gaps as they are")}${sp("4", "4", "4px sides, top and between pictures")}${sp("8", "8", "8px sides, top and between pictures")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
+      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins, 1px between pictures; top as it is")}${sp("4", "4", "4px sides, top and between pictures")}${sp("8", "8", "8px sides, top and between pictures")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
       <span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
       <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
       <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>

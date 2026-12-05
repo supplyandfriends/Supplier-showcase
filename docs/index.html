@@ -2893,6 +2893,24 @@ html.nav-off .gpage .gph { padding-left: max(var(--pad), 76px); }
 html.nav-off.nav-open[data-skin] .side { background: var(--page); }
 @media (max-width: 760px) { html.nav-off.nav-open[data-nav][data-skin] .side { width: min(264px, 80vw); padding-right: 20px; } }
 
+/* =================== side menu: two states only, the rail and fully hidden =================== */
+/* the hide icon sits beside the logo, small and quiet */
+html .side .s-nb { position: absolute; z-index: 2; top: 46px; left: 64px; width: 20px; height: 20px; margin: 0; border-radius: 6px; color: var(--label); opacity: .55; background: none;
+  transition: left .35s var(--ease), opacity .2s, color .2s; }
+html .side .s-nb svg { width: 16px; height: 16px; }
+html .side .s-nb:hover, html .side .s-nb:focus-visible { opacity: 1; color: var(--ink); background: none; }
+html[data-skin="stream"] .side:hover .s-nb { left: 262px; }
+/* hidden: the rail goes completely; no drawer, no veil */
+html.nav-off .navx, html.nav-off.nav-open .navx { display: none !important; }
+html.nav-off.nav-open .side { transform: translateX(-104%); box-shadow: none; }
+/* and a small inverted two-line button brings it back */
+html.nav-off .burger { top: 26px; left: 24px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--page); display: grid; place-content: center; gap: 4px; box-shadow: none; transition: transform .25s var(--ease), opacity .25s; }
+html.nav-off .burger i { display: block; width: 12px; height: 2.5px; border-radius: 2px; background: currentColor; }
+html.nav-off .burger i + i { width: 8px; }
+html.nav-off .burger:hover { background: var(--ink); transform: scale(1.08); }
+html.nav-off.nav-open .burger { opacity: 1; pointer-events: auto; }
+@media (max-width: 760px) { html.nav-off .burger { top: 18px; left: 16px; } }
+
 </style>
 </head>
 <body>
@@ -2908,7 +2926,7 @@ html.nav-off.nav-open[data-skin] .side { background: var(--page); }
 
 <button class="fab" id="fab" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
 <div class="veil" id="veil" aria-hidden="true"></div>
-<button class="burger" id="burger" type="button" data-act="burger" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<button class="burger" id="burger" type="button" data-act="burger" aria-label="Show menu" title="Show menu"><i></i><i></i></button>
 <div class="pop" id="pop" hidden><div class="pop-in" id="pop-in"></div></div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
@@ -3209,7 +3227,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <button class="s-nb" type="button" data-act="navoff" aria-label="${NAV_OFF.on ? "Keep menu open" : "Hide menu"}" title="${NAV_OFF.on ? "Keep menu open" : "Hide menu"}">${ico(NAV_OFF.on ? "side" : "menu")}</button>
+      <button class="s-nb" type="button" data-act="navoff" aria-label="Hide menu" title="Hide menu">${ico("side")}</button>
       <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
       <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
@@ -5125,7 +5143,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
     if (a === "navoff") { NAV_OFF.on = !NAV_OFF.on; delete S.navOff; save(); navMode(); renderNav(parse()); return; }
-    if (a === "burger") { root.classList.toggle("nav-open"); $("#burger").setAttribute("aria-expanded", String(root.classList.contains("nav-open"))); return; }
+    if (a === "burger") { NAV_OFF.on = false; save(); navMode(); renderNav(parse()); return; } /* the menu comes back as it was: the quiet rail that widens when you point at it */
     if (a === "side") { root.classList.toggle("side-open"); renderNav(parse()); return; }
     if (a === "copy") { const txt = S.saved.map((i) => `${i.toUpperCase()} — ${PR[i].name} (${gname(PR[i])} · ${PR[i].cat})`).join("\n"); navigator.clipboard?.writeText(txt).then(() => toast("List copied"), () => toast("Couldn't copy")); }
     if (a === "clear") { S.saved = []; save(); route(); }

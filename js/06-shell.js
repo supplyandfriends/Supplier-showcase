@@ -59,7 +59,7 @@
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
     if (a === "navoff") { NAV_OFF.on = !NAV_OFF.on; delete S.navOff; save(); navMode(); renderNav(parse()); return; }
-    if (a === "burger") { root.classList.toggle("nav-open"); $("#burger").setAttribute("aria-expanded", String(root.classList.contains("nav-open"))); return; }
+    if (a === "burger") { NAV_OFF.on = false; save(); navMode(); renderNav(parse()); return; } /* the menu comes back as it was: the quiet rail that widens when you point at it */
     if (a === "side") { root.classList.toggle("side-open"); renderNav(parse()); return; }
     if (a === "copy") { const txt = S.saved.map((i) => `${i.toUpperCase()} — ${PR[i].name} (${gname(PR[i])} · ${PR[i].cat})`).join("\n"); navigator.clipboard?.writeText(txt).then(() => toast("List copied"), () => toast("Couldn't copy")); }
     if (a === "clear") { S.saved = []; save(); route(); }

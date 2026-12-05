@@ -1364,3 +1364,21 @@ html.nav-off .gpage .gph { padding-left: max(var(--pad), 76px); }
 @media (max-width: 760px) { html.nav-off .gpage .gph { padding-left: 64px; } }
 html.nav-off.nav-open[data-skin] .side { background: var(--page); }
 @media (max-width: 760px) { html.nav-off.nav-open[data-nav][data-skin] .side { width: min(264px, 80vw); padding-right: 20px; } }
+
+/* =================== side menu: two states only, the rail and fully hidden =================== */
+/* the hide icon sits beside the logo, small and quiet */
+html .side .s-nb { position: absolute; z-index: 2; top: 46px; left: 64px; width: 20px; height: 20px; margin: 0; border-radius: 6px; color: var(--label); opacity: .55; background: none;
+  transition: left .35s var(--ease), opacity .2s, color .2s; }
+html .side .s-nb svg { width: 16px; height: 16px; }
+html .side .s-nb:hover, html .side .s-nb:focus-visible { opacity: 1; color: var(--ink); background: none; }
+html[data-skin="stream"] .side:hover .s-nb { left: 262px; }
+/* hidden: the rail goes completely; no drawer, no veil */
+html.nav-off .navx, html.nav-off.nav-open .navx { display: none !important; }
+html.nav-off.nav-open .side { transform: translateX(-104%); box-shadow: none; }
+/* and a small inverted two-line button brings it back */
+html.nav-off .burger { top: 26px; left: 24px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--page); display: grid; place-content: center; gap: 4px; box-shadow: none; transition: transform .25s var(--ease), opacity .25s; }
+html.nav-off .burger i { display: block; width: 12px; height: 2.5px; border-radius: 2px; background: currentColor; }
+html.nav-off .burger i + i { width: 8px; }
+html.nav-off .burger:hover { background: var(--ink); transform: scale(1.08); }
+html.nav-off.nav-open .burger { opacity: 1; pointer-events: auto; }
+@media (max-width: 760px) { html.nav-off .burger { top: 18px; left: 16px; } }

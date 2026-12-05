@@ -72,6 +72,8 @@
     if (a === "theme") return setOpt("theme", S.theme === "dark" ? "light" : "dark");
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
+    /* on the home screen the mark tucks the menu away again; the same mark, top left, brings it back */
+    if (a === "entry" && !NAV_OFF.on && ["collection", "home"].includes(parse().name)) { NAV_OFF.on = true; navMode(); renderNav(parse()); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
     if (a === "navoff") { NAV_OFF.on = !NAV_OFF.on; delete S.navOff; save(); navMode(); renderNav(parse()); return; }
     if (a === "burger") { NAV_OFF.on = false; save(); navMode(); renderNav(parse()); return; } /* the menu comes back as it was: the quiet rail that widens when you point at it */

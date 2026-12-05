@@ -1879,3 +1879,7 @@ html.nav-off .l1 .l1-view { padding-left: clamp(16px, 2.2vw, 36px); }
 html.nav-off .l1-t { padding-left: var(--gut); }
 .l1-t { padding-bottom: clamp(56px, 8vh, 84px); }
 @media (max-width: 760px) { .l1-t { padding-bottom: 72px; } }
+
+/* the mark that brings the menu back sits bare: no glass, no disc */
+html.nav-off .burger, html.nav-off .burger:hover { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.nav-off .burger:hover { opacity: .7; }

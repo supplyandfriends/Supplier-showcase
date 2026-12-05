@@ -4,7 +4,7 @@
      03 Words — the opening is four huge words with pictures running inside the letters, the supplier top left,
                 the owner top right; then every kind of card flowing in mirrored columns.
      04 Stack — Menswear, Womenswear, Categories, Collections as large cards that stack over each other.
-     05 Lens  — every name in one long list; the one in the middle comes into focus and fills the screen behind it. */
+    */
   const hxPick = (L, n) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && L.includes(p)); return [...f, ...L.filter((p) => !f.includes(p) && p.src)].slice(0, n); };
   const hxSx = (L) => [["Mens", "Men"], ["Womens", "Women"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const hxCats = () => [...hubItems("categories")].sort((a, b) => b.L.length - a.L.length);
@@ -63,29 +63,31 @@
     return `<section class="l1-hero wh" data-l1hero><div class="wh-top"><div class="wh-ab"><b>Istanbul Tekstil</b><p>Cut &amp; sew knitwear from Bağcılar, Istanbul — garment production since 1985.</p></div><div class="wh-ow">${heroOwn()}</div></div>
       <nav class="wh-ws" aria-label="Browse">${E.map((x, i) => `<button type="button" class="wh-w" data-go="${x.h}" style="--i:${i}"><span class="wh-x">${x.S.map((s, k) => `<span class="wh-f${k ? "" : " on"}" style="background-image:url('${s}')">${x.t}</span>`).join("")}</span><small>${x.n}</small></button>`).join("")}</nav>
       <button type="button" class="l1-scroll" data-l1to="gen" aria-label="Scroll down"><span>Scroll</span><i></i></button></section>`; };
-  /* every kind of card, flowing in five mirrored columns: the outer pair, the inner pair and the middle move at their own pace */
-  const hxField = () => { const G = groups(), C = hxCats(), K = hxCols().filter((x) => x.h !== "#/set/all"), V = vidsOf(hxPick(PRODUCTS, 80)).slice(0, 6), T = [];
-    G.forEach((x) => T.push({ k: "dep", h: `#/hub/${x.g}`, t: x.t, s: `${x.n} styles`, m: hxStack(hxPick(x.L, 5).map((p) => p.src), "fl"), c: x.L[0].color }));
-    T.push({ k: "dep", h: "#/hub/categories", t: "Categories", s: `${C.length} categories`, m: hxStack(C.slice(4, 9).map((x) => facesOf(x, 1)[0].src), "fl"), c: C[4].L[0].color });
-    T.push({ k: "dep fd-kol", h: "#/hub/collections", t: "Collections", s: `${hxCols().length} collections`, m: hxStack(K.slice(0, 5).map((x) => hxCD(x)[0].src), "dt") });
-    const cat = (x) => { const p = facesOf(x, 1)[0]; return { k: "cat", h: x.h, t: x.t, s: `${hxSx(x.L)} · ${x.L.length} styles`, m: hxStack(facesOf(x, 3).map((q) => q.src), "fl"), c: p.color }; };
-    const col = (x) => ({ k: "kol", h: x.h, t: x.t, s: `${x.L.length} styles`, m: hxStack(hxCD(x).map((f) => f.src).slice(0, 3), "dt") });
-    const vid = (v) => ({ k: "vid", h: `#/product/${v.p.id}/all`, t: v.p.name, s: "Film", m: `<span class="hx2-m"><video muted loop playsinline autoplay preload="none" poster="${v.s.poster}" src="${v.s.src}"></video></span>` });
-    const Q = [C.map(cat), K.map(col), V.map(vid)]; let a = 0;
-    while (Q.some((q) => q.length)) { const q = Q[a++ % 3]; if (q.length) T.push(q.shift()); }
-    /* five columns, mirrored: column 0 mirrors 4, 1 mirrors 3; the same row of a mirrored pair shares a shape */
-    const AR = [[.8, 1.3, .75, 1.3, .8], [1.25, .8, 1, .8, 1.25], [.75, 1.1, 1.3, 1.1, .75], [1.1, .7, .8, .7, 1.1]], cols = [[], [], [], [], []], ord = [2, 1, 3, 0, 4];
-    T.forEach((x, i) => { const r = Math.floor(i / 5), c = ord[i % 5]; cols[c].push({ ...x, ar: AR[r % AR.length][c] }); });
-    const card = (x) => `<button type="button" class="fd-c fd-${x.k}" data-go="${x.h}" style="--ar:${x.ar};--c:${x.c || "#2a2a2a"}">${x.m}<span class="fd-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`;
-    return `<section class="fd-s" id="l1-gen"><header class="l1-st"><h2>Everything</h2><p>Menswear, womenswear, every category, every collection and the films.</p></header>
-      <div class="fd" data-fd>${cols.map((L, i) => `<div class="fd-col" data-fc="${i}">${L.map(card).join("")}</div>`).join("")}</div></section>`; };
+  /* every card on one grid, sized by rank: Menswear and Womenswear largest, then the Categories and Collections
+     cards, then every single category, collection and film at one small size. Names below the pictures ("out")
+     or inside them over a soft shade ("in"). Cards rise in mirrored order, from the outer columns inwards. */
+  const hxField = (tx) => { const G = groups(), C = hxCats(), K = hxCols().filter((x) => x.h !== "#/set/all"), V = vidsOf(hxPick(PRODUCTS, 80)).slice(0, 6);
+    const card = (k, h, t, s, m, c) => `<button type="button" class="fd-c fd-${k}" data-go="${h}" style="--c:${c || "#2a2a2a"}"><span class="fd-m">${m}</span><span class="fd-t"><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`;
+    const big = G.map((x) => card("big", `#/hub/${x.g}`, x.t, `${x.n} styles`, hxStack(hxPick(x.L, 6).map((p) => p.src), "fl"), x.L[0].color)).join("");
+    const mc = card("main fd-mc", "#/hub/categories", "Categories", `${C.length} categories`, hxStack(C.slice(4, 9).map((x) => facesOf(x, 1)[0].src), "fl"), C[4].L[0].color);
+    const mk = card("main fd-mk fd-dk", "#/hub/collections", "Collections", `${hxCols().length} collections`, hxStack(K.slice(0, 5).map((x) => hxCD(x)[0].src), "dt"));
+    const cat = (x) => card("sm", x.h, x.t, `${x.L.length} styles`, hxStack(facesOf(x, 3).map((q) => q.src), "fl"), facesOf(x, 1)[0].color);
+    const col = (x) => card("sm fd-dk", x.h, x.t, `${x.L.length} styles`, hxStack(hxCD(x).map((f) => f.src).slice(0, 3), "dt"));
+    const vid = (v) => card("sm fd-dk", `#/product/${v.p.id}/all`, v.p.name, "Film", `<span class="hx2-m"><video muted loop playsinline autoplay preload="none" poster="${v.s.poster}" src="${v.s.src}"></video></span>`);
+    const Q = [C.map(cat), K.map(col), V.map(vid)], S = []; let a = 0;
+    while (Q.some((q) => q.length)) { const q = Q[a++ % 3]; if (q.length) S.push(q.shift()); }
+    return `<section class="fd-s fd-${tx}" id="l1-gen"><header class="l1-st"><h2>Everything</h2><p>Menswear, womenswear, every category, every collection and the films.</p></header>
+      <div class="fd" data-fd>${big}${mc}${mk}${S.join("")}</div></section>`; };
   function wireWords(pg, sig) {
     const ws = $$(".wh-x", pg);
     if (ws.length && !SRM) { let n = 0; const t = setInterval(() => { const x = ws[n++ % ws.length], F = $$(".wh-f", x); if (F.length < 2) return; const at = F.findIndex((f) => f.classList.contains("on")); F[at].classList.remove("on"); F[(at + 1) % F.length].classList.add("on"); }, 700);
       sig.addEventListener("abort", () => clearInterval(t)); }
-    const fd = $("[data-fd]", pg), C = fd ? $$(":scope > .fd-col", fd) : [], SP = [.2, .08, 0, .08, .2];
-    if (fd && !SRM) hxOnScroll(pg, sig, () => { if (innerWidth <= 760) { C.forEach((c) => (c.style.transform = "")); return; } const top = pg.getBoundingClientRect().top, r = fd.getBoundingClientRect(), vh = pg.clientHeight;
-      const d = (r.top - top) + r.height / 2 - vh / 2; C.forEach((c, i) => (c.style.transform = `translate3d(0, ${(d * SP[i]).toFixed(1)}px, 0)`)); }); }
+    const fd = $("[data-fd]", pg); if (!fd) return; const C = $$(".fd-c", fd);
+    /* mirrored delays: a card's delay grows with its distance from the page edge, so each row closes in from both sides */
+    const lay = () => { const W = fd.offsetWidth; C.forEach((c) => { const m = c.offsetLeft + c.offsetWidth / 2, d = Math.min(m, W - m) / W; c.style.setProperty("--d", `${Math.round(d * 520)}ms`); }); };
+    lay(); addEventListener("resize", lay, { signal: sig });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: pg, rootMargin: "0px 0px -6% 0px" });
+    C.forEach((c) => io.observe(c)); sig.addEventListener("abort", () => io.disconnect()); }
 
   /* ---------- 04 Stack ---------- */
   const hxStackL = () => { const G = groups(), C = hxCats(), K = hxCols();
@@ -99,17 +101,3 @@
     const sk = $("[data-sk]", pg); if (!sk) return; const C = $$(".sk-c", sk);
     hxOnScroll(pg, sig, () => { C.forEach((c, i) => { const nx = C[i + 1]; if (!nx) return; const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(), k = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
       c.style.setProperty("--k", k.toFixed(4)); }); }); }
-
-  /* ---------- 05 Lens ---------- */
-  const hxLens = () => { const G = groups(), C = hxCats(), K = hxCols();
-    const I = [...G.map((x) => ({ k: "Department", t: x.t, h: `#/hub/${x.g}`, n: `${x.n} styles`, s: hxDet(hxPick(x.L, 4), 1)[0] || x.L[0].src })),
-      ...C.map((x) => ({ k: "Category", t: x.t, h: x.h, n: `${x.L.length} styles`, s: hxDet(facesOf(x, 4), 1)[0] || facesOf(x, 1)[0].src })),
-      ...K.map((x) => ({ k: "Collection", t: x.t, h: x.h, n: `${x.L.length} styles`, s: hxCD(x)[0].src }))];
-    return `<section class="ln" id="l1-gen" data-ln><div class="ln-bg" aria-hidden="true">${I.map((x, i) => `<img class="${i ? "" : "on"}" ${i < 3 ? "src" : "data-src"}="${x.s}" alt="" decoding="async">`).join("")}</div>
-      <ol class="ln-l">${I.map((x, i) => `<li${x.k === "Category" && I[i - 1].k !== "Category" ? ' id="l1-cats"' : x.k === "Collection" && I[i - 1].k !== "Collection" ? ' id="l1-cols"' : ""}><button type="button" data-go="${x.h}" data-lni="${i}" class="${i ? "" : "cur"}"><small>${x.k}</small><b>${esc(x.t)}</b><i>${x.n}</i></button></li>`).join("")}</ol></section>`; };
-  function wireLens(pg, sig) {
-    const ln = $("[data-ln]", pg); if (!ln) return; const B = $$("[data-lni]", ln), M = $$(".ln-bg img", ln); let cur = 0;
-    hxOnScroll(pg, sig, () => { const top = pg.getBoundingClientRect().top, mid = top + pg.clientHeight / 2; let best = 0, bd = 1e9;
-      B.forEach((b, i) => { const r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } b.style.setProperty("--f", Math.min(1, d / (pg.clientHeight * .3)).toFixed(3)); });
-      if (best !== cur) { cur = best; B.forEach((b, i) => b.classList.toggle("cur", i === best)); M.forEach((m, i) => m.classList.toggle("on", i === best)); }
-      [best - 1, best, best + 1, best + 2].forEach((j) => { const m = M[j]; if (m && m.dataset.src) { m.src = m.dataset.src; m.removeAttribute("data-src"); } }); }); }

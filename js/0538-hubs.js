@@ -78,7 +78,20 @@
   HL5.strips = (I) => `<div class="hx-sp">${I.map((x, i) => `<button type="button" class="hx-spi" data-go="${x.h}" style="--i:${i}"><span class="hx-spm"><img src="${det(x)}" alt="" loading="lazy" decoding="async"></span><span class="hx-spc"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}</div>`;
   HL5.pairs = (I) => `<div class="hx-pr">${I.map((x, i) => `<button type="button" class="hx-pri lv" data-go="${x.h}" style="--i:${i % 2}">${pic(face1(x))}<span class="hx-c"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}</div>`;
   HL5.slides = (I) => `<div class="hx-sl">${I.map((x, i) => `<section class="hx-sli"><button type="button" data-go="${x.h}">${pic(face1(x))}<span class="hx-slc"><small>${String(i + 1).padStart(2, "0")} / ${String(I.length).padStart(2, "0")}</small><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? ` · ${esc(x.sub)}` : ""}</small></span></button></section>`).join("")}</div>`;
+  /* ---------- Collections only: a bento board that always fits the screen. One column per collection, its pictures
+     turning in a slow loop like a live board; the name and the count sit in the picture. Edge to edge, or with an even margin. ---------- */
+  const BENTO = [["bentof", "Bento, full screen", "Edge to edge, no margins; the header sits inverted on the pictures"], ["bentom", "Bento, framed", "The same space all round as between the header and the pictures"]];
+  const BSPL = [[1, 1], [7, 3], [1, 1, 1], [1, 1], [3, 2], [2, 3, 2]];
+  const bFrames = (x) => { const F = []; facesOf(x, 8).forEach((p, i) => { const d = (p.shots || []).filter((q) => q.type !== "video" && q.src); F.push({ src: p.src, f: 1, c: p.color }); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F; };
+  const bento = (I) => `<div class="hx-bn" style="--n:${I.length}">${I.map((x, ci) => { const F = bFrames(x), sp = BSPL[ci % BSPL.length];
+    return `<button type="button" class="hx-bc" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles">${sp.map((g, ti) => { const L = F.slice(0).concat(F).slice((ti * 3 + ci) % Math.max(1, F.length)).slice(0, Math.min(F.length, 5));
+      return `<span class="hx-bt" style="--g:${g}"><span class="hx-bm" data-cy>${L.map((f, j) => `<img class="${f.f ? "bf" : "bd"}${j ? "" : " on"}" ${j ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>${ti === sp.length - 1 ? `<span class="hx-bl"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>` : ""}</span>`; }).join("")}</button>`; }).join("")}</div>`;
+  HL5.bentof = bento; HL5.bentom = bento;
   function hubWire(pg, v, I) {
+    if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
+      $$("[data-cy]", pg).forEach((m) => io.observe(m)); let rr = 0;
+      const tk = SRM ? 0 : setInterval(() => { if (!pg.isConnected) { clearInterval(tk); io.disconnect(); return; } const L = [...hv]; if (!L.length) return; const m = L[(rr += 3) % L.length], t = Date.now(); if (t - (m._t || 0) < 3000) return; m._t = t;
+        const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 450); }
     if (v === "rail") { const r = $(".hx-rail", pg); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { e.preventDefault(); r.scrollBy({ left: e.deltaY * 1.2, behavior: "auto" }); } }, { passive: false }); shelfDrag(r); }
     if (v === "shelves") $$(".hx-row", pg).forEach(shelfDrag);
     if (v === "strips") { const sp = $(".hx-sp", pg); sp.addEventListener("wheel", (e) => { if (innerWidth > 760 && Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 4) { e.preventDefault(); sp.scrollBy({ left: e.deltaY }); } }, { passive: false }); }
@@ -93,15 +106,16 @@
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), v = curLayout("hub");
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, ...LAYOUTS.hub] : LAYOUTS.hub, vk = k === "collections" ? "hubc" : "hub";
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
-      <div class="hx hx-${v}">${HL5[v](I)}</div>${v === "stage" || v === "slides" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
+      <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${HUBT[k]} and the other three pages</h3><div class="los">${LAYOUTS.hub.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`,
-        onClick: (ev) => { const b = ev.target.closest("[data-hv]"); if (!b) return; S.L.hub = b.dataset.hv; save(); closeSheet(true); route(); } }); });
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${HUBT[k]} and the other three pages</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`,
+        onClick: (ev) => { const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));
     return pg; };

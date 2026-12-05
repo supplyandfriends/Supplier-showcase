@@ -2227,3 +2227,50 @@ html[data-theme] .l1-hnav.on button { opacity: 1; }
 /* clear space between the last card track and the wall; the drifting wall stays below the cards */
 .l1 .l1-hc { position: relative; z-index: 2; background: var(--page); }
 .l1 .l1-sel { position: relative; z-index: 1; margin-top: 0; padding-top: clamp(220px, 30vh, 300px); overflow: clip; overflow-clip-margin: 0; }
+
+/* ===== Headers: the page title sits next to the back button ===== */
+html .gpage .gph, html .gpage.hbp .gph { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: none; }
+html .gpage .gph h1 { grid-area: auto; justify-self: start; margin: 0 0 0 6px !important; text-align: left; }
+@media (max-width: 760px) { html .gpage .gph { grid-template-columns: auto minmax(0, 1fr) auto; } }
+.ov-st { padding: 0; font: inherit; color: inherit; background: none; } .ov-st:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Collections: bento board, always one screen ===== */
+.hbp-bentof .hx, .hbp-bentom .hx { padding: 0; }
+.hx-bn { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; height: 100svh; }
+.hx-bc { display: flex; flex-direction: column; gap: 2px; min-height: 0; padding: 0; text-align: left; background: none; }
+.hx-bt { position: relative; flex: var(--g) 1 0; min-height: 0; overflow: hidden; background: #e4e1dc; }
+.hx-bm, .hx-bm img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hx-bm img { object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 1.2s var(--ease), transform 7s linear; }
+.hx-bm img.on { opacity: 1; transform: none; }
+.hx-bm img.bf { object-fit: contain; padding: 10% 12%; background: color-mix(in srgb, var(--c) 15%, #eeebe6); }
+.hx-bc:hover .hx-bm img.on { transform: scale(1.025); }
+.hx-bl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; gap: 3px; padding: 40px clamp(14px, 1.6vw, 24px) clamp(14px, 1.8vw, 22px); background: linear-gradient(transparent, rgba(0,0,0,.5)); color: #fff; }
+.hx-bl b { font-size: clamp(20px, 1.8vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.05; color: #fff; }
+.hx-bl small { font-size: 12px; color: rgba(255,255,255,.85); }
+/* full screen: no margins, the header floats inverted over the pictures */
+.hbp-bentof .gph { position: absolute; top: 0; left: 0; right: 0; z-index: 10; background: none !important; mix-blend-mode: difference; }
+.hbp-bentof .gph, .hbp-bentof .gph h1, .hbp-bentof .gph .ttl, .hbp-bentof .gph .gnav, .hbp-bentof .gph .ib, .hbp-bentof .gph .hbh-n, html[data-skin][data-theme] .hbp-bentof .gph .ib { color: #fff !important; }
+.hbp-bentof .gph .ib, .hbp-bentof .gph .gnav { background: none !important; }
+/* framed: the gap between header and pictures used on every side */
+.hbp-bentom { --bm: clamp(16px, 2.2vw, 32px); }
+.hbp-bentom .hx { padding: 0 var(--bm) var(--bm); }
+.hbp-bentom .hx-bn { height: calc(100svh - 76px - var(--bm)); }
+.hbp-bentom .gph { padding-bottom: var(--bm) !important; }
+.page.hbp-bentof, .page.hbp-bentom { overflow: hidden; }
+@media (max-width: 760px) {
+  .hx-bn { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); }
+  .hx-bl b { font-size: 18px; }
+}
+html .page.gpage.hbp-bentof, html .page.gpage.hbp-bentom { padding: 0; }
+html .gpage.hbp-bentof .gph, html .gpage.hbp-bentom .gph { margin-left: 0; margin-right: 0; width: auto; }
+html .gpage.hbp-bentof .gph::before, html .gpage.hbp-bentof .gph::after { display: none; }
+html .gpage.hbp-bentom .gph { padding-left: var(--bm); padding-right: var(--bm); }
+html.nav-off .gpage.hbp-bentom .gph { padding-left: var(--bm); }
+html .page.hbp-bentom .hx { padding: 0 var(--bm) var(--bm); }
+html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bh, 74px) - var(--bm)); }
+.hbp-bentom { --bm: 32px; }
+html .gpage.hbp-bentom .gph { height: 76px; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box; }
+html .page.hbp-bentom .hx { padding: var(--bm) var(--bm) var(--bm); }
+html .page.hbp-bentom .hx-bn { height: calc(100svh - 76px - 2 * var(--bm)); }
+.hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 72px; }
+@media (max-width: 760px) { .hbp-bentom { --bm: 14px; } html .gpage.hbp-bentom .gph { height: 64px; } html .page.hbp-bentom .hx-bn { height: calc(100svh - 64px - 2 * var(--bm)); } .hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 14px; } .hbp-bentof .hx-bc:nth-child(3) .hx-bl, .hbp-bentom .hx-bc:nth-child(3) .hx-bl { padding-left: 64px; } }

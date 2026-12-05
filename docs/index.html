@@ -2992,6 +2992,17 @@ html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .
 .lo-hs-invert > * { mix-blend-mode: difference; }
 /* inverted: the header stays exactly where it is while scrolling; only its colour changes */
 html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.hide, html .gpage.gh-inv .gph.stuck { opacity: 1; transform: none; pointer-events: auto; transition: none; }
+/* inverted: pinned to the screen itself, so no browser can nudge it while the list glides under it */
+html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { position: fixed; z-index: 20; top: 0; left: 0; right: 0; padding-top: 20px; padding-bottom: 16px; }
+.gpage.gh-inv > .gtop { padding-top: 74px; }
+@media (max-width: 760px) {
+  html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { padding-top: 14px; padding-bottom: 10px; }
+  .gpage.gh-inv > .gtop { padding-top: 62px; } }
+.page.gpage.gh-inv { animation-name: pinO; transform: none; } @keyframes pinO { from { opacity: 0; } }
+.page.gpage.gh-inv { background: var(--page); }
+html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { padding-left: var(--pad); padding-right: var(--pad); }
+html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { padding-left: 32px; padding-right: 32px; }
+html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { margin: 0; }
 
 </style>
 </head>

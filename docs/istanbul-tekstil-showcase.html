@@ -3715,6 +3715,44 @@ html.nav-off .l1 .l1-t { padding-left: max(var(--gut), 84px); }
   .l1 .l1-t, html.nav-off .l1 .l1-t { padding: clamp(64px, 9vh, 104px) clamp(56px, 6vw, 120px) clamp(84px, 12vh, 136px) clamp(104px, 8vw, 150px); }
 }
 
+/* ===== Home L01: card sections without titles, full screen; the small header marks where you are ===== */
+.l1-hc, .l1 .l1-hc { min-height: 0; height: 100svh; padding: 0; --hh: 100svh; justify-content: flex-start; }
+.hc-v-four .hc-tr { --w: 25vw; --g: 2px; }
+.hc-v-four .hc-cap b { font-size: clamp(24px, 2.1vw, 38px); }
+.hc-v-four .hc-no { top: auto; bottom: clamp(84px, 11vh, 110px); }
+.hc-more { display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--page)); }
+.hc-more::after { display: none; }
+.hc-plus { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--page); transition: transform .45s var(--ease); }
+.hc-plus svg { width: 22px; height: 22px; }
+.hc-mt { font-size: 14px; }
+.hc-more:hover .hc-plus { transform: rotate(90deg) scale(1.06); }
+.hc-v-bleed .hc-more, .hc-v-cine .hc-more { --w: 50vw; }
+/* arrows at the edges, only while you point at the track */
+.hc-sb { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; color: #111; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .3s; }
+.hc-sp { left: 18px; } .hc-sx { right: 18px; }
+.l1-hc:hover .hc-sb { opacity: 1; }
+/* a quiet + in the corner */
+.hc-pl { position: absolute; right: clamp(16px, 2vw, 28px); top: 20px; z-index: 3; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #111; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .4s var(--ease), background .2s; }
+.hc-pl svg { width: 18px; height: 18px; } .hc-pl:hover { transform: rotate(90deg); background: #fff; }
+/* the small header: text only, inverted against whatever is under it */
+.l1-hnw { mix-blend-mode: difference; }
+.l1-hnav, html[data-theme] .l1-hnav { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; gap: clamp(14px, 2vw, 30px); top: 22px; }
+.l1-hnav button, html[data-theme] .l1-hnav button { padding: 4px 0; border-radius: 0; font-size: clamp(15px, 1.15vw, 18px); color: #fff; background: none; }
+html[data-theme] .l1-hnav.on button { opacity: .6; } html[data-theme] .l1-hnav.on button:hover, html[data-theme] .l1-hnav.on button.cur { opacity: 1; }
+.l1-hnav button:hover, .l1-hnav button:focus-visible { background: none; }
+.l1-hnav.on button { opacity: .55; } .l1-hnav.on button:hover, .l1-hnav.on button.cur { opacity: 1; }
+.l1-hnav button.cur { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 760px) {
+  .hc-v-four .hc-tr { --w: 62vw; }
+  .hc-sb { display: none; }
+  .l1-hnav { left: 62px; right: 12px; top: 24px; gap: 0; }
+  .l1-hnav button { font-size: 13.5px; }
+  .hc-pl { top: 64px; }
+}
+html[data-theme] .l1-hnav.on button { opacity: 1; }
+.l1-hnav button.cur { font-weight: 500; }
+@media (max-width: 760px) { .l1-hnav, html[data-theme] .l1-hnav { left: 60px; right: 10px; justify-content: space-between; gap: 0; } .l1-hnav button, html[data-theme] .l1-hnav button { font-size: 12px; letter-spacing: -.015em; } }
+
 </style>
 </head>
 <body>
@@ -5509,7 +5547,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* ---------- opening ---------- */
   let l1E = [];
   /* once you scroll past the opening, its four entries sit small at the top centre */
-  const l1HNav = () => `<div class="l1-hnw"><nav class="l1-hnav" aria-label="Browse">${l1E.map((x, i) => `<button type="button" data-go="${x.h}" style="--i:${i}">${x.t}</button>`).join("")}</nav></div>`;
+  const l1HNav = () => `<div class="l1-hnw"><nav class="l1-hnav" aria-label="Browse">${l1E.map((x, i) => `<button type="button" data-go="${x.h}" data-hsec="${x.g}" style="--i:${i}">${x.t}</button>`).join("")}</nav></div>`;
   const l1Hero = () => { const G = groups(), used = new Set(), mv = fresh(used, vidsOf(G[0].L), 3), wv = fresh(used, vidsOf(G[1].L), 3);
     const V = mv.flatMap((v, i) => wv[i] ? [v, wv[i]] : [v]).slice(0, 5), cats = catSet(), cols = colSet();
     const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` },
@@ -5529,17 +5567,20 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const l1All = (h, t) => `<footer class="l1-va lv"><button type="button" data-go="${h}">${t} ${ico("arrow")}</button></footer>`;
   /* ---------- top categories and collections: big cards in a sideways track ----------
      Each card turns, in a slow loop, between front views and close-ups of its garments. Six ways to show them. */
-  const HCV = [["bleed", "Full bleed", "One card fills the screen, edge to edge"], ["wide", "Wide", "Wide cards, the next one peeking in"], ["pair", "Pair", "Two cards side by side"],
+  const HCV = [["four", "Four across", "Tall cards, four to the screen, edge to edge"], ["bleed", "Full bleed", "One card fills the screen, edge to edge"], ["wide", "Wide", "Wide cards, the next one peeking in"], ["pair", "Pair", "Two cards side by side"],
     ["tall", "Tall", "Tall portrait cards, several in view"], ["duo", "Duo", "Front view and close-up side by side in one card"], ["cine", "Cinema", "The name large over the picture"]];
-  if (!S.L.hcat) S.L.hcat = "bleed"; if (!S.L.hcol) S.L.hcol = "bleed";
+  if (!S.L.hcat) S.L.hcat = "four"; if (!S.L.hcol) S.L.hcol = "four";
   const hcFrames = (x) => { const F = []; facesOf(x, 5).forEach((p, i) => { F.push({ src: p.src, f: 1, c: p.color }); const d = stillsOf(p); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F.slice(0, 8); };
   const hcM = (F, cls = "") => `<span class="hc-m ${cls}" data-cy>${F.map((f, i) => `<img class="${f.f ? "hc-fr" : "hc-dt"}${i ? "" : " on"}" ${i ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>`;
   const hcCard = (x, i, v, n) => { const F = hcFrames(x), fr = F.filter((f) => f.f), dt = F.filter((f) => !f.f);
     const m = v === "duo" ? hcM(fr, "hc-a") + hcM(dt.length ? dt : fr.slice().reverse(), "hc-b") : hcM(F);
     return `<button type="button" class="hc-c" data-go="${x.h}" style="--i:${i}" aria-label="${esc(x.t)}, ${x.L.length} styles">${m}<span class="hc-no">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span><span class="hc-cap"><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? ` · ${esc(x.sub)}` : ""}</small></span></button>`; };
-  const hcSec = (id, t, h, I, n, v, all) => `<section class="l1-hc hc-v-${v}" id="l1-${id}" data-hc="${id}"><header class="hc-hd"><h2><button type="button" class="hc-tt" data-go="${h}">${t}</button></h2><small>${n}</small>
-      <span class="hc-ar"><button type="button" class="ib" data-hcs="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-hcs="1" aria-label="Next">${ico("r")}</button></span></header>
-      <div class="hc-tr" data-noscroll-x>${I.map((x, i) => hcCard(x, i, v, I.length)).join("")}</div>${l1All(h, all)}</section>`;
+  /* no title: the small header at the top lights up the section you are in. A quiet + at the end of the
+     track, and one in the corner, lead to the whole list. */
+  const hcSec = (id, t, h, I, n, v, all) => `<section class="l1-hc hc-v-${v}" id="l1-${id}" data-hc="${id === "cats" ? "cats" : "cols"}" aria-label="${t}">
+      <div class="hc-tr" data-noscroll-x>${I.map((x, i) => hcCard(x, i, v, I.length)).join("")}<button type="button" class="hc-c hc-more" data-go="${h}" aria-label="${all}"><span class="hc-plus">${ico("plus")}</span><span class="hc-mt">${all}</span></button></div>
+      <button type="button" class="ib hc-sb hc-sp" data-hcs="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib hc-sb hc-sx" data-hcs="1" aria-label="Next">${ico("r")}</button>
+      <button type="button" class="hc-pl" data-go="${h}" aria-label="${all}" title="${all}">${ico("plus")}</button></section>`;
   /* the ten categories with the most styles */
   const l1Cats = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length).slice(0, 10);
     return hcSec("cats", "Top categories", "#/hub/categories", I, `${I.length} of ${all.length}`, S.L.hcat, `View all ${all.length} categories`); };
@@ -5607,6 +5648,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;
         tr.scrollBy({ left: +b.dataset.hcs * w, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); });
+    if (hn) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
+        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
+      $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
     const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
     if (hm.length) { const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }), { rootMargin: "120px" });
       hm.forEach((m) => hio.observe(m)); let rr = 0;

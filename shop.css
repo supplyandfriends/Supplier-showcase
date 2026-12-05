@@ -2186,3 +2186,41 @@ html.nav-off .l1 .l1-t { padding-left: max(var(--gut), 84px); }
 @media (min-width: 761px) {
   .l1 .l1-t, html.nav-off .l1 .l1-t { padding: clamp(64px, 9vh, 104px) clamp(56px, 6vw, 120px) clamp(84px, 12vh, 136px) clamp(104px, 8vw, 150px); }
 }
+
+/* ===== Home L01: card sections without titles, full screen; the small header marks where you are ===== */
+.l1-hc, .l1 .l1-hc { min-height: 0; height: 100svh; padding: 0; --hh: 100svh; justify-content: flex-start; }
+.hc-v-four .hc-tr { --w: 25vw; --g: 2px; }
+.hc-v-four .hc-cap b { font-size: clamp(24px, 2.1vw, 38px); }
+.hc-v-four .hc-no { top: auto; bottom: clamp(84px, 11vh, 110px); }
+.hc-more { display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, var(--page)); }
+.hc-more::after { display: none; }
+.hc-plus { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--page); transition: transform .45s var(--ease); }
+.hc-plus svg { width: 22px; height: 22px; }
+.hc-mt { font-size: 14px; }
+.hc-more:hover .hc-plus { transform: rotate(90deg) scale(1.06); }
+.hc-v-bleed .hc-more, .hc-v-cine .hc-more { --w: 50vw; }
+/* arrows at the edges, only while you point at the track */
+.hc-sb { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; color: #111; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .3s; }
+.hc-sp { left: 18px; } .hc-sx { right: 18px; }
+.l1-hc:hover .hc-sb { opacity: 1; }
+/* a quiet + in the corner */
+.hc-pl { position: absolute; right: clamp(16px, 2vw, 28px); top: 20px; z-index: 3; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: #111; background: rgba(255,255,255,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .4s var(--ease), background .2s; }
+.hc-pl svg { width: 18px; height: 18px; } .hc-pl:hover { transform: rotate(90deg); background: #fff; }
+/* the small header: text only, inverted against whatever is under it */
+.l1-hnw { mix-blend-mode: difference; }
+.l1-hnav, html[data-theme] .l1-hnav { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; gap: clamp(14px, 2vw, 30px); top: 22px; }
+.l1-hnav button, html[data-theme] .l1-hnav button { padding: 4px 0; border-radius: 0; font-size: clamp(15px, 1.15vw, 18px); color: #fff; background: none; }
+html[data-theme] .l1-hnav.on button { opacity: .6; } html[data-theme] .l1-hnav.on button:hover, html[data-theme] .l1-hnav.on button.cur { opacity: 1; }
+.l1-hnav button:hover, .l1-hnav button:focus-visible { background: none; }
+.l1-hnav.on button { opacity: .55; } .l1-hnav.on button:hover, .l1-hnav.on button.cur { opacity: 1; }
+.l1-hnav button.cur { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 760px) {
+  .hc-v-four .hc-tr { --w: 62vw; }
+  .hc-sb { display: none; }
+  .l1-hnav { left: 62px; right: 12px; top: 24px; gap: 0; }
+  .l1-hnav button { font-size: 13.5px; }
+  .hc-pl { top: 64px; }
+}
+html[data-theme] .l1-hnav.on button { opacity: 1; }
+.l1-hnav button.cur { font-weight: 500; }
+@media (max-width: 760px) { .l1-hnav, html[data-theme] .l1-hnav { left: 60px; right: 10px; justify-content: space-between; gap: 0; } .l1-hnav button, html[data-theme] .l1-hnav button { font-size: 12px; letter-spacing: -.015em; } }

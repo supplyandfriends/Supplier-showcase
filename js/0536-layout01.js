@@ -16,7 +16,7 @@
   /* ---------- opening ---------- */
   let l1E = [];
   /* once you scroll past the opening, its four entries sit small at the top centre */
-  const l1HNav = () => `<div class="l1-hnw"><nav class="l1-hnav" aria-label="Browse">${l1E.map((x, i) => `<button type="button" data-go="${x.h}" style="--i:${i}">${x.t}</button>`).join("")}</nav></div>`;
+  const l1HNav = () => `<div class="l1-hnw"><nav class="l1-hnav" aria-label="Browse">${l1E.map((x, i) => `<button type="button" data-go="${x.h}" data-hsec="${x.g}" style="--i:${i}">${x.t}</button>`).join("")}</nav></div>`;
   const l1Hero = () => { const G = groups(), used = new Set(), mv = fresh(used, vidsOf(G[0].L), 3), wv = fresh(used, vidsOf(G[1].L), 3);
     const V = mv.flatMap((v, i) => wv[i] ? [v, wv[i]] : [v]).slice(0, 5), cats = catSet(), cols = colSet();
     const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` },
@@ -36,17 +36,20 @@
   const l1All = (h, t) => `<footer class="l1-va lv"><button type="button" data-go="${h}">${t} ${ico("arrow")}</button></footer>`;
   /* ---------- top categories and collections: big cards in a sideways track ----------
      Each card turns, in a slow loop, between front views and close-ups of its garments. Six ways to show them. */
-  const HCV = [["bleed", "Full bleed", "One card fills the screen, edge to edge"], ["wide", "Wide", "Wide cards, the next one peeking in"], ["pair", "Pair", "Two cards side by side"],
+  const HCV = [["four", "Four across", "Tall cards, four to the screen, edge to edge"], ["bleed", "Full bleed", "One card fills the screen, edge to edge"], ["wide", "Wide", "Wide cards, the next one peeking in"], ["pair", "Pair", "Two cards side by side"],
     ["tall", "Tall", "Tall portrait cards, several in view"], ["duo", "Duo", "Front view and close-up side by side in one card"], ["cine", "Cinema", "The name large over the picture"]];
-  if (!S.L.hcat) S.L.hcat = "bleed"; if (!S.L.hcol) S.L.hcol = "bleed";
+  if (!S.L.hcat) S.L.hcat = "four"; if (!S.L.hcol) S.L.hcol = "four";
   const hcFrames = (x) => { const F = []; facesOf(x, 5).forEach((p, i) => { F.push({ src: p.src, f: 1, c: p.color }); const d = stillsOf(p); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F.slice(0, 8); };
   const hcM = (F, cls = "") => `<span class="hc-m ${cls}" data-cy>${F.map((f, i) => `<img class="${f.f ? "hc-fr" : "hc-dt"}${i ? "" : " on"}" ${i ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>`;
   const hcCard = (x, i, v, n) => { const F = hcFrames(x), fr = F.filter((f) => f.f), dt = F.filter((f) => !f.f);
     const m = v === "duo" ? hcM(fr, "hc-a") + hcM(dt.length ? dt : fr.slice().reverse(), "hc-b") : hcM(F);
     return `<button type="button" class="hc-c" data-go="${x.h}" style="--i:${i}" aria-label="${esc(x.t)}, ${x.L.length} styles">${m}<span class="hc-no">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span><span class="hc-cap"><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? ` · ${esc(x.sub)}` : ""}</small></span></button>`; };
-  const hcSec = (id, t, h, I, n, v, all) => `<section class="l1-hc hc-v-${v}" id="l1-${id}" data-hc="${id}"><header class="hc-hd"><h2><button type="button" class="hc-tt" data-go="${h}">${t}</button></h2><small>${n}</small>
-      <span class="hc-ar"><button type="button" class="ib" data-hcs="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-hcs="1" aria-label="Next">${ico("r")}</button></span></header>
-      <div class="hc-tr" data-noscroll-x>${I.map((x, i) => hcCard(x, i, v, I.length)).join("")}</div>${l1All(h, all)}</section>`;
+  /* no title: the small header at the top lights up the section you are in. A quiet + at the end of the
+     track, and one in the corner, lead to the whole list. */
+  const hcSec = (id, t, h, I, n, v, all) => `<section class="l1-hc hc-v-${v}" id="l1-${id}" data-hc="${id === "cats" ? "cats" : "cols"}" aria-label="${t}">
+      <div class="hc-tr" data-noscroll-x>${I.map((x, i) => hcCard(x, i, v, I.length)).join("")}<button type="button" class="hc-c hc-more" data-go="${h}" aria-label="${all}"><span class="hc-plus">${ico("plus")}</span><span class="hc-mt">${all}</span></button></div>
+      <button type="button" class="ib hc-sb hc-sp" data-hcs="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib hc-sb hc-sx" data-hcs="1" aria-label="Next">${ico("r")}</button>
+      <button type="button" class="hc-pl" data-go="${h}" aria-label="${all}" title="${all}">${ico("plus")}</button></section>`;
   /* the ten categories with the most styles */
   const l1Cats = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length).slice(0, 10);
     return hcSec("cats", "Top categories", "#/hub/categories", I, `${I.length} of ${all.length}`, S.L.hcat, `View all ${all.length} categories`); };
@@ -114,6 +117,9 @@
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;
         tr.scrollBy({ left: +b.dataset.hcs * w, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); });
+    if (hn) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
+        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
+      $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
     const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
     if (hm.length) { const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }), { rootMargin: "120px" });
       hm.forEach((m) => hio.observe(m)); let rr = 0;

@@ -144,7 +144,10 @@
 
   /* ---------- routing ---------- */
   const parse = () => { const [name, a, b] = (location.hash.replace(/^#\/?/, "") || "home").split("/"); return { name: name || "home", a: a && decodeURIComponent(a), b }; };
-  const go = (h) => { closePop(); if (location.hash === h) route(); else location.hash = h; };
+  const go = (h) => { closePop(); if (location.hash === h) return route(); const c = parse(), n = h.split("/");
+    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; } location.hash = h; };
+  /* each in-app history entry carries its position (history.state.i); position 0 is where the visit entered the app */
+  let navIdx = 0, navRepl = false;
   const secOf = (r) => r.name === "place" ? (D[r.a] || PLACES[0]).sec : ({ set: "collection", product: "collection", person: "people" })[r.name] || r.name;
 
   /* ---------- navigation: sidebar (default) or dock ---------- */

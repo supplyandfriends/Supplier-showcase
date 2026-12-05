@@ -21,9 +21,13 @@
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, hub: ({ men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" })[r.a], product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   /* how many steps were taken inside the app, so Back never leaves it */
-  let navSteps = 0; addEventListener("hashchange", () => { navSteps++; });
+  addEventListener("hashchange", () => { const st = history.state;
+    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
+  /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a)) : "#/collection";
+  const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-gback]")) { if (navSteps > 0) { navSteps -= 2; history.back(); } else go("#/collection"); return; }
+    if (e.target.closest("[data-gback], [data-pfback]")) { goBack(); return; }
     if (e.target.closest("[data-gmenu]")) { if (NAV_OFF.on && innerWidth <= 760) { NAV_OFF.on = false; navMode(); renderNav(parse()); return; } root.classList.toggle("nav-peek", !root.classList.contains("nav-peek")); } });
   /* only a pointer that really moves opens it, not a button sliding under a still pointer while the page lays out */
   document.addEventListener("mousemove", (e) => { if (e.target.closest && e.target.closest("[data-gmenu]") && root.classList.contains("nav-auto")) root.classList.add("nav-peek"); }, { passive: true });
@@ -139,8 +143,8 @@
   function enter(sec) {
     clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : PRODUCT_ONLY ? "#/collection" : "#/home");
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
-    $("#app").hidden = false; if (location.hash !== h) history.replaceState(null, "", h); route();
+    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); route();
   }
   /* every load starts on the welcome screen (unless it is switched off) */
-  if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState(null, "", location.pathname); showEntry(S.entry); }
+  if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState({ i: 0 }, "", location.pathname); showEntry(S.entry); }
 })();

@@ -83,7 +83,7 @@
   window.__openProduct = (id) => go(`#/product/${id}/${(ctxOf.prodList && ctxOf.prodList.id) || "all"}`);
 
   /* every view opens over the list: the navigation and the list blur away behind, back on the left, close on the right */
-  document.addEventListener("click", (e) => { if (!e.target.closest("[data-pfback]")) return; const r = parse(); if (history.length > 1) history.back(); else go("#/set/" + (r.b || "all")); });
+
   P.product = (r) => {
     const p = PR[r.a] || PRODUCTS[0], s = setOf(r.b), L = s.list.length; let k = s.list.indexOf(p); if (k < 0) k = 0;
     const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp");

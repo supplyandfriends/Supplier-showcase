@@ -23,8 +23,8 @@
   const hxType = () => { const G = groups(), C = hxCats(), K = hxCols();
     const dep = G.map((x, i) => `<button type="button" class="ty-d" data-go="#/hub/${x.g}" data-pv="${hxPick(x.L, 6).map((p) => p.src).join("|")}"><i>${hxN(i)}</i><b>${x.t}</b><small>${x.n} styles</small></button>`).join("");
     /* categories: scattered at first, they fall into a neat grid as you scroll */
-    const cc = C.map((x, i) => { const p = facesOf(x, 1)[0], r = (k) => hxRnd(i * 7 + k) * 2 - 1;
-      return `<button type="button" class="ty-cc" data-go="${x.h}" style="--c:${p.color};--dx:${(r(1) * 38).toFixed(1)}vw;--dy:${(r(2) * 34).toFixed(1)}vh;--r:${(r(3) * 16).toFixed(1)}deg;--s:${(.8 + hxRnd(i * 7 + 4) * .35).toFixed(2)}"><span class="ty-ccm"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="ty-cct"><b>${esc(x.t)}</b><small>${hxSx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("");
+    const cc = C.map((x) => { const p = facesOf(x, 1)[0];
+      return `<button type="button" class="ty-cc" data-go="${x.h}" style="--c:${p.color}"><span class="ty-ccm"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="ty-cct"><b>${esc(x.t)}</b><small>${hxSx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("");
     /* collections: one at a time, full screen, the name large; the picture and the words change as you scroll */
     const kb = K.map((x, i) => `<img class="${i ? "" : "on"}" ${i ? "data-src" : "src"}="${hxCD(x)[0].src}" alt="" decoding="async">`).join("");
     const kt = K.map((x, i) => `<button type="button" class="ty-kx${i ? "" : " on"}" data-go="${x.h}"><i>${hxN(i)} / ${String(K.length).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></button>`).join("");
@@ -44,6 +44,10 @@
       $$("[data-pv]", pg).forEach((b) => { b.addEventListener("pointerenter", () => { if (!pv.classList.contains("on")) { cx = x; cy = y; } show(b); }, { signal: sig }); b.addEventListener("pointerleave", () => show(null), { signal: sig }); });
       sig.addEventListener("abort", () => clearInterval(t)); }
     const cs = $("[data-tyc]", pg), tk = $("[data-tyk]", pg), kb = tk ? $$(".ty-kb img", tk) : [], kt = tk ? $$(".ty-kx", tk) : [], bar = tk && $(".ty-kbar i", tk); let ki = 0;
+    /* categories start spread evenly apart, each pushed out from the centre of the grid, and close up into it as you scroll */
+    const spread = () => { if (!cs) return; const g = $(".ty-cg", cs), W = g.offsetWidth, H = g.offsetHeight;
+      $$(".ty-cc", g).forEach((c) => { const dx = c.offsetLeft + c.offsetWidth / 2 - W / 2, dy = c.offsetTop + c.offsetHeight / 2 - H / 2; c.style.setProperty("--dx", `${(dx * .28).toFixed(1)}px`); c.style.setProperty("--dy", `${(dy * .45).toFixed(1)}px`); }); };
+    spread(); addEventListener("resize", spread, { signal: sig });
     hxOnScroll(pg, sig, () => {
       if (cs) { const p = SRM ? 1 : hxProg(pg, cs), e = 1 - Math.pow(1 - Math.min(1, p / .7), 3); cs.style.setProperty("--p", e.toFixed(4)); }
       if (tk && kt.length) { const p = hxProg(pg, tk), i = Math.min(kt.length - 1, Math.floor(p * kt.length * .999)); bar.style.transform = `scaleX(${p.toFixed(4)})`;

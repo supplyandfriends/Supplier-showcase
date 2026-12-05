@@ -4139,7 +4139,7 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .ty-ch h2 button { font: inherit; letter-spacing: inherit; color: inherit; transition: opacity .3s; } .ty-ch h2 button:hover { opacity: .6; }
 .ty-ch p { margin: 0; font-size: 16px; color: var(--label); }
 .ty-cg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px; align-self: stretch; min-height: 0; }
-.ty-cc { position: relative; display: block; padding: 0; min-height: 0; background: color-mix(in srgb, var(--c, #888) 16%, #ece9e5); text-align: left; transform: translate(calc(var(--dx) * (1 - var(--p))), calc(var(--dy) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p)))) scale(calc(var(--s) + (1 - var(--s)) * var(--p))); will-change: transform; }
+.ty-cc { position: relative; display: block; padding: 0; min-height: 0; background: color-mix(in srgb, var(--c, #888) 16%, #ece9e5); text-align: left; transform: translate(calc(var(--dx, 0px) * (1 - var(--p))), calc(var(--dy, 0px) * (1 - var(--p)))); opacity: calc(.6 + var(--p) * .4); will-change: transform; }
 .ty-ccm { position: absolute; inset: 8% 10% 22%; } .ty-ccm img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0,0,0,.18)); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .ty-cc:hover .ty-ccm img { transform: scale(1.06); }
 .ty-cct { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 3px; } .ty-cct b { font-size: 14px; font-weight: 500; color: #111; } .ty-cct small { font-size: 11px; color: rgba(0,0,0,.5); }
@@ -4541,7 +4541,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* ---------- routing ---------- */
   const parse = () => { const [name, a, b] = (location.hash.replace(/^#\/?/, "") || "home").split("/"); return { name: name || "home", a: a && decodeURIComponent(a), b }; };
-  const go = (h) => { closePop(); if (location.hash === h) route(); else location.hash = h; };
+  const go = (h) => { closePop(); if (location.hash === h) return route(); const c = parse(), n = h.split("/");
+    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; } location.hash = h; };
+  /* each in-app history entry carries its position (history.state.i); position 0 is where the visit entered the app */
+  let navIdx = 0, navRepl = false;
   const secOf = (r) => r.name === "place" ? (D[r.a] || PLACES[0]).sec : ({ set: "collection", product: "collection", person: "people" })[r.name] || r.name;
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
@@ -5279,7 +5282,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   window.__openProduct = (id) => go(`#/product/${id}/${(ctxOf.prodList && ctxOf.prodList.id) || "all"}`);
 
   /* every view opens over the list: the navigation and the list blur away behind, back on the left, close on the right */
-  document.addEventListener("click", (e) => { if (!e.target.closest("[data-pfback]")) return; const r = parse(); if (history.length > 1) history.back(); else go("#/set/" + (r.b || "all")); });
+
   P.product = (r) => {
     const p = PR[r.a] || PRODUCTS[0], s = setOf(r.b), L = s.list.length; let k = s.list.indexOf(p); if (k < 0) k = 0;
     const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp");
@@ -6242,8 +6245,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const hxType = () => { const G = groups(), C = hxCats(), K = hxCols();
     const dep = G.map((x, i) => `<button type="button" class="ty-d" data-go="#/hub/${x.g}" data-pv="${hxPick(x.L, 6).map((p) => p.src).join("|")}"><i>${hxN(i)}</i><b>${x.t}</b><small>${x.n} styles</small></button>`).join("");
     /* categories: scattered at first, they fall into a neat grid as you scroll */
-    const cc = C.map((x, i) => { const p = facesOf(x, 1)[0], r = (k) => hxRnd(i * 7 + k) * 2 - 1;
-      return `<button type="button" class="ty-cc" data-go="${x.h}" style="--c:${p.color};--dx:${(r(1) * 38).toFixed(1)}vw;--dy:${(r(2) * 34).toFixed(1)}vh;--r:${(r(3) * 16).toFixed(1)}deg;--s:${(.8 + hxRnd(i * 7 + 4) * .35).toFixed(2)}"><span class="ty-ccm"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="ty-cct"><b>${esc(x.t)}</b><small>${hxSx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("");
+    const cc = C.map((x) => { const p = facesOf(x, 1)[0];
+      return `<button type="button" class="ty-cc" data-go="${x.h}" style="--c:${p.color}"><span class="ty-ccm"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="ty-cct"><b>${esc(x.t)}</b><small>${hxSx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("");
     /* collections: one at a time, full screen, the name large; the picture and the words change as you scroll */
     const kb = K.map((x, i) => `<img class="${i ? "" : "on"}" ${i ? "data-src" : "src"}="${hxCD(x)[0].src}" alt="" decoding="async">`).join("");
     const kt = K.map((x, i) => `<button type="button" class="ty-kx${i ? "" : " on"}" data-go="${x.h}"><i>${hxN(i)} / ${String(K.length).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></button>`).join("");
@@ -6263,6 +6266,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       $$("[data-pv]", pg).forEach((b) => { b.addEventListener("pointerenter", () => { if (!pv.classList.contains("on")) { cx = x; cy = y; } show(b); }, { signal: sig }); b.addEventListener("pointerleave", () => show(null), { signal: sig }); });
       sig.addEventListener("abort", () => clearInterval(t)); }
     const cs = $("[data-tyc]", pg), tk = $("[data-tyk]", pg), kb = tk ? $$(".ty-kb img", tk) : [], kt = tk ? $$(".ty-kx", tk) : [], bar = tk && $(".ty-kbar i", tk); let ki = 0;
+    /* categories start spread evenly apart, each pushed out from the centre of the grid, and close up into it as you scroll */
+    const spread = () => { if (!cs) return; const g = $(".ty-cg", cs), W = g.offsetWidth, H = g.offsetHeight;
+      $$(".ty-cc", g).forEach((c) => { const dx = c.offsetLeft + c.offsetWidth / 2 - W / 2, dy = c.offsetTop + c.offsetHeight / 2 - H / 2; c.style.setProperty("--dx", `${(dx * .28).toFixed(1)}px`); c.style.setProperty("--dy", `${(dy * .45).toFixed(1)}px`); }); };
+    spread(); addEventListener("resize", spread, { signal: sig });
     hxOnScroll(pg, sig, () => {
       if (cs) { const p = SRM ? 1 : hxProg(pg, cs), e = 1 - Math.pow(1 - Math.min(1, p / .7), 3); cs.style.setProperty("--p", e.toFixed(4)); }
       if (tk && kt.length) { const p = hxProg(pg, tk), i = Math.min(kt.length - 1, Math.floor(p * kt.length * .999)); bar.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -7046,9 +7053,13 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, hub: ({ men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" })[r.a], product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   /* how many steps were taken inside the app, so Back never leaves it */
-  let navSteps = 0; addEventListener("hashchange", () => { navSteps++; });
+  addEventListener("hashchange", () => { const st = history.state;
+    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
+  /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a)) : "#/collection";
+  const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-gback]")) { if (navSteps > 0) { navSteps -= 2; history.back(); } else go("#/collection"); return; }
+    if (e.target.closest("[data-gback], [data-pfback]")) { goBack(); return; }
     if (e.target.closest("[data-gmenu]")) { if (NAV_OFF.on && innerWidth <= 760) { NAV_OFF.on = false; navMode(); renderNav(parse()); return; } root.classList.toggle("nav-peek", !root.classList.contains("nav-peek")); } });
   /* only a pointer that really moves opens it, not a button sliding under a still pointer while the page lays out */
   document.addEventListener("mousemove", (e) => { if (e.target.closest && e.target.closest("[data-gmenu]") && root.classList.contains("nav-auto")) root.classList.add("nav-peek"); }, { passive: true });
@@ -7164,10 +7175,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   function enter(sec) {
     clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : PRODUCT_ONLY ? "#/collection" : "#/home");
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
-    $("#app").hidden = false; if (location.hash !== h) history.replaceState(null, "", h); route();
+    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); route();
   }
   /* every load starts on the welcome screen (unless it is switched off) */
-  if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState(null, "", location.pathname); showEntry(S.entry); }
+  if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState({ i: 0 }, "", location.pathname); showEntry(S.entry); }
 })();
 
 </script>

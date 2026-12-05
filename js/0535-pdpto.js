@@ -28,7 +28,7 @@
       <div class="t2-r"><span class="eyebrow">Views · ${S0.length}</span><div class="t2-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div></div>
       ${moreRow(p, s, 12)}`; };
   /* Takeover Centre — a floating window with equal space round it: round close-ups stacked left, the garment
-     centre, title and facts stacked right in small type; more of the category below as you scroll. */
+     centre, title and facts stacked right in small type, all centred on the height; no scrolling. */
   PD.studio3 = (p, s) => { const S0 = shotsOf(p);
     return `<div class="t3-l">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>${stage(p)}
-      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>${moreRow(p, s, 12)}`; };
+      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>`; };

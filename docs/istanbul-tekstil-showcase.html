@@ -3231,6 +3231,24 @@ html .pdx-b.pdx-studio3 { display: grid; flex: none; min-height: auto; grid-temp
 .gnav-fab:hover, .gnav-fab:focus-visible { background: color-mix(in srgb, var(--page) 60%, var(--ink) 10%); }
 html.nav-peek .gnav-fab { opacity: 0; pointer-events: none; }
 
+/* product views: pictures no longer open a separate viewer */
+.pfull .pt, .pov .pt, .pfull .stage-b, .pov .stage-b, .pfull .fbk-sw, .pov .fbk-sw { cursor: default; }
+.pfull .pt.sel, .pov .pt.sel { cursor: pointer; }
+/* Takeover Centre: one screen, no scroll; close-ups and facts centred on the height, the garment smaller */
+.page.pfull:has(.pdx-studio3) { overflow: hidden; display: flex; flex-direction: column; }
+html .pdx-b.pdx-studio3 { flex: 1 1 auto; min-height: 0; grid-template-columns: 64px minmax(0, 1fr) minmax(220px, 260px); grid-template-rows: minmax(0, 1fr); gap: 0 64px; padding: 0 24px 40px 8px; }
+.t3-l { justify-content: center; gap: 12px; }
+.t3-l .pt { width: 60px; height: 60px; }
+.pdx-studio3 > .tx-stage { padding: 6% 12%; }
+.t3-r { justify-content: center; }
+@media (max-width: 900px) {
+  .page.pfull:has(.pdx-studio3) { overflow-y: auto; display: block; }
+  html .pdx-b.pdx-studio3 { display: flex; flex-direction: column; grid-template-columns: none; grid-template-rows: none; gap: 20px; padding: 0 0 24px; }
+  .pdx-studio3 > .tx-stage { padding: 0; height: 52vh; min-height: 280px; flex: none; order: -1; }
+  .t3-l { flex-direction: row; justify-content: center; }
+  .t3-l .pt { width: 52px; height: 52px; }
+  .t3-r { justify-content: flex-start; } }
+
 </style>
 </head>
 <body>
@@ -4222,7 +4240,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pfback]")) return; const r = parse(); if (history.length > 1) history.back(); else go("#/set/" + (r.b || "all")); });
   P.product = (r) => {
     const p = PR[r.a] || PRODUCTS[0], s = setOf(r.b), L = s.list.length; let k = s.list.indexOf(p); if (k < 0) k = 0;
-    const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp"), items = lbItems(p);
+    const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp");
     const kind = v === "sheet" || v === "takeover" ? v : "full", again = lastOv === kind;
     const pg = P.set({ a: s.id }); lastOv = kind; pg.classList.add("has-ov"); if (again) pg.style.animation = "none";
     $$('.ph-r [data-sheet], .ph-r [data-lay="prodList"], .ph-r .gvs, .ph-r .nmt', pg).forEach((x) => x.parentNode.removeChild(x));
@@ -4240,8 +4258,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
     { wireStage(w, p);
-      w.addEventListener("click", (e) => { if (e.target.closest("[data-sw]")) return lightbox([{ type: "image", src: p.spec.swatch, thumb: p.spec.swatch, caption: `${p.name} — fabric swatch` }], 0);
-        const t = e.target.closest("[data-shot]"); if (t && !t.classList.contains("sel")) lightbox(items, +t.dataset.shot); }); }
+}
     pg._keys = (e) => { if (e.key === "ArrowLeft") go(`#/product/${pv.id}/${s.id}`); if (e.key === "ArrowRight") go(`#/product/${nx.id}/${s.id}`); };
     pg._esc = () => go("#/set/" + s.id);
     return pg; };
@@ -4960,10 +4977,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="t2-r"><span class="eyebrow">Views · ${S0.length}</span><div class="t2-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div></div>
       ${moreRow(p, s, 12)}`; };
   /* Takeover Centre — a floating window with equal space round it: round close-ups stacked left, the garment
-     centre, title and facts stacked right in small type; more of the category below as you scroll. */
+     centre, title and facts stacked right in small type, all centred on the height; no scrolling. */
   PD.studio3 = (p, s) => { const S0 = shotsOf(p);
     return `<div class="t3-l">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>${stage(p)}
-      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>${moreRow(p, s, 12)}`; };
+      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>`; };
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

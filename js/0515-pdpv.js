@@ -84,7 +84,7 @@
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pfback]")) return; const r = parse(); if (history.length > 1) history.back(); else go("#/set/" + (r.b || "all")); });
   P.product = (r) => {
     const p = PR[r.a] || PRODUCTS[0], s = setOf(r.b), L = s.list.length; let k = s.list.indexOf(p); if (k < 0) k = 0;
-    const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp"), items = lbItems(p);
+    const pv = s.list[(k - 1 + L) % L], nx = s.list[(k + 1) % L], v = curLayout("pdp");
     const kind = v === "sheet" || v === "takeover" ? v : "full", again = lastOv === kind;
     const pg = P.set({ a: s.id }); lastOv = kind; pg.classList.add("has-ov"); if (again) pg.style.animation = "none";
     $$('.ph-r [data-sheet], .ph-r [data-lay="prodList"], .ph-r .gvs, .ph-r .nmt', pg).forEach((x) => x.parentNode.removeChild(x));
@@ -102,8 +102,7 @@
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
     { wireStage(w, p);
-      w.addEventListener("click", (e) => { if (e.target.closest("[data-sw]")) return lightbox([{ type: "image", src: p.spec.swatch, thumb: p.spec.swatch, caption: `${p.name} — fabric swatch` }], 0);
-        const t = e.target.closest("[data-shot]"); if (t && !t.classList.contains("sel")) lightbox(items, +t.dataset.shot); }); }
+}
     pg._keys = (e) => { if (e.key === "ArrowLeft") go(`#/product/${pv.id}/${s.id}`); if (e.key === "ArrowRight") go(`#/product/${nx.id}/${s.id}`); };
     pg._esc = () => go("#/set/" + s.id);
     return pg; };

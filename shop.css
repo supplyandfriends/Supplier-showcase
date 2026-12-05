@@ -1702,3 +1702,21 @@ html .pdx-b.pdx-studio3 { display: grid; flex: none; min-height: auto; grid-temp
   background: color-mix(in srgb, var(--page) 72%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
 .gnav-fab:hover, .gnav-fab:focus-visible { background: color-mix(in srgb, var(--page) 60%, var(--ink) 10%); }
 html.nav-peek .gnav-fab { opacity: 0; pointer-events: none; }
+
+/* product views: pictures no longer open a separate viewer */
+.pfull .pt, .pov .pt, .pfull .stage-b, .pov .stage-b, .pfull .fbk-sw, .pov .fbk-sw { cursor: default; }
+.pfull .pt.sel, .pov .pt.sel { cursor: pointer; }
+/* Takeover Centre: one screen, no scroll; close-ups and facts centred on the height, the garment smaller */
+.page.pfull:has(.pdx-studio3) { overflow: hidden; display: flex; flex-direction: column; }
+html .pdx-b.pdx-studio3 { flex: 1 1 auto; min-height: 0; grid-template-columns: 64px minmax(0, 1fr) minmax(220px, 260px); grid-template-rows: minmax(0, 1fr); gap: 0 64px; padding: 0 24px 40px 8px; }
+.t3-l { justify-content: center; gap: 12px; }
+.t3-l .pt { width: 60px; height: 60px; }
+.pdx-studio3 > .tx-stage { padding: 6% 12%; }
+.t3-r { justify-content: center; }
+@media (max-width: 900px) {
+  .page.pfull:has(.pdx-studio3) { overflow-y: auto; display: block; }
+  html .pdx-b.pdx-studio3 { display: flex; flex-direction: column; grid-template-columns: none; grid-template-rows: none; gap: 20px; padding: 0 0 24px; }
+  .pdx-studio3 > .tx-stage { padding: 0; height: 52vh; min-height: 280px; flex: none; order: -1; }
+  .t3-l { flex-direction: row; justify-content: center; }
+  .t3-l .pt { width: 52px; height: 52px; }
+  .t3-r { justify-content: flex-start; } }

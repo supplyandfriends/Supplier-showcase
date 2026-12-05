@@ -3426,6 +3426,12 @@ html.nav-off .burger:hover { opacity: .7; }
 /* product lists: the back arrow sits just right of the cutandsold mark, never under it */
 html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-left: 80px !important; }
 @media (max-width: 760px) { html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-left: 64px !important; } }
+/* Layout 01: categories and collections use the full width, with the same side margin as the wall */
+html .l1 .n2-w.l1-sec { max-width: none; padding-left: clamp(16px, 2.2vw, 36px); padding-right: clamp(16px, 2.2vw, 36px); }
+.l1 .l1-pg { gap: 52px clamp(20px, 2.4vw, 40px); }
+.l1 .l1-cg { gap: clamp(20px, 2.4vw, 40px); }
+@media (min-width: 1500px) { .l1 .l1-pg { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1900px) { .l1 .l1-pg { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 </style>
 </head>

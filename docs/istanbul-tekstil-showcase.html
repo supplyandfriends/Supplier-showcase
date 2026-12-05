@@ -3911,6 +3911,99 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bhh) - var(--bm)); }
 .hx-bn, .hx-bn[style] { gap: 1px; }
 html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -webkit-mask-image: none; mask-image: none; }
 
+/* =========== Home, after the opening ===========
+   1) Menswear then Womenswear on one pinned screen over a slowly drifting weave
+   2) every category, two rows at most, edge to edge
+   3) the collections, full screen, moving sideways; then the wall rises over them, edge to edge, 1px apart */
+.l1 .l1-body { padding-top: 0; }
+.l1-gn { position: relative; height: 260svh; }
+.gn-pin { --gc: #c9bfb8; position: sticky; top: 0; height: 100svh; overflow: hidden; background: color-mix(in srgb, var(--gc) 30%, #ece8e3); transition: background-color 1.4s var(--ease); }
+.gn-bg, .gn-bg i { position: absolute; inset: 0; pointer-events: none; }
+/* a fine weave: warp and weft threads, barely there, drifting */
+.gn-w { inset: -60px; opacity: .55; mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.03) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,.07) 22px 44px);
+  animation: gnWeave 60s linear infinite; }
+/* soft light moving over the cloth, like folds */
+.gn-l { background: radial-gradient(60% 50% at 30% 40%, rgba(255,255,255,.35), transparent 70%), radial-gradient(50% 60% at 75% 70%, rgba(0,0,0,.07), transparent 70%); background-size: 160% 160%; animation: gnFold 26s ease-in-out infinite alternate; }
+@keyframes gnWeave { to { transform: translate3d(44px, 30px, 0); } }
+@keyframes gnFold { from { background-position: 0% 0%, 100% 100%; } to { background-position: 100% 60%, 0% 20%; } }
+.gn-s { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; pointer-events: none; }
+.gn-s.on { pointer-events: auto; }
+.gn-ims { position: relative; height: 100%; }
+.gn-im { position: absolute; inset: 14% 6% 12% 10%; margin: 0; opacity: 0; transform: translateY(24px) scale(.97); transition: opacity 1s var(--ease), transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.gn-im img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.22)); }
+.gn-s.on .gn-im.on { opacity: 1; transform: none; }
+.gn-t { display: grid; justify-items: start; gap: 0; padding-right: clamp(32px, 8vw, 140px); }
+.gn-t small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(0,0,0,.7); }
+.gn-t h2 { margin: 18px 0 26px; font-size: clamp(56px, 7.4vw, 128px); font-weight: 500; letter-spacing: -.045em; line-height: .95; color: #111; }
+.gn-n { margin: 0 0 30px; font-size: 15px; color: rgba(0,0,0,.55); transition: opacity .28s; }
+.gn-n.sw { opacity: 0; }
+.gn-b { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.75); font-size: 14px; color: #111; transition: background .3s, color .3s; }
+.gn-b svg { width: 16px; height: 16px; }
+.gn-b:hover { background: #111; color: #fff; }
+.gn-t > * { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--ease), transform .9s cubic-bezier(.2,.7,.2,1); }
+.gn-s.on .gn-t > * { opacity: 1; transform: none; }
+.gn-s.on .gn-t > :nth-child(2) { transition-delay: .06s; } .gn-s.on .gn-t > :nth-child(3) { transition-delay: .12s; } .gn-s.on .gn-t > :nth-child(4) { transition-delay: .18s; }
+.gn-dots { position: absolute; right: clamp(20px, 2.4vw, 36px); top: 50%; translate: 0 -50%; display: grid; gap: 10px; }
+.gn-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.2); transition: background .4s; }
+.gn-dots i.on { background: #111; }
+@media (max-width: 760px) {
+  .gn-s { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .gn-im { inset: 12% 8% 4%; }
+  .gn-t { padding: 0 24px 64px; } .gn-t h2 { margin: 12px 0 14px; font-size: 52px; } .gn-n { margin-bottom: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .gn-w, .gn-l { animation: none; } }
+
+.l1-cg { position: relative; z-index: 1; height: 100svh; padding: 64px 8px 8px; background: var(--page); }
+.cg-g { display: grid; height: 100%; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.cg-c { position: relative; display: block; min-height: 0; padding: 0; overflow: hidden; background: color-mix(in srgb, var(--c, #888) 14%, #ece9e5); text-align: left; }
+.cg-m { position: absolute; inset: 8% 12% 24%; }
+.cg-m img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 20px rgba(0,0,0,.2)); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.cg-c:hover .cg-m img { transform: scale(1.05) translateY(-4px); }
+.cg-t { position: absolute; left: clamp(14px, 1.3vw, 22px); right: 12px; bottom: clamp(14px, 1.6vw, 24px); display: grid; gap: 5px; }
+.cg-t b { font-size: 14px; font-weight: 500; color: #111; } .cg-t small { font-size: 12px; color: rgba(0,0,0,.5); }
+.cg-more { background: #efede9; }
+.cg-plus { position: absolute; left: 50%; top: 44%; translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s; }
+.cg-plus svg { width: 20px; height: 20px; }
+.cg-more:hover .cg-plus { transform: rotate(90deg); background: #fff; }
+@media (max-width: 1100px) { .cg-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cg-c:not(.cg-more):nth-child(n+8) { display: none; } }
+@media (max-width: 760px) { .l1-cg { height: auto; padding: 56px 6px 6px; } .cg-g { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 58vw; gap: 4px; } .cg-c:not(.cg-more):nth-child(n+6) { display: none; } }
+
+.l1-cr { position: relative; z-index: 1; background: #111; }
+.cr-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.cr-tr { display: flex; gap: 1px; height: 100%; width: max-content; will-change: transform; }
+.cr-c { position: relative; flex: 0 0 auto; width: clamp(300px, 31vw, 620px); height: 100%; padding: 0; overflow: hidden; background: #222; }
+.cr-m, .cr-m img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cr-m img { object-fit: cover; opacity: 0; transform: scale(1.02); transition: opacity 1.6s var(--ease); }
+.cr-m img.on { opacity: 1; animation: bnZoom 11s linear both; }
+.cr-m img.bz { transform: scale(1.9); transform-origin: 50% 42%; } .cr-m img.bz.on { animation: bnZoomZ 11s linear both; }
+.cr-c::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.26); transition: background .6s var(--ease); pointer-events: none; }
+.cr-c:hover::after { background: rgba(0,0,0,.12); }
+.cr-tr:hover .cr-c:not(:hover)::after { background: rgba(0,0,0,.46); }
+.cr-l { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; color: #fff; text-align: center; pointer-events: none; }
+.cr-l i { position: absolute; top: 76px; left: 24px; font-style: normal; font-size: 11px; letter-spacing: .12em; opacity: .75; }
+.cr-l b { font-size: clamp(22px, 2.1vw, 34px); font-weight: 500; letter-spacing: -.02em; text-shadow: 0 1px 18px rgba(0,0,0,.25); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.cr-c:hover .cr-l b { transform: scale(.86); }
+.cr-l small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 13px; margin-bottom: -23px; opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .6s cubic-bezier(.2,.7,.2,1); }
+.cr-c:hover .cr-l small { opacity: 1; transform: none; }
+.cr-more { width: clamp(240px, 22vw, 400px); background: #1a1a1a; color: #fff; }
+.cr-more::after { display: none; }
+.cr-more .cg-plus { top: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.cr-more:hover .cg-plus { background: #fff; color: #111; }
+.cr-more .cr-l { justify-content: flex-end; padding-bottom: 38%; }
+@media (max-width: 760px) { .cr-c { width: 82vw; } .cr-l b { font-size: 22px; } .cr-l small { opacity: .85; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cr-m img.on { animation: none; } }
+
+/* the wall: rises over the collections, edge to edge, 1px apart */
+.l1 .l1-sel { position: relative; z-index: 2; padding: 0; margin-top: -100svh; background: var(--page); overflow: clip; box-shadow: 0 -24px 60px rgba(0,0,0,.25); }
+.l1 .l1-sel .l1-view, html.nav-off .l1 .l1-sel .l1-view { max-width: none; padding: 0; }
+.l1 .l1-sel .l1-wall, .l1 .l1-sel .l1-col { gap: 1px; }
+.l1 .l1-sel .l1-col { translate: none !important; }
+@media (min-width: 761px) { .gn-t h2 { font-size: clamp(52px, 6vw, 104px); } }
+
 </style>
 </head>
 <body>
@@ -5733,7 +5826,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         <div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div>
         <div class="l1-mk"><div class="l1-peeks">${E.map(peek).join("")}</div><span class="l1-mkk">What we make</span>
           <ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul></div>
-        <button type="button" class="l1-scroll" data-l1to="cats" aria-label="Scroll down"><span>Scroll</span><i></i></button>
+        <button type="button" class="l1-scroll" data-l1to="gen" aria-label="Scroll down"><span>Scroll</span><i></i></button>
       </div></section>`; };
 
   const l1Head = (t, n, h) => `<header class="l1-sh lv"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
@@ -5776,7 +5869,27 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const l1Sel = () => { const L = l1Items();
     return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Cats()}${l1Cols()}${l1Sel()}${end()}</div></div>`;
+  /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
+     stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */
+  const l1Gen = () => { const G = groups();
+    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 8);
+      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-c="${L[0] ? L[0].color : "#c9c1bb"}">
+        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}" data-n="${esc(p.name)}" data-c="${p.color}"><img ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async"></figure>`).join("")}</div>
+        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${esc(L[0] ? L[0].name : "")}</p>
+          <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };
+    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>${G.map(lay).join("")}
+      <div class="gn-dots" aria-hidden="true">${G.map((x, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></section>`; };
+  /* ---------- every category, at most two rows, edge to edge; the last tile leads to the whole list ---------- */
+  const l1CatG = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length);
+    const sx = (L) => [["Mens", "Men"], ["Womens", "Women"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
+    return `<section class="l1-cg" id="l1-cats" data-sec="cats"><div class="cg-g">${I.slice(0, 11).map((x, i) => { const p = facesOf(x, 1)[0];
+      return `<button type="button" class="cg-c" data-go="${x.h}" style="--c:${p.color}"><span class="cg-m"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="cg-t"><b>${esc(x.t)}</b><small>${sx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("")}
+      <button type="button" class="cg-c cg-more" data-go="#/hub/categories"><span class="cg-plus">${ico("plus")}</span><span class="cg-t"><b>All categories</b><small>${all.length} categories</small></span></button></div></section>`; };
+  /* ---------- the collections, full screen, moving sideways as you scroll; then the wall slides up over them ---------- */
+  const l1ColR = () => { const I = hubItems("collections");
+    return `<section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr">${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
+
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Gen()}${l1CatG()}${l1ColR()}${l1Sel()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -5815,13 +5928,26 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         if (!ani) { cur = to = pg.scrollTop; } const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * pg.clientHeight : e.deltaY;
         to = Math.max(0, Math.min(pg.scrollHeight - pg.clientHeight, to + d)); if (!ani) ani = requestAnimationFrame(step); }, { passive: false, signal: sig });
       sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
+    /* Menswear / Womenswear: garments take turns on the department in view */
+    const gn = $("[data-gn]", pg), gpin = gn && $(".gn-pin", gn), gS = gn ? $$("[data-gns]", gn) : []; let gk = 0;
+    const gnTint = () => { const sx = gS[gk], f = sx && $(".gn-im.on", sx); if (gpin) gpin.style.setProperty("--gc", (f && f.dataset.c) || sx.dataset.c); };
+    const gnSet = (k) => { if (k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
+    if (gn) { gnTint(); const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const r = gn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const sx = gS[gk], F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
+        if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); const nn = F[(at + 2) % F.length] && $("img[data-src]", F[(at + 2) % F.length]); if (nn) { nn.src = nn.dataset.src; nn.removeAttribute("data-src"); } return; }
+        if (!im.complete || !im.naturalWidth) return; F[at].classList.remove("on"); nx.classList.add("on"); const n = $(".gn-n", sx); n.classList.add("sw"); setTimeout(() => { n.textContent = nx.dataset.n; n.classList.remove("sw"); }, 280); gnTint(); }, 2600);
+      sig.addEventListener("abort", () => clearInterval(tk)); }
+    /* the collections run sideways while pinned; the wall then rises over them */
+    const cr = $("[data-cr]", pg), ctr = cr && $(".cr-tr", cr); let ctv = 0;
+    const crSize = () => { if (!cr) return; const vh = pg.clientHeight; ctv = Math.max(0, ctr.scrollWidth - pg.clientWidth); cr.style.height = `${ctv + 2 * vh}px`; if (sel) sel.style.marginTop = `${-vh}px`; };
+    crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
     /* the card tracks: arrows, mouse drag, and frames that turn between front and close-up while in view */
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;
         tr.scrollBy({ left: +b.dataset.hcs * w, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); });
-    if (hn) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
+    if (false) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
         $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
       $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
     const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
@@ -5831,11 +5957,14 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 700);
       sig.addEventListener("abort", () => { clearInterval(tk); hio.disconnect(); }); }
     let raf = 0;
-    const run = () => { raf = 0; if (RM) { if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200)); return; } const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
+    const run = () => { raf = 0; if (RM && !gn && !cr) { if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200)); return; } const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
       if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200));
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
-      if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
-      if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
+      if (gn) { const r = gn.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, gn.offsetHeight - vh))); gnSet(p < .5 ? 0 : 1); gpin.style.setProperty("--gp", p.toFixed(4)); }
+      if (cr) { const r = cr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, ctv))); ctr.style.transform = `translate3d(${(-p * ctv).toFixed(1)}px, 0, 0)`; }
+      if (hn) { const mid = top + vh / 2, inS = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
+        const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : cr && (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
+        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", b.dataset.hsec === cur)); }
       };
     run();
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });
@@ -5862,7 +5991,6 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const grp = (t, L) => L.length ? `<section class="hs-g"><h3>${esc(t)}</h3><div class="los">${L.map(lo).join("")}</div></section>` : "";
     const sw = (k, t, on, d) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-hs="${k}" aria-pressed="${on}"><span><b>${t}</b><small>${d}</small></span><i aria-hidden="true"></i></button>`;
     sheet({ title: "Home", body: grp("Layout", main) + fams.map((f) => grp(f[0].toUpperCase() + f.slice(1), all.filter((x) => x[3] === f))).join("")
-        + (L1MODE[v] ? [["hcat", "Top categories"], ["hcol", "Collections"]].map(([k, t]) => `<section class="hs-g"><h3>${t}</h3><div class="los">${HCV.map(([x, nm, d]) => `<button type="button" class="lo${S.L[k] === x ? " on" : ""}" data-hcv="${k}|${x}" aria-pressed="${S.L[k] === x}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`).join("") : "")
         + `<section class="hs-g"><h3>Display</h3>${sw("nav", "Menu", !NAV_OFF.on, "Off: the cutandsold mark, top left, brings it back")}${sw("shapes", "Shapes", !!S.L.shapes, "Soft shapes behind the page")}</section>`,
       onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.hcv) { const [k, x] = b.dataset.hcv.split("|"); S.L[k] = x; const pg = $("#main .page"), y = pg ? pg.scrollTop : 0; route(); requestAnimationFrame(() => { const p2 = $("#main .page"); if (p2) p2.scrollTop = y; });

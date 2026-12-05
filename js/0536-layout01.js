@@ -29,7 +29,7 @@
         <div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div>
         <div class="l1-mk"><div class="l1-peeks">${E.map(peek).join("")}</div><span class="l1-mkk">What we make</span>
           <ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul></div>
-        <button type="button" class="l1-scroll" data-l1to="cats" aria-label="Scroll down"><span>Scroll</span><i></i></button>
+        <button type="button" class="l1-scroll" data-l1to="gen" aria-label="Scroll down"><span>Scroll</span><i></i></button>
       </div></section>`; };
 
   const l1Head = (t, n, h) => `<header class="l1-sh lv"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
@@ -72,7 +72,27 @@
   const l1Sel = () => { const L = l1Items();
     return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Cats()}${l1Cols()}${l1Sel()}${end()}</div></div>`;
+  /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
+     stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */
+  const l1Gen = () => { const G = groups();
+    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 8);
+      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-c="${L[0] ? L[0].color : "#c9c1bb"}">
+        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}" data-n="${esc(p.name)}" data-c="${p.color}"><img ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async"></figure>`).join("")}</div>
+        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${esc(L[0] ? L[0].name : "")}</p>
+          <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };
+    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>${G.map(lay).join("")}
+      <div class="gn-dots" aria-hidden="true">${G.map((x, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></section>`; };
+  /* ---------- every category, at most two rows, edge to edge; the last tile leads to the whole list ---------- */
+  const l1CatG = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length);
+    const sx = (L) => [["Mens", "Men"], ["Womens", "Women"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
+    return `<section class="l1-cg" id="l1-cats" data-sec="cats"><div class="cg-g">${I.slice(0, 11).map((x, i) => { const p = facesOf(x, 1)[0];
+      return `<button type="button" class="cg-c" data-go="${x.h}" style="--c:${p.color}"><span class="cg-m"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="cg-t"><b>${esc(x.t)}</b><small>${sx(x.L)} · ${x.L.length} styles</small></span></button>`; }).join("")}
+      <button type="button" class="cg-c cg-more" data-go="#/hub/categories"><span class="cg-plus">${ico("plus")}</span><span class="cg-t"><b>All categories</b><small>${all.length} categories</small></span></button></div></section>`; };
+  /* ---------- the collections, full screen, moving sideways as you scroll; then the wall slides up over them ---------- */
+  const l1ColR = () => { const I = hubItems("collections");
+    return `<section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr">${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
+
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Gen()}${l1CatG()}${l1ColR()}${l1Sel()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -111,13 +131,26 @@
         if (!ani) { cur = to = pg.scrollTop; } const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * pg.clientHeight : e.deltaY;
         to = Math.max(0, Math.min(pg.scrollHeight - pg.clientHeight, to + d)); if (!ani) ani = requestAnimationFrame(step); }, { passive: false, signal: sig });
       sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
+    /* Menswear / Womenswear: garments take turns on the department in view */
+    const gn = $("[data-gn]", pg), gpin = gn && $(".gn-pin", gn), gS = gn ? $$("[data-gns]", gn) : []; let gk = 0;
+    const gnTint = () => { const sx = gS[gk], f = sx && $(".gn-im.on", sx); if (gpin) gpin.style.setProperty("--gc", (f && f.dataset.c) || sx.dataset.c); };
+    const gnSet = (k) => { if (k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
+    if (gn) { gnTint(); const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const r = gn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const sx = gS[gk], F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
+        if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); const nn = F[(at + 2) % F.length] && $("img[data-src]", F[(at + 2) % F.length]); if (nn) { nn.src = nn.dataset.src; nn.removeAttribute("data-src"); } return; }
+        if (!im.complete || !im.naturalWidth) return; F[at].classList.remove("on"); nx.classList.add("on"); const n = $(".gn-n", sx); n.classList.add("sw"); setTimeout(() => { n.textContent = nx.dataset.n; n.classList.remove("sw"); }, 280); gnTint(); }, 2600);
+      sig.addEventListener("abort", () => clearInterval(tk)); }
+    /* the collections run sideways while pinned; the wall then rises over them */
+    const cr = $("[data-cr]", pg), ctr = cr && $(".cr-tr", cr); let ctv = 0;
+    const crSize = () => { if (!cr) return; const vh = pg.clientHeight; ctv = Math.max(0, ctr.scrollWidth - pg.clientWidth); cr.style.height = `${ctv + 2 * vh}px`; if (sel) sel.style.marginTop = `${-vh}px`; };
+    crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
     /* the card tracks: arrows, mouse drag, and frames that turn between front and close-up while in view */
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;
         tr.scrollBy({ left: +b.dataset.hcs * w, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); });
-    if (hn) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
+    if (false) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
         $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
       $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
     const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
@@ -127,11 +160,14 @@
         const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 700);
       sig.addEventListener("abort", () => { clearInterval(tk); hio.disconnect(); }); }
     let raf = 0;
-    const run = () => { raf = 0; if (RM) { if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200)); return; } const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
+    const run = () => { raf = 0; if (RM && !gn && !cr) { if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200)); return; } const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
       if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200));
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
-      if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
-      if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
+      if (gn) { const r = gn.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, gn.offsetHeight - vh))); gnSet(p < .5 ? 0 : 1); gpin.style.setProperty("--gp", p.toFixed(4)); }
+      if (cr) { const r = cr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, ctv))); ctr.style.transform = `translate3d(${(-p * ctv).toFixed(1)}px, 0, 0)`; }
+      if (hn) { const mid = top + vh / 2, inS = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
+        const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : cr && (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
+        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", b.dataset.hsec === cur)); }
       };
     run();
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });

@@ -5,8 +5,9 @@
   navMode();
   /* on the product lists the menu is tucked away; the pointer at the left edge brings it out, already open */
   { const edge = $(".nav-edge"), side = $("#side"), peek = (on) => root.classList.toggle("nav-peek", on && root.classList.contains("nav-auto"));
-    edge.addEventListener("mouseenter", () => peek(true));
-    side.addEventListener("mouseleave", () => peek(false));
+    edge.addEventListener("mousemove", () => peek(true), { passive: true });
+    /* it goes again once the pointer is clearly past its right edge */
+    document.addEventListener("mousemove", (e) => { if (root.classList.contains("nav-peek") && !side.contains(document.activeElement) && e.clientX > 324 && !(e.target.closest && e.target.closest("[data-gmenu]"))) peek(false); /* 300px open, plus a margin */ }, { passive: true });
     side.addEventListener("focusin", () => peek(true));
     side.addEventListener("focusout", (e) => { if (!side.contains(e.relatedTarget)) peek(false); });
     side.addEventListener("click", (e) => { if (e.target.closest("[data-go]")) peek(false); }); }
@@ -19,6 +20,13 @@
     closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set"); if (r.name !== "set") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
+  /* how many steps were taken inside the app, so Back never leaves it */
+  let navSteps = 0; addEventListener("hashchange", () => { navSteps++; });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-gback]")) { if (navSteps > 0) { navSteps -= 2; history.back(); } else go("#/collection"); return; }
+    if (e.target.closest("[data-gmenu]")) root.classList.toggle("nav-peek", !root.classList.contains("nav-peek")); });
+  /* only a pointer that really moves opens it, not a button sliding under a still pointer while the page lays out */
+  document.addEventListener("mousemove", (e) => { if (e.target.closest && e.target.closest("[data-gmenu]") && root.classList.contains("nav-auto")) root.classList.add("nav-peek"); }, { passive: true });
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });
 
   /* =================== popovers: layout menu + settings =================== */

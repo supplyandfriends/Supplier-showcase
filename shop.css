@@ -1419,3 +1419,19 @@ html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }
   html.nav-auto.nav-peek .side .s-lab { opacity: 1; transform: none; }
   html.nav-auto.nav-peek .nav-edge { display: none; }
 }
+
+/* =================== product lists: a menu mark and a back arrow before the title =================== */
+.gph-l { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.gph-l h1 { margin-left: 12px !important; }
+.gnav { display: grid; place-content: center; width: 34px; height: 34px; border-radius: 0; color: var(--ink); background: none; opacity: .72; transition: opacity .2s, background .2s; flex: none; }
+.gnav:hover, .gnav:focus-visible { opacity: 1; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gnav-menu { gap: 4px; justify-items: start; }
+.gnav-menu i { display: block; width: 15px; height: 2px; background: currentColor; }
+.gnav-menu i + i { width: 10px; }
+.gnav-back svg { width: 19px; height: 19px; }
+.gnav-back:hover svg { transform: translateX(-2px); } .gnav-back svg { transition: transform .25s var(--ease); }
+@media (max-width: 760px) { .gnav-menu { display: none; } .gph-l { grid-area: t; } .gph-l h1 { margin-left: 6px !important; } .gnav { margin-left: -8px; } }
+@media (min-width: 761px) {
+  html.nav-auto:not(.nav-peek) .side { visibility: hidden; pointer-events: none; transition: transform .4s var(--ease), width .35s var(--ease), background .35s, visibility 0s .4s; }
+  html.nav-auto.nav-peek .side { visibility: visible; transition: transform .4s var(--ease), width .35s var(--ease), background .35s, visibility 0s; }
+}

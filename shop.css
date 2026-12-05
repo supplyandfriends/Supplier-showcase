@@ -1358,3 +1358,9 @@ html .gpage .gph { transition: padding .35s var(--ease), opacity .3s var(--ease)
 html .gpage .gph.hide { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 @media (max-width: 760px) { html .gpage .gph { grid-template-areas: "t r"; } }
 @media (prefers-reduced-motion: reduce) { html .gpage .gph.hide { transform: none; } }
+
+/* hidden menu: the menu button keeps clear of the page header */
+html.nav-off .gpage .gph { padding-left: max(var(--pad), 76px); }
+@media (max-width: 760px) { html.nav-off .gpage .gph { padding-left: 64px; } }
+html.nav-off.nav-open[data-skin] .side { background: var(--page); }
+@media (max-width: 760px) { html.nav-off.nav-open[data-nav][data-skin] .side { width: min(264px, 80vw); padding-right: 20px; } }

@@ -90,9 +90,10 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "duo", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
-  let S = structuredClone(DEF); try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); S = { ...S, ...o, L: { ...DEF.L, ...(o.L || {}) } }; if (!o.darkDefault) { S.theme = "dark"; S.darkDefault = 1; } if (!o.duDefault) { S.L.prodHome = "duo"; S.duDefault = 1; } if (!o.stDefault) { S.L.prodHome = "stories"; S.stDefault = 1; } if (!o.flDefault) { S.L.duHero = "floor"; S.flDefault = 1; S.cdDefault = 1; } if (!o.tkDefault) { S.L.pdp = "takeover"; S.tkDefault = 1; } if (!o.f5Default) { S.L.prodList = "funi"; S.L.gcols = "5"; S.L.gsp = "4"; S.L.ghd = "invert"; S.f5Default = 1; localStorage.setItem(KEY, JSON.stringify(S)); }  } catch (e) {} S.L.dkv = "zoom"; /* categories layout: back to Zoom on every load */
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "l1drift", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
+  /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
+  let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
+  const save = () => {}; /* nothing is kept between visits */
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
     if (S.skin === "inset") root.classList.add("side-open"); else root.classList.remove("side-open"); window.__THEME = root.dataset.theme; try { localStorage.setItem("it-products-theme", root.dataset.theme); } catch (e) {}
     $('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#0f0f0f" : "#ffffff"; }

@@ -1449,3 +1449,16 @@ html .gpage .gph .ph-r { grid-area: auto; justify-self: end; display: flex; gap:
 .gpage .gph .ib.on .ib-n { background: var(--ink); color: var(--page); box-shadow: none; top: 2px; right: 2px; }
 html[data-skin][data-theme] .gpage .gph .ib { background: none; border-radius: 0; }
 html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .gpage .gph .ib:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+
+/* =================== product lists: the inverted header =================== */
+/* no background; the title and icons are white and blend by difference, so they read as black over light pictures and white over dark ones */
+.gpage.gh-inv .gph::before { display: none; }
+.gpage.gh-inv .gph { color: #fff; mix-blend-mode: difference; }
+.gpage.gh-inv .gph h1, .gpage.gh-inv .gph .gnav, html[data-skin][data-theme] .gpage.gh-inv .gph .ib { color: #fff !important; opacity: 1; }
+.gpage.gh-inv .gph .gnav:hover, html[data-skin][data-theme] .gpage.gh-inv .gph .ib:hover { background: rgba(255,255,255,.14); }
+.gpage.gh-inv .gph .ib-n, .gpage.gh-inv .gph .ib.on .ib-n { background: #fff; color: #000; }
+/* the header picture in the layout sheet */
+.lo-hs { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; margin-bottom: 4px; border-radius: 8px; background: var(--page); color: var(--ink); }
+.lo-hs i { width: 12px; height: 2px; background: currentColor; } .lo-hs b { font: 500 12px/1 var(--font); }
+.lo-hs-invert { background: linear-gradient(90deg, #f1eee8 0 50%, #1d1d1d 50%); color: #fff; }
+.lo-hs-invert > * { mix-blend-mode: difference; }

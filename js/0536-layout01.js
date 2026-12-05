@@ -36,7 +36,7 @@
   const l1Head = (t, n) => `<header class="l1-sh lv"><h2>${t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
   const l1Cats = () => { const cats = catSet();
     return W(`<section class="l1-cats" id="l1-cats">${l1Head("Categories", cats.length)}
-      <div class="jpl-grid l1-pg">${cats.map((k, i) => `<figure class="jpl-p l1-p lv" style="--i:${i % 4}"><span class="jpl-no">Pl. ${nn(i)}</span>${J.g(k.p, { ar: "3/4", h: k.h, label: `${k.c}, ${k.n} styles` })}<figcaption><b>${esc(k.c)}</b><small>${deptOf(k.L)}</small></figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };
+      <div class="jpl-grid l1-pg">${cats.map((k, i) => `<figure class="jpl-p l1-p lv" style="--i:${i % 4}">${J.g(k.p, { ar: "3/4", h: k.h, label: `${k.c}, ${k.n} styles` })}<figcaption><b>${esc(k.c)}</b><small>${deptOf(k.L)}</small></figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };
   const l1Cols = () => { const cols = colSet();
     return W(`<section class="l1-cols" id="l1-cols">${l1Head("Collections", cols.length)}
       <div class="jpl-cg l1-cg">${cols.map((c, i) => `<figure class="lv" style="--i:${i}"><span class="jpl-no">Pl. ${String.fromCharCode(65 + i)}</span>${J.d(c)}<figcaption><b>${esc(c.label)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}${J.go(c.h, `${c.n} styles`)}</figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };

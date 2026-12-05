@@ -3877,6 +3877,12 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bhh) - var(--bm)); }
   .hx-ix.hov li button:hover, .hx-ix.hov li button:focus-visible, .hx-ix.hov li button.cur { transform: translateX(6px); }
   .hx-ixp { position: relative; top: auto; align-self: center; height: min(calc(100svh - 200px), 640px); }
 }
+/* bento: the collection name sits in the middle, a little larger; pointing at it makes it a little smaller */
+.hx-bn .hx-bt::after, .hx-bn .hx-bt:hover::after, .hx-bn .hx-bt:focus-visible::after { inset: 0; background: rgba(0,0,0,.26); }
+.hx-bn .hx-bt:hover::after { background: rgba(0,0,0,.34); }
+.hx-bn .hx-bl b, .hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 50%; bottom: 50%; transform: translate(-50%, 50%); max-width: calc(100% - 24px); text-align: center; white-space: normal; font-size: clamp(17px, 1.55vw, 26px); font-weight: 500; letter-spacing: -.015em; transition: font-size .45s var(--ease), opacity .3s; }
+.hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { left: 50%; bottom: 50%; font-size: clamp(14px, 1.25vw, 21px); }
+@media (max-width: 760px) { .hx-bn .hx-bl b { font-size: 14px; } }
 
 </style>
 </head>

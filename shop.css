@@ -2182,3 +2182,7 @@ html.nav-off .l1 .l1-t { padding-left: max(var(--gut), 84px); }
   .l1-hnav { left: 62px; right: 8px; transform: none; justify-content: space-between; gap: 0; padding: 4px; }
   .l1-hnav button { padding: 7px 6px; font-size: 11.5px; }
 }
+/* opening: more breathing room around the line (top left) and the entries (bottom right) */
+@media (min-width: 761px) {
+  .l1 .l1-t, html.nav-off .l1 .l1-t { padding: clamp(64px, 9vh, 104px) clamp(56px, 6vw, 120px) clamp(84px, 12vh, 136px) clamp(104px, 8vw, 150px); }
+}

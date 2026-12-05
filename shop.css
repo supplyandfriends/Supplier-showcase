@@ -2340,3 +2340,12 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bhh) - var(--bm)); }
 .hx-ix sup { margin-top: .45em; font-size: 10px; }
 .hbp-index .hx-ix { height: calc(100svh - 110px); }
 .hbp-index .hx-ix { height: calc(100svh - 150px); }
+/* index: three columns — two of names, small, then the pictures */
+@media (min-width: 761px) {
+  .hx-ix { grid-template-columns: minmax(0, 2fr) minmax(0, 1.25fr); gap: 3vw; align-items: center; }
+  .hx-ix ol { columns: 2; column-gap: 2.4vw; padding-left: 1vw; align-self: center; }
+  .hx-ix li { break-inside: avoid; }
+  .hx-ix li button { font-size: clamp(17px, 1.75vw, 28px); line-height: 1.25; padding: 3px 0; }
+  .hx-ix.hov li button:hover, .hx-ix.hov li button:focus-visible, .hx-ix.hov li button.cur { transform: translateX(6px); }
+  .hx-ixp { position: relative; top: auto; align-self: center; height: min(calc(100svh - 200px), 640px); }
+}

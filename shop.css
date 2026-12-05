@@ -2508,3 +2508,35 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .l1-st p { max-width: none; white-space: nowrap; }
 .l1-fh { padding: clamp(84px, 11vh, 110px) clamp(18px, 2vw, 30px) clamp(16px, 2.4vh, 28px); }
 @media (max-width: 760px) { .l1-st p { white-space: normal; } .l1-fh { padding: 76px 16px 16px; } }
+
+/* ===== Layout 01 mixes ===== */
+/* 02 Slide: Womenswear pushes in from the right, Menswear slides away left */
+.l1-slide .gn-s + .gn-s { clip-path: none; transform: translateX(100%); transition: transform 1.1s cubic-bezier(.76,0,.24,1); }
+.l1-slide .gn-s + .gn-s.on { transform: none; }
+.l1-slide .gn-s:first-child:not(.on) > .gn-ims, .l1-slide .gn-s:first-child:not(.on) > .gn-t { transform: translateX(-14vw); opacity: .3; filter: none; }
+.l1-slide .gn-s + .gn-s > .gn-ims { transform: translateX(12vw); }
+.l1-slide .gn-s + .gn-s.on > .gn-ims { transform: none; }
+/* 04 Fade: Menswear dissolves, Womenswear settles in from a slight zoom */
+.l1-board .gn-s + .gn-s { clip-path: none; opacity: 0; transition: opacity 1.2s var(--ease); }
+.l1-board .gn-s + .gn-s.on { opacity: 1; }
+.l1-board .gn-s + .gn-s > .gn-ims { transform: scale(1.08); }
+.l1-board .gn-s + .gn-s.on > .gn-ims { transform: none; }
+.l1-board .gn-s:first-child:not(.on) > .gn-ims, .l1-board .gn-s:first-child:not(.on) > .gn-t { transform: scale(.94); opacity: 0; filter: blur(6px); }
+/* 03 Split: both departments side by side, the one you point at opens up */
+.l1-split .l1-gn { height: 100svh; }
+.l1-split .gn-pin { position: relative; display: flex; }
+.l1-split .gn-s { position: relative; inset: auto; flex: 1 1 0; min-width: 0; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; clip-path: none; transition: flex-grow 1s cubic-bezier(.2,.7,.2,1); }
+.l1-split .gn-s:hover { flex-grow: 1.45; }
+.l1-split .gn-im { inset: 13% 10% 4%; }
+.l1-split .gn-t { padding: 0 clamp(24px, 3vw, 48px) clamp(40px, 7vh, 72px); }
+.l1-split .gn-t h2 { margin: 12px 0 14px; font-size: clamp(40px, 4.4vw, 76px); }
+.l1-split .gn-n { margin-bottom: 20px; white-space: nowrap; }
+.l1-split .gn-dots { display: none; }
+@media (max-width: 760px) { .l1-split .l1-gn { height: auto; } .l1-split .gn-pin { flex-direction: column; height: auto; } .l1-split .gn-s { height: 100svh; flex: none; } .l1-split .gn-n { white-space: normal; } }
+/* collections as a full-screen board (02 and 04) */
+.l1-cb { position: relative; z-index: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 2.4vh, 28px); height: 100svh; padding-top: clamp(84px, 11vh, 110px); background: var(--page); }
+.l1-cb .l1-st { padding: 0 clamp(18px, 2vw, 30px); }
+.l1-cb .hx-bn, .l1-cb .hx-bn[style] { height: 100%; gap: 1px; }
+.l1-board .l1-sel, .l1-slide .l1-sel { margin-top: 0; box-shadow: none; }
+@media (max-width: 760px) { .l1-cb { height: auto; } .l1-cb .hx-bn, .l1-cb .hx-bn[style] { height: 220svh; } }
+.gn-s > .gn-ims, .gn-s > .gn-t { position: relative; z-index: 1; }

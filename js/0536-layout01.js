@@ -3,13 +3,14 @@
      left; what we make — Menswear and Womenswear — on the right, each showing a few garments on hover;
      a quiet pointer to what follows. Then every category, the collections, and a wall of garments:
      flat-lays, close-ups and films mixed like a pin board, its columns drifting at slightly different speeds. */
-  {
-    const at = LAYOUTS.prodHome.findIndex((x) => x[3]);
-    LAYOUTS.prodHome.splice(at < 0 ? LAYOUTS.prodHome.length : at, 0, ["l1drift", "Layout 01", "The page slides over the opening film; categories, collections, then a wall of garments whose columns drift"]);
-    /* earlier trials of this layout all open as Layout 01 now */
-    if (["l1rise", "l1curtain", "l1side", "l1grid", "l1counter", "l1focus", "l1unfold"].includes(S.L.prodHome)) { S.L.prodHome = "l1drift"; save(); }
-  }
-  const L1MODE = { l1drift: "drift" };
+  /* Layout 01 is the only home now, in four mixes of the same parts */
+  LAYOUTS.prodHome.splice(0, LAYOUTS.prodHome.length,
+    ["l1drift", "01 · Wipe", "Womenswear wipes up over Menswear; categories; collections move sideways; Featured rises over them"],
+    ["l1slide", "02 · Slide", "Womenswear slides in from the side; categories; collections as a full-screen board; Featured"],
+    ["l1split", "03 · Split", "Menswear and Womenswear side by side, the one you point at opens up; categories; collections sideways; Featured"],
+    ["l1board", "04 · Fade", "Menswear dissolves into Womenswear; categories; collections as a full-screen board; Featured"]);
+  if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome)) { S.L.prodHome = "l1drift"; save(); }
+  const L1MODE = { l1drift: "drift", l1slide: "slide", l1split: "split", l1board: "board" };
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
@@ -94,7 +95,9 @@
   const l1ColR = () => { const I = hubItems("collections");
     return `<section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr"><header class="l1-st cr-h"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
 
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Gen()}${l1CatG()}${l1ColR()}${l1Sel()}${end()}</div></div>`;
+  const l1ColB = () => { const I = hubItems("collections");
+    return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Gen()}${l1CatG()}${L1MODE[k] === "slide" || L1MODE[k] === "board" ? l1ColB() : l1ColR()}${l1Sel()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -136,10 +139,11 @@
     /* Menswear / Womenswear: garments take turns on the department in view */
     const gn = $("[data-gn]", pg), gpin = gn && $(".gn-pin", gn), gS = gn ? $$("[data-gns]", gn) : []; let gk = 0;
     const gnTint = () => {};
-    const gnSet = (k) => { if (k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
+    const split = mode === "split"; if (split) gS.forEach((x) => x.classList.add("on"));
+    const gnSet = (k) => { if (split || k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
     if (gn) { gnTint(); const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const r = gn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-        const sx = gS[gk], F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
-        if (!im.complete || !im.naturalWidth) { im.loading = "eager"; return; } F[at].classList.remove("on"); F.forEach((f) => f.classList.remove("out")); F[at].classList.add("out"); nx.classList.add("on"); }, 2200);
+        (split ? gS : [gS[gk]]).forEach((sx) => { const F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
+        if (!im.complete || !im.naturalWidth) { im.loading = "eager"; return; } F[at].classList.remove("on"); F.forEach((f) => f.classList.remove("out")); F[at].classList.add("out"); nx.classList.add("on"); }); }, 2200);
       sig.addEventListener("abort", () => clearInterval(tk)); }
     /* the collections run sideways while pinned; the wall then rises over them */
     const cr = $("[data-cr]", pg), ctr = cr && $(".cr-tr", cr); let ctv = 0;
@@ -154,7 +158,7 @@
     if (false) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
         $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
       $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
-    const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
+    const hm = $$(".hc-m[data-cy], .hx-bm[data-cy]", pg), hv = new Set();
     if (hm.length) { const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }), { rootMargin: "120px" });
       hm.forEach((m) => hio.observe(m)); let rr = 0;
       const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const L = [...hv]; if (!L.length) return; const m = L[rr++ % L.length], t = Date.now(); if (t - (m._t || 0) < 2800) return; m._t = t;
@@ -167,7 +171,7 @@
       if (gn) { const r = gn.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, gn.offsetHeight - vh))); gnSet(p < .5 ? 0 : 1); gpin.style.setProperty("--gp", p.toFixed(4)); }
       if (cr) { const r = cr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, ctv))); ctr.style.transform = `translate3d(${(-p * ctv).toFixed(1)}px, 0, 0)`; }
       if (hn) { const mid = top + vh / 2, inS = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
-        const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : cr && (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
+        const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : !cr ? (inS($("#l1-cols", pg)) ? "cols" : "") : (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
         $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", b.dataset.hsec === cur)); }
       };
     run();

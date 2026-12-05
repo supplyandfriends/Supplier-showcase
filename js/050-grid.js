@@ -168,7 +168,8 @@
       cat: () => cats.length > 1 ? grp("Categories", "cat", cats.map((c) => card("cat", c, c, by((p) => p.cat === c), "fcd-1")).join(""), "fc3") : "",
       pat: () => grp("Patterns", "pat", PAT.filter(([id]) => s.list.some((p) => patOf(p).includes(id))).map(([id, l]) => card("pat", id, l, by((p) => patOf(p).includes(id)))).join(""), "fc3"),
       clr: () => grp("Colours", "clr", CLR.filter(([id]) => s.list.some((p) => clrOf(p) === id)).map(([id, l, hx]) => card("clr", id, l, [], "fcd-clr", `<i class="fcd-sw2" style="background:${hx}"></i>`)).join(""), "fc3") };
-    return (isColList(s) ? ["col", "cat", "pat", "clr"] : ["clr", "pat", "col", "cat"]).map((k) => G[k]()).join("")
+    /* a collection list needs no collection filter; a one-category list already has no category filter */
+    return (isColList(s) ? ["col", "cat", "pat", "clr"] : ["clr", "pat", "col", "cat"]).filter((k) => !(k === "col" && (s.id || "").startsWith("edit-"))).map((k) => G[k]()).join("")
       + `<p class="fnote">Colours and patterns are read from each style's name; where a name gives no colour, the nearest colour of its photo is used.</p>`; };
 
   /* ---------- Product home: Women and Men, then categories, then collections ---------- */

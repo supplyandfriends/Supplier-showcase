@@ -3907,6 +3907,9 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bhh) - var(--bm)); }
   .hx-ix li button { font-size: clamp(17px, 1.6vw, 26px); line-height: 1.2; padding: 2px 0; }
   .hx-ixp { height: min(calc(100svh - 240px), 540px); }
 }
+/* bento: hairline gaps, and no fade at the bottom of the board */
+.hx-bn, .hx-bn[style] { gap: 1px; }
+html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -webkit-mask-image: none; mask-image: none; }
 
 </style>
 </head>

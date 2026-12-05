@@ -6,7 +6,7 @@
   const sq = (d, i, cls = "") => `<button class="pt sq${d.front ? " pt-front" : ""}${cls ? " " + cls : ""}" type="button" data-shot="${i}" aria-label="${esc(d.label)}">${d.video
     ? `<video muted loop playsinline autoplay preload="metadata" poster="${d.src}" src="${d.video}"></video>`
     : `<img src="${d.src}" alt="" loading="lazy" decoding="async">`}</button>`;
-  const head2 = (p, h = "h2") => `<div class="tx-h"><span class="eyebrow">${gname(p)} · ${esc(p.cat)}</span><div class="tx-t"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
+  const head2 = (p, h = "h2") => `<div class="tx-h"><span class="eyebrow">${pdpEye(p)}</span><div class="tx-t"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
   const record = (p, cls = "") => `<div class="tx-rec">${fx(p, { cls })}<div class="tx-fab">${fabric(p)}</div>${tags(p) ? `<div class="tx-tags">${tags(p)}</div>` : ""}${cropNote(p)}</div>`;
   const moreRow = (p, s, n) => `<div class="tx-more"><div class="tx-mh"><span class="eyebrow">More ${esc(p.cat.toLowerCase())}</span><button type="button" class="tx-all" data-go="#/set/${s.id}">All ${esc(s.title || "styles")} ${ico("arrow")}</button></div>
     <div class="tx-mr">${related(p).slice(0, n).map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}" style="--c:${x.color}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy" decoding="async"></button>`).join("")}</div></div>`;
@@ -14,7 +14,7 @@
 
   /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
      (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
-  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><div class="tk1-l"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button><span>${gname(p)} · ${esc(p.cat)}</span></div>
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><div class="tk1-l"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button><span>${pdpEye(p)}</span></div>
     <div class="tk1-t"><b>${esc(p.name)}</b></div>
     <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];

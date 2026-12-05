@@ -21,4 +21,6 @@
     return `<div class="lsx lsx-2">
       <section class="lsx-sec">${head("Layout", o[1])}<div class="lsx-tiles lsx-10">${tiles}</div>${o[2] ? `<p class="lsx-desc">${esc(o[2])}</p>` : ""}</section>
       <section class="lsx-sec">${head("Spacing", spName(c.sp))}<div class="lsx-sps">${sps}</div></section>
-      <section class="lsx-sec">${head("Header", c.hd === "invert" ? "Inverted" : "Solid")}<div class="lsx-hds">${hds}</div></section></div>`; }
+      <section class="lsx-sec">${head("Header", c.hd === "invert" ? "Inverted" : "Solid")}<div class="lsx-hds">${hds}</div></section>
+      <section class="lsx-sec">${head("A product opens as", lname("pdp", curLayout("pdp")))}<div class="lsx-pv">${LAYOUTS.pdp.map(([k, n, d]) => { const on = k === curLayout("pdp");
+        return `<button type="button" class="lsx-pvb${on ? " on" : ""}" data-pdpv="${k}" data-f="pv-${k}"${ar(on)} title="${esc(d)}"><b>${esc(n)}</b></button>`; }).join("")}</div></section></div>`; }

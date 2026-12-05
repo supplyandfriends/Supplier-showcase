@@ -63,6 +63,9 @@
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const gname = (p) => p.group === "Mens" ? "Men" : "Women";
   function setOf(id) {
+    /* a category inside one department: "men~cat-tees" */
+    if (id && id.includes("~")) { const [g, rest] = id.split("~"), b = setOf(rest), G = g === "men" ? "Mens" : "Womens";
+      if (b && b.id === rest) return { id, title: b.title, sub: g === "men" ? "Menswear" : "Womenswear", list: b.list.filter((p) => p.group === G), cat: b.cat, g }; }
     if (id === "women") return { id, title: "Women's", sub: "Tops and dresses", list: PRODUCTS.filter((p) => p.group === "Womens") };
     if (id === "men") return { id, title: "Men's", sub: "Hoodies, polos and knit jackets", list: PRODUCTS.filter((p) => p.group === "Mens") };
     if (id && id.startsWith("cat-")) { const c = CATS.find((c) => "cat-" + slug(c) === id); if (c) { const l = PRODUCTS.filter((p) => p.cat === c); return { id, title: c, sub: [...new Set(l.map(gname))].join(" & "), list: l, cat: true }; } }
@@ -133,7 +136,7 @@
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
   /* Product-only: the other sections are switched off for now (set to false to bring them back) */
-  const PRODUCT_ONLY = true, OPEN = ["collection", "set", "product", "saved"];
+  const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
   const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"]]
 ;

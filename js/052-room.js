@@ -8,5 +8,5 @@
     const pg = duo();
     requestAnimationFrame(() => duoWire(pg));
     pg.addEventListener("click", (e) => {
-      const c = e.target.closest("[data-pcat]"); if (c) { const [g, k] = c.dataset.pcat.split("|"); Object.assign(fOf(g), { cat: k, tone: null, look: null }); return go("#/set/" + g); } });
+      const c = e.target.closest("[data-pcat]"); if (c) { const [g, k] = c.dataset.pcat.split("|"); Object.assign(fOf(g), { cat: k }); return go("#/set/" + g); } });
     return pg; };

@@ -16,23 +16,26 @@
   /* ---------- opening ---------- */
   const l1Hero = () => { const G = groups(), used = new Set(), mv = fresh(used, vidsOf(G[0].L), 3), wv = fresh(used, vidsOf(G[1].L), 3);
     const V = mv.flatMap((v, i) => wv[i] ? [v, wv[i]] : [v]).slice(0, 5), cats = catSet(), cols = colSet();
-    const peek = (x) => { const F = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && p.group === (x.g === "men" ? "Mens" : "Womens")), L = [...F, ...x.L.filter((p) => !F.includes(p))].slice(0, 3);
+    const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` }];
+    const peek = (x) => { const F = x.g === "cats" ? x.L : (PICK.feat || []).map((id) => PR[id]).filter((p) => p && p.group === (x.g === "men" ? "Mens" : "Womens")), L = [...F, ...x.L.filter((p) => !F.includes(p))].slice(0, 3);
       return `<div class="l1-peek" data-peek="${x.g}" aria-hidden="true">${L.map((p, i) => `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"></span>`).join("")}</div>`; };
     return `<section class="l1-hero" data-l1hero><div class="l1-films" aria-hidden="true">${V.map((v, i) => `<video class="${i ? "" : "on"}" muted loop playsinline ${i ? "" : "autoplay"} preload="${i ? "none" : "auto"}" poster="${v.s.poster}" src="${v.s.src}"></video>`).join("")}</div>
       <div class="l1-t">
         <div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div>
-        <div class="l1-mk"><div class="l1-peeks">${G.map(peek).join("")}</div><span class="l1-mkk">What we make</span>
-          <ul class="l1-g">${G.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.n} styles</small></button></li>`).join("")}</ul></div>
-        <nav class="l1-next" aria-label="On this page"><button type="button" data-l1to="cats">${cats.length} categories</button><i></i><button type="button" data-l1to="cols">${cols.length} collections</button><i></i><button type="button" data-l1to="sel">Selected</button>${ico("arrow")}</nav>
+        <div class="l1-mk"><div class="l1-peeks">${E.map(peek).join("")}</div><span class="l1-mkk">What we make</span>
+          <ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul></div>
+        <nav class="l1-next" aria-label="On this page"><button type="button" data-l1to="cats">Top categories</button><i></i><button type="button" data-l1to="cols">Collections</button><i></i><button type="button" data-l1to="sel">Stories</button>${ico("arrow")}</nav>
       </div></section>`; };
 
-  const l1Head = (t, n) => `<header class="l1-sh lv"><h2>${t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
-  const l1Cats = () => { const cats = catSet();
-    return W(`<section class="l1-cats" id="l1-cats">${l1Head("Categories", cats.length)}
-      <div class="jpl-grid l1-pg">${cats.map((k, i) => `<figure class="jpl-p l1-p lv" style="--i:${i % 4}">${J.g(k.p, { ar: "3/4", h: k.h, label: `${k.c}, ${k.n} styles` })}<figcaption><b>${esc(k.c)}</b><small>${deptOf(k.L)}</small></figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };
+  const l1Head = (t, n, h) => `<header class="l1-sh lv"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
+  const l1All = (h, t) => `<footer class="l1-va lv"><button type="button" data-go="${h}">${t} ${ico("arrow")}</button></footer>`;
+  /* the ten categories with the most styles, on one screen */
+  const l1Cats = () => { const all = catSet(), cats = [...all].sort((a, b) => b.n - a.n).slice(0, 10);
+    return W(`<section class="l1-cats l1-full" id="l1-cats">${l1Head("Top categories", `${cats.length} of ${all.length}`, "#/hub/categories")}
+      <div class="jpl-grid l1-pg l1-pg10">${cats.map((k, i) => `<figure class="jpl-p l1-p lv" style="--i:${i % 4}">${J.g(k.p, { ar: "3/4", h: k.h, label: `${k.c}, ${k.n} styles` })}<figcaption><b>${esc(k.c)}</b><small>${deptOf(k.L)}</small></figcaption></figure>`).join("")}</div>${l1All("#/hub/categories", `View all ${all.length} categories`)}</section>`, "jv n2-jv l1-sec"); };
   const l1Cols = () => { const cols = colSet();
-    return W(`<section class="l1-cols" id="l1-cols">${l1Head("Collections", cols.length)}
-      <div class="jpl-cg l1-cg">${cols.map((c, i) => `<figure class="lv" style="--i:${i}"><span class="jpl-no">Pl. ${String.fromCharCode(65 + i)}</span>${J.d(c)}<figcaption><b>${esc(c.label)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}</figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };
+    return W(`<section class="l1-cols l1-full" id="l1-cols">${l1Head("Collections", null, "#/hub/collections")}
+      <div class="jpl-cg l1-cg">${cols.map((c, i) => `<figure class="lv" style="--i:${i}"><span class="jpl-no">Pl. ${String.fromCharCode(65 + i)}</span>${J.d(c)}<figcaption><b>${esc(c.label)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>${l1All("#/hub/collections", "View all collections")}</section>`, "jv n2-jv l1-sec"); };
 
   /* ---------- the selected wall: flat-lays, close-ups and films, mixed ---------- */
   const stillsOf = (p) => (p.shots || []).filter((s) => s.type !== "video" && s.src);

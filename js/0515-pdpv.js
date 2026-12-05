@@ -4,10 +4,12 @@
      Everything sits on one screen on desktop. Only recorded facts are shown; styles without close-ups
      get crops of their own catalogue photo, labelled as crops. */
   LAYOUTS.pdp = [
-    ["takeover", "Takeover 1", "A full sheet over the list: the pictures in a row, facts below"],
-    ["studio", "Takeover 2", "Facts left, garment centre, close-ups right, more below"],
-    ["studio3", "Takeover Centre", "A floating window: close-ups left, garment centre, facts right"],
+    ["takeover", "Full takeover", "A full sheet over the list: the pictures in a row, facts below"],
+    ["studio3", "Centre takeover", "A floating window: close-ups left, garment centre, facts right"],
     ["sheet", "Side sheet", "Opens beside the list; the list stays put"]];
+  /* the department and category above a product's name lead to their pages */
+  const pdpEye = (p) => { const g = p.group === "Mens" ? "men" : "women";
+    return `<button type="button" class="eyl" data-go="#/hub/${g}" title="${g === "men" ? "Menswear" : "Womenswear"}">${gname(p)}</button> · <button type="button" class="eyl" data-go="#/set/${g}~cat-${slug(p.cat)}" title="All ${esc(p.cat.toLowerCase())}">${esc(p.cat)}</button>`; };
   const FACTS = [["gender", "Gender"], ["cat", "Category"], ["placket", "Placket type"], ["collar", "Collar construction"], ["collarDye", "Collar colour / print"], ["bodyDye", "Body colour / print"]];
   const FNAME = Object.fromEntries([...FACTS, ["gsm", "Weight"], ["comp", "Composition"]]);
   const NOREC = "Construction and fabric details have not been recorded for this style yet.";
@@ -26,7 +28,7 @@
   const fabric = (p) => p.spec ? `<div class="fbk">${p.spec.swatch ? `<button class="fbk-sw" type="button" data-sw aria-label="Fabric swatch"><img src="${p.spec.swatch}" alt=""></button>` : ""}<p><b>${esc(String(p.spec.gsm))}</b><small>GSM</small><span>${esc(p.spec.comp)}</span></p></div>` : `<p class="norec">${NOREC}</p>`;
   const tags = (p) => (p.spec?.tags || []).map((t) => `<span class="tagl">#${esc(t)}</span>`).join("");
   const heart = (p) => { const on = S.saved.includes(p.id); return `<button class="hrt${on ? " on" : ""}" type="button" data-save="${p.id}" aria-label="${on ? "Remove from saved" : "Save"}">${ico("heart")}</button>`; };
-  const titleBlock = (p, h = "h2") => `<div class="tb"><span class="eyebrow">${gname(p)} · ${esc(p.cat)}${p.spec ? ` · ${esc(p.spec.status)}` : ""}</span><div class="tb-r"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
+  const titleBlock = (p, h = "h2") => `<div class="tb"><span class="eyebrow">${pdpEye(p)}${p.spec ? ` · ${esc(p.spec.status)}` : ""}</span><div class="tb-r"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
   const cropNote = (p) => !p.spec && p.crops ? `<small class="cropn">Close-ups are crops of the catalogue photo</small>` : "";
   /* the view picker: a button in the header opens a sheet of drawn views (a bottom sheet on phones) */
   const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change" title="View: ${esc(o[1])}">${ico("layout")}</button>`; };
@@ -39,7 +41,7 @@
   const viewSheet = () => { const v = curLayout("pdp");
     const opt = ([k, n, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-setlay="pdp" data-v="${k}" aria-pressed="${k === v}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${PSCH[k] || ""}</g></svg><b>${esc(n)}</b><small>${esc(d)}</small></button>`;
     const grp = (h, ks) => `<span class="eyebrow">${h}</span><div class="los">${LAYOUTS.pdp.filter((x) => ks.includes(x[0])).map(opt).join("")}</div>`;
-    return grp("Product view", ["takeover", "studio", "studio3", "sheet"]); };
+    return grp("Product view", ["takeover", "studio3", "sheet"]); };
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pdpviews]")) return;
     sheet({ title: "Product view", body: viewSheet(), onClick: (ev) => { if (ev.target.closest("[data-setlay]")) closeSheet(); } }); });
   const related = (p) => { const a = PRODUCTS.filter((x) => x !== p && x.cat === p.cat), b = PRODUCTS.filter((x) => x !== p && x.cat !== p.cat && x.group === p.group); return [...a, ...b].slice(0, 10); };

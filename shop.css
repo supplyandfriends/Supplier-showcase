@@ -2355,3 +2355,20 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - var(--bhh) - var(--bm)); }
 .hx-bn .hx-bl b, .hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 50%; bottom: 50%; transform: translate(-50%, 50%); max-width: calc(100% - 24px); text-align: center; white-space: normal; font-size: clamp(17px, 1.55vw, 26px); font-weight: 500; letter-spacing: -.015em; transition: font-size .45s var(--ease), opacity .3s; }
 .hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { left: 50%; bottom: 50%; font-size: clamp(14px, 1.25vw, 21px); }
 @media (max-width: 760px) { .hx-bn .hx-bl b { font-size: 14px; } }
+/* bento hover, reworked: the frame you point at opens up (lighter, a slow push-in) while the others dim;
+   its name eases smaller with a transform, not a font-size change, and the count rises in beneath it */
+.hx-bn .hx-bl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+.hx-bn .hx-bl b, .hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b, .hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { position: static; left: auto; bottom: auto; max-width: 100%; font-size: clamp(17px, 1.55vw, 26px); white-space: normal; overflow: visible; text-shadow: 0 1px 18px rgba(0,0,0,.25); transform: scale(1); transition: transform .7s cubic-bezier(.2,.7,.2,1), letter-spacing .7s cubic-bezier(.2,.7,.2,1); }
+.hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { transform: scale(.86); letter-spacing: .005em; }
+.hx-bn .hx-bl small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.9); opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .6s cubic-bezier(.2,.7,.2,1); }
+.hx-bn .hx-bt:hover .hx-bl small, .hx-bn .hx-bt:focus-visible .hx-bl small { opacity: 1; transform: none; transition-delay: .08s; }
+.hx-bn .hx-bm { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.hx-bn .hx-bt:hover .hx-bm, .hx-bn .hx-bt:focus-visible .hx-bm { transform: scale(1.06); }
+.hx-bn .hx-bt:hover .hx-bm img.on { transform: revert-layer; }
+.hx-bn .hx-bt::after { transition: background .6s var(--ease); }
+.hx-bn .hx-bt:hover::after, .hx-bn .hx-bt:focus-visible::after { background: rgba(0,0,0,.14); }
+.hx-bn:hover .hx-bt:not(:hover)::after { background: rgba(0,0,0,.48); }
+@media (hover: none) { .hx-bn .hx-bl small { opacity: .85; transform: none; } }
+@media (max-width: 760px) { .hx-bn .hx-bl b, .hx-bn .hx-bt:hover .hx-bl b { font-size: 14px; } .hx-bn .hx-bl { gap: 6px; } .hx-bn .hx-bl small { font-size: 10px; } }
+.hx-bn .hx-bl small { line-height: 13px; margin-bottom: -23px; }
+@media (max-width: 760px) { .hx-bn .hx-bl small { line-height: 12px; margin-bottom: -18px; } }

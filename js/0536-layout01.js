@@ -1,22 +1,15 @@
   /* =================== Product home: Layout 01 ===================
      The page slides up over the opening film (curtain). The opening: the line and the owner on the
      left; what we make — Menswear and Womenswear — on the right, each showing a few garments on hover;
-     a quiet pointer to what follows. Then every category, the collections, and a wall of selected
-     garments: flat-lays, close-ups and films mixed like a pin board. Five ways the wall moves:
-     Grid, Drift, Counter, Focus and Unfold. */
+     a quiet pointer to what follows. Then every category, the collections, and a wall of garments:
+     flat-lays, close-ups and films mixed like a pin board, its columns drifting at slightly different speeds. */
   {
-    const L1 = [
-      ["l1grid", "Grid", "Layout 01: the selected wall settles into place as you reach it", "layout 01"],
-      ["l1drift", "Drift", "Layout 01: the wall's columns move at slightly different speeds", "layout 01"],
-      ["l1counter", "Counter", "Layout 01: the wall holds the screen while its columns pass each other", "layout 01"],
-      ["l1focus", "Focus", "Layout 01: what is in the middle of the screen is clear; the rest stays quiet", "layout 01"],
-      ["l1unfold", "Unfold", "Layout 01: each picture opens from the bottom as it arrives", "layout 01"]];
     const at = LAYOUTS.prodHome.findIndex((x) => x[3]);
-    LAYOUTS.prodHome.splice(at < 0 ? LAYOUTS.prodHome.length : at, 0, ...L1);
-    /* the four scroll trials became one: Curtain */
-    if (["l1rise", "l1curtain", "l1side"].includes(S.L.prodHome)) { S.L.prodHome = "l1grid"; save(); }
+    LAYOUTS.prodHome.splice(at < 0 ? LAYOUTS.prodHome.length : at, 0, ["l1drift", "Layout 01", "The page slides over the opening film; categories, collections, then a wall of garments whose columns drift"]);
+    /* earlier trials of this layout all open as Layout 01 now */
+    if (["l1rise", "l1curtain", "l1side", "l1grid", "l1counter", "l1focus", "l1unfold"].includes(S.L.prodHome)) { S.L.prodHome = "l1drift"; save(); }
   }
-  const L1MODE = { l1grid: "grid", l1drift: "drift", l1counter: "counter", l1focus: "focus", l1unfold: "unfold" };
+  const L1MODE = { l1drift: "drift" };
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
@@ -71,30 +64,24 @@
       hero.addEventListener("click", (e) => { const b = e.target.closest("[data-l1to]"); if (!b) return; const el = $("#l1-" + b.dataset.l1to, pg); if (el) pg.scrollTo({ top: el.getBoundingClientRect().top - pg.getBoundingClientRect().top + pg.scrollTop - 24, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); }
 
     /* the wall: items go into columns by height, shortest column first */
-    const sel = $("[data-l1sel]", pg), view = sel && $(".l1-view", sel), wall = sel && $(".l1-wall", sel), pin = sel && $(".l1-pin", sel);
+    const sel = $("[data-l1sel]", pg), view = sel && $(".l1-view", sel), wall = sel && $(".l1-wall", sel);
     const items = wall ? $$(".l1-it", wall) : []; let cols = [], nCols = 0;
     const layout = () => { if (!wall) return; const W0 = view.clientWidth, n = W0 > 1700 ? 5 : W0 > 1100 ? 4 : W0 > 700 ? 3 : 2; if (n === nCols) return; nCols = n;
       wall.innerHTML = ""; cols = Array.from({ length: n }, (_, i) => { const c = document.createElement("div"); c.className = "l1-col"; c.dataset.c = i; wall.append(c); return c; });
       const h = new Array(n).fill(0); items.forEach((it) => { const j = h.indexOf(Math.min(...h)); cols[j].append(it); h[j] += +it.dataset.h + .12; }); };
-    const counter = () => mode === "counter" && !RM && innerWidth > 760;
-    const fit = () => { if (!pin) return; if (counter()) { pin.classList.add("on"); const vh = pg.clientHeight, mx = Math.max(...cols.map((c) => c.scrollHeight)); pin.style.height = `${vh + Math.max(0, mx - vh * .82)}px`; } else { pin.classList.remove("on"); pin.style.height = ""; cols.forEach((c) => (c.style.translate = "")); } };
-    layout(); fit();
+    layout();
     /* films on the wall play only while they are on screen */
     const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !RM) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { root: pg, threshold: .25 });
     $$("[data-l1v]", pg).forEach((v) => vio.observe(v));
-    if (mode === "unfold") { const uio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("op"); uio.unobserve(e.target); } }), { root: pg, threshold: .15 }); items.forEach((it) => uio.observe(it)); sig.addEventListener("abort", () => uio.disconnect()); }
     let raf = 0;
     const run = () => { raf = 0; if (RM) return; const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
       if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
-      if (mode === "drift" && innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
-      if (pin && pin.classList.contains("on")) { const pr = pin.getBoundingClientRect(), q = Math.min(1, Math.max(0, (top - pr.top) / Math.max(1, pin.offsetHeight - vh)));
-        cols.forEach((c, i) => { const run = Math.max(0, c.scrollHeight - view.clientHeight); c.style.translate = `0 ${(-(i % 2 ? 1 - q : q) * run).toFixed(1)}px`; }); }
-      if (mode === "focus") items.forEach((it) => { const b = it.getBoundingClientRect(); if (b.bottom < top - 50 || b.top > top + vh + 50) return; const d = Math.min(1, Math.abs(b.top + b.height / 2 - top - vh / 2) / (vh * .55)); it.style.setProperty("--f", d.toFixed(3)); }); };
+      if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
+      };
     run();
-    $$("img", wall || pg).forEach((i) => i.addEventListener("load", fit, { once: true, signal: sig }));
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });
-    addEventListener("resize", () => { layout(); fit(); run(); }, { signal: sig });
+    addEventListener("resize", () => { layout(); run(); }, { signal: sig });
     new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); vio.disconnect(); l1AC.abort(); } }).observe($("#main"), { childList: true }); }
 
   const l1Prev = P.collection;

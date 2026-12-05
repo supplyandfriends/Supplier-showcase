@@ -83,9 +83,11 @@
   const BENTO = [["bentof", "Bento, full screen", "Edge to edge, no margins; the header sits inverted on the pictures"], ["bentom", "Bento, framed", "The same space all round as between the header and the pictures"]];
   const BSPL = [[1, 1], [7, 3], [1, 1, 1], [1, 1], [3, 2], [2, 3, 2]];
   const bFrames = (x) => { const F = []; facesOf(x, 8).forEach((p, i) => { const d = (p.shots || []).filter((q) => q.type !== "video" && q.src); F.push({ src: p.src, f: 1, c: p.color }); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F; };
-  const bento = (I) => `<div class="hx-bn" style="--n:${I.length}">${I.map((x, ci) => { const F = bFrames(x), sp = BSPL[ci % BSPL.length];
-    return `<button type="button" class="hx-bc" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles">${sp.map((g, ti) => { const L = F.slice(0).concat(F).slice((ti * 3 + ci) % Math.max(1, F.length)).slice(0, Math.min(F.length, 5));
-      return `<span class="hx-bt" style="--g:${g}"><span class="hx-bm" data-cy>${L.map((f, j) => `<img class="${f.f ? "bf" : "bd"}${j ? "" : " on"}" ${j ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>${ti === sp.length - 1 ? `<span class="hx-bl"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>` : ""}</span>`; }).join("")}</button>`; }).join("")}</div>`;
+  /* each frame is one collection; the frames go into columns of a few heights so the board fills the screen */
+  const BW = [5, 3, 4, 6, 3, 5, 4, 3, 6, 4];
+  const bento = (I) => { const nc = innerWidth > 760 ? Math.min(4, I.length) : 2, per = Array.from({ length: nc }, (_, c) => Math.floor(I.length / nc) + (c < I.length % nc ? 1 : 0)); let at = 0;
+    return `<div class="hx-bn" style="--n:${nc}">${per.map((n, c) => `<div class="hx-bcol">${I.slice(at, at += n).map((x, j) => { const F = bFrames(x).slice(0, 6), i = at - n + j;
+      return `<button type="button" class="hx-bt" data-go="${x.h}" style="--g:${BW[(i * 3 + c) % BW.length]}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.f ? "bf" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b></span></button>`; }).join("")}</div>`).join("")}</div>`; };
   HL5.bentof = bento; HL5.bentom = bento;
   function hubWire(pg, v, I) {
     if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
@@ -102,14 +104,15 @@
       pg._keys = (e) => { if (e.key === "ArrowRight") to(k + 1); if (e.key === "ArrowLeft") to(k - 1); if (e.key === "Enter") go(I[k].h); };
       let wl = 0; st.addEventListener("wheel", (e) => { e.preventDefault(); const t = Date.now(); if (t - wl < 650 || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 12) return; wl = t; to(k + (e.deltaY + e.deltaX > 0 ? 1 : -1)); }, { passive: false }); }
     if (v === "index") { const ix = $(".hx-ix", pg), ps = $$("[data-ixp]", ix);
-      const show = (i) => { ix.classList.toggle("hov", i != null); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === String(i))); };
+      const bs = $$("[data-ixi]", ix), show = (i) => { if (i == null) return; ix.classList.add("hov"); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === String(i))); bs.forEach((b) => b.classList.toggle("cur", b.dataset.ixi === String(i))); };
+      show("0");
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, ...LAYOUTS.hub] : LAYOUTS.hub, vk = k === "collections" ? "hubc" : "hub";
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : LAYOUTS.hub, vk = k === "collections" ? "hubc" : "hub";
     if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
-    const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
+    const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);

@@ -2274,3 +2274,28 @@ html .page.hbp-bentom .hx { padding: var(--bm) var(--bm) var(--bm); }
 html .page.hbp-bentom .hx-bn { height: calc(100svh - 76px - 2 * var(--bm)); }
 .hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 72px; }
 @media (max-width: 760px) { .hbp-bentom { --bm: 14px; } html .gpage.hbp-bentom .gph { height: 64px; } html .page.hbp-bentom .hx-bn { height: calc(100svh - 64px - 2 * var(--bm)); } .hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 14px; } .hbp-bentof .hx-bc:nth-child(3) .hx-bl, .hbp-bentom .hx-bc:nth-child(3) .hx-bl { padding-left: 64px; } }
+
+/* ===== Collections bento v2: every frame is one collection ===== */
+.hx-bn { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.hx-bcol { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.hx-bn .hx-bt { position: relative; flex: var(--g) 1 0; min-height: 0; padding: 0; overflow: hidden; background: #e4e1dc; text-align: left; }
+.hx-bn .hx-bt::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); transition: inset .5s var(--ease), background .5s var(--ease); pointer-events: none; }
+.hx-bn .hx-bt:hover::after, .hx-bn .hx-bt:focus-visible::after { inset: 0; background: rgba(0,0,0,.32); }
+.hx-bn .hx-bl { position: absolute; inset: 0; z-index: 1; display: block; padding: 0; background: none; pointer-events: none; }
+.hx-bn .hx-bl b { position: absolute; left: clamp(12px, 1.2vw, 18px); bottom: clamp(10px, 1.2vw, 16px); max-width: calc(100% - 28px); font-size: 13px; font-weight: 500; letter-spacing: -.005em; line-height: 1.2; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: left .55s var(--ease), bottom .55s var(--ease), transform .55s var(--ease), font-size .55s var(--ease); }
+.hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { left: 50%; bottom: 50%; transform: translate(-50%, 50%); font-size: clamp(18px, 1.6vw, 26px); }
+.hx-bn .hx-bt:hover .hx-bm img.on { transform: scale(1.03); }
+.hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 64px; }
+.hbp-bentof .hx-bcol:first-child .hx-bt:last-child:hover .hx-bl b { left: 50%; }
+/* framed: one margin all round, the back arrow lines up with the board */
+.hbp-bentom { --bm: clamp(20px, 4vw, 60px); }
+html .gpage.hbp-bentom .gph, html.nav-off .gpage.hbp-bentom .gph { height: calc(2 * var(--bm)); padding: 0 var(--bm) !important; }
+html .gpage.hbp-bentom .gph .gnav-back { margin-left: -8px; }
+html .page.hbp-bentom .hx { padding: 0 var(--bm) var(--bm); }
+html .page.hbp-bentom .hx-bn { height: calc(100svh - 3 * var(--bm)); }
+/* the Collections title is plain text */
+.ttl-off { cursor: default; pointer-events: none; }
+/* index: the first is shown from the start; the one you last pointed at stays */
+.hx-ix.hov li button.cur { opacity: 1; transform: translateX(10px); }
+@media (max-width: 760px) { .hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 56px; } }

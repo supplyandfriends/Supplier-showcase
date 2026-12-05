@@ -3803,6 +3803,31 @@ html .page.hbp-bentom .hx-bn { height: calc(100svh - 76px - 2 * var(--bm)); }
 .hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 72px; }
 @media (max-width: 760px) { .hbp-bentom { --bm: 14px; } html .gpage.hbp-bentom .gph { height: 64px; } html .page.hbp-bentom .hx-bn { height: calc(100svh - 64px - 2 * var(--bm)); } .hbp-bentof .hx-bc:first-child .hx-bl { padding-left: 14px; } .hbp-bentof .hx-bc:nth-child(3) .hx-bl, .hbp-bentom .hx-bc:nth-child(3) .hx-bl { padding-left: 64px; } }
 
+/* ===== Collections bento v2: every frame is one collection ===== */
+.hx-bn { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.hx-bcol { display: flex; flex-direction: column; gap: 2px; min-height: 0; }
+.hx-bn .hx-bt { position: relative; flex: var(--g) 1 0; min-height: 0; padding: 0; overflow: hidden; background: #e4e1dc; text-align: left; }
+.hx-bn .hx-bt::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); transition: inset .5s var(--ease), background .5s var(--ease); pointer-events: none; }
+.hx-bn .hx-bt:hover::after, .hx-bn .hx-bt:focus-visible::after { inset: 0; background: rgba(0,0,0,.32); }
+.hx-bn .hx-bl { position: absolute; inset: 0; z-index: 1; display: block; padding: 0; background: none; pointer-events: none; }
+.hx-bn .hx-bl b { position: absolute; left: clamp(12px, 1.2vw, 18px); bottom: clamp(10px, 1.2vw, 16px); max-width: calc(100% - 28px); font-size: 13px; font-weight: 500; letter-spacing: -.005em; line-height: 1.2; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: left .55s var(--ease), bottom .55s var(--ease), transform .55s var(--ease), font-size .55s var(--ease); }
+.hx-bn .hx-bt:hover .hx-bl b, .hx-bn .hx-bt:focus-visible .hx-bl b { left: 50%; bottom: 50%; transform: translate(-50%, 50%); font-size: clamp(18px, 1.6vw, 26px); }
+.hx-bn .hx-bt:hover .hx-bm img.on { transform: scale(1.03); }
+.hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 64px; }
+.hbp-bentof .hx-bcol:first-child .hx-bt:last-child:hover .hx-bl b { left: 50%; }
+/* framed: one margin all round, the back arrow lines up with the board */
+.hbp-bentom { --bm: clamp(20px, 4vw, 60px); }
+html .gpage.hbp-bentom .gph, html.nav-off .gpage.hbp-bentom .gph { height: calc(2 * var(--bm)); padding: 0 var(--bm) !important; }
+html .gpage.hbp-bentom .gph .gnav-back { margin-left: -8px; }
+html .page.hbp-bentom .hx { padding: 0 var(--bm) var(--bm); }
+html .page.hbp-bentom .hx-bn { height: calc(100svh - 3 * var(--bm)); }
+/* the Collections title is plain text */
+.ttl-off { cursor: default; pointer-events: none; }
+/* index: the first is shown from the start; the one you last pointed at stays */
+.hx-ix.hov li button.cur { opacity: 1; transform: translateX(10px); }
+@media (max-width: 760px) { .hbp-bentof .hx-bcol:first-child .hx-bt:last-child .hx-bl b { left: 56px; } }
+
 </style>
 </head>
 <body>
@@ -4032,6 +4057,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     { id: "texture", label: "Textured", note: "Knitted, ribbed and textured surfaces.", ids: tagged("textured"), show: PICK.textured },
     { id: "embellished", label: "Embellished", note: "Sequins, studs, embroidery and other embellishment.", ids: tagged("embellished"), show: PICK.embellished },
   ].filter((e) => e.ids.length);
+  /* more collections, drawn from the words in the style names (stripes, florals, lace...) */
+  { const W = (p) => p.name.toLowerCase().split(/[^a-z-]+/).flatMap((w) => [w, ...w.split("-")]), has = (L) => [...new Set(PRODUCTS.filter((p) => W(p).some((w) => L.includes(w))).map((p) => p.rep || p.id))];
+    [["stripes", "Stripes", "Styles with stripes and tipping.", ["stripe", "striped", "stripes", "tipping", "tipped"]],
+     ["florals", "Florals & tropicals", "Flowers, leaves and palm prints.", ["floral", "flower", "rose", "leaf", "tropical", "flamingo", "palm"]],
+     ["graphics", "Graphics & slogans", "Logos, slogans, scripts and photo prints.", ["graphic", "logo", "slogan", "script", "photo", "badge"]],
+     ["lace", "Lace, mesh & crochet", "Open, sheer and crocheted fabrics.", ["lace", "mesh", "sheer", "crochet", "pointelle"]],
+     ["wash", "Tie-dye & washes", "Tie-dye, dip-dye and washed finishes.", ["tie", "dye", "acid", "washed", "wash"]],
+     ["sparkle", "Sequins & studs", "Sequins, studs and beading.", ["sequin", "sequins", "stud", "studs", "studded", "beaded", "rhinestone"]],
+     ["block", "Colour block", "Panels and contrast colours.", ["block", "panel", "panelled", "contrast", "colourblock"]],
+     ["camo", "Camo & animal", "Camouflage, leopard and zebra.", ["camo", "camouflage", "leopard", "zebra", "animal"]],
+     ["ribbed", "Ribbed & waffle", "Ribbed, waffle and jacquard knits.", ["rib", "ribbed", "waffle", "jacquard", "pique", "cable"]],
+     ["mono", "Black & monochrome", "Styles named black or monochrome.", ["black", "monochrome"]]].forEach(([id, label, note, L]) => { const ids = has(L);
+      if (ids.length >= 4 && !EDITS.some((e) => e.id === id)) EDITS.push({ id, label, note, ids, show: ids.slice(0, 3) }); }); }
   const CATS = [...new Set(PRODUCTS.map((p) => p.cat))];
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const gname = (p) => p.group === "Mens" ? "Men" : "Women";
@@ -5634,7 +5672,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* the ten categories with the most styles */
   const l1Cats = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length).slice(0, 10);
     return hcSec("cats", "Top categories", "#/hub/categories", I, `${I.length} of ${all.length}`, S.L.hcat, `View all ${all.length} categories`); };
-  const l1Cols = () => { const I = hubItems("collections"); return hcSec("cols", "Collections", "#/hub/collections", I, `${I.length}`, S.L.hcol, "View all collections"); };
+  const l1Cols = () => { const I = hubItems("collections").filter((x) => x.h !== "#/set/all").sort((a, b) => b.L.length - a.L.length).slice(0, 10); return hcSec("cols", "Collections", "#/hub/collections", I, `${I.length}`, S.L.hcol, "View all collections"); };
 
   /* ---------- the selected wall: flat-lays, close-ups and films, mixed ---------- */
   const stillsOf = (p) => (p.shots || []).filter((s) => s.type !== "video" && s.src);
@@ -5836,9 +5874,11 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const BENTO = [["bentof", "Bento, full screen", "Edge to edge, no margins; the header sits inverted on the pictures"], ["bentom", "Bento, framed", "The same space all round as between the header and the pictures"]];
   const BSPL = [[1, 1], [7, 3], [1, 1, 1], [1, 1], [3, 2], [2, 3, 2]];
   const bFrames = (x) => { const F = []; facesOf(x, 8).forEach((p, i) => { const d = (p.shots || []).filter((q) => q.type !== "video" && q.src); F.push({ src: p.src, f: 1, c: p.color }); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F; };
-  const bento = (I) => `<div class="hx-bn" style="--n:${I.length}">${I.map((x, ci) => { const F = bFrames(x), sp = BSPL[ci % BSPL.length];
-    return `<button type="button" class="hx-bc" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles">${sp.map((g, ti) => { const L = F.slice(0).concat(F).slice((ti * 3 + ci) % Math.max(1, F.length)).slice(0, Math.min(F.length, 5));
-      return `<span class="hx-bt" style="--g:${g}"><span class="hx-bm" data-cy>${L.map((f, j) => `<img class="${f.f ? "bf" : "bd"}${j ? "" : " on"}" ${j ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>${ti === sp.length - 1 ? `<span class="hx-bl"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>` : ""}</span>`; }).join("")}</button>`; }).join("")}</div>`;
+  /* each frame is one collection; the frames go into columns of a few heights so the board fills the screen */
+  const BW = [5, 3, 4, 6, 3, 5, 4, 3, 6, 4];
+  const bento = (I) => { const nc = innerWidth > 760 ? Math.min(4, I.length) : 2, per = Array.from({ length: nc }, (_, c) => Math.floor(I.length / nc) + (c < I.length % nc ? 1 : 0)); let at = 0;
+    return `<div class="hx-bn" style="--n:${nc}">${per.map((n, c) => `<div class="hx-bcol">${I.slice(at, at += n).map((x, j) => { const F = bFrames(x).slice(0, 6), i = at - n + j;
+      return `<button type="button" class="hx-bt" data-go="${x.h}" style="--g:${BW[(i * 3 + c) % BW.length]}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.f ? "bf" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b></span></button>`; }).join("")}</div>`).join("")}</div>`; };
   HL5.bentof = bento; HL5.bentom = bento;
   function hubWire(pg, v, I) {
     if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
@@ -5855,14 +5895,15 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       pg._keys = (e) => { if (e.key === "ArrowRight") to(k + 1); if (e.key === "ArrowLeft") to(k - 1); if (e.key === "Enter") go(I[k].h); };
       let wl = 0; st.addEventListener("wheel", (e) => { e.preventDefault(); const t = Date.now(); if (t - wl < 650 || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 12) return; wl = t; to(k + (e.deltaY + e.deltaX > 0 ? 1 : -1)); }, { passive: false }); }
     if (v === "index") { const ix = $(".hx-ix", pg), ps = $$("[data-ixp]", ix);
-      const show = (i) => { ix.classList.toggle("hov", i != null); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === String(i))); };
+      const bs = $$("[data-ixi]", ix), show = (i) => { if (i == null) return; ix.classList.add("hov"); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === String(i))); bs.forEach((b) => b.classList.toggle("cur", b.dataset.ixi === String(i))); };
+      show("0");
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, ...LAYOUTS.hub] : LAYOUTS.hub, vk = k === "collections" ? "hubc" : "hub";
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : LAYOUTS.hub, vk = k === "collections" ? "hubc" : "hub";
     if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
-    const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
+    const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);

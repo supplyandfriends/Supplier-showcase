@@ -59,6 +59,19 @@
     { id: "texture", label: "Textured", note: "Knitted, ribbed and textured surfaces.", ids: tagged("textured"), show: PICK.textured },
     { id: "embellished", label: "Embellished", note: "Sequins, studs, embroidery and other embellishment.", ids: tagged("embellished"), show: PICK.embellished },
   ].filter((e) => e.ids.length);
+  /* more collections, drawn from the words in the style names (stripes, florals, lace...) */
+  { const W = (p) => p.name.toLowerCase().split(/[^a-z-]+/).flatMap((w) => [w, ...w.split("-")]), has = (L) => [...new Set(PRODUCTS.filter((p) => W(p).some((w) => L.includes(w))).map((p) => p.rep || p.id))];
+    [["stripes", "Stripes", "Styles with stripes and tipping.", ["stripe", "striped", "stripes", "tipping", "tipped"]],
+     ["florals", "Florals & tropicals", "Flowers, leaves and palm prints.", ["floral", "flower", "rose", "leaf", "tropical", "flamingo", "palm"]],
+     ["graphics", "Graphics & slogans", "Logos, slogans, scripts and photo prints.", ["graphic", "logo", "slogan", "script", "photo", "badge"]],
+     ["lace", "Lace, mesh & crochet", "Open, sheer and crocheted fabrics.", ["lace", "mesh", "sheer", "crochet", "pointelle"]],
+     ["wash", "Tie-dye & washes", "Tie-dye, dip-dye and washed finishes.", ["tie", "dye", "acid", "washed", "wash"]],
+     ["sparkle", "Sequins & studs", "Sequins, studs and beading.", ["sequin", "sequins", "stud", "studs", "studded", "beaded", "rhinestone"]],
+     ["block", "Colour block", "Panels and contrast colours.", ["block", "panel", "panelled", "contrast", "colourblock"]],
+     ["camo", "Camo & animal", "Camouflage, leopard and zebra.", ["camo", "camouflage", "leopard", "zebra", "animal"]],
+     ["ribbed", "Ribbed & waffle", "Ribbed, waffle and jacquard knits.", ["rib", "ribbed", "waffle", "jacquard", "pique", "cable"]],
+     ["mono", "Black & monochrome", "Styles named black or monochrome.", ["black", "monochrome"]]].forEach(([id, label, note, L]) => { const ids = has(L);
+      if (ids.length >= 4 && !EDITS.some((e) => e.id === id)) EDITS.push({ id, label, note, ids, show: ids.slice(0, 3) }); }); }
   const CATS = [...new Set(PRODUCTS.map((p) => p.cat))];
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const gname = (p) => p.group === "Mens" ? "Men" : "Women";

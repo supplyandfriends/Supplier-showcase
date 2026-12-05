@@ -53,7 +53,7 @@
   /* the ten categories with the most styles */
   const l1Cats = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length).slice(0, 10);
     return hcSec("cats", "Top categories", "#/hub/categories", I, `${I.length} of ${all.length}`, S.L.hcat, `View all ${all.length} categories`); };
-  const l1Cols = () => { const I = hubItems("collections"); return hcSec("cols", "Collections", "#/hub/collections", I, `${I.length}`, S.L.hcol, "View all collections"); };
+  const l1Cols = () => { const I = hubItems("collections").filter((x) => x.h !== "#/set/all").sort((a, b) => b.L.length - a.L.length).slice(0, 10); return hcSec("cols", "Collections", "#/hub/collections", I, `${I.length}`, S.L.hcol, "View all collections"); };
 
   /* ---------- the selected wall: flat-lays, close-ups and films, mixed ---------- */
   const stillsOf = (p) => (p.shots || []).filter((s) => s.type !== "video" && s.src);

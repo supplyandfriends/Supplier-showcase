@@ -24,7 +24,7 @@
   let navSteps = 0; addEventListener("hashchange", () => { navSteps++; });
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-gback]")) { if (navSteps > 0) { navSteps -= 2; history.back(); } else go("#/collection"); return; }
-    if (e.target.closest("[data-gmenu]")) root.classList.toggle("nav-peek", !root.classList.contains("nav-peek")); });
+    if (e.target.closest("[data-gmenu]")) { if (NAV_OFF.on && innerWidth <= 760) { NAV_OFF.on = false; navMode(); renderNav(parse()); return; } root.classList.toggle("nav-peek", !root.classList.contains("nav-peek")); } });
   /* only a pointer that really moves opens it, not a button sliding under a still pointer while the page lays out */
   document.addEventListener("mousemove", (e) => { if (e.target.closest && e.target.closest("[data-gmenu]") && root.classList.contains("nav-auto")) root.classList.add("nav-peek"); }, { passive: true });
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });

@@ -1905,3 +1905,11 @@ html .l1 .n2-w.l1-sec { max-width: none; padding-left: clamp(16px, 2.2vw, 36px);
 @media (min-width: 1900px) { .l1 .l1-pg { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 /* Layout 01 collections: captions sit left, name and note only */
 .l1 .l1-cols figcaption { text-align: left; justify-items: start; }
+/* product lists: no cutandsold mark top-left (the round menu button bottom-left does that job); back arrow moves to the edge */
+html.nav-off.nav-auto .burger { display: none; }
+html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { padding-left: 24px !important; }
+@media (max-width: 760px) { html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { padding-left: 14px !important; } }
+/* the bottom-left menu button, smaller */
+.gnav-fab { width: 32px; height: 32px; left: 20px; bottom: 20px; }
+.gnav-fab.gnav-menu i { width: 12px; } .gnav-fab.gnav-menu i + i { width: 8px; }
+@media (max-width: 760px) { html.nav-off .gnav-fab.gnav-menu { display: grid; left: 14px; bottom: 14px; margin: 0; } }

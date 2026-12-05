@@ -3133,8 +3133,8 @@ html .fcd.on, html .fcd.on:hover:not(:disabled) { background: var(--inv); color:
 .stage-v { position: absolute; inset: 0; margin: auto; height: 100%; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--sh2); }
 .is-vid .stage-b img { visibility: hidden; }
 /* no repeated title in the full-screen header: only the count stays */
-.pfull:has(.pdx-studio, .pdx-studio2, .pdx-studio3) .ph h1 { font-size: 0; }
-.pfull:has(.pdx-studio, .pdx-studio2, .pdx-studio3) .ph h1 small { font-size: 12px; margin: 0; }
+.pfull:has(.pdx-studio, .pdx-studio3) .ph h1 { font-size: 0; }
+.pfull:has(.pdx-studio, .pdx-studio3) .ph h1 small { font-size: 12px; margin: 0; }
 
 /* Takeover 1 */
 .tk1 .ov-bar { padding: 16px 20px 0 32px; }
@@ -3155,40 +3155,81 @@ html .pdx-studio { grid-template-columns: minmax(240px, 21%) minmax(0, 1fr) minm
 .pdx-studio .tx-mr { grid-auto-columns: minmax(0, 1fr); max-width: 100%; }
 .pdx-studio .tx-mr button { max-height: 96px; aspect-ratio: auto; height: 96px; }
 /* Takeover 2 · Side */
-html .pdx-studio2 { grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr); gap: 48px; }
-.pdx-studio2 .tx-stage { background: var(--sh1); padding: 5%; }
-html[data-theme="dark"] .pdx-studio2 .tx-stage { background: color-mix(in srgb, var(--ink) 4%, transparent); }
-.t2s-r { min-height: 0; display: flex; flex-direction: column; gap: 26px; overflow-y: auto; scrollbar-width: none; padding-right: 4px; }
-.t2s-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.t2s-r .tx-more { margin-top: auto; }
-/* Takeover 2 · Centre */
-html .pdx-studio3 { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.pdx-studio3 > .tx-h { justify-items: center; text-align: center; }
-.pdx-studio3 > .tx-stage { flex: 1 1 auto; width: 100%; }
-.t2c-g { display: flex; justify-content: center; gap: 6px; }
-.t2c-g .pt { width: clamp(56px, 7vh, 76px); flex: none; }
-.pdx-studio3 .tx-rec { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 16px 56px; }
-.pdx-studio3 .tx-rec .fx.row { gap: 40px; } .pdx-studio3 .tx-rec .norec { text-align: left; }
 
 @media (max-width: 900px) {
   .tk1 .ov-in { padding: 12px 20px 28px; overflow-y: auto; } .tk1-rail { flex: none !important; height: 62vw; }
   .tk1 .tx-rec { gap: 16px 32px; }
-  html .pdx-studio, html .pdx-studio2 { display: flex; flex-direction: column; gap: 22px; }
-  .pdx-studio .tx-stage, .pdx-studio2 .tx-stage, .pdx-studio3 > .tx-stage { height: 56vh; min-height: 300px; flex: none; order: -1; }
-  .pdx-studio3 > .tx-stage { order: 0; }
-  .t2-g, .t2s-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html .pdx-studio { display: flex; flex-direction: column; gap: 22px; }
+  .pdx-studio .tx-stage { height: 56vh; min-height: 300px; flex: none; order: -1; }
+    .t2-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pdx-studio .tx-mr button { height: auto; aspect-ratio: 1 / 1; }
   .tx-mr { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .t2s-r { overflow: visible; }
-  html .pdx-studio3 { display: flex; } }
+  }
 /* Takeover 1: every square fits in the row, as large as the height allows */
 .tk1-rail { container-type: size; }
 .tk1-rail .pt { height: auto; width: min(100cqh, calc((100cqw - (var(--n) - 1) * 8px) / var(--n))); }
-html[data-skin] .pfull:has(.pdx-studio, .pdx-studio2, .pdx-studio3) .ph h1 { font-size: 0 !important; }
-html[data-skin] .pfull:has(.pdx-studio, .pdx-studio2, .pdx-studio3) .ph h1 small { font-size: 12px !important; margin: 0; }
+html[data-skin] .pfull:has(.pdx-studio, .pdx-studio3) .ph h1 { font-size: 0 !important; }
+html[data-skin] .pfull:has(.pdx-studio, .pdx-studio3) .ph h1 small { font-size: 12px !important; margin: 0; }
 /* active filters sit on the right, under the filter icon */
 .gpage .gact .fact { justify-content: flex-end; }
 @media (max-width: 900px) { .tk1-rail { container-type: normal; height: auto !important; } .tk1-rail .pt { width: 74vw; } }
+
+/* ---- Takeover 1: centred title bar, full-height pictures ---- */
+.tk1 .ov-bar.tk1-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px 20px 0; }
+.tk1-bar .pf-back { margin: 0; justify-self: start; }
+.tk1-t { display: grid; justify-items: center; gap: 3px; text-align: center; min-width: 0; }
+.tk1-t span { font: 400 11px/1.3 var(--font); color: var(--label); }
+.tk1-t b { font: 500 13px/1.3 var(--font); color: var(--ink); max-width: 48ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk1-r { justify-self: end; display: flex; align-items: center; gap: var(--s2); }
+.tk1-r .vsw-b { margin: 0; }
+html .tk1 .ov-in { padding: 24px 48px 32px; gap: 24px; }
+html .tk1-rail { container-type: normal; flex: 1 1 auto !important; min-height: 0; height: auto !important; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; justify-content: safe center; }
+html .tk1-rail .pt { height: 100%; width: auto; aspect-ratio: 1; flex: none; scroll-snap-align: center; }
+html .tk1-rail .pt.tk1-f { aspect-ratio: 4 / 5; }
+.tk1-foot { display: flex; align-items: start; gap: 32px; padding-top: 20px; box-shadow: 0 -1px 0 var(--hair); }
+.tk1-foot .tx-rec { flex: 1; min-width: 0; }
+.tk1-foot > .hrt { flex: none; }
+@media (max-width: 900px) {
+  .tk1 .ov-bar.tk1-bar { grid-template-columns: auto 1fr auto; padding: 10px 10px 0; gap: 8px; }
+  .tk1-r .vsw-b, .tk1-r .pn { display: none; }
+  .tk1-t b { max-width: 100%; }
+  html .tk1 .ov-in { padding: 16px 16px 28px; overflow-y: auto; }
+  html .tk1-rail { flex: none !important; height: 62vw !important; justify-content: flex-start; } }
+
+/* ---- Takeover Centre: equal-inset window, round close-ups left, small facts right, scrolls ---- */
+.page.pfull:has(.pdx-studio3) { --pi: clamp(24px, 6vw, 96px); inset: var(--pi); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+.page.pfull:has(.pdx-studio3) .ph { position: sticky; top: 0; z-index: 2; }
+html .pdx-b.pdx-studio3 { display: grid; flex: none; min-height: auto; grid-template-columns: 52px minmax(0, 1fr) minmax(200px, 240px); grid-template-rows: minmax(380px, calc(100dvh - 2 * var(--pi) - 110px)) auto; gap: 40px 48px; padding-bottom: 8px; }
+.t3-l { display: flex; flex-direction: column; align-items: center; gap: 10px; overflow-y: auto; scrollbar-width: none; padding: 2px; }
+.t3-l::-webkit-scrollbar { display: none; }
+.t3-l .pt { width: 44px; height: 44px; flex: none; border-radius: 50%; overflow: hidden; }
+.t3-l .pt img, .t3-l .pt video { border-radius: 50%; }
+.t3-l .pt.on { box-shadow: 0 0 0 1.5px var(--page), 0 0 0 3px var(--ink); }
+.pdx-studio3 > .tx-stage { min-height: 0; height: 100%; }
+.t3-r { min-height: 0; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; scrollbar-width: none; }
+.t3-r::-webkit-scrollbar { display: none; }
+.t3-r .tx-h h2 { font-size: 17px; line-height: 1.3; }
+.t3-r .eyebrow { font-size: 11px; }
+.t3-r .tx-rec { display: flex; flex-direction: column; gap: 18px; }
+.t3-r .fx { gap: 12px; }
+.t3-r .fx dt { font-size: 9px; }
+.t3-r .fx dd { font-size: 13px; }
+.t3-r .fbk-sw { width: 40px; height: 40px; }
+.t3-r .fbk b { font-size: 18px; }
+.t3-r .fbk span, .t3-r .norec, .t3-r .cropn { font-size: 12px; }
+.pdx-studio3 > .tx-more { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .page.pfull:has(.pdx-studio3) { --pi: 8px; }
+  html .pdx-b.pdx-studio3 { grid-template-columns: 1fr; grid-template-rows: none; gap: 20px; }
+  .pdx-studio3 > .tx-stage { height: 56vh; min-height: 300px; order: -1; }
+  .t3-l { flex-direction: row; justify-content: center; overflow: visible; flex-wrap: wrap; }
+  .t3-r { overflow: visible; } }
+
+/* the list menu sits at the bottom left; the back arrow takes its old place at the top */
+.gnav-fab { position: fixed; z-index: 33; left: 24px; bottom: 24px; width: 40px; height: 40px; opacity: 1; color: var(--ink);
+  background: color-mix(in srgb, var(--page) 72%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.gnav-fab:hover, .gnav-fab:focus-visible { background: color-mix(in srgb, var(--page) 60%, var(--ink) 10%); }
+html.nav-peek .gnav-fab { opacity: 0; pointer-events: none; }
 
 </style>
 </head>
@@ -3976,7 +4017,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
     const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
-    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-menu" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
+    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div><button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
     /* the header steps out of the way while the list moves, and comes back once scrolling stops */
@@ -4101,14 +4142,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
      Everything sits on one screen on desktop. Only recorded facts are shown; styles without close-ups
      get crops of their own catalogue photo, labelled as crops. */
   LAYOUTS.pdp = [
-    ["takeover", "Takeover 1", "A full sheet over the list: square pictures in a row, facts below"],
+    ["takeover", "Takeover 1", "A full sheet over the list: the pictures in a row, facts below"],
     ["studio", "Takeover 2", "Facts left, garment centre, close-ups right, more below"],
-    ["studio2", "Takeover 2 · Side", "Garment left, the record and close-ups on the right"],
-    ["studio3", "Takeover 2 · Centre", "Title on top, garment centred, close-ups and facts under it"],
-    ["split", "Split", "Two thirds image, one third record"],
-    ["angles", "Angles", "Swap the photo; the facts it shows light up"],
-    ["sheet", "Side sheet", "Opens beside the list; the list stays put"],
-    ["gallery", "Gallery", "Large gallery, size, material and details"]];
+    ["studio3", "Takeover Centre", "A floating window: close-ups left, garment centre, facts right"],
+    ["sheet", "Side sheet", "Opens beside the list; the list stays put"]];
   const FACTS = [["gender", "Gender"], ["cat", "Category"], ["placket", "Placket type"], ["collar", "Collar construction"], ["collarDye", "Collar colour / print"], ["bodyDye", "Body colour / print"]];
   const FNAME = Object.fromEntries([...FACTS, ["gsm", "Weight"], ["comp", "Composition"]]);
   const NOREC = "Construction and fabric details have not been recorded for this style yet.";
@@ -4134,17 +4171,13 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const pr = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const PSCH = {
     studio: pr(3, 6, 14, 3, .7) + pr(3, 12, 10, 2, .5) + pr(3, 17, 12, 2, .5) + pr(20, 4, 26, 30) + pr(49, 4, 12, 9, .6) + pr(49, 15, 12, 9, .6) + pr(49, 26, 12, 9, .6) + [0, 1, 2, 3, 4].map((i) => pr(20 + i * 8, 37, 6, 5, .35)).join(""),
-    split: pr(3, 4, 38, 36) + [0, 1, 2].map((i) => pr(6 + i * 7, 33, 5, 5, .5)).join("") + pr(45, 6, 16, 3, .7) + pr(45, 12, 12, 2, .5) + pr(45, 17, 14, 2, .5) + pr(45, 22, 10, 2, .5),
-    angles: [0, 1, 2, 3].map((i) => pr(3, 4 + i * 9.5, 7, 7.5, i ? .45 : .9)).join("") + pr(13, 4, 30, 36) + pr(47, 6, 14, 3, .7) + pr(46, 12, 15, 5, .35) + pr(47, 20, 12, 2, .5),
     sheet: [0, 1, 2].flatMap((c) => [0, 1].map((r) => pr(3 + c * 11, 4 + r * 19, 9, 16, .3))).join("") + pr(37, 2, 25, 40) + pr(40, 5, 19, 18, .45) + pr(40, 26, 14, 2.5, .45),
     takeover: [0, 1, 2, 3, 4].map((c) => pr(3 + c * 12, 4, 10, 16, .25)).join("") + pr(6, 10, 52, 33) + [0, 1, 2, 3].map((i) => pr(9 + i * 12, 20, 10, 13, .45)).join(""),
-    studio2: pr(3, 4, 34, 36) + pr(41, 5, 18, 3, .7) + pr(41, 11, 12, 2, .5) + pr(41, 15, 14, 2, .5) + [0, 1, 2].map((i) => pr(41 + i * 7, 22, 6, 6, .6)).join("") + [0, 1, 2, 3].map((i) => pr(41 + i * 5, 34, 4, 5, .35)).join(""),
-    studio3: pr(22, 3, 20, 3, .7) + pr(26, 8, 12, 2, .5) + pr(20, 12, 24, 20) + [0, 1, 2, 3].map((i) => pr(18 + i * 7.5, 34, 6, 6, .6)).join("") + [0, 1, 2].map((i) => pr(12 + i * 14, 41.5, 12, 1.5, .4)).join(""),
-    gallery: pr(3, 4, 18, 22) + pr(23, 4, 18, 22) + pr(3, 28, 18, 13, .6) + pr(23, 28, 18, 13, .6) + pr(45, 6, 16, 3, .7) + [0, 1, 2, 3].map((i) => pr(45 + i * 4.2, 13, 3.4, 3.4, .5)).join("") + pr(45, 20, 16, 4, .8) };
+    studio3: [0, 1, 2, 3].map((i) => pr(8, 6 + i * 7, 5, 5, .6)).join("") + pr(17, 4, 22, 30) + pr(43, 5, 12, 2, .7) + [0, 1, 2, 3, 4].map((i) => pr(43, 10 + i * 4, 10, 1.5, .4)).join("") };
   const viewSheet = () => { const v = curLayout("pdp");
     const opt = ([k, n, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-setlay="pdp" data-v="${k}" aria-pressed="${k === v}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${PSCH[k] || ""}</g></svg><b>${esc(n)}</b><small>${esc(d)}</small></button>`;
     const grp = (h, ks) => `<span class="eyebrow">${h}</span><div class="los">${LAYOUTS.pdp.filter((x) => ks.includes(x[0])).map(opt).join("")}</div>`;
-    return grp("Takeover", ["takeover", "studio", "studio2", "studio3"]) + grp("More views", ["split", "angles", "gallery", "sheet"]); };
+    return grp("Product view", ["takeover", "studio", "studio3", "sheet"]); };
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pdpviews]")) return;
     sheet({ title: "Product view", body: viewSheet(), onClick: (ev) => { if (ev.target.closest("[data-setlay]")) closeSheet(); } }); });
   const related = (p) => { const a = PRODUCTS.filter((x) => x !== p && x.cat === p.cat), b = PRODUCTS.filter((x) => x !== p && x.cat !== p.cat && x.group === p.group); return [...a, ...b].slice(0, 10); };
@@ -4156,16 +4189,6 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="stage" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button><span class="stage-c">Front</span></div>
       <div class="st-r">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}${cropNote(p)}</div>
       <div class="st-more"><span class="eyebrow">More ${esc(p.cat.toLowerCase())} &amp; ${gname(p).toLowerCase()}'s styles</span><div class="mrow">${R.map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy"></button>`).join("")}</div></div>`; };
-  /* 03 · Split — two thirds image (swap in place), one third record */
-  PD.split = (p) => { const S0 = shotsOf(p);
-    return `<div class="sp-img" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button>
-        <div class="spl-th">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}</div><span class="stage-c">Front</span></div>
-      <div class="sp-r">${titleBlock(p)}${fx(p, { cls: "two" })}${fabric(p)}<div class="sp-f">${tags(p)}${cropNote(p)}</div></div>`; };
-  /* Angles — pick an angle on the left; the facts it shows light up on the right */
-  PD.angles = (p) => { const S0 = shotsOf(p);
-    return `<div class="an-th">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      <div class="an-st" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button><span class="stage-c">Front</span></div>
-      <div class="an-r">${titleBlock(p)}${fx(p)}${fabric(p)}<div class="sp-f">${tags(p)}${cropNote(p)}</div></div>`; };
   /* 05 · Side sheet and 06 · Takeover — over the list */
   const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div>`;
   PD.sheet = (p, c) => { const S0 = shotsOf(p);
@@ -4207,7 +4230,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (kind !== "full") w.innerHTML = PD[v](p, [s, k, L, pv, nx]);
     else {
       w.innerHTML = `<div class="ov-scrim" data-go="#/set/${s.id}"></div>`;
-      const dp = v === "gallery" ? galleryPDP(r) : page(`<div class="pdx-amb" style="background-image:url('${p.thumb}')" aria-hidden="true"></div>` +
+      const dp = page(`<div class="pdx-amb" style="background-image:url('${p.thumb}')" aria-hidden="true"></div>` +
         head({ title: p.name, meta: `${k + 1} of ${L}`, right: vsw() + navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`]) }) +
         `<div class="pdx-b pdx-${v}">${PD[v](p, s)}</div>`, "fit pdx");
       dp.classList.add("pfull"); dp.setAttribute("role", "dialog"); dp.setAttribute("aria-label", p.name);
@@ -4216,7 +4239,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       w.append(dp); }
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
-    if (v !== "gallery") { wireStage(w, p);
+    { wireStage(w, p);
       w.addEventListener("click", (e) => { if (e.target.closest("[data-sw]")) return lightbox([{ type: "image", src: p.spec.swatch, thumb: p.spec.swatch, caption: `${p.name} — fabric swatch` }], 0);
         const t = e.target.closest("[data-shot]"); if (t && !t.classList.contains("sel")) lightbox(items, +t.dataset.shot); }); }
     pg._keys = (e) => { if (e.key === "ArrowLeft") go(`#/product/${pv.id}/${s.id}`); if (e.key === "ArrowRight") go(`#/product/${nx.id}/${s.id}`); };
@@ -4921,28 +4944,26 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     <div class="tx-mr">${related(p).slice(0, n).map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}" style="--c:${x.color}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy" decoding="async"></button>`).join("")}</div></div>`;
   const stage = (p) => `<div class="stage tx-stage" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button></div>`;
 
-  /* Takeover 1 */
+  /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
+     (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>
+    <div class="tk1-t"><span>${gname(p)} · ${esc(p.cat)}</span><b>${esc(p.name)}</b></div>
+    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];
-    return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${ovBar(...c)}<div class="ov-in">
-      ${head2(p)}
-      <div class="tk1-rail" style="--n:${S0.length}">${S0.map((d, i) => sq(d, i)).join("")}</div>
-      ${record(p, "row")}</div></div>`; };
+    return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${tkBar(p, ...c)}<div class="ov-in">
+      <div class="tk1-rail">${S0.map((d, i) => sq(d, i, i ? "" : "tk1-f")).join("")}</div>
+      <div class="tk1-foot">${record(p, "row")}${heart(p)}</div></div></div>`; };
 
   /* Takeover 2 — record left, garment centre, close-ups right, more below */
   PD.studio = (p, s) => { const S0 = shotsOf(p);
     return `<div class="t2-l">${head2(p)}${record(p)}</div>${stage(p)}
       <div class="t2-r"><span class="eyebrow">Views · ${S0.length}</span><div class="t2-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div></div>
       ${moreRow(p, s, 12)}`; };
-  /* Takeover 2 · Side — garment left, the record and close-ups right */
-  PD.studio2 = (p, s) => { const S0 = shotsOf(p);
-    return `${stage(p)}<div class="t2s-r">${head2(p)}
-      <div class="t2s-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      ${record(p, "two")}${moreRow(p, s, 6)}</div>`; };
-  /* Takeover 2 · Centre — title on top, garment centred, close-ups and facts under it */
+  /* Takeover Centre — a floating window with equal space round it: round close-ups stacked left, the garment
+     centre, title and facts stacked right in small type; more of the category below as you scroll. */
   PD.studio3 = (p, s) => { const S0 = shotsOf(p);
-    return `${head2(p, "h2")}${stage(p)}
-      <div class="t2c-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      ${record(p, "row")}`; };
+    return `<div class="t3-l">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>${stage(p)}
+      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>${moreRow(p, s, 12)}`; };
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

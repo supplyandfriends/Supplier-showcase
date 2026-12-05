@@ -3752,6 +3752,9 @@ html[data-theme] .l1-hnav.on button { opacity: .6; } html[data-theme] .l1-hnav.o
 html[data-theme] .l1-hnav.on button { opacity: 1; }
 .l1-hnav button.cur { font-weight: 500; }
 @media (max-width: 760px) { .l1-hnav, html[data-theme] .l1-hnav { left: 60px; right: 10px; justify-content: space-between; gap: 0; } .l1-hnav button, html[data-theme] .l1-hnav button { font-size: 12px; letter-spacing: -.015em; } }
+/* clear space between the last card track and the wall; the drifting wall stays below the cards */
+.l1 .l1-hc { position: relative; z-index: 2; background: var(--page); }
+.l1 .l1-sel { position: relative; z-index: 1; margin-top: 0; padding-top: clamp(220px, 30vh, 300px); overflow: clip; overflow-clip-margin: 0; }
 
 </style>
 </head>

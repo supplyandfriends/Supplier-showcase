@@ -15,7 +15,7 @@
     ["u3", "Uniform · 3", "Three across, bigger, no backgrounds"],
     ["n4", "Non-uniform · 4", "Large and small pieces, four across"],
     ["n3", "Non-uniform · 3", "Large and small pieces, three across"],
-    ["fpin", "Framed · Pinterest", "Each style on its own frame, frames of different heights"],
+    ["fpin", "Framed · Pinterest", "Same-size frames, each column set at a different height"],
     ["feven", "Framed · Even", "Each style on its own frame, four across, all one size"],
     ["f3", "Framed · 3", "Three big frames across"],
     ["f5", "Framed · 5", "Five frames across, more at a glance"],
@@ -99,13 +99,14 @@
   const fcard = (p, sid, d, r) => `<div class="gc gb gf rv" style="--d:${d};--c:${p.color}${r ? `;--r:${r}` : ""}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p gf-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
   const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
   RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
-  RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p, i) => fcard(p, sid, 0, PINR[(i * 7) % PINR.length])).join("")}</div>`;
+  RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
     const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" || k === "fpin" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
     if (+g.dataset.n === n) return; g.dataset.n = n;
     const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
-    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = new Array(n).fill(0);
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, (_, j) => k === "fpin" ? [0, .42, .16, .58][j] : 0);
     items.forEach((x, i) => { let j = 0; for (let q = 1; q < n; q++) if (h[q] < h[j] - .01) j = q; cols[j].append(x); h[j] += parseFloat(x.style.getPropertyValue("--r")) || 1; x.style.setProperty("--d", j); });
+    if (k === "fpin") { const OFF = [0, .42, .16, .58]; cols.forEach((c, j) => { if (OFF[j]) { const sp = document.createElement("i"); sp.className = "pin-sp"; sp.style.aspectRatio = `4 / ${(5 * OFF[j]).toFixed(2)}`; c.prepend(sp); } }); }
     g.textContent = ""; cols.forEach((c) => g.append(c)); }
   addEventListener("resize", () => { const b = cur && $(".gx-pin", cur); if (b) pinLay(b.parentNode); });
   const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);
@@ -127,16 +128,7 @@
     if (f.tone) L.push(["tone", TONES.find((t) => t[0] === f.tone)[1] + " tones"]); if (f.spec) L.push(["spec", "Spec recorded"]);
     return L.length ? `<div class="fact"><span class="fcount">${n} of ${s.list.length} styles</span>${L.map(([k, l]) => `<button type="button" class="fc on" data-fx="${k}">${esc(l)}${ico("x")}</button>`).join("")}<button type="button" class="fclr" data-fx="all">Clear all</button></div>` : ""; };
 
-  const layoutSheet = (s, v) => LSV(s, v, layoutCards);
-  const layoutCards = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
-    const hd = (k, nm, d) => `<button type="button" class="lo lo-h${(S.L.ghd || "solid") === k ? " on" : ""}" data-ghd="${k}" aria-pressed="${(S.L.ghd || "solid") === k}"><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><b>${nm}</b><small>${d}</small></button>`;
-    const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : Math.max(1, +k / 2.6)}px;--t:${k === "" ? 6 : k === "0" ? 6 : Math.max(1, +k / 2.6)}px;--gp:${k === "" || k === "0" ? 5 : Math.max(1, +k / 2.6)}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
-    return `<span class="eyebrow">Header</span><div class="los">${hd("solid", "Solid", "Plain icons on the page colour")}${hd("invert", "Inverted", "No background; the icons and title flip colour over the pictures")}</div>
-      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins, 1px between pictures; top as it is")}${sp("4", "4", "4px sides and between pictures")}${sp("8", "8", "8px sides and between pictures")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
-      <span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
-      <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
-      <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
-      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0]) && !MOSK.includes(x[0]) && !FRK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>`; };
+  const layoutSheet = (s, v) => LSV(s, v);
   /* the filter sheet as a visual menu: every choice is a card with the garments it would show */
   const filterSheet = (s) => { const f = fOf(s.id), g2 = new Set(s.list.map((p) => p.group)).size > 1, cats = CATS.filter((c) => s.list.some((p) => p.cat === c));
     const pics = (L, n) => { const seen = new Set(), out = []; for (const p of L) { if (seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
@@ -208,9 +200,7 @@
     const syncNav = () => $$(".ctb", pg).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const openLayout = () => { const w = sheet({ title: "Layout", body: layoutSheet(s, v), onClick: (e) => {
         const bd = $(".gsh-b", w), fb = e.target.closest("[data-f]"), fk = fb && fb.dataset.f;
-        const rr = () => { if ((S.L.lsn || "0") === "0" && !e.target.closest("[data-lsn]")) return; const y = bd.scrollTop; bd.innerHTML = layoutSheet(s, v); bd.scrollTop = y; const nf = fk && $(`[data-f="${fk}"]`, bd); if (nf) nf.focus({ preventScroll: true }); };
-        const n = e.target.closest("[data-lsn]"); if (n) { S.L.lsn = n.dataset.lsn; save(); rr(); return; }
-        const t = e.target.closest("[data-lstab]"); if (t) { lsTab(t.dataset.lstab); rr(); return; }
+        const rr = () => { const y = bd.scrollTop; bd.innerHTML = layoutSheet(s, v); bd.scrollTop = y; const nf = fk && $(`[data-f="${fk}"]`, bd); if (nf) nf.focus({ preventScroll: true }); };
         const h = e.target.closest("[data-ghd]"); if (h) { S.L.ghd = h.dataset.ghd; save(); pg.classList.toggle("gh-inv", S.L.ghd === "invert"); $$("[data-ghd]", w).forEach((x) => { const on = x === h; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); rr(); return; }
         const q = e.target.closest("[data-gsp]"); if (q) { S.L.gsp = q.dataset.gsp; save(); pg.classList.remove("gsp", "gsp-0", "gsp-4", "gsp-8", "gsp-16", "gsp-24", "gsp-32"); if (S.L.gsp) pg.classList.add("gsp", "gsp-" + S.L.gsp); $$("[data-gsp]", w).forEach((x) => { const on = x === q; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); const b = $(".gx-pin", pg); if (b) { delete b.dataset.n; pinLay(b.parentNode); } rr(); return; }
         const o = e.target.closest("[data-gl]"); if (!o || o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); rr(); } }); w._kind = "layout"; };

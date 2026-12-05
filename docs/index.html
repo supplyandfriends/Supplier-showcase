@@ -2868,15 +2868,15 @@ html[data-theme="light"] .bgs-s { background: color-mix(in srgb, color-mix(in sr
 .gx-f5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); }
 .gx-f2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding-top: 0; margin: 0 calc(-1 * var(--pad)); background: var(--page); }
 .gx-fpin { display: flex; gap: clamp(16px, 1.8vw, 28px); } .gx-fpin .pin-c { gap: clamp(16px, 1.8vw, 28px); }
-.gf-p { aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--c) 22%, var(--page)); transition: background .6s var(--ease); }
-html[data-theme="dark"] .gf-p { background: color-mix(in srgb, var(--c) 34%, var(--sh1)); }
+.gf-p { aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--c) 9%, var(--sh1)); transition: background .6s var(--ease); }
+html[data-theme="dark"] .gf-p { background: color-mix(in srgb, var(--c) 12%, var(--sh1)); }
 .gx-fpin .gf-p { aspect-ratio: 4 / calc(5 * var(--r, 1)); }
 .gx-f .gf-p img, .gx-fpin .gf-p img { position: absolute; inset: 11% 12%; width: 76%; height: 78%; object-fit: contain; }
 .gx-f5 .gf-p img { inset: 10%; width: 80%; height: 80%; }
 .gx-f2 .gf-p { aspect-ratio: 1 / 1; } .gx-f2 .gf-p img { inset: 12%; width: 76%; height: 76%; }
 .gx-f2 .gb .heart { top: 14px; right: 14px; }
-.gf:hover .gf-p { background: color-mix(in srgb, var(--c) 30%, var(--page)); }
-html[data-theme="dark"] .gf:hover .gf-p { background: color-mix(in srgb, var(--c) 44%, var(--sh1)); }
+.gf:hover .gf-p { background: color-mix(in srgb, var(--c) 15%, var(--sh1)); }
+html[data-theme="dark"] .gf:hover .gf-p { background: color-mix(in srgb, var(--c) 18%, var(--sh1)); }
 .gx-f .gb .heart { top: 10px; right: 10px; }
 @media (max-width: 1100px) { .gx-feven, .gx-f5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .gx-feven, .gx-f3, .gx-f5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .gx-fpin, .gx-fpin .pin-c { gap: 10px; } }
@@ -3047,80 +3047,33 @@ html .page.gpage.gsp.gh-inv .gph, html .page.gpage.gsp.gh-inv .gph.stuck { margi
 .page.gpage.gsp-0 .gbody .gx-pin .pin-c, .page.gpage.gsp-0 .gbody .mz-u { gap: 1px; }
 .page.gpage.gsp-0 .gbody .gx-uneven { --g: 1px; row-gap: 1px; }
 
-/* ---------- Layout sheet: five ways to navigate it (0534) ---------- */
-.lsx-style { display: grid; gap: 6px; margin: 2px 0 var(--s4); padding-bottom: var(--s3); }
-.lsx-style > span { font: 500 10px/1.4 var(--font); letter-spacing: .15em; text-transform: uppercase; color: var(--label); }
-.lsx-style > div { display: flex; flex-wrap: wrap; gap: 4px; }
-.lsx-style button { height: 26px; padding: 0 10px; border-radius: 13px; font: 500 11.5px/1 var(--font); color: var(--label); background: var(--sh2); }
-.lsx-style button.on { background: var(--inv); color: var(--invc); }
+/* ---------- Layout sheet: compact (0534) ---------- */
 .lsx svg { display: block; }
-/* shared pieces */
-.lsx-seg { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--sh2); }
-.lsx-p { flex: 1; min-width: 0; height: 34px; border-radius: 8px; font: 500 12.5px/1 var(--font); color: var(--label); transition: background .2s, color .2s; }
-.lsx-p:hover { color: var(--ink); }
-.lsx-p.on { background: var(--page); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06); }
-html[data-theme="dark"] .lsx-p.on { background: #3a3a3a; }
+.lsx-sec + .lsx-sec { margin-top: 26px; }
+.lsx-sec .eyebrow { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 10px; }
+.lsx-sec .eyebrow em { font: 500 12px/1 var(--font); font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .lsx-fams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.lsx-fam, .lsx-t { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 6px 9px; border-radius: 10px; background: var(--sh2); color: var(--ink); text-align: center; transition: background .2s, color .2s; }
-.lsx-fam svg, .lsx-t svg { width: 100%; height: 34px; color: var(--label); }
-.lsx-fam b, .lsx-t b { font: 500 12px/1.25 var(--font); } .lsx-fam small, .lsx-t small { font: 400 11px/1.35 var(--font); color: var(--label); }
-.lsx-fam.on, .lsx-t.on { background: var(--inv); color: var(--invc); } .lsx-fam.on svg, .lsx-t.on svg, .lsx-fam.on small, .lsx-t.on small { color: color-mix(in srgb, var(--invc) 65%, transparent); }
 .lsx-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-/* 1 tabs */
-.lsx-tabs { position: sticky; top: -4px; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; margin-bottom: var(--s4); border-radius: 10px; background: var(--sh2); }
-.lsx-tabs button { height: 34px; border-radius: 8px; font: 500 12.5px/1 var(--font); color: var(--label); }
-.lsx-tabs button.on { background: var(--page); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06); }
-html[data-theme="dark"] .lsx-tabs button.on { background: #3a3a3a; }
-.lsx-1 .lsx-tiles { grid-template-columns: 1fr 1fr; } .lsx-1 .lsx-t { justify-items: start; text-align: left; padding: 10px; } .lsx-1 .lsx-t svg { height: 44px; }
-.lsx-1 .lsx-fams { grid-template-columns: 1fr 1fr; } .lsx-1 .lsx-fam svg { height: 48px; }
-.lsx-1 .lsx-seg { flex-wrap: wrap; } .lsx-1 .lsx-seg-sp .lsx-p { flex: 1 0 22%; }
-.lsx-now { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: var(--s5); font: 400 11.5px/1.4 var(--font); color: var(--label); }
-.lsx-now span + span::before { content: "·"; margin-right: 12px; }
-/* 2 compact */
-.lsx-sec + .lsx-sec { margin-top: var(--s5); }
-.lsx-sec .eyebrow { display: flex; justify-content: space-between; margin-bottom: var(--s2); }
-.lsx-sec .eyebrow em { font-style: normal; letter-spacing: 0; text-transform: none; font-size: 11.5px; color: var(--ink); }
-/* 3 accordion */
-.lsx-acc { display: grid; gap: 6px; }
-.lsx-ac { border-radius: 12px; background: var(--sh2); }
-.lsx-ac-h { width: 100%; display: grid; grid-template-columns: 20px auto 1fr 16px; align-items: center; gap: 10px; height: 54px; padding: 0 14px; text-align: left; color: var(--ink); }
-.lsx-ac-h > svg:first-child { width: 18px; height: 18px; color: var(--label); }
-.lsx-ac-h b { font: 500 13.5px/1 var(--font); } .lsx-ac-h span { justify-self: end; font: 400 12.5px/1 var(--font); color: var(--label); }
-.lsx-chev { width: 16px; height: 16px; color: var(--label); transition: transform .25s var(--ease); } .lsx-ac.open .lsx-chev { transform: rotate(90deg); }
-.lsx-ac-b { padding: 2px 10px 12px; animation: lsxIn .25s var(--ease); }
-.lsx-ac-b .lsx-fam, .lsx-ac-b .lsx-t { background: var(--page); } .lsx-ac-b .lsx-fam.on, .lsx-ac-b .lsx-t.on { background: var(--inv); }
-.lsx-ac-b .lsx-seg { background: var(--page); } html .lsx-ac-b .lsx-p.on { background: var(--sh2); box-shadow: none; }
-@keyframes lsxIn { from { opacity: 0; transform: translateY(-4px); } }
-/* 4 steppers */
-.lsx-hero { display: grid; gap: 8px; padding: 16px; margin-bottom: var(--s3); border-radius: 12px; background: var(--sh2); }
-.lsx-hero svg { width: 100%; height: 96px; color: var(--ink); opacity: .8; } .lsx-hero span { font: 400 12px/1.4 var(--font); color: var(--label); text-align: center; }
-.lsx-st { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto; align-items: center; column-gap: 6px; padding: 12px 0; }
-.lsx-st { padding: 10px 0; }
-.lsx-st .eyebrow { grid-column: 1; } .lsx-st > b { grid-column: 1; grid-row: 2; display: flex; align-items: center; gap: 8px; font: 500 14px/1.3 var(--font); }
-.lsx-st > b svg { width: 30px; height: 21px; color: var(--label); }
-.lsx-arr, .lsx-sw { grid-row: 1 / 3; }
-.lsx-arr { width: 40px; height: 40px; display: grid; place-items: center; background: var(--sh2); color: var(--ink); } .lsx-arr:hover { background: color-mix(in srgb, var(--ink) 10%, var(--sh2)); }
-.lsx-arr svg { width: 18px; height: 18px; }
-.lsx-sw { grid-column: 2 / 4; justify-self: end; width: 46px; height: 28px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 18%, transparent); position: relative; transition: background .2s; }
-.lsx-sw i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .25s var(--ease); }
-.lsx-sw.on { background: var(--inv); } .lsx-sw.on i { transform: translateX(18px); background: var(--invc); }
-/* 5 rail */
-.lsx-rail { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: start; }
-.lsx-rail nav { position: sticky; top: 0; display: grid; gap: 4px; }
-.lsx-rail nav button { display: grid; justify-items: center; gap: 3px; padding: 10px 4px; border-radius: 10px; color: var(--label); text-align: center; }
-.lsx-rail nav button:hover { background: var(--sh2); }
-.lsx-rail nav button.on { background: var(--inv); color: var(--invc); }
-.lsx-rail nav svg { width: 20px; height: 20px; } .lsx-rail nav b { font: 500 12px/1.2 var(--font); color: inherit; } .lsx-rail nav small { font: 400 10.5px/1.25 var(--font); opacity: .75; }
-.lsx-list { display: grid; gap: 4px; }
-.lsx-li { display: grid; grid-template-columns: auto minmax(0, 1fr) 14px; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--sh2); text-align: left; color: var(--ink); }
-.lsx-li > svg { width: 44px; height: 30px; color: var(--label); }
-.lsx-li > span { display: grid; gap: 2px; grid-column: 2; } .lsx-li:not(:has(svg)) > span { grid-column: 1 / 3; }
-.lsx-li b { font: 500 13px/1.25 var(--font); } .lsx-li small { font: 400 11.5px/1.35 var(--font); color: var(--label); }
-.lsx-dot { grid-column: 3; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 14%, transparent); }
-.lsx-li.on .lsx-dot { background: var(--ink); }
-.lsx-li.on { background: color-mix(in srgb, var(--ink) 9%, var(--sh2)); }
-.lsx-p, .lsx-tabs button, .lsx-style button { display: inline-grid; place-items: center; text-align: center; }
-html .lsx-ac-b .lsx-p.on { background: var(--inv); color: var(--invc); }
+.lsx-fam, .lsx-t { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 10px 6px; border-radius: 10px; background: var(--sh2); color: var(--ink); text-align: center; transition: background .2s, color .2s; }
+.lsx-fam:hover, .lsx-t:hover, .lsx-sp:hover, .lsx-hd:hover { background: color-mix(in srgb, var(--ink) 7%, var(--sh2)); }
+.lsx-fam svg, .lsx-t svg { width: 100%; height: 34px; color: var(--label); }
+.lsx-fam b, .lsx-t b { font: 500 12px/1.25 var(--font); } .lsx-fam small { font: 400 11px/1 var(--font); color: var(--label); }
+.lsx-desc { margin: 8px 2px 0; font: 400 11.5px/1.45 var(--font); color: var(--label); }
+.lsx-sps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.lsx-sp { display: grid; justify-items: center; gap: 6px; padding: 9px 2px 8px; border-radius: 10px; background: var(--sh2); color: var(--ink); transition: background .2s, color .2s; }
+.lsx-sp b { font: 500 11.5px/1 var(--font); }
+.lsx-g { display: flex; gap: var(--g); width: 40px; height: 18px; padding: calc(var(--e) * .6) var(--e) 0; box-sizing: border-box; border-radius: 3px; background: color-mix(in srgb, var(--ink) 6%, transparent); overflow: hidden; }
+.lsx-g i { flex: 1; background: color-mix(in srgb, var(--ink) 34%, transparent); }
+.lsx-hds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lsx-hd { display: grid; gap: 8px; padding: 10px; border-radius: 10px; background: var(--sh2); color: var(--ink); text-align: left; transition: background .2s, color .2s; }
+.lsx-hd .lo-hs { height: 34px; margin: 0; border-radius: 6px; } .lsx-hd > span:last-child { display: grid; gap: 2px; }
+.lsx-hd b { font: 500 12.5px/1.2 var(--font); } .lsx-hd small { font: 400 11px/1.35 var(--font); color: var(--label); }
+html .lsx .on { background: var(--inv); color: var(--invc); }
+html .lsx .on svg, html .lsx .on small { color: color-mix(in srgb, var(--invc) 65%, transparent); }
+html .lsx .on .lsx-g { background: color-mix(in srgb, var(--invc) 12%, transparent); } html .lsx .on .lsx-g i { background: color-mix(in srgb, var(--invc) 60%, transparent); }
+@media (max-width: 760px) { .lsx-sps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* framed pinterest: one size, columns set at different heights */
+.gx-fpin .pin-sp { display: block; width: 100%; }
 
 </style>
 </head>
@@ -3739,7 +3692,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     ["u3", "Uniform · 3", "Three across, bigger, no backgrounds"],
     ["n4", "Non-uniform · 4", "Large and small pieces, four across"],
     ["n3", "Non-uniform · 3", "Large and small pieces, three across"],
-    ["fpin", "Framed · Pinterest", "Each style on its own frame, frames of different heights"],
+    ["fpin", "Framed · Pinterest", "Same-size frames, each column set at a different height"],
     ["feven", "Framed · Even", "Each style on its own frame, four across, all one size"],
     ["f3", "Framed · 3", "Three big frames across"],
     ["f5", "Framed · 5", "Five frames across, more at a glance"],
@@ -3823,13 +3776,14 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const fcard = (p, sid, d, r) => `<div class="gc gb gf rv" style="--d:${d};--c:${p.color}${r ? `;--r:${r}` : ""}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p gf-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
   const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
   RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
-  RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p, i) => fcard(p, sid, 0, PINR[(i * 7) % PINR.length])).join("")}</div>`;
+  RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
     const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" || k === "fpin" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
     if (+g.dataset.n === n) return; g.dataset.n = n;
     const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
-    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = new Array(n).fill(0);
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, (_, j) => k === "fpin" ? [0, .42, .16, .58][j] : 0);
     items.forEach((x, i) => { let j = 0; for (let q = 1; q < n; q++) if (h[q] < h[j] - .01) j = q; cols[j].append(x); h[j] += parseFloat(x.style.getPropertyValue("--r")) || 1; x.style.setProperty("--d", j); });
+    if (k === "fpin") { const OFF = [0, .42, .16, .58]; cols.forEach((c, j) => { if (OFF[j]) { const sp = document.createElement("i"); sp.className = "pin-sp"; sp.style.aspectRatio = `4 / ${(5 * OFF[j]).toFixed(2)}`; c.prepend(sp); } }); }
     g.textContent = ""; cols.forEach((c) => g.append(c)); }
   addEventListener("resize", () => { const b = cur && $(".gx-pin", cur); if (b) pinLay(b.parentNode); });
   const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);
@@ -3851,16 +3805,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (f.tone) L.push(["tone", TONES.find((t) => t[0] === f.tone)[1] + " tones"]); if (f.spec) L.push(["spec", "Spec recorded"]);
     return L.length ? `<div class="fact"><span class="fcount">${n} of ${s.list.length} styles</span>${L.map(([k, l]) => `<button type="button" class="fc on" data-fx="${k}">${esc(l)}${ico("x")}</button>`).join("")}<button type="button" class="fclr" data-fx="all">Clear all</button></div>` : ""; };
 
-  const layoutSheet = (s, v) => LSV(s, v, layoutCards);
-  const layoutCards = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
-    const hd = (k, nm, d) => `<button type="button" class="lo lo-h${(S.L.ghd || "solid") === k ? " on" : ""}" data-ghd="${k}" aria-pressed="${(S.L.ghd || "solid") === k}"><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><b>${nm}</b><small>${d}</small></button>`;
-    const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : Math.max(1, +k / 2.6)}px;--t:${k === "" ? 6 : k === "0" ? 6 : Math.max(1, +k / 2.6)}px;--gp:${k === "" || k === "0" ? 5 : Math.max(1, +k / 2.6)}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
-    return `<span class="eyebrow">Header</span><div class="los">${hd("solid", "Solid", "Plain icons on the page colour")}${hd("invert", "Inverted", "No background; the icons and title flip colour over the pictures")}</div>
-      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins, 1px between pictures; top as it is")}${sp("4", "4", "4px sides and between pictures")}${sp("8", "8", "8px sides and between pictures")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
-      <span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
-      <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
-      <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
-      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0]) && !MOSK.includes(x[0]) && !FRK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>`; };
+  const layoutSheet = (s, v) => LSV(s, v);
   /* the filter sheet as a visual menu: every choice is a card with the garments it would show */
   const filterSheet = (s) => { const f = fOf(s.id), g2 = new Set(s.list.map((p) => p.group)).size > 1, cats = CATS.filter((c) => s.list.some((p) => p.cat === c));
     const pics = (L, n) => { const seen = new Set(), out = []; for (const p of L) { if (seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
@@ -3932,9 +3877,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const syncNav = () => $$(".ctb", pg).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const openLayout = () => { const w = sheet({ title: "Layout", body: layoutSheet(s, v), onClick: (e) => {
         const bd = $(".gsh-b", w), fb = e.target.closest("[data-f]"), fk = fb && fb.dataset.f;
-        const rr = () => { if ((S.L.lsn || "0") === "0" && !e.target.closest("[data-lsn]")) return; const y = bd.scrollTop; bd.innerHTML = layoutSheet(s, v); bd.scrollTop = y; const nf = fk && $(`[data-f="${fk}"]`, bd); if (nf) nf.focus({ preventScroll: true }); };
-        const n = e.target.closest("[data-lsn]"); if (n) { S.L.lsn = n.dataset.lsn; save(); rr(); return; }
-        const t = e.target.closest("[data-lstab]"); if (t) { lsTab(t.dataset.lstab); rr(); return; }
+        const rr = () => { const y = bd.scrollTop; bd.innerHTML = layoutSheet(s, v); bd.scrollTop = y; const nf = fk && $(`[data-f="${fk}"]`, bd); if (nf) nf.focus({ preventScroll: true }); };
         const h = e.target.closest("[data-ghd]"); if (h) { S.L.ghd = h.dataset.ghd; save(); pg.classList.toggle("gh-inv", S.L.ghd === "invert"); $$("[data-ghd]", w).forEach((x) => { const on = x === h; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); rr(); return; }
         const q = e.target.closest("[data-gsp]"); if (q) { S.L.gsp = q.dataset.gsp; save(); pg.classList.remove("gsp", "gsp-0", "gsp-4", "gsp-8", "gsp-16", "gsp-24", "gsp-32"); if (S.L.gsp) pg.classList.add("gsp", "gsp-" + S.L.gsp); $$("[data-gsp]", w).forEach((x) => { const on = x === q; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); const b = $(".gx-pin", pg); if (b) { delete b.dataset.n; pinLay(b.parentNode); } rr(); return; }
         const o = e.target.closest("[data-gl]"); if (!o || o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); rr(); } }); w._kind = "layout"; };
@@ -4802,78 +4745,38 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   addEventListener("hashchange", () => { pvStop(); pvHov = null; });
   addEventListener("blur", () => { pvStop(); pvHov = null; });
 
-  /* =================== Layout sheet: five easier ways to move through it ===================
-     The same four choices (Layout, Grid, Spacing, Header) laid out five ways, plus the original cards.
-     A row at the top of the sheet switches between them so they can be compared.
-     Every control is a plain button carrying the value it sets (data-gl / data-gsp / data-ghd),
-     so the sheet's one click handler serves them all. */
+  /* =================== Layout sheet: compact ===================
+     The four choices on one short page: Layout (the family), Grid (the options in it), Spacing, Header.
+     Each section names its current value; every control is a plain button carrying the value it sets
+     (data-gl / data-gsp / data-ghd), so the sheet's one click handler serves them all. */
   const LFAM = [["grids", "Grids", GRIDK], ["framed", "Framed", FRK], ["mosaic", "Mosaic", MOSK], ["views", "Views", null]];
   const lfamK = (f) => f[2] || LAYOUTS.prodList.map((x) => x[0]).filter((k) => !GRIDK.includes(k) && !FRK.includes(k) && !MOSK.includes(k));
   const famOf = (v) => LFAM.find((f) => lfamK(f).includes(v)) || LFAM[0];
+  const famPick = (f, v) => lfamK(f).includes(v) ? v : lfamK(f)[0];
   const lrow = (k) => LAYOUTS.prodList.find((x) => x[0] === k) || [k, k, ""];
   const SPK = [["", "Original"], ["0", "Edge"], ["4", "4"], ["8", "8"], ["16", "16"], ["24", "24"], ["32", "32"]];
   const spName = (k) => k === "" ? "Original" : k === "0" ? "Edge to edge" : k + " px";
-  const HDK = [["solid", "Solid"], ["invert", "Inverted"]];
-  const LSN = [["0", "Cards"], ["1", "Tabs"], ["2", "Compact"], ["3", "Accordion"], ["4", "Steppers"], ["5", "Rail"]];
-  const LSEC = [["layout", "Layout"], ["grid", "Grid"], ["spacing", "Spacing"], ["header", "Header"]];
-  let LST = "layout";
-  const lsTab = (k) => { LST = (S.L.lsn === "3" && LST === k) ? "" : k; };
+  const HDK = [["solid", "Solid", "Icons on the page colour"], ["invert", "Inverted", "Flips colour over pictures"]];
   const lcur = () => ({ sp: S.L.gsp || "", hd: S.L.ghd || "solid" });
-  const famPick = (f, v) => lfamK(f).includes(v) ? v : lfamK(f)[0];
   const ar = (on) => ` aria-pressed="${on}"`;
-  const pill = (attr, val, label, on, f) => `<button type="button" class="lsx-p${on ? " on" : ""}" data-${attr}="${val}" data-f="${f}"${ar(on)}>${label}</button>`;
-  const chev = `<svg class="lsx-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>`;
-  const RICO = {
-    layout: `<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>`,
-    grid: `<rect x="3" y="5" width="5" height="6"/><rect x="9.5" y="5" width="5" height="6"/><rect x="16" y="5" width="5" height="6"/><rect x="3" y="13" width="5" height="6"/><rect x="9.5" y="13" width="5" height="6"/><rect x="16" y="13" width="5" height="6"/>`,
-    spacing: `<path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>`,
-    header: `<rect x="3" y="4" width="18" height="4"/><rect x="3" y="11" width="18" height="9" opacity=".35"/>` };
-  const rico = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">${RICO[k]}</g></svg>`;
+  const short = (f, name) => name.replace(f[1] + " · ", "");
 
-  /* the four sections, compact */
-  const secLayout = (v, cls = "") => `<div class="lsx-fams ${cls}">${LFAM.map((f) => { const on = famOf(v) === f, k = famPick(f, v);
-    return `<button type="button" class="lsx-fam${on ? " on" : ""}" data-gl="${k}" data-f="fam-${f[0]}"${ar(on)}>${sch(lfamK(f)[0])}<b>${f[1]}</b><small>${lfamK(f).length}</small></button>`; }).join("")}</div>`;
-  const secGrid = (v, full) => `<div class="lsx-tiles">${lfamK(famOf(v)).map((k) => { const o = lrow(k), on = k === v;
-    return `<button type="button" class="lsx-t${on ? " on" : ""}" data-gl="${k}" data-f="gl-${k}"${ar(on)} title="${esc(o[2])}">${sch(k)}<b>${esc(o[1])}</b>${full ? `<small>${esc(o[2])}</small>` : ""}</button>`; }).join("")}</div>`;
-  const secSpacing = () => `<div class="lsx-seg lsx-seg-sp">${SPK.map(([k, l]) => pill("gsp", k, l, lcur().sp === k, "sp-" + (k || "o"))).join("")}</div>`;
-  const secHeader = () => `<div class="lsx-seg">${HDK.map(([k, l]) => pill("ghd", k, l, lcur().hd === k, "hd-" + k)).join("")}</div>`;
-  const valOf = (sec, v) => sec === "layout" ? famOf(v)[1] : sec === "grid" ? lrow(v)[1] : sec === "spacing" ? spName(lcur().sp) : HDK.find((h) => h[0] === lcur().hd)[1];
-  const secBody = (sec, v, full) => sec === "layout" ? secLayout(v) : sec === "grid" ? secGrid(v, full) : sec === "spacing" ? secSpacing() : secHeader();
-
-  /* 1 · Tabs: one section at a time */
-  const vTabs = (s, v) => { const t = LST || "layout";
-    return `<div class="lsx-tabs" role="tablist">${LSEC.map(([k, l]) => `<button type="button" role="tab" class="${t === k ? "on" : ""}" data-lstab="${k}" data-f="tab-${k}" aria-selected="${t === k}">${l}</button>`).join("")}</div>
-      <div class="lsx-pane">${secBody(t, v, true)}</div>
-      <p class="lsx-now">${LSEC.map(([k]) => `<span>${esc(valOf(k, v))}</span>`).join("")}</p>`; };
-  /* 2 · Compact: everything on one short page */
-  const vCompact = (s, v) => LSEC.map(([k, l]) => `<section class="lsx-sec"><span class="eyebrow">${l}<em>${esc(valOf(k, v))}</em></span>${secBody(k, v, false)}</section>`).join("");
-  /* 3 · Accordion: rows that show the current choice; open one to change it */
-  const vAcc = (s, v) => `<div class="lsx-acc">${LSEC.map(([k, l]) => { const open = LST === k;
-    return `<div class="lsx-ac${open ? " open" : ""}"><button type="button" class="lsx-ac-h" data-lstab="${k}" data-f="ac-${k}" aria-expanded="${open}">${rico(k)}<b>${l}</b><span>${esc(valOf(k, v))}</span>${chev}</button>${open ? `<div class="lsx-ac-b">${secBody(k, v, false)}</div>` : ""}</div>`; }).join("")}</div>`;
-  /* 4 · Steppers: step through each choice with ‹ ›, header is a switch */
-  const lstep = (row, attr, list, curK, label) => { const i = Math.max(0, list.indexOf(curK)), n = list.length, pv = list[(i - 1 + n) % n], nx = list[(i + 1) % n];
-    return `<div class="lsx-st"><span class="eyebrow">${label}</span><b>${label === "Grid" ? sch(curK) : ""}${esc(row)}</b>
-      <button type="button" class="lsx-arr" data-${attr}="${pv}" data-f="st-${label}-p" aria-label="Previous ${label.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
-      <button type="button" class="lsx-arr" data-${attr}="${nx}" data-f="st-${label}-n" aria-label="Next ${label.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div>`; };
-  const vSteps = (s, v) => { const f = famOf(v), c = lcur(), inv = c.hd === "invert";
-    return `<div class="lsx-hero">${sch(v)}<span>${esc(lrow(v)[1])} · ${esc(spName(c.sp))} · ${inv ? "Inverted" : "Solid"}</span></div>
-      ${lstep(f[1], "gl", LFAM.map((x) => famPick(x, v)), v, "Layout")}
-      ${lstep(lrow(v)[1], "gl", lfamK(f), v, "Grid")}
-      ${lstep(spName(c.sp), "gsp", SPK.map((x) => x[0]), c.sp, "Spacing")}
-      <div class="lsx-st"><span class="eyebrow">Header</span><b>${inv ? "Inverted" : "Solid"}</b><button type="button" class="lsx-sw${inv ? " on" : ""}" role="switch" aria-checked="${inv}" data-ghd="${inv ? "solid" : "invert"}" data-f="hd-sw" aria-label="Inverted header"><i></i></button></div>`; };
-  /* 5 · Rail: a column of sections on the left, the choices as a list on the right */
-  const listRow = (attr, val, on, label, sub, f, pic = "") => `<button type="button" class="lsx-li${on ? " on" : ""}" data-${attr}="${val}" data-f="${f}"${ar(on)}>${pic}<span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span><i class="lsx-dot"></i></button>`;
-  const vRail = (s, v) => { const t = LST || "layout", c = lcur();
-    const pane = t === "layout" ? LFAM.map((f) => listRow("gl", famPick(f, v), famOf(v) === f, f[1], `${lfamK(f).length} layouts`, "fam-" + f[0], sch(lfamK(f)[0]))).join("")
-      : t === "grid" ? lfamK(famOf(v)).map((k) => listRow("gl", k, k === v, esc(lrow(k)[1]), esc(lrow(k)[2]), "gl-" + k, sch(k))).join("")
-      : t === "spacing" ? SPK.map(([k]) => listRow("gsp", k, c.sp === k, spName(k), k === "" ? "Each layout's own" : k === "0" ? "1px between pictures" : "Sides, top and gaps", "sp-" + (k || "o"))).join("")
-      : HDK.map(([k, l]) => listRow("ghd", k, c.hd === k, l, k === "solid" ? "Plain icons on the page colour" : "Flips colour over the pictures", "hd-" + k)).join("");
-    return `<div class="lsx-rail"><nav>${LSEC.map(([k, l]) => `<button type="button" class="${t === k ? "on" : ""}" data-lstab="${k}" data-f="rl-${k}"${ar(t === k)}>${rico(k)}<b>${l}</b><small>${esc(valOf(k, v))}</small></button>`).join("")}</nav><div class="lsx-list">${pane}</div></div>`; };
-
-  function LSV(s, v, cards) { const n = S.L.lsn || "0";
-    const top = `<div class="lsx-style"><span>Sheet style</span><div>${LSN.map(([k, l]) => `<button type="button" class="${n === k ? "on" : ""}" data-lsn="${k}" data-f="lsn-${k}"${ar(n === k)}>${l}</button>`).join("")}</div></div>`;
-    const body = n === "1" ? vTabs(s, v) : n === "2" ? vCompact(s, v) : n === "3" ? vAcc(s, v) : n === "4" ? vSteps(s, v) : n === "5" ? vRail(s, v) : cards(s, v);
-    return top + `<div class="lsx lsx-${n}">${body}</div>`; }
+  function LSV(s, v) { const f = famOf(v), c = lcur(), o = lrow(v);
+    const head = (l, val) => `<span class="eyebrow">${l}<em>${esc(val)}</em></span>`;
+    const fams = LFAM.map((x) => { const on = f === x;
+      return `<button type="button" class="lsx-fam${on ? " on" : ""}" data-gl="${famPick(x, v)}" data-f="fam-${x[0]}"${ar(on)}>${sch(lfamK(x)[0])}<b>${x[1]}</b><small>${lfamK(x).length}</small></button>`; }).join("");
+    const tiles = lfamK(f).map((k) => { const on = k === v, r = lrow(k);
+      return `<button type="button" class="lsx-t${on ? " on" : ""}" data-gl="${k}" data-f="gl-${k}"${ar(on)} title="${esc(r[2])}">${sch(k)}<b>${esc(short(f, r[1]))}</b></button>`; }).join("");
+    const gap = (k) => k === "" ? 3 : k === "0" ? 1 : Math.max(1, Math.min(5, +k / 5));
+    const sps = SPK.map(([k, l]) => { const on = c.sp === k;
+      return `<button type="button" class="lsx-sp${on ? " on" : ""}" data-gsp="${k}" data-f="sp-${k || "o"}"${ar(on)}><span class="lsx-g" style="--g:${gap(k)}px;--e:${k === "0" ? 0 : k === "" ? 4 : gap(k)}px"><i></i><i></i><i></i></span><b>${l}</b></button>`; }).join("");
+    const hds = HDK.map(([k, l, d]) => { const on = c.hd === k;
+      return `<button type="button" class="lsx-hd${on ? " on" : ""}" data-ghd="${k}" data-f="hd-${k}"${ar(on)}><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><span><b>${l}</b><small>${d}</small></span></button>`; }).join("");
+    return `<div class="lsx lsx-2">
+      <section class="lsx-sec">${head("Layout", f[1])}<div class="lsx-fams">${fams}</div></section>
+      <section class="lsx-sec">${head("Grid", short(f, o[1]))}<div class="lsx-tiles">${tiles}</div>${o[2] ? `<p class="lsx-desc">${esc(o[2])}</p>` : ""}</section>
+      <section class="lsx-sec">${head("Spacing", spName(c.sp))}<div class="lsx-sps">${sps}</div></section>
+      <section class="lsx-sec">${head("Header", c.hd === "invert" ? "Inverted" : "Solid")}<div class="lsx-hds">${hds}</div></section></div>`; }
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

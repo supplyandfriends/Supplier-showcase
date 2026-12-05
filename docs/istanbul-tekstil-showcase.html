@@ -4555,14 +4555,16 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* Product-only: the other sections are switched off for now (set to false to bring them back) */
   const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
-  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"]]
-;
+  /* the menu: the two departments, then categories and collections */
+  const NAV = [["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"]];
+  /* which menu entry a page belongs to: a list or a product belongs to the page above it */
+  const navKey = (r) => r.name === "hub" ? "hub/" + r.a : r.name === "set" ? "hub/" + hubOfSet(setOf(r.a)) : r.name === "product" ? "hub/" + hubOfSet(setOf(r.b || "all")) : secOf(r);
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   const thmL = () => S.theme === "dark" ? "Light mode" : "Dark mode";
   /* hiding the menu lasts until the page is reloaded */
   const NAV_OFF = { on: false };
   function renderNav(r) {
-    const cur = secOf(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
+    const cur = navKey(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
     const sub = (k) => {
       if (SEC[k]) return inSec(k).map((d) => `<button type="button" data-go="#/place/${d.id}" ${ac(r.name === "place" && r.a === d.id)}>${esc(d.label)}</button>`).join("");
       if (k === "people") return TEAMS.map((t) => `<button type="button" data-team="${t.id}" ${ac(r.name === "people" && S.team === t.id)}>${esc(t.label)}</button>`).join("");
@@ -4570,7 +4572,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
+      <nav class="s-nav">${NAV.map(([k, l, i], n) => `<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
       <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
       <nav class="t-nav">${NAV.filter(([k]) => k !== "saved").map(([k, l]) => `<button class="t-i" type="button" data-go="#/${k}" ${ac(cur === k)}>${esc(l)}</button>`).join("")}</nav>

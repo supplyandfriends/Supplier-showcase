@@ -3007,13 +3007,38 @@ html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.stuck { margin: 0; }
 /* ---------- Product lists: detail shots on hover (0533) ---------- */
 .gb-p.pv-on, .gc-p.pv-on { overflow: hidden; }
 html body .gc .gb-p > img, html body .gc .gc-p > img { transition: transform .9s cubic-bezier(.16,1,.3,1), filter .9s cubic-bezier(.16,1,.3,1), opacity .6s var(--ease); }
-html body .gc .pv-on > img { opacity: 0; transform: scale(.97); }
-.gpv { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); background: var(--sh2); }
+html body .gc .pv-on > img { opacity: 0; transform: scale(.97); transition-duration: .9s, .9s, .35s; }
+.gpv { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease); background: var(--sh2); }
 .pv-on > .gpv { opacity: 1; }
 html body .gc .gpv .gpv-s { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: none; opacity: 0;
-  transform: scale(1.02) translate3d(0,0,0); transition: opacity .9s var(--ease), transform 0s linear .9s; }
+  transform: scale(1.02) translate3d(0,0,0); transition: opacity .5s var(--ease), transform 0s linear .5s; }
 html body .gc .gpv .gpv-s.on { opacity: 1; transform: scale(1.1) translate3d(var(--dx), -1.2%, 0);
-  transition: opacity .9s var(--ease), transform 5.2s cubic-bezier(.25,.1,.25,1); }
+  transition: opacity .5s var(--ease), transform 5.2s cubic-bezier(.25,.1,.25,1); }
+
+/* ---------- Product lists: spacing choice (0 / 16 / 24 / 32) ---------- */
+.page.gpage.gsp-0 { --pad: 0px; }
+.page.gpage.gsp-16 { --pad: 16px; --gg2: 16px; --gt: 16px; }
+.page.gpage.gsp-24 { --pad: 24px; --gg2: 24px; --gt: 24px; }
+.page.gpage.gsp-32 { --pad: 32px; --gg2: 32px; --gt: 32px; }
+/* the header keeps its own inset whatever the side margin */
+html .page.gpage.gsp .gph, html .page.gpage.gsp .gph.stuck { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding-left: 32px; padding-right: 32px; }
+html .page.gpage.gsp.gh-inv .gph, html .page.gpage.gsp.gh-inv .gph.stuck { margin: 0; }
+.page.gpage.gsp-0 .gtop .fact { padding: 0 32px; }
+/* top: the gap under the header's icons equals the chosen value */
+.page.gpage.gsp:not(.gsp-0) > .gtop { padding-top: calc(var(--gt) - 16px); }
+.page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { padding-top: calc(54px + var(--gt)); }
+.page.gpage.gsp:not(.gsp-0) .gbody > .gx { padding-top: 0; }
+/* gaps between pictures */
+.page.gpage.gsp:not(.gsp-0) .gbody .gx:not(.gx-f2):not(.gx-uneven) { gap: var(--gg2); }
+.page.gpage.gsp:not(.gsp-0) .gbody .gx-pin .pin-c { gap: var(--gg2); }
+.page.gpage.gsp:not(.gsp-0) .gbody .gx-uneven { --g: var(--gg2); row-gap: var(--gg2); }
+.page.gpage.gsp:not(.gsp-0) .gbody .mz-u { gap: var(--gg2); }
+@media (max-width: 760px) {
+  html .page.gpage.gsp .gph, html .page.gpage.gsp .gph.stuck { padding-left: 16px; padding-right: 16px; }
+  .page.gpage.gsp-0 .gtop .fact { padding: 0 16px; }
+  .page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { padding-top: calc(48px + var(--gt)); } }
+.lo-ss { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gp); height: 44px; padding: var(--t) var(--s) 0; margin-bottom: 4px; border-radius: 8px; background: var(--page); overflow: hidden; }
+.lo-ss i { background: color-mix(in srgb, var(--ink) 22%, transparent); }
 
 </style>
 </head>
@@ -3746,7 +3771,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   const layoutSheet = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
     const hd = (k, nm, d) => `<button type="button" class="lo lo-h${(S.L.ghd || "solid") === k ? " on" : ""}" data-ghd="${k}" aria-pressed="${(S.L.ghd || "solid") === k}"><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><b>${nm}</b><small>${d}</small></button>`;
+    const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : +k / 2.6}px;--t:${k === "" ? 6 : k === "0" ? 6 : +k / 2.6}px;--gp:${k === "" || k === "0" ? 5 : +k / 2.6}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
     return `<span class="eyebrow">Header</span><div class="los">${hd("solid", "Solid", "Plain icons on the page colour")}${hd("invert", "Inverted", "No background; the icons and title flip colour over the pictures")}</div>
+      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins; top and gaps as they are")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
       <span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
       <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
       <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
@@ -3798,7 +3825,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
     const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
-    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-menu" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : ""));
+    const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-menu" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
     /* the header steps out of the way while the list moves, and comes back once scrolling stops */
@@ -3822,6 +3849,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const syncNav = () => $$(".ctb", pg).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const openLayout = () => { const w = sheet({ title: "Layout", body: layoutSheet(s, v), onClick: (e) => {
         const h = e.target.closest("[data-ghd]"); if (h) { S.L.ghd = h.dataset.ghd; save(); pg.classList.toggle("gh-inv", S.L.ghd === "invert"); $$("[data-ghd]", w).forEach((x) => { const on = x === h; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); return; }
+        const q = e.target.closest("[data-gsp]"); if (q) { S.L.gsp = q.dataset.gsp; save(); pg.classList.remove("gsp", "gsp-0", "gsp-16", "gsp-24", "gsp-32"); if (S.L.gsp) pg.classList.add("gsp", "gsp-" + S.L.gsp); $$("[data-gsp]", w).forEach((x) => { const on = x === q; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); const b = $(".gx-pin", pg); if (b) { delete b.dataset.n; pinLay(b.parentNode); } return; }
         const o = e.target.closest("[data-gl]"); if (!o || o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); } }); w._kind = "layout"; };
     const openFilter = () => { const w = sheet({ title: "Filter", body: filterSheet(s), foot: `<button type="button" class="btn ghost gsh-clr" data-fx="all" ${!nActive(f) && !f.cat ? "disabled" : ""}>Clear all</button><button type="button" class="btn pri gsh-go" data-x>Show ${applyF(s).length} styles</button>`, onClick: (e) => {
         const c = e.target.closest("[data-fk]"); if (c && !c.disabled) { const k = c.dataset.fk; if (k === "spec") f.spec = !f.spec; else f[k] = f[k] === c.dataset.fv ? null : c.dataset.fv; syncNav(); draw(true); refreshFilterSheet(); return; }
@@ -4653,7 +4681,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
      Rest the pointer on a product for a moment and its frame plays the product's own detail
      photos and film, one after another, on a loop. Each one fades in and drifts slowly.
      Only on a mouse or trackpad, never with reduced motion, and only for products that have shots. */
-  const PV_WAIT = 480, PV_IMG = 2600, PV_VID = 4200;
+  const PV_WAIT = 150, PV_IMG = 2600, PV_VID = 4200;
   let pvHov = null, pvT = 0, pvLive = null;
   const pvProd = (card) => { const b = card.querySelector("[data-go^='#/product/']"); if (!b) return null;
     const p = PR[b.dataset.go.split("/")[2]]; return p && p.shots && p.shots.length ? p : null; };
@@ -4668,21 +4696,21 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       ? `<video class="gpv-s" style="--dx:${i % 2 ? "" : "-"}1.6%" src="${s.src}"${s.poster ? ` poster="${s.poster}"` : ""} muted loop playsinline preload="auto"></video>`
       : `<img class="gpv-s" style="--dx:${i % 2 ? "" : "-"}1.6%" src="${s.src}" alt="" decoding="async">`).join("");
     fr.append(box);
-    const S2 = $$(".gpv-s", box), L = pvLive = { card, fr, box, t: 0, i: -1 };
+    const S2 = $$(".gpv-s", box), L = pvLive = { card, fr, box, t: 0, i: -1 }, t0 = performance.now();
     const show = (i) => { if (pvLive !== L) return; L.i = i % S2.length; const el = S2[L.i];
       S2.forEach((x) => { if (x !== el) { x.classList.remove("on"); if (x.tagName === "VIDEO") setTimeout(() => { if (!x.classList.contains("on")) x.pause(); }, 700); } });
       el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
       if (el.tagName === "VIDEO") { el.currentTime = 0; const pr = el.play(); if (pr) pr.catch(() => {}); }
       if (S2.length > 1) L.t = setTimeout(() => show(L.i + 1), el.tagName === "VIDEO" ? PV_VID : PV_IMG); };
-    const first = S2[0], go = () => { if (pvLive !== L || L.i >= 0) return; fr.classList.add("pv-on"); show(0); };
+    const first = S2[0], go = () => { if (pvLive !== L || L.i >= 0) return; const w = PV_WAIT - (performance.now() - t0); if (w > 0) { setTimeout(go, w); return; } fr.classList.add("pv-on"); show(0); };
     if (first.tagName === "VIDEO") first.addEventListener("loadeddata", go, { once: true }); else if (first.complete) requestAnimationFrame(go); else first.addEventListener("load", go, { once: true });
     first.addEventListener("error", () => { if (pvLive === L && L.i < 0) { box.remove(); pvLive = null; } }, { once: true });
-    setTimeout(go, 1400); };
+    setTimeout(go, 900); };
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType && e.pointerType !== "mouse") return;
     const card = e.target.closest && e.target.closest(".gpage .gc"); if (card === pvHov) return;
     pvStop(); pvHov = card; if (!card || !FINE.matches || RMQ.matches) return;
-    const p = pvProd(card); if (p) pvT = setTimeout(() => pvStart(card, p), PV_WAIT); }, { passive: true });
+    const p = pvProd(card); if (p) pvStart(card, p); }, { passive: true });
   document.addEventListener("pointerout", (e) => { if (!e.relatedTarget) { pvStop(); pvHov = null; } }, { passive: true });
   addEventListener("hashchange", () => { pvStop(); pvHov = null; });
   addEventListener("blur", () => { pvStop(); pvHov = null; });

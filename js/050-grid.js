@@ -11,23 +11,24 @@
 
 
   LAYOUTS.prodList = [
-    ["u4", "Uniform · 4", "Four across, one size, no backgrounds"],
-    ["u3", "Uniform · 3", "Three across, bigger, no backgrounds"],
-    ["n4", "Non-uniform · 4", "Large and small pieces, four across"],
-    ["n3", "Non-uniform · 3", "Large and small pieces, three across"],
-    ["fpin", "Framed · Pinterest", "Same-size frames, each column set at a different height"],
-    ["feven", "Framed · Even", "Each style on its own frame, four across, all one size"],
-    ["f3", "Framed · 3", "Three big frames across"],
-    ["f5", "Framed · 5", "Five frames across, more at a glance"],
-    ["f2", "Framed · 2 edge to edge", "Two across, a 1px line between, right to the screen edges"],
-    ["mz2", "Mosaic · 2", "Each style with three close-ups, two across"],
-    ["mz1", "Mosaic · 1", "One style a row, with three close-ups"],
+    ["uni", "Uniform grid", "Every garment the same size, no backgrounds"],
+    ["mas", "Masonry grid", "Garments of different heights, packed into columns"],
+    ["funi", "Uniform framed", "Each garment on its own frame, all one size"],
+    ["fmas", "Masonry framed", "Same-size frames, each column set at a different height"],
+    ["mosaic", "Mosaic", "Each garment with three close-ups beside it"],
     ["shelves", "Shelves", "A shelf for each category, scroll sideways"],
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
-    ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/v04", "Rail", "Big images, two to a screen, scroll sideways"],
+    ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  const GRIDK = ["u4", "u3", "n4", "n3"], MOSK = ["mz2", "mz1"], FRK = ["fpin", "feven", "f3", "f5", "f2"];
+  /* layouts that take a column count (2–8, set from the header) */
+  const COLV = ["uni", "mas", "funi", "fmas", "mosaic"];
+  const GC = () => Math.min(8, Math.max(2, +S.L.gcols || 5));
+  const mzN = (n) => Math.max(1, Math.round(n / 2));
+  const gcVars = (n, m = 4, k = 2) => `--gc:${n};--gcm:${Math.min(n, m)};--gcs:${Math.min(n, k)}`;
+  /* earlier choices carry over: the old fixed-count layouts become a layout plus a column count */
+  { const OLDL = { u4: ["uni", 4], u3: ["uni", 3], n4: ["mas", 4], n3: ["mas", 3], fpin: ["fmas", 4], feven: ["funi", 4], f3: ["funi", 3], f5: ["funi", 5], f2: ["funi", 2], mz2: ["mosaic", 4], mz1: ["mosaic", 2] }, m = OLDL[S.L.prodList];
+    if (m) { S.L.prodList = m[0]; S.L.gcols = String(m[1]); save(); } }
   /* small drawings of each layout for the sheet */
   const rc = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const tee = (x, y, s = 1, o = .9) => `<path transform="translate(${x} ${y}) scale(${s})" d="M3 0h6l3 3-2 2v9H2V5L0 3z" opacity="${o}"/>`;
@@ -48,6 +49,8 @@
     "c/v01": [0, 1, 2, 3, 4].map((c) => rc(4 + c * 12, 6 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .9) + rc(4 + c * 12, 24 + (c === 4 ? 3 : 0), 10, 14, c === 4 ? .35 : .6)).join(""),
     "c/v04": rc(3, 6, 27, 32) + rc(33, 6, 27, 32) + rc(61, 6, 3, 32, .4),
     "c/a1": rc(2, 12, 14, 19, .4) + rc(22, 8, 20, 27) + rc(48, 12, 14, 19, .4) };
+  SCH.uni = SCH.u4; SCH.funi = SCH.feven; SCH.fmas = SCH.fpin; SCH.mosaic = SCH.mz2;
+  SCH.mas = [[6, 3, 1.25], [6, 25, .95], [22, 3, .8], [22, 17, 1.35], [38, 3, 1.4], [38, 27, .8], [54, 3, .7], [54, 15, 1.1]].map(([x, y, k]) => tee(x, y, k * .78)).join("");
   const sch = (k) => `<svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${SCH[k] || ""}</g></svg>`;
 
   /* filters live per list, for this visit */
@@ -95,10 +98,14 @@
   const PINR = [1.32, 1, 1.18, 1.46, 1.08, 1.26, .96, 1.4, 1.12, 1.22, 1.04, 1.34];
   const nu = (k) => (L, sid) => `<div class="gx gx-pin gx-${k}" data-pin="${k}">${L.map((p, i) => bcard(p, sid, "pinc", 0).replace('style="--d:0"', `style="--d:0;--r:${PINR[(i * 7) % PINR.length]}"`)).join("")}</div>`;
   RL.n4 = nu("n4"); RL.n3 = nu("n3");
+  RL.uni = (L, sid) => { const n = GC(); return `<div class="gx gx-u gx-c" style="${gcVars(n)}">${L.map((p, i) => bcard(p, sid, "", i % n)).join("")}</div>`; };
+  RL.mas = (L, sid) => nu("n4")(L, sid).replace('data-pin="n4"', `data-pin="mas" data-gc="${GC()}"`);
   /* Framed: each garment on a frame tinted from its own photograph */
   const fcard = (p, sid, d, r) => `<div class="gc gb gf rv" style="--d:${d};--c:${p.color}${r ? `;--r:${r}` : ""}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p gf-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
   const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
   RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
+  RL.funi = (L, sid) => { const n = GC(); return `<div class="gx gx-f gx-c gx-fc${n >= 5 ? " gx-fs" : ""}" style="${gcVars(n)}">${L.map((p, i) => fcard(p, sid, i % n)).join("")}</div>`; };
+  RL.fmas = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fmas" data-gc="${GC()}">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
   RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
   /* shelves: the page keeps vertical scrolling; a shelf moves sideways with a trackpad swipe, shift + wheel, or a mouse drag */
   function shelfDrag(el) { let d = null, moved = false;
@@ -107,19 +114,21 @@
     addEventListener("pointerup", () => { if (!d) return; d = null; el.classList.remove("drag"); });
     el.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     el.addEventListener("dragstart", (e) => e.preventDefault()); }
+  const POFF = [0, .42, .16, .58, .3, .5, .08, .36];
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
-    const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" || k === "fpin" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
+    const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, gc = +g.dataset.gc || 4, n = gc ? (W > 1000 ? gc : W > 700 ? Math.min(gc, 4) : Math.min(gc, 2)) : 2;
     if (+g.dataset.n === n) return; g.dataset.n = n;
     const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
-    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, (_, j) => k === "fpin" ? [0, .42, .16, .58][j] : 0);
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = Array.from({ length: n }, (_, j) => k === "fmas" ? POFF[j] : 0);
     items.forEach((x, i) => { let j = 0; for (let q = 1; q < n; q++) if (h[q] < h[j] - .01) j = q; cols[j].append(x); h[j] += parseFloat(x.style.getPropertyValue("--r")) || 1; x.style.setProperty("--d", j); });
-    if (k === "fpin") { const OFF = [0, .42, .16, .58]; cols.forEach((c, j) => { if (OFF[j]) { const sp = document.createElement("i"); sp.className = "pin-sp"; sp.style.aspectRatio = `4 / ${(5 * OFF[j]).toFixed(2)}`; c.prepend(sp); } }); }
+    if (k === "fmas") { const OFF = POFF; cols.forEach((c, j) => { if (OFF[j]) { const sp = document.createElement("i"); sp.className = "pin-sp"; sp.style.aspectRatio = `4 / ${(5 * OFF[j]).toFixed(2)}`; c.prepend(sp); } }); }
     g.textContent = ""; cols.forEach((c) => g.append(c)); }
   addEventListener("resize", () => { const b = cur && $(".gx-pin", cur); if (b) pinLay(b.parentNode); });
   const mz = (k) => (L, sid) => `<div class="gx gx-mz gx-${k}">${L.map((p, i) => { const sh = shots3(p);
     const dets = [0, 1, 2].map((j) => sh[j] ? `<span><img src="${sh[j]}" alt="" loading="lazy" decoding="async"></span>` : `<span class="mz-x mz-x${j}" style="background-image:url('${p.src}')"></span>`).join("");
     return `<div class="gc mz rv" style="--d:${k === "mz2" ? i % 2 : 0}"><button class="gc-o mz-u" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="mz-m"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span><span class="mz-d">${dets}</span></button>${hrt(p)}</div>`; }).join("")}</div>`;
   RL.mz2 = mz("mz2"); RL.mz1 = mz("mz1");
+  RL.mosaic = (L, sid) => { const n = mzN(GC()); return mz(n === 1 ? "mz1" : "mz2")(L, sid).replace('class="gx gx-mz ', `style="${gcVars(n, 2, 1)}" class="gx gx-mz gx-c `); };
   RL.shelves = (L, sid) => CATS.map((c) => ({ c, l: L.filter((p) => p.cat === c) })).filter((g) => g.l.length).map((g) =>
     `<section class="gshelf rv"><header><h3>${esc(g.c)}</h3><small>${g.l.length} styles</small></header><div class="gx gx-shelf">${g.l.map((p) => gcard(p, sid)).join("")}</div></section>`).join("");
 
@@ -183,7 +192,7 @@
     if (f.cat && !s.list.some((p) => p.cat === f.cat)) f.cat = null;
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
-    const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
+    const right = `<div class="gcol"><button class="ib ib-col" type="button" data-gcol aria-haspopup="true" aria-expanded="false" aria-label="Columns" title="Columns"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 5h4v14h-4z"/></g></svg><b>${GC()}</b></button><div class="gcol-pop" hidden><span class="gcol-h">Columns<em>${GC()}</em></span><input type="range" min="2" max="8" step="1" value="${GC()}" aria-label="Columns"><span class="gcol-t">${[2, 3, 4, 5, 6, 7, 8].map((x) => `<i>${x}</i>`).join("")}</span></div></div><button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
     const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button></div><h1>${esc(s.title)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div><button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
@@ -193,14 +202,14 @@
       if (y > 80) { hd.classList.add("hide"); clearTimeout(hT); hT = setTimeout(() => hd.classList.remove("hide"), 260); } else { clearTimeout(hT); hd.classList.remove("hide"); } }, { passive: true });
     gGlide(pg);
     let lastKey = "";
-    const draw = (anim) => { const L = applyF(s), key = v + "|" + L.length + "|" + JSON.stringify(f);
+    const draw = (anim) => { const L = applyF(s), key = v + "|" + GC() + "|" + L.length + "|" + JSON.stringify(f);
       const n = nActive(f), bd = $(".ib-n", pg); bd.hidden = !n; bd.textContent = n; $(".ib-flt", pg).classList.toggle("on", !!n);
       $(".gact", pg).innerHTML = actives(s, f, L.length);
-      pg.classList.toggle("fp", isF(v)); pg.dataset.gview = v;
+      pg.classList.toggle("fp", isF(v)); pg.dataset.gview = v; pg.classList.toggle("nocol", !COLV.includes(v));
       if (key === lastKey) return; lastKey = key; pg._stopGlide && pg._stopGlide();
       if (!L.length) body.innerHTML = `<div class="empty"><b>No styles match</b><p>Try another category or remove a filter.</p><button class="btn" type="button" data-fx="all">Clear filters</button></div>`;
       else if (isF(v)) { body.textContent = ""; body.append(frameEl(v, L.length === PRODUCTS.length ? null : L)); }
-      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(shelfDrag); if (v === "n4" || v === "n3" || v === "fpin") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
+      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(shelfDrag); if (v === "mas" || v === "fmas") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
       if (anim && !RMQ.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
     draw(false);
     requestAnimationFrame(() => { pg.scrollTop = SCR[s.id] || 0; });
@@ -215,7 +224,26 @@
     const openFilter = () => { const w = sheet({ title: "Filter", body: filterSheet(s), foot: `<button type="button" class="btn ghost gsh-clr" data-fx="all" ${!nActive(f) && !f.cat ? "disabled" : ""}>Clear all</button><button type="button" class="btn pri gsh-go" data-x>Show ${applyF(s).length} styles</button>`, onClick: (e) => {
         const c = e.target.closest("[data-fk]"); if (c && !c.disabled) { const k = c.dataset.fk; if (k === "spec") f.spec = !f.spec; else f[k] = f[k] === c.dataset.fv ? null : c.dataset.fv; syncNav(); draw(true); refreshFilterSheet(); return; }
         if (e.target.closest("[data-fx]")) { Object.assign(f, { cat: null, g: null, look: null, tone: null, spec: false }); syncNav(); draw(true); refreshFilterSheet(); } } }); w._kind = "filter"; };
+    /* columns: a small drop-down with a slider; the list follows while you drag */
+    const cw = $(".gcol", pg), cb = $(".ib-col", pg), cp = $(".gcol-pop", pg), cr = $("input", cp);
+    pg.append(cp);
+    const colOpen = (on) => { if (on) { const r = cb.getBoundingClientRect(); cp.style.top = (r.bottom + 10) + "px"; cp.style.right = Math.max(8, innerWidth - r.right) + "px"; } cp.hidden = !on; cb.setAttribute("aria-expanded", on); cw.classList.toggle("on", on); if (on) cr.focus({ preventScroll: true }); };
+    const setCols = (n) => { S.L.gcols = String(n); $("b", cb).textContent = n; $(".gcol-h em", cp).textContent = n; cr.style.setProperty("--p", ((n - 2) / 6 * 100) + "%");
+      $$(".gcol-t i", cp).forEach((x) => x.classList.toggle("on", +x.textContent === n));
+      const g = $(".gx", body); if (!g) return;
+      if (v === "mas" || v === "fmas") { g.dataset.gc = n; delete g.dataset.n; pinLay(body); }
+      else if (v === "uni" || v === "funi") { g.setAttribute("style", gcVars(n)); g.classList.toggle("gx-fs", n >= 5); }
+      else if (v === "mosaic") { const m = mzN(n); g.setAttribute("style", gcVars(m, 2, 1)); g.classList.toggle("gx-mz1", m === 1); g.classList.toggle("gx-mz2", m !== 1); }
+      $$(".rv", g).forEach((x) => x.classList.add("in")); lastKey = lastKey.replace(/^([^|]*)\|\d+\|/, `$1|${n}|`); };
+    setCols(GC());
+    cr.addEventListener("input", () => setCols(+cr.value));
+    cr.addEventListener("change", () => save());
+    cp.addEventListener("click", (e) => { const t = e.target.closest(".gcol-t i"); if (t) { cr.value = t.textContent; setCols(+cr.value); save(); } });
+    document.addEventListener("pointerdown", (e) => { if (!cp.hidden && !cw.contains(e.target) && !cp.contains(e.target)) colOpen(false); });
+    pg.addEventListener("scroll", () => { if (!cp.hidden) colOpen(false); }, { passive: true });
+    cp.addEventListener("keydown", (e) => { if (e.key === "Escape" && !cp.hidden) { e.stopPropagation(); colOpen(false); cb.focus(); } });
     pg.addEventListener("click", (e) => {
+      if (e.target.closest("[data-gcol]")) return colOpen(cp.hidden);
       const sh = e.target.closest("[data-sheet]"); if (sh) return sh.dataset.sheet === "layout" ? openLayout() : openFilter();
       const c = e.target.closest(".ctb"); if (c) { const k = c.dataset.cat || null; if (f.cat === k) return; f.cat = k; syncNav(); c.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); pg.scrollTo({ top: 0, behavior: RMQ.matches ? "auto" : "smooth" }); draw(true); return; }
       const x = e.target.closest("[data-fx]"); if (x) { const k = x.dataset.fx; if (k === "all") Object.assign(f, { cat: null, g: null, look: null, tone: null, spec: false }); else if (k === "spec") f.spec = false; else f[k] = null; syncNav(); draw(true); } });

@@ -1860,3 +1860,10 @@ html.nav-off .l1-view { padding-left: max(var(--gut), 84px); }
 @media (prefers-reduced-motion: reduce) { .l1-hl > p, .l1-mk > *, .l1-next, .l1-hl .du-own { animation: none; opacity: 1; } .l1-films video, .l1-peek span { transition: none; } .l1-t { opacity: 1; } .l1-unfold .l1-it .l1-m { clip-path: none; } .l1-unfold .l1-it .l1-m > * { scale: 1; } }
 /* Layout 01 categories: garments on the page itself, no plate number */
 .l1-p .j-g { background: none; }
+/* Layout 01 wall: no title, wider, more air between pictures */
+.l1 .l1-view { max-width: none; padding: 0 clamp(16px, 2.2vw, 36px); }
+html.nav-off .l1 .l1-view { padding-left: max(clamp(16px, 2.2vw, 36px), 84px); }
+.l1 .l1-wall { gap: clamp(20px, 2.4vw, 40px); }
+.l1 .l1-col { gap: clamp(20px, 2.4vw, 40px); }
+.l1-pin.on .l1-wall { max-width: none; }
+@media (max-width: 760px) { .l1 .l1-wall, .l1 .l1-col { gap: 12px; } .l1 .l1-view { padding: 0 12px; } }

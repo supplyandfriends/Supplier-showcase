@@ -3388,6 +3388,13 @@ html.nav-off .l1-view { padding-left: max(var(--gut), 84px); }
 @media (prefers-reduced-motion: reduce) { .l1-hl > p, .l1-mk > *, .l1-next, .l1-hl .du-own { animation: none; opacity: 1; } .l1-films video, .l1-peek span { transition: none; } .l1-t { opacity: 1; } .l1-unfold .l1-it .l1-m { clip-path: none; } .l1-unfold .l1-it .l1-m > * { scale: 1; } }
 /* Layout 01 categories: garments on the page itself, no plate number */
 .l1-p .j-g { background: none; }
+/* Layout 01 wall: no title, wider, more air between pictures */
+.l1 .l1-view { max-width: none; padding: 0 clamp(16px, 2.2vw, 36px); }
+html.nav-off .l1 .l1-view { padding-left: max(clamp(16px, 2.2vw, 36px), 84px); }
+.l1 .l1-wall { gap: clamp(20px, 2.4vw, 40px); }
+.l1 .l1-col { gap: clamp(20px, 2.4vw, 40px); }
+.l1-pin.on .l1-wall { max-width: none; }
+@media (max-width: 760px) { .l1 .l1-wall, .l1 .l1-col { gap: 12px; } .l1 .l1-view { padding: 0 12px; } }
 
 </style>
 </head>
@@ -5199,8 +5206,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const m = it.k === "v" ? `<video muted loop playsinline preload="none" poster="${it.s.poster}" src="${it.s.src}" data-l1v></video>` : `<img src="${it.k === "f" ? p.src : it.s.src}" alt="" loading="lazy" decoding="async">`;
     return `<button type="button" class="l1-it l1-it-${it.k} lv" style="--ar:${it.ar};--c:${p.color};--i:${i % 3}" data-go="#/product/${p.id}/all" data-h="${(1 / it.ar).toFixed(3)}" aria-label="${esc(p.name)} — ${esc(lab)}"><span class="l1-m">${m}</span><span class="l1-cap"><b>${esc(p.name)}</b><small>${esc(lab)}</small></span></button>`; };
   const l1Sel = () => { const L = l1Items();
-    return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-selw jv n2-jv">${l1Head("Selected")}</div>
-      <div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
+    return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
   const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${l1Hero()}<div class="l1-body">${l1Cats()}${l1Cols()}${l1Sel()}${end()}</div></div>`;
 
@@ -5220,7 +5226,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     /* the wall: items go into columns by height, shortest column first */
     const sel = $("[data-l1sel]", pg), view = sel && $(".l1-view", sel), wall = sel && $(".l1-wall", sel), pin = sel && $(".l1-pin", sel);
     const items = wall ? $$(".l1-it", wall) : []; let cols = [], nCols = 0;
-    const layout = () => { if (!wall) return; const W0 = view.clientWidth, n = W0 > 1100 ? 4 : W0 > 700 ? 3 : 2; if (n === nCols) return; nCols = n;
+    const layout = () => { if (!wall) return; const W0 = view.clientWidth, n = W0 > 1700 ? 5 : W0 > 1100 ? 4 : W0 > 700 ? 3 : 2; if (n === nCols) return; nCols = n;
       wall.innerHTML = ""; cols = Array.from({ length: n }, (_, i) => { const c = document.createElement("div"); c.className = "l1-col"; c.dataset.c = i; wall.append(c); return c; });
       const h = new Array(n).fill(0); items.forEach((it) => { const j = h.indexOf(Math.min(...h)); cols[j].append(it); h[j] += +it.dataset.h + .12; }); };
     const counter = () => mode === "counter" && !RM && innerWidth > 760;

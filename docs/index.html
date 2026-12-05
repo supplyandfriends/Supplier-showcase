@@ -4003,6 +4003,26 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .l1 .l1-sel .l1-wall, .l1 .l1-sel .l1-col { gap: 1px; }
 .l1 .l1-sel .l1-col { translate: none !important; }
 @media (min-width: 761px) { .gn-t h2 { font-size: clamp(52px, 6vw, 104px); } }
+/* Menswear → Womenswear: each department is its own panel with its own colour and weave. The next one wipes up
+   over the last like a page turning, while the one underneath sinks back, so the change of section is unmistakable. */
+.gn-pin { background: #ece8e3; }
+.gn-s { overflow: hidden; background: color-mix(in srgb, var(--sc) 30%, #ece8e3); }
+.gn-s + .gn-s { z-index: 1; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.76,0,.24,1); }
+.gn-s + .gn-s.on { clip-path: inset(0 0 0 0); }
+.gn-s:first-child > .gn-ims, .gn-s:first-child > .gn-t { transition: transform 1.1s cubic-bezier(.76,0,.24,1), opacity 1.1s var(--ease), filter 1.1s var(--ease); }
+.gn-s:first-child:not(.on) > .gn-ims, .gn-s:first-child:not(.on) > .gn-t { transform: translateY(-14vh) scale(.96); opacity: .35; filter: blur(2px); }
+.gn-s + .gn-s > .gn-ims { transform: translateY(16vh); transition: transform 1.2s cubic-bezier(.22,.8,.2,1); }
+.gn-s + .gn-s.on > .gn-ims { transform: none; }
+.gn-s + .gn-s.on .gn-t > * { transition-delay: .45s; }
+.gn-s + .gn-s.on .gn-t > :nth-child(2) { transition-delay: .52s; } .gn-s + .gn-s.on .gn-t > :nth-child(3) { transition-delay: .58s; } .gn-s + .gn-s.on .gn-t > :nth-child(4) { transition-delay: .64s; }
+.gn-dots { z-index: 2; }
+/* garments take turns: the next slides in from the right, the last one leaves to the left */
+.gn-im { transform: translateX(6%) scale(.97); transition: opacity .9s var(--ease), transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.gn-im.out { transform: translateX(-6%) scale(.97); }
+.gn-n { transition: none; }
+@media (prefers-reduced-motion: reduce) { .gn-s + .gn-s { transition: none; } }
+.gn-im { transition: opacity .45s var(--ease), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.gn-im.on { transition: opacity .7s var(--ease) .35s, transform 1.3s cubic-bezier(.2,.7,.2,1) .25s; }
 
 </style>
 </head>
@@ -5872,12 +5892,14 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
      stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */
   const l1Gen = () => { const G = groups();
-    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 8);
-      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-c="${L[0] ? L[0].color : "#c9c1bb"}">
-        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}" data-n="${esc(p.name)}" data-c="${p.color}"><img ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async"></figure>`).join("")}</div>
-        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${esc(L[0] ? L[0].name : "")}</p>
+    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 6);
+      /* a steady line: the department's biggest categories */
+      const top = CATS.map((c) => [c, x.L.filter((p) => p.cat === c).length]).filter((c) => c[1]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((c) => c[0]);
+      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" style="--sc:${L[0] ? L[0].color : "#c9c1bb"}"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>
+        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
+        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${top.join(", ")} and more</p>
           <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };
-    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>${G.map(lay).join("")}
+    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin">${G.map(lay).join("")}
       <div class="gn-dots" aria-hidden="true">${G.map((x, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></section>`; };
   /* ---------- every category, at most two rows, edge to edge; the last tile leads to the whole list ---------- */
   const l1CatG = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length);
@@ -5930,12 +5952,11 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
     /* Menswear / Womenswear: garments take turns on the department in view */
     const gn = $("[data-gn]", pg), gpin = gn && $(".gn-pin", gn), gS = gn ? $$("[data-gns]", gn) : []; let gk = 0;
-    const gnTint = () => { const sx = gS[gk], f = sx && $(".gn-im.on", sx); if (gpin) gpin.style.setProperty("--gc", (f && f.dataset.c) || sx.dataset.c); };
+    const gnTint = () => {};
     const gnSet = (k) => { if (k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
     if (gn) { gnTint(); const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const r = gn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
         const sx = gS[gk], F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
-        if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); const nn = F[(at + 2) % F.length] && $("img[data-src]", F[(at + 2) % F.length]); if (nn) { nn.src = nn.dataset.src; nn.removeAttribute("data-src"); } return; }
-        if (!im.complete || !im.naturalWidth) return; F[at].classList.remove("on"); nx.classList.add("on"); const n = $(".gn-n", sx); n.classList.add("sw"); setTimeout(() => { n.textContent = nx.dataset.n; n.classList.remove("sw"); }, 280); gnTint(); }, 2600);
+        if (!im.complete || !im.naturalWidth) { im.loading = "eager"; return; } F[at].classList.remove("on"); F.forEach((f) => f.classList.remove("out")); F[at].classList.add("out"); nx.classList.add("on"); }, 2200);
       sig.addEventListener("abort", () => clearInterval(tk)); }
     /* the collections run sideways while pinned; the wall then rises over them */
     const cr = $("[data-cr]", pg), ctr = cr && $(".cr-tr", cr); let ctv = 0;

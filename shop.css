@@ -2475,3 +2475,23 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .l1 .l1-sel .l1-wall, .l1 .l1-sel .l1-col { gap: 1px; }
 .l1 .l1-sel .l1-col { translate: none !important; }
 @media (min-width: 761px) { .gn-t h2 { font-size: clamp(52px, 6vw, 104px); } }
+/* Menswear → Womenswear: each department is its own panel with its own colour and weave. The next one wipes up
+   over the last like a page turning, while the one underneath sinks back, so the change of section is unmistakable. */
+.gn-pin { background: #ece8e3; }
+.gn-s { overflow: hidden; background: color-mix(in srgb, var(--sc) 30%, #ece8e3); }
+.gn-s + .gn-s { z-index: 1; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.76,0,.24,1); }
+.gn-s + .gn-s.on { clip-path: inset(0 0 0 0); }
+.gn-s:first-child > .gn-ims, .gn-s:first-child > .gn-t { transition: transform 1.1s cubic-bezier(.76,0,.24,1), opacity 1.1s var(--ease), filter 1.1s var(--ease); }
+.gn-s:first-child:not(.on) > .gn-ims, .gn-s:first-child:not(.on) > .gn-t { transform: translateY(-14vh) scale(.96); opacity: .35; filter: blur(2px); }
+.gn-s + .gn-s > .gn-ims { transform: translateY(16vh); transition: transform 1.2s cubic-bezier(.22,.8,.2,1); }
+.gn-s + .gn-s.on > .gn-ims { transform: none; }
+.gn-s + .gn-s.on .gn-t > * { transition-delay: .45s; }
+.gn-s + .gn-s.on .gn-t > :nth-child(2) { transition-delay: .52s; } .gn-s + .gn-s.on .gn-t > :nth-child(3) { transition-delay: .58s; } .gn-s + .gn-s.on .gn-t > :nth-child(4) { transition-delay: .64s; }
+.gn-dots { z-index: 2; }
+/* garments take turns: the next slides in from the right, the last one leaves to the left */
+.gn-im { transform: translateX(6%) scale(.97); transition: opacity .9s var(--ease), transform 1.3s cubic-bezier(.2,.7,.2,1); }
+.gn-im.out { transform: translateX(-6%) scale(.97); }
+.gn-n { transition: none; }
+@media (prefers-reduced-motion: reduce) { .gn-s + .gn-s { transition: none; } }
+.gn-im { transition: opacity .45s var(--ease), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.gn-im.on { transition: opacity .7s var(--ease) .35s, transform 1.3s cubic-bezier(.2,.7,.2,1) .25s; }

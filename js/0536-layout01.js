@@ -75,12 +75,14 @@
   /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
      stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */
   const l1Gen = () => { const G = groups();
-    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 8);
-      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-c="${L[0] ? L[0].color : "#c9c1bb"}">
-        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}" data-n="${esc(p.name)}" data-c="${p.color}"><img ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async"></figure>`).join("")}</div>
-        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${esc(L[0] ? L[0].name : "")}</p>
+    const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 6);
+      /* a steady line: the department's biggest categories */
+      const top = CATS.map((c) => [c, x.L.filter((p) => p.cat === c).length]).filter((c) => c[1]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((c) => c[0]);
+      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" style="--sc:${L[0] ? L[0].color : "#c9c1bb"}"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>
+        <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
+        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${top.join(", ")} and more</p>
           <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };
-    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>${G.map(lay).join("")}
+    return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin">${G.map(lay).join("")}
       <div class="gn-dots" aria-hidden="true">${G.map((x, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></section>`; };
   /* ---------- every category, at most two rows, edge to edge; the last tile leads to the whole list ---------- */
   const l1CatG = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length);
@@ -133,12 +135,11 @@
       sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
     /* Menswear / Womenswear: garments take turns on the department in view */
     const gn = $("[data-gn]", pg), gpin = gn && $(".gn-pin", gn), gS = gn ? $$("[data-gns]", gn) : []; let gk = 0;
-    const gnTint = () => { const sx = gS[gk], f = sx && $(".gn-im.on", sx); if (gpin) gpin.style.setProperty("--gc", (f && f.dataset.c) || sx.dataset.c); };
+    const gnTint = () => {};
     const gnSet = (k) => { if (k === gk) return; gk = k; gS.forEach((x, i) => x.classList.toggle("on", i === k)); $$(".gn-dots i", gn).forEach((d, i) => d.classList.toggle("on", i === k)); gnTint(); };
     if (gn) { gnTint(); const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const r = gn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
         const sx = gS[gk], F = $$(".gn-im", sx), at = F.findIndex((f) => f.classList.contains("on")), nx = F[(at + 1) % F.length], im = $("img", nx);
-        if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); const nn = F[(at + 2) % F.length] && $("img[data-src]", F[(at + 2) % F.length]); if (nn) { nn.src = nn.dataset.src; nn.removeAttribute("data-src"); } return; }
-        if (!im.complete || !im.naturalWidth) return; F[at].classList.remove("on"); nx.classList.add("on"); const n = $(".gn-n", sx); n.classList.add("sw"); setTimeout(() => { n.textContent = nx.dataset.n; n.classList.remove("sw"); }, 280); gnTint(); }, 2600);
+        if (!im.complete || !im.naturalWidth) { im.loading = "eager"; return; } F[at].classList.remove("on"); F.forEach((f) => f.classList.remove("out")); F[at].classList.add("out"); nx.classList.add("on"); }, 2200);
       sig.addEventListener("abort", () => clearInterval(tk)); }
     /* the collections run sideways while pinned; the wall then rises over them */
     const cr = $("[data-cr]", pg), ctr = cr && $(".cr-tr", cr); let ctv = 0;

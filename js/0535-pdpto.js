@@ -12,25 +12,23 @@
     <div class="tx-mr">${related(p).slice(0, n).map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}" style="--c:${x.color}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy" decoding="async"></button>`).join("")}</div></div>`;
   const stage = (p) => `<div class="stage tx-stage" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button></div>`;
 
-  /* Takeover 1 */
+  /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
+     (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button>
+    <div class="tk1-t"><span>${gname(p)} · ${esc(p.cat)}</span><b>${esc(p.name)}</b></div>
+    <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];
-    return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${ovBar(...c)}<div class="ov-in">
-      ${head2(p)}
-      <div class="tk1-rail" style="--n:${S0.length}">${S0.map((d, i) => sq(d, i)).join("")}</div>
-      ${record(p, "row")}</div></div>`; };
+    return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${tkBar(p, ...c)}<div class="ov-in">
+      <div class="tk1-rail">${S0.map((d, i) => sq(d, i, i ? "" : "tk1-f")).join("")}</div>
+      <div class="tk1-foot">${record(p, "row")}${heart(p)}</div></div></div>`; };
 
   /* Takeover 2 — record left, garment centre, close-ups right, more below */
   PD.studio = (p, s) => { const S0 = shotsOf(p);
     return `<div class="t2-l">${head2(p)}${record(p)}</div>${stage(p)}
       <div class="t2-r"><span class="eyebrow">Views · ${S0.length}</span><div class="t2-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div></div>
       ${moreRow(p, s, 12)}`; };
-  /* Takeover 2 · Side — garment left, the record and close-ups right */
-  PD.studio2 = (p, s) => { const S0 = shotsOf(p);
-    return `${stage(p)}<div class="t2s-r">${head2(p)}
-      <div class="t2s-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      ${record(p, "two")}${moreRow(p, s, 6)}</div>`; };
-  /* Takeover 2 · Centre — title on top, garment centred, close-ups and facts under it */
+  /* Takeover Centre — a floating window with equal space round it: round close-ups stacked left, the garment
+     centre, title and facts stacked right in small type; more of the category below as you scroll. */
   PD.studio3 = (p, s) => { const S0 = shotsOf(p);
-    return `${head2(p, "h2")}${stage(p)}
-      <div class="t2c-g">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      ${record(p, "row")}`; };
+    return `<div class="t3-l">${S0.map((d, i) => sq(d, i, "sel" + (i ? "" : " on"))).join("")}</div>${stage(p)}
+      <div class="t3-r">${head2(p, "h2")}${record(p)}</div>${moreRow(p, s, 12)}`; };

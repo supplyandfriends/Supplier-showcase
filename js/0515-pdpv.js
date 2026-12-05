@@ -4,14 +4,10 @@
      Everything sits on one screen on desktop. Only recorded facts are shown; styles without close-ups
      get crops of their own catalogue photo, labelled as crops. */
   LAYOUTS.pdp = [
-    ["takeover", "Takeover 1", "A full sheet over the list: square pictures in a row, facts below"],
+    ["takeover", "Takeover 1", "A full sheet over the list: the pictures in a row, facts below"],
     ["studio", "Takeover 2", "Facts left, garment centre, close-ups right, more below"],
-    ["studio2", "Takeover 2 · Side", "Garment left, the record and close-ups on the right"],
-    ["studio3", "Takeover 2 · Centre", "Title on top, garment centred, close-ups and facts under it"],
-    ["split", "Split", "Two thirds image, one third record"],
-    ["angles", "Angles", "Swap the photo; the facts it shows light up"],
-    ["sheet", "Side sheet", "Opens beside the list; the list stays put"],
-    ["gallery", "Gallery", "Large gallery, size, material and details"]];
+    ["studio3", "Takeover Centre", "A floating window: close-ups left, garment centre, facts right"],
+    ["sheet", "Side sheet", "Opens beside the list; the list stays put"]];
   const FACTS = [["gender", "Gender"], ["cat", "Category"], ["placket", "Placket type"], ["collar", "Collar construction"], ["collarDye", "Collar colour / print"], ["bodyDye", "Body colour / print"]];
   const FNAME = Object.fromEntries([...FACTS, ["gsm", "Weight"], ["comp", "Composition"]]);
   const NOREC = "Construction and fabric details have not been recorded for this style yet.";
@@ -37,17 +33,13 @@
   const pr = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const PSCH = {
     studio: pr(3, 6, 14, 3, .7) + pr(3, 12, 10, 2, .5) + pr(3, 17, 12, 2, .5) + pr(20, 4, 26, 30) + pr(49, 4, 12, 9, .6) + pr(49, 15, 12, 9, .6) + pr(49, 26, 12, 9, .6) + [0, 1, 2, 3, 4].map((i) => pr(20 + i * 8, 37, 6, 5, .35)).join(""),
-    split: pr(3, 4, 38, 36) + [0, 1, 2].map((i) => pr(6 + i * 7, 33, 5, 5, .5)).join("") + pr(45, 6, 16, 3, .7) + pr(45, 12, 12, 2, .5) + pr(45, 17, 14, 2, .5) + pr(45, 22, 10, 2, .5),
-    angles: [0, 1, 2, 3].map((i) => pr(3, 4 + i * 9.5, 7, 7.5, i ? .45 : .9)).join("") + pr(13, 4, 30, 36) + pr(47, 6, 14, 3, .7) + pr(46, 12, 15, 5, .35) + pr(47, 20, 12, 2, .5),
     sheet: [0, 1, 2].flatMap((c) => [0, 1].map((r) => pr(3 + c * 11, 4 + r * 19, 9, 16, .3))).join("") + pr(37, 2, 25, 40) + pr(40, 5, 19, 18, .45) + pr(40, 26, 14, 2.5, .45),
     takeover: [0, 1, 2, 3, 4].map((c) => pr(3 + c * 12, 4, 10, 16, .25)).join("") + pr(6, 10, 52, 33) + [0, 1, 2, 3].map((i) => pr(9 + i * 12, 20, 10, 13, .45)).join(""),
-    studio2: pr(3, 4, 34, 36) + pr(41, 5, 18, 3, .7) + pr(41, 11, 12, 2, .5) + pr(41, 15, 14, 2, .5) + [0, 1, 2].map((i) => pr(41 + i * 7, 22, 6, 6, .6)).join("") + [0, 1, 2, 3].map((i) => pr(41 + i * 5, 34, 4, 5, .35)).join(""),
-    studio3: pr(22, 3, 20, 3, .7) + pr(26, 8, 12, 2, .5) + pr(20, 12, 24, 20) + [0, 1, 2, 3].map((i) => pr(18 + i * 7.5, 34, 6, 6, .6)).join("") + [0, 1, 2].map((i) => pr(12 + i * 14, 41.5, 12, 1.5, .4)).join(""),
-    gallery: pr(3, 4, 18, 22) + pr(23, 4, 18, 22) + pr(3, 28, 18, 13, .6) + pr(23, 28, 18, 13, .6) + pr(45, 6, 16, 3, .7) + [0, 1, 2, 3].map((i) => pr(45 + i * 4.2, 13, 3.4, 3.4, .5)).join("") + pr(45, 20, 16, 4, .8) };
+    studio3: [0, 1, 2, 3].map((i) => pr(8, 6 + i * 7, 5, 5, .6)).join("") + pr(17, 4, 22, 30) + pr(43, 5, 12, 2, .7) + [0, 1, 2, 3, 4].map((i) => pr(43, 10 + i * 4, 10, 1.5, .4)).join("") };
   const viewSheet = () => { const v = curLayout("pdp");
     const opt = ([k, n, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-setlay="pdp" data-v="${k}" aria-pressed="${k === v}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${PSCH[k] || ""}</g></svg><b>${esc(n)}</b><small>${esc(d)}</small></button>`;
     const grp = (h, ks) => `<span class="eyebrow">${h}</span><div class="los">${LAYOUTS.pdp.filter((x) => ks.includes(x[0])).map(opt).join("")}</div>`;
-    return grp("Takeover", ["takeover", "studio", "studio2", "studio3"]) + grp("More views", ["split", "angles", "gallery", "sheet"]); };
+    return grp("Product view", ["takeover", "studio", "studio3", "sheet"]); };
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pdpviews]")) return;
     sheet({ title: "Product view", body: viewSheet(), onClick: (ev) => { if (ev.target.closest("[data-setlay]")) closeSheet(); } }); });
   const related = (p) => { const a = PRODUCTS.filter((x) => x !== p && x.cat === p.cat), b = PRODUCTS.filter((x) => x !== p && x.cat !== p.cat && x.group === p.group); return [...a, ...b].slice(0, 10); };
@@ -59,16 +51,6 @@
       <div class="stage" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button><span class="stage-c">Front</span></div>
       <div class="st-r">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}${cropNote(p)}</div>
       <div class="st-more"><span class="eyebrow">More ${esc(p.cat.toLowerCase())} &amp; ${gname(p).toLowerCase()}'s styles</span><div class="mrow">${R.map((x) => `<button type="button" data-go="#/product/${x.id}/${s.id}" title="${esc(x.name)}"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy"></button>`).join("")}</div></div>`; };
-  /* 03 · Split — two thirds image (swap in place), one third record */
-  PD.split = (p) => { const S0 = shotsOf(p);
-    return `<div class="sp-img" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button>
-        <div class="spl-th">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}</div><span class="stage-c">Front</span></div>
-      <div class="sp-r">${titleBlock(p)}${fx(p, { cls: "two" })}${fabric(p)}<div class="sp-f">${tags(p)}${cropNote(p)}</div></div>`; };
-  /* Angles — pick an angle on the left; the facts it shows light up on the right */
-  PD.angles = (p) => { const S0 = shotsOf(p);
-    return `<div class="an-th">${S0.map((d, i) => ptile(d, i, "sel" + (i ? "" : " on"))).join("")}</div>
-      <div class="an-st" data-stage><button class="stage-b" type="button" data-shot="0" aria-label="View larger"><img src="${p.src}" alt="${esc(p.name)}"></button><span class="stage-c">Front</span></div>
-      <div class="an-r">${titleBlock(p)}${fx(p)}${fabric(p)}<div class="sp-f">${tags(p)}${cropNote(p)}</div></div>`; };
   /* 05 · Side sheet and 06 · Takeover — over the list */
   const ovBar = (s, k, L, pv, nx) => `<div class="ov-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back">${ico("l")}</button><span class="ov-n">${k + 1} of ${L}</span>${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close">${ico("x")}</button></div>`;
   PD.sheet = (p, c) => { const S0 = shotsOf(p);
@@ -110,7 +92,7 @@
     if (kind !== "full") w.innerHTML = PD[v](p, [s, k, L, pv, nx]);
     else {
       w.innerHTML = `<div class="ov-scrim" data-go="#/set/${s.id}"></div>`;
-      const dp = v === "gallery" ? galleryPDP(r) : page(`<div class="pdx-amb" style="background-image:url('${p.thumb}')" aria-hidden="true"></div>` +
+      const dp = page(`<div class="pdx-amb" style="background-image:url('${p.thumb}')" aria-hidden="true"></div>` +
         head({ title: p.name, meta: `${k + 1} of ${L}`, right: vsw() + navBtns([pv.name, `#/product/${pv.id}/${s.id}`], [nx.name, `#/product/${nx.id}/${s.id}`]) }) +
         `<div class="pdx-b pdx-${v}">${PD[v](p, s)}</div>`, "fit pdx");
       dp.classList.add("pfull"); dp.setAttribute("role", "dialog"); dp.setAttribute("aria-label", p.name);
@@ -119,7 +101,7 @@
       w.append(dp); }
     queueMicrotask(() => { if (pg.parentNode) pg.after(w); else pg.append(w); });
     $$(".card", pg).forEach((c) => { if ($(`[data-save="${p.id}"]`, c)) c.classList.add("cur"); });
-    if (v !== "gallery") { wireStage(w, p);
+    { wireStage(w, p);
       w.addEventListener("click", (e) => { if (e.target.closest("[data-sw]")) return lightbox([{ type: "image", src: p.spec.swatch, thumb: p.spec.swatch, caption: `${p.name} — fabric swatch` }], 0);
         const t = e.target.closest("[data-shot]"); if (t && !t.classList.contains("sel")) lightbox(items, +t.dataset.shot); }); }
     pg._keys = (e) => { if (e.key === "ArrowLeft") go(`#/product/${pv.id}/${s.id}`); if (e.key === "ArrowRight") go(`#/product/${nx.id}/${s.id}`); };

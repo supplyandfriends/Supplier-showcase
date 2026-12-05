@@ -2937,6 +2937,17 @@ html[data-skin="stream"] .side:has(.s-nb:hover) { width: 88px; background: linea
 html[data-skin="stream"] .side:has(.s-nb:hover) .s-lab { opacity: 0; transition-delay: 0s; }
 html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }
 
+/* =================== side menu: shown on the product home, tucked away on the product lists =================== */
+.nav-edge { display: none; }
+@media (min-width: 761px) {
+  html.nav-auto .main { left: 0; }
+  html.nav-auto .side { transform: translateX(-104%); transition: transform .4s var(--ease), width .35s var(--ease), background .35s; }
+  html.nav-auto .nav-edge { display: block; position: fixed; z-index: 39; left: 0; top: 0; bottom: 0; width: 14px; }
+  html.nav-auto.nav-peek .side { transform: none; width: 300px; background: linear-gradient(90deg, var(--rail-fade) 60%, color-mix(in srgb, var(--rail-fade) 0%, transparent)); }
+  html.nav-auto.nav-peek .side .s-lab { opacity: 1; transform: none; }
+  html.nav-auto.nav-peek .nav-edge { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -2948,6 +2959,7 @@ html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }
   <main class="main" id="main"></main>
   <nav class="dock" id="dock" aria-label="Main"></nav>
   <div class="navx" data-act="burger" aria-hidden="true"></div>
+  <div class="nav-edge" aria-hidden="true"></div>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
@@ -3253,7 +3265,6 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <button class="s-nb" type="button" data-act="navoff" aria-label="Hide menu" title="Hide menu"><i></i><i></i></button>
       <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Showcase</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
       <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
@@ -3262,7 +3273,6 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         <button class="t-ic" type="button" data-act="theme" aria-label="${thmL()}" title="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button></div>`;
     $("#dock").innerHTML = `<button class="d-i d-mark" type="button" data-act="entry" aria-label="Welcome screen" data-tip="Welcome">${window.CS_MARK}</button>` +
       NAV.map(([k, l, i]) => `<button class="d-i" type="button" data-go="#/${k}" aria-label="${esc(l)}" data-tip="${esc(l)}" ${ac(cur === k)}>${ico(i)}${badge(k)}</button>`).join("") +
-      `<button class="d-i d-hide" type="button" data-act="navoff" aria-label="Hide menu" data-tip="Hide menu">${ico("menu")}</button>` +
       `<button class="d-i d-set" type="button" data-act="theme" aria-label="${thmL()}" data-tip="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button>`;
     /* product-only: every section stays in view, only Product and Saved can be opened */
     if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];
@@ -5113,13 +5123,20 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* the menu can be tucked away completely: a single menu button brings the same navigation back */
   function navMode() { root.classList.toggle("nav-off", NAV_OFF.on); if (!NAV_OFF.on) root.classList.remove("nav-open"); const b = $("#burger"); if (b) b.setAttribute("aria-expanded", "false"); }
   navMode();
+  /* on the product lists the menu is tucked away; the pointer at the left edge brings it out, already open */
+  { const edge = $(".nav-edge"), side = $("#side"), peek = (on) => root.classList.toggle("nav-peek", on && root.classList.contains("nav-auto"));
+    edge.addEventListener("mouseenter", () => peek(true));
+    side.addEventListener("mouseleave", () => peek(false));
+    side.addEventListener("focusin", () => peek(true));
+    side.addEventListener("focusout", (e) => { if (!side.contains(e.relatedTarget)) peek(false); });
+    side.addEventListener("click", (e) => { if (e.target.closest("[data-go]")) peek(false); }); }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("nav-open")) { root.classList.remove("nav-open"); $("#burger").setAttribute("aria-expanded", "false"); } });
   function route() {
     root.classList.remove("nav-open");
     const r = parse(); if (!P[r.name]) r.name = "home";
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set"); if (r.name !== "set") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });

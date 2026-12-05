@@ -1408,3 +1408,14 @@ html .side .s-nb:hover i { transform: translateX(-2px); } html .side .s-nb:hover
 html[data-skin="stream"] .side:has(.s-nb:hover) { width: 88px; background: linear-gradient(90deg, var(--page) 55%, color-mix(in srgb, var(--page) 0%, transparent)); }
 html[data-skin="stream"] .side:has(.s-nb:hover) .s-lab { opacity: 0; transition-delay: 0s; }
 html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }
+
+/* =================== side menu: shown on the product home, tucked away on the product lists =================== */
+.nav-edge { display: none; }
+@media (min-width: 761px) {
+  html.nav-auto .main { left: 0; }
+  html.nav-auto .side { transform: translateX(-104%); transition: transform .4s var(--ease), width .35s var(--ease), background .35s; }
+  html.nav-auto .nav-edge { display: block; position: fixed; z-index: 39; left: 0; top: 0; bottom: 0; width: 14px; }
+  html.nav-auto.nav-peek .side { transform: none; width: 300px; background: linear-gradient(90deg, var(--rail-fade) 60%, color-mix(in srgb, var(--rail-fade) 0%, transparent)); }
+  html.nav-auto.nav-peek .side .s-lab { opacity: 1; transform: none; }
+  html.nav-auto.nav-peek .nav-edge { display: none; }
+}

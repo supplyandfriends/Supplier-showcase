@@ -3,13 +3,20 @@
   /* the menu can be tucked away completely: a single menu button brings the same navigation back */
   function navMode() { root.classList.toggle("nav-off", NAV_OFF.on); if (!NAV_OFF.on) root.classList.remove("nav-open"); const b = $("#burger"); if (b) b.setAttribute("aria-expanded", "false"); }
   navMode();
+  /* on the product lists the menu is tucked away; the pointer at the left edge brings it out, already open */
+  { const edge = $(".nav-edge"), side = $("#side"), peek = (on) => root.classList.toggle("nav-peek", on && root.classList.contains("nav-auto"));
+    edge.addEventListener("mouseenter", () => peek(true));
+    side.addEventListener("mouseleave", () => peek(false));
+    side.addEventListener("focusin", () => peek(true));
+    side.addEventListener("focusout", (e) => { if (!side.contains(e.relatedTarget)) peek(false); });
+    side.addEventListener("click", (e) => { if (e.target.closest("[data-go]")) peek(false); }); }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("nav-open")) { root.classList.remove("nav-open"); $("#burger").setAttribute("aria-expanded", "false"); } });
   function route() {
     root.classList.remove("nav-open");
     const r = parse(); if (!P[r.name]) r.name = "home";
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set"); if (r.name !== "set") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   addEventListener("hashchange", () => { if (!$("#app").hidden) route(); else if (location.hash.length > 2) enter(null); });

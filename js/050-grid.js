@@ -100,6 +100,13 @@
   const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
   RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
   RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p) => fcard(p, sid, 0)).join("")}</div>`;
+  /* shelves: the page keeps vertical scrolling; a shelf moves sideways with a trackpad swipe, shift + wheel, or a mouse drag */
+  function shelfDrag(el) { let d = null, moved = false;
+    el.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; d = { x: e.clientX, l: el.scrollLeft }; moved = false; });
+    addEventListener("pointermove", (e) => { if (!d) return; const dx = e.clientX - d.x; if (!moved && Math.abs(dx) > 6) { moved = true; el.classList.add("drag"); } if (moved) el.scrollLeft = d.l - dx; });
+    addEventListener("pointerup", () => { if (!d) return; d = null; el.classList.remove("drag"); });
+    el.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    el.addEventListener("dragstart", (e) => e.preventDefault()); }
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
     const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" || k === "fpin" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
     if (+g.dataset.n === n) return; g.dataset.n = n;
@@ -131,16 +138,17 @@
   const layoutSheet = (s, v) => LSV(s, v);
   /* the filter sheet as a visual menu: every choice is a card with the garments it would show */
   const filterSheet = (s) => { const f = fOf(s.id), g2 = new Set(s.list.map((p) => p.group)).size > 1, cats = CATS.filter((c) => s.list.some((p) => p.cat === c));
-    const pics = (L, n) => { const seen = new Set(), out = []; for (const p of L) { if (seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
-    const card = (k, v, label, L, cls = "", extra = "") => { const on = f[k] === v, n = countF(s, k, on ? (k === "spec" ? false : null) : v), ps = pics(L, 3);
-      return `<button type="button" class="fcd ${cls}${on ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${on}" ${!on && !n ? "disabled" : ""}><span class="fcd-p fcd-p${ps.length}">${extra}${ps.map((p) => `<img src="${p.thumb}" alt="" loading="lazy" decoding="async">`).join("")}</span><span class="fcd-t"><b>${esc(label)}</b><small>${on ? "Selected" : n + " styles"}</small></span><i class="fcd-k" aria-hidden="true">${ico("check")}</i></button>`; };
-    const grp = (h, body, cls = "") => `<section class="fgp"><span class="eyebrow">${h}</span><div class="fcds ${cls}">${body}</div></section>`;
+    const used = new Set(), pics = (L, n) => { const out = []; for (const p of L) { if (used.has(orig(p))) continue; used.add(orig(p)); out.push(p); if (out.length === n) break; } if (!out.length && L[0]) out.push(L[0]); return out; };
+    const card = (k, v, label, L, cls = "", extra = "") => { const on = f[k] === v, n = countF(s, k, v), ps = pics(L, 1);
+      return `<button type="button" class="fcd ${cls}${on ? " on" : ""}" data-fk="${k}" data-fv="${v}" aria-pressed="${on}" ${!on && !n ? "disabled" : ""}><span class="fcd-p">${extra}${ps.map((p) => `<img src="${p.thumb}" alt="" loading="lazy" decoding="async">`).join("")}</span><span class="fcd-t"><b>${esc(label)}</b><small>${n} style${n === 1 ? "" : "s"}</small></span></button>`; };
+    const cur = { g: f.g === "Mens" ? "Men" : f.g === "Womens" ? "Women" : "All", cat: f.cat || "All", look: f.look ? LOOKS.find((l) => l[0] === f.look)[1] : "All", tone: f.tone ? TONES.find((t) => t[0] === f.tone)[1] : "All", spec: f.spec ? "Spec recorded" : "All" };
+    const grp = (h, k, body, cls = "") => `<section class="fgp"><span class="eyebrow">${h}<em>${esc(cur[k])}</em></span><div class="fcds ${cls}">${body}</div></section>`;
     const by = (fn) => s.list.filter(fn);
-    return (g2 ? grp("Gender", card("g", "Womens", "Women", by((p) => p.group === "Womens"), "big") + card("g", "Mens", "Men", by((p) => p.group === "Mens"), "big")) : "") +
-      (cats.length > 1 ? grp("Category", cats.map((c) => card("cat", c, c, by((p) => p.cat === c), "one")).join(""), "c3") : "") +
-      grp("Look", LOOKS.map(([id, l, ids]) => card("look", id, l, by((p) => ids.has(orig(p))))).join("")) +
-      grp("Tone", TONES.map(([id, l]) => card("tone", id, l, by((p) => toneOf(p) === id), "tone tone-" + id)).join(""), "c3") +
-      (s.list.some((p) => p.spec) ? grp("Details", card("spec", true, "Spec recorded", by((p) => p.spec), "wide", p0spec(s))) : ""); };
+    return (g2 ? grp("Gender", "g", card("g", "Womens", "Women", by((p) => p.group === "Womens"), "big") + card("g", "Mens", "Men", by((p) => p.group === "Mens"), "big")) : "") +
+      (cats.length > 1 ? grp("Category", "cat", cats.map((c) => card("cat", c, c, by((p) => p.cat === c), "fcd-1")).join(""), "fc3") : "") +
+      grp("Look", "look", LOOKS.map(([id, l, ids]) => card("look", id, l, by((p) => ids.has(orig(p))))).join(""), "fc3") +
+      grp("Tone", "tone", TONES.map(([id, l]) => card("tone", id, l, by((p) => toneOf(p) === id), "tone tone-" + id)).join(""), "fc3") +
+      (s.list.some((p) => p.spec) ? grp("Details", "spec", card("spec", true, "Spec recorded", by((p) => p.spec), "wide", p0spec(s))) : ""); };
   const p0spec = (s) => { const p = s.list.find((x) => x.spec); return p && p.spec.swatch ? `<img class="fcd-sw" src="${p.spec.swatch}" alt="" loading="lazy">` : ""; };
 
   /* ---------- Product home: Women and Men, then categories, then collections ---------- */
@@ -192,7 +200,7 @@
       if (key === lastKey) return; lastKey = key; pg._stopGlide && pg._stopGlide();
       if (!L.length) body.innerHTML = `<div class="empty"><b>No styles match</b><p>Try another category or remove a filter.</p><button class="btn" type="button" data-fx="all">Clear filters</button></div>`;
       else if (isF(v)) { body.textContent = ""; body.append(frameEl(v, L.length === PRODUCTS.length ? null : L)); }
-      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); if (v === "n4" || v === "n3" || v === "fpin") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
+      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(shelfDrag); if (v === "n4" || v === "n3" || v === "fpin") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
       if (anim && !RMQ.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
     draw(false);
     requestAnimationFrame(() => { pg.scrollTop = SCR[s.id] || 0; });

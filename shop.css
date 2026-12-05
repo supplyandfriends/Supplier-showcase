@@ -1546,3 +1546,31 @@ html .lsx .on .lsx-g { background: color-mix(in srgb, var(--invc) 12%, transpare
 @media (max-width: 760px) { .lsx-sps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* framed pinterest: one size, columns set at different heights */
 .gx-fpin .pin-sp { display: block; width: 100%; }
+
+/* ---------- Shelves: 32px sides, square pictures, drag sideways ---------- */
+html .page.gpage[data-gview="shelves"] { --pad: 32px; }
+.page.gpage[data-gview="shelves"] .gc-p, .page.gpage[data-gview="shelves"] .gc-p img { border-radius: 0; }
+.page.gpage[data-gview="shelves"] .gx-shelf { scroll-snap-type: none; cursor: grab; overscroll-behavior-x: contain; }
+.page.gpage[data-gview="shelves"] .gx-shelf.drag { cursor: grabbing; } .gx-shelf.drag .gc { pointer-events: none; }
+@media (max-width: 760px) { html .page.gpage[data-gview="shelves"] { --pad: 16px; } }
+
+/* ---------- Filter sheet: clean and minimal ---------- */
+.fgp + .fgp { margin-top: 26px; }
+.fgp .eyebrow { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 10px !important; }
+.fgp .eyebrow em { font: 500 12px/1 var(--font); font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.fcds, .fcds.fc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
+html .fcd { border-radius: 10px; box-shadow: none; transform: none; }
+html .fcd:hover:not(:disabled) { transform: none; background: color-mix(in srgb, var(--ink) 7%, var(--sh2)); }
+html .fcd .fcd-p, html .fcd.big .fcd-p, html .fcd.one .fcd-p, html .fcd.wide .fcd-p { height: 78px; background: none; }
+html .fcd .fcd-p img { height: 80%; max-width: 70%; transform: none !important; filter: none; }
+html .fcd .fcd-sw { display: none; }
+.fcd.wide { grid-template-columns: 1fr; }
+.fcd-t { padding: 4px 10px 10px; text-align: center; justify-items: center; }
+.fcd-t b { font-size: 12px; max-width: 100%; } .fcd-t small { font-size: 11px; }
+html .fcd.on { background: var(--inv); color: var(--invc); } html .fcd.on .fcd-t small { color: color-mix(in srgb, var(--invc) 65%, transparent); }
+.fcd-k { display: none; }
+.gsh > footer { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; padding: 12px 18px 18px; }
+.gsh > footer .btn { height: 46px; padding: 0 16px; border-radius: 10px; font-size: 13px; }
+.gsh > footer .btn.ghost { background: var(--sh2); } .gsh > footer .btn.ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 9%, var(--sh2)); }
+.gsh > footer .btn:disabled { opacity: .4; }
+html .fcd.on, html .fcd.on:hover:not(:disabled) { background: var(--inv); color: var(--invc); box-shadow: none; }

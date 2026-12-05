@@ -21,10 +21,10 @@
       if (Math.abs(c) < best) { best = Math.abs(c); bk = i; } });
     if (bk !== cur) { cur = bk; const p = LIST[bk]; cap.textContent = ""; cap.append(h("small", {}, p.note.replace("Womens", "Women").replace("Mens", "Men")), h("b", {}, p.name)); } }
   function tick(now) { const dt = Math.min(64, now - last) / 1000; last = now;
-    const walk = !RM.matches && !hov && !dn && now - held > 2500 && !Inspector.isOpen() && !document.hidden ? W * 0.11 : 0;
-    v += (walk - v) * Math.min(1, dt * 2.5); x += v * dt; draw(); requestAnimationFrame(tick); }
+    const walk = !RM.matches && !hov && !dn && now - held > 1200 && !Inspector.isOpen() && !document.hidden ? W * 0.3 : 0;
+    v += (walk - v) * Math.min(1, dt * 4); x += v * dt; draw(); requestAnimationFrame(tick); }
   let dragT = 0; addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
-    x += clamp(d, -160, 160) * 1.4; v = 0; held = performance.now(); hint.classList.add("off"); draw(); }, { passive: false });
+    x += clamp(d, -240, 240) * 2; v = 0; held = performance.now(); hint.classList.add("off"); draw(); }, { passive: false });
   let dn = null; stage.addEventListener("pointerdown", (e) => { dn = { x: e.clientX, x0: x, moved: false }; });
   addEventListener("pointermove", (e) => { if (!dn) return; const dx = e.clientX - dn.x; if (Math.abs(dx) > 6) dn.moved = true; if (dn.moved) { x = dn.x0 - dx; v = 0; draw(); } });
   addEventListener("pointerup", () => { if (!dn) return; if (dn.moved) { dragT = performance.now(); held = dragT; hint.classList.add("off"); } dn = null; });

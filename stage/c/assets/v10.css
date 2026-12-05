@@ -11,12 +11,8 @@ html, body { background: transparent !important; }
 .at-lens { position: absolute; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; background-repeat: no-repeat; background-color: var(--at-g); box-shadow: 0 0 0 2px var(--at-g), 0 0 0 3px var(--c1), 0 18px 40px rgba(0,0,0,.25); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
 .at-f.is-lens .at-lens { opacity: 1; transform: none; }
 .at-t:not([data-per="1"]) .at-lens { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
-.at-m small { display: block; font-size: 11px; color: var(--c3); margin-bottom: 10px; letter-spacing: .02em; }
-.at-m h2 { margin: 0 0 22px; font: 700 clamp(22px, 3vw, 40px)/1.05 var(--display); letter-spacing: -.025em; max-width: 16ch; }
 .at-t:not([data-per="1"]) .at-m h2 { font-size: 15px; margin-bottom: 10px; } .at-t:not([data-per="1"]) .at-m small { margin-bottom: 4px; }
 .at-cr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.at-cr figure { margin: 0; will-change: transform; }
-.at-cr span { display: block; aspect-ratio: 1; border-radius: 12px; background-color: var(--at-g2); background-size: 300%; background-repeat: no-repeat; }
 .at-cr figcaption { margin-top: 6px; font-size: 11px; color: var(--c2); }
 .at-t[data-per="3"] .at-cr figcaption, .at-t[data-per="4"] .at-cr figcaption { display: none; } .at-t[data-per="4"] .at-cr { gap: 5px; }
 .at-pg { position: fixed; right: 16px; top: 64px; bottom: 90px; width: 2px; background: var(--b1); }
@@ -24,3 +20,12 @@ html, body { background: transparent !important; }
 @media (max-width: 760px) { .at-t { padding: 60px 12px 130px; gap: 28px 10px; } .at-s { grid-template-columns: 1fr; gap: 14px; } .at-f { cursor: zoom-in; } }
 .g-nobg body { background: var(--bg1); } .g-nobg .at-cr span { background-color: var(--bg2); } .g-nobg .at-lens { background-color: var(--bg1); }
 .g-notext .at-m small, .g-notext .at-m h2, .g-notext .at-cr figcaption { display: none; }
+
+/* text and detail tiles: quieter type, square detail shots and films */
+.at-m { max-width: 460px; }
+.at-m small { display: block; font: 400 11px/1.4 var(--body); color: var(--c3); margin-bottom: 8px; letter-spacing: .02em; }
+.at-m h2 { margin: 0 0 18px; font: 500 clamp(17px, 1.5vw, 21px)/1.25 var(--display); letter-spacing: -.01em; max-width: 26ch; }
+.at-cr { will-change: transform; }
+.at-cr figure { margin: 0; }
+.at-cr span, .at-cr img, .at-cr video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0; background-color: var(--at-g2); background-size: 300%; background-repeat: no-repeat; }
+.at-cr figcaption { margin-top: 6px; font-size: 11px; color: var(--c2); }

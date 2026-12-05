@@ -15,7 +15,7 @@
   let x = 0, tx = 0, max = 0, raf = 0, W = innerWidth, CX = [], tint = -1;
   const size = () => { W = innerWidth; max = Math.max(0, track.scrollWidth - W); tx = clamp(tx, 0, max); x = clamp(x, 0, max); CX = cards.map((c) => c.offsetLeft + c.offsetWidth / 2); kick(); };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  function loop() { raf = 0; x += (tx - x) * (RM.matches ? 1 : 0.09); if (Math.abs(tx - x) < 0.2) x = tx;
+  function loop() { raf = 0; x += (tx - x) * (RM.matches ? 1 : 0.2); if (Math.abs(tx - x) < 0.5) x = tx;
     track.style.transform = `translate3d(${-x}px,0,0)`;
     let best = 0, bd = 1e9;
     cards.forEach((c, i) => { const cx = CX[i] - x, q = (cx - W / 2) / (W / 2), aq = Math.abs(q);
@@ -27,7 +27,7 @@
     if (best !== tint && LIST[best]) { tint = best; glow.style.setProperty("--c", LIST[best].color); }
     bar.style.transform = `scaleX(${max ? (x / max).toFixed(4) : 1})`;
     if (x !== tx) raf = requestAnimationFrame(loop); }
-  addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); tx = clamp(tx + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.2, 0, max); kick(); }, { passive: false });
+  addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); tx = clamp(tx + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.6, 0, max); kick(); }, { passive: false });
   let dn = null; stage.addEventListener("pointerdown", (e) => (dn = { x: e.clientX, t: tx, moved: false, h: [[performance.now(), e.clientX]] }));
   addEventListener("pointermove", (e) => { if (!dn) return; const d = e.clientX - dn.x; if (Math.abs(d) > 5) dn.moved = true; if (dn.moved) { tx = clamp(dn.t - d, 0, max); kick(); dn.h.push([performance.now(), e.clientX]); if (dn.h.length > 5) dn.h.shift(); } });
   addEventListener("pointerup", () => { if (!dn) return; if (dn.moved) { dragT = performance.now(); const a = dn.h[0], b = dn.h[dn.h.length - 1]; tx = clamp(tx - ((b[1] - a[1]) / Math.max(16, b[0] - a[0])) * 320, 0, max); kick(); } dn = null; });

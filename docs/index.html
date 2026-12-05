@@ -3017,6 +3017,8 @@ html body .gc .gpv .gpv-s.on { opacity: 1; transform: scale(1.1) translate3d(var
 
 /* ---------- Product lists: spacing choice (0 / 16 / 24 / 32) ---------- */
 .page.gpage.gsp-0 { --pad: 0px; }
+.page.gpage.gsp-4 { --pad: 4px; --gg2: 4px; --gt: 4px; }
+.page.gpage.gsp-8 { --pad: 8px; --gg2: 8px; --gt: 8px; }
 .page.gpage.gsp-16 { --pad: 16px; --gg2: 16px; --gt: 16px; }
 .page.gpage.gsp-24 { --pad: 24px; --gg2: 24px; --gt: 24px; }
 .page.gpage.gsp-32 { --pad: 32px; --gg2: 32px; --gt: 32px; }
@@ -3025,7 +3027,8 @@ html .page.gpage.gsp .gph, html .page.gpage.gsp .gph.stuck { margin-left: calc(-
 html .page.gpage.gsp.gh-inv .gph, html .page.gpage.gsp.gh-inv .gph.stuck { margin: 0; }
 .page.gpage.gsp-0 .gtop .fact { padding: 0 32px; }
 /* top: the gap under the header's icons equals the chosen value */
-.page.gpage.gsp:not(.gsp-0) > .gtop { padding-top: calc(var(--gt) - 16px); }
+.page.gpage.gsp:not(.gsp-0) > .gtop { padding-top: 0; margin-top: calc(var(--gt) - 16px); }
+.page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { margin-top: 0; }
 .page.gpage.gsp.gh-inv:not(.gsp-0) > .gtop { padding-top: calc(54px + var(--gt)); }
 .page.gpage.gsp:not(.gsp-0) .gbody > .gx { padding-top: 0; }
 /* gaps between pictures */
@@ -3771,9 +3774,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   const layoutSheet = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
     const hd = (k, nm, d) => `<button type="button" class="lo lo-h${(S.L.ghd || "solid") === k ? " on" : ""}" data-ghd="${k}" aria-pressed="${(S.L.ghd || "solid") === k}"><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><b>${nm}</b><small>${d}</small></button>`;
-    const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : +k / 2.6}px;--t:${k === "" ? 6 : k === "0" ? 6 : +k / 2.6}px;--gp:${k === "" || k === "0" ? 5 : +k / 2.6}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
+    const sp = (k, nm, d) => { const on = (S.L.gsp || "") === k; return `<button type="button" class="lo lo-sp${on ? " on" : ""}" data-gsp="${k}" aria-pressed="${on}"><span class="lo-ss" style="--s:${k === "" ? 8 : Math.max(1, +k / 2.6)}px;--t:${k === "" ? 6 : k === "0" ? 6 : Math.max(1, +k / 2.6)}px;--gp:${k === "" || k === "0" ? 5 : Math.max(1, +k / 2.6)}px"><i></i><i></i><i></i></span><b>${nm}</b><small>${d}</small></button>`; };
     return `<span class="eyebrow">Header</span><div class="los">${hd("solid", "Solid", "Plain icons on the page colour")}${hd("invert", "Inverted", "No background; the icons and title flip colour over the pictures")}</div>
-      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins; top and gaps as they are")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
+      <span class="eyebrow">Spacing</span><div class="los">${sp("", "Original", "Each layout's own margins and gaps")}${sp("0", "Edge to edge", "No side margins; top and gaps as they are")}${sp("4", "4", "4px sides, top and between pictures")}${sp("8", "8", "8px sides, top and between pictures")}${sp("16", "16", "16px sides, top and between pictures")}${sp("24", "24", "24px sides, top and between pictures")}${sp("32", "32", "32px sides, top and between pictures")}</div>
       <span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
       <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
       <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
@@ -3849,7 +3852,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const syncNav = () => $$(".ctb", pg).forEach((b) => { const on = (f.cat || "") === b.dataset.cat; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const openLayout = () => { const w = sheet({ title: "Layout", body: layoutSheet(s, v), onClick: (e) => {
         const h = e.target.closest("[data-ghd]"); if (h) { S.L.ghd = h.dataset.ghd; save(); pg.classList.toggle("gh-inv", S.L.ghd === "invert"); $$("[data-ghd]", w).forEach((x) => { const on = x === h; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); return; }
-        const q = e.target.closest("[data-gsp]"); if (q) { S.L.gsp = q.dataset.gsp; save(); pg.classList.remove("gsp", "gsp-0", "gsp-16", "gsp-24", "gsp-32"); if (S.L.gsp) pg.classList.add("gsp", "gsp-" + S.L.gsp); $$("[data-gsp]", w).forEach((x) => { const on = x === q; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); const b = $(".gx-pin", pg); if (b) { delete b.dataset.n; pinLay(b.parentNode); } return; }
+        const q = e.target.closest("[data-gsp]"); if (q) { S.L.gsp = q.dataset.gsp; save(); pg.classList.remove("gsp", "gsp-0", "gsp-4", "gsp-8", "gsp-16", "gsp-24", "gsp-32"); if (S.L.gsp) pg.classList.add("gsp", "gsp-" + S.L.gsp); $$("[data-gsp]", w).forEach((x) => { const on = x === q; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); const b = $(".gx-pin", pg); if (b) { delete b.dataset.n; pinLay(b.parentNode); } return; }
         const o = e.target.closest("[data-gl]"); if (!o || o.dataset.gl === v) return; v = o.dataset.gl; S.L.prodList = v; save(); $$(".lo", w).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); pg.scrollTop = 0; draw(true); } }); w._kind = "layout"; };
     const openFilter = () => { const w = sheet({ title: "Filter", body: filterSheet(s), foot: `<button type="button" class="btn ghost gsh-clr" data-fx="all" ${!nActive(f) && !f.cat ? "disabled" : ""}>Clear all</button><button type="button" class="btn pri gsh-go" data-x>Show ${applyF(s).length} styles</button>`, onClick: (e) => {
         const c = e.target.closest("[data-fk]"); if (c && !c.disabled) { const k = c.dataset.fk; if (k === "spec") f.spec = !f.spec; else f[k] = f[k] === c.dataset.fv ? null : c.dataset.fv; syncNav(); draw(true); refreshFilterSheet(); return; }

@@ -93,7 +93,7 @@
       <button type="button" class="cg-c cg-more" data-go="#/hub/categories"><span class="cg-plus">${ico("plus")}</span><span class="cg-t"><b>All categories</b><small>${all.length} categories</small></span></button></div></section>`; };
   /* ---------- the collections, full screen, moving sideways as you scroll; then the wall slides up over them ---------- */
   const l1ColR = () => { const I = hubItems("collections");
-    return `<section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr"><header class="l1-st cr-h"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
+    return `<header class="l1-st l1-sth"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header><section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr">${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
@@ -151,6 +151,9 @@
     crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
+    /* section titles and category tiles rise in from below as they come into view */
+    const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".l1-st, .cg-c", pg).forEach((x, i) => { x.style.setProperty("--ri", x.classList.contains("cg-c") ? i % 6 : 0); rio.observe(x); }); sig.addEventListener("abort", () => rio.disconnect());
     /* the card tracks: arrows, mouse drag, and frames that turn between front and close-up while in view */
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;

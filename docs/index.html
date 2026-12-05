@@ -4068,6 +4068,25 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .l1-board .l1-sel, .l1-slide .l1-sel { margin-top: 0; box-shadow: none; }
 @media (max-width: 760px) { .l1-cb { height: auto; } .l1-cb .hx-bn, .l1-cb .hx-bn[style] { height: 220svh; } }
 .gn-s > .gn-ims, .gn-s > .gn-t { position: relative; z-index: 1; }
+/* section titles: centred, the line beneath, lots of air; they rise in from below */
+.l1 .l1-st { display: grid; justify-items: center; gap: 16px; padding: clamp(120px, 18vh, 200px) 24px clamp(56px, 9vh, 96px); text-align: center; background: var(--page); }
+.l1 .l1-st h2 { font-size: clamp(44px, 5.6vw, 92px); }
+.l1 .l1-st p { white-space: normal; max-width: 52ch; font-size: 16px; }
+.l1 .l1-st > * { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.l1 .l1-st > p { transition-delay: .12s; }
+.l1 .l1-st.in > * { opacity: 1; transform: none; }
+.l1-sth { position: relative; z-index: 1; }
+.l1-cg { display: block; height: auto; padding: 0 8px 8px; }
+.l1-cg .cg-g { height: calc(100svh - 16px); }
+.cg-c { opacity: 0; transform: translateY(48px); transition: opacity .8s var(--ease) calc(var(--ri, 0) * 70ms), transform 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--ri, 0) * 70ms); }
+.cg-c.in { opacity: 1; transform: none; }
+.l1-cb { display: block; height: auto; padding: 0; }
+.l1-cb .hx-bn, .l1-cb .hx-bn[style] { height: 100svh; }
+.l1 .l1-sel .l1-fh { padding: clamp(120px, 18vh, 200px) 24px clamp(56px, 9vh, 96px); }
+@media (max-width: 760px) { .l1 .l1-st { padding: 96px 20px 40px; } .l1 .l1-st h2 { font-size: 44px; } .l1-cg .cg-g { height: auto; } }
+@media (prefers-reduced-motion: reduce) { .l1 .l1-st > *, .cg-c { opacity: 1; transform: none; transition: none; } }
+.l1 .l1-st { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; align-items: center; justify-content: stretch; }
+.l1 .l1-st > h2, .l1 .l1-st > p { justify-self: center; margin-left: auto; margin-right: auto; grid-column: 1; }
 
 </style>
 </head>
@@ -5956,7 +5975,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <button type="button" class="cg-c cg-more" data-go="#/hub/categories"><span class="cg-plus">${ico("plus")}</span><span class="cg-t"><b>All categories</b><small>${all.length} categories</small></span></button></div></section>`; };
   /* ---------- the collections, full screen, moving sideways as you scroll; then the wall slides up over them ---------- */
   const l1ColR = () => { const I = hubItems("collections");
-    return `<section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr"><header class="l1-st cr-h"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
+    return `<header class="l1-st l1-sth"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header><section class="l1-cr" id="l1-cols" data-cr data-sec="cols"><div class="cr-pin"><div class="cr-tr">${I.map((x, i) => `<button type="button" class="cr-c" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hc-m cr-m" data-cy>${bFrames(x).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="cr-l"><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}<button type="button" class="cr-c cr-more" data-go="#/hub/collections"><span class="cg-plus">${ico("plus")}</span><span class="cr-l"><b>All collections</b></span></button></div></div></section>`; };
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
@@ -6014,6 +6033,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
+    /* section titles and category tiles rise in from below as they come into view */
+    const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".l1-st, .cg-c", pg).forEach((x, i) => { x.style.setProperty("--ri", x.classList.contains("cg-c") ? i % 6 : 0); rio.observe(x); }); sig.addEventListener("abort", () => rio.disconnect());
     /* the card tracks: arrows, mouse drag, and frames that turn between front and close-up while in view */
     $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
       sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;

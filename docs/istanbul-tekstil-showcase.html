@@ -3412,13 +3412,17 @@ html.nav-off .l1-t { padding-left: var(--gut); }
 html.nav-off .burger, html.nav-off .burger:hover { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 html.nav-off .burger:hover { opacity: .7; }
 
-/* Layout 01: the collections slide up off the wall, which waits behind them, held still; more air before the wall */
-.l1 .l1-body > .l1-sec { position: relative; background: var(--page); box-shadow: 0 0 0 100vw var(--page); clip-path: inset(0 -100vw); }
+/* Layout 01: more air between the collections and the wall */
 .l1 .l1-body > .l1-sec:has(.l1-cols) { padding-bottom: clamp(120px, 18vh, 220px); }
-.l1-sel.l1-rv { position: relative; z-index: -1; padding-top: clamp(110px, 16vh, 200px); }
 /* Layout 01: every caption centred under its picture */
 .l1 .l1-cats figcaption, .l1 .l1-cols figcaption, .l1 .l1-it .l1-cap { text-align: center; align-items: center; justify-content: center; justify-items: center; }
 .l1 .l1-cols figcaption > * { margin-left: auto; margin-right: auto; }
+
+/* Layout 01 wall: some frames hold a close-up or two and turn to them slowly */
+.l1-cy img { opacity: 0; transition: opacity 1.4s var(--ease), transform 1.2s var(--ease); }
+.l1-cy img.on { opacity: 1; }
+.l1-it-f .l1-m img.l1-x { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
+.l1 .l1-sel { margin-top: clamp(40px, 6vh, 80px); }
 
 </style>
 </head>
@@ -5213,16 +5217,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="jpl-cg l1-cg">${cols.map((c, i) => `<figure class="lv" style="--i:${i}"><span class="jpl-no">Pl. ${String.fromCharCode(65 + i)}</span>${J.d(c)}<figcaption><b>${esc(c.label)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}${J.go(c.h, `${c.n} styles`)}</figcaption></figure>`).join("")}</div></section>`, "jv n2-jv l1-sec"); };
 
   /* ---------- the selected wall: flat-lays, close-ups and films, mixed ---------- */
-  const l1Items = () => { const P0 = gallery(), F = [], D = [], V = [];
-    P0.slice(0, 16).forEach((p) => F.push({ k: "f", p, ar: arOf(p.w, p.h, .8) }));
-    P0.forEach((p) => { const d = (p.shots || []).filter((s) => s.type !== "video"); if (d.length && D.length < 10) D.push({ k: "d", p, s: d[D.length % d.length], ar: arOf(d[D.length % d.length].w, d[D.length % d.length].h, 1) }); });
-    const VV = [...vidsOf(P0), ...ALLV.filter((v) => !P0.includes(v.p))]; VV.slice(0, 6).forEach((v) => V.push({ k: "v", p: v.p, s: v.s, ar: arOf(v.s.w, v.s.h, .75) }));
+  const stillsOf = (p) => (p.shots || []).filter((s) => s.type !== "video" && s.src);
+  const l1Items = () => { const G0 = gallery(), P0 = [...G0, ...PRODUCTS.filter((p) => !G0.includes(p) && stillsOf(p).length)], F = [], D = [], V = [];
+    /* flat-lays; every other one also carries two close-ups it turns to now and then */
+    P0.slice(0, 26).forEach((p, i) => F.push({ k: "f", p, ar: arOf(p.w, p.h, .8), alt: i % 2 ? [] : stillsOf(p).slice(-2) }));
+    P0.slice(26).concat(P0).forEach((p) => { const d = stillsOf(p); if (d.length && D.length < 16) { const s0 = d[D.length % d.length]; D.push({ k: "d", p, s: s0, ar: arOf(s0.w, s0.h, 1), alt: D.length % 3 ? [] : d.filter((x) => x !== s0).slice(0, 2) }); } });
+    const VV = [...vidsOf(P0), ...ALLV.filter((v) => !P0.includes(v.p))]; VV.slice(0, 12).forEach((v) => V.push({ k: "v", p: v.p, s: v.s, ar: arOf(v.s.w, v.s.h, .75) }));
     const pat = "fdfvfdfvdffdvf", out = [], src = { f: F, d: D, v: V }, at = { f: 0, d: 0, v: 0 };
     for (let i = 0; out.length < F.length + D.length + V.length && i < 200; i++) { const k = pat[i % pat.length]; if (at[k] < src[k].length) out.push(src[k][at[k]++]); }
     return out; };
   const l1Item = (it, i) => { const p = it.p, lab = it.k === "f" ? "Flat-lay" : it.k === "d" ? (it.s.label || "Close-up") : "Film";
-    const m = it.k === "v" ? `<video muted loop playsinline preload="none" poster="${it.s.poster}" src="${it.s.src}" data-l1v></video>` : `<img src="${it.k === "f" ? p.src : it.s.src}" alt="" loading="lazy" decoding="async">`;
-    return `<button type="button" class="l1-it l1-it-${it.k} lv" style="--ar:${it.ar};--c:${p.color};--i:${i % 3}" data-go="#/product/${p.id}/all" data-h="${(1 / it.ar).toFixed(3)}" aria-label="${esc(p.name)} — ${esc(lab)}"><span class="l1-m">${m}</span><span class="l1-cap"><b>${esc(p.name)}</b><small>${esc(lab)}</small></span></button>`; };
+    const alt = (it.alt || []).map((s) => `<img class="l1-x" data-src="${s.src}" alt="" decoding="async">`).join("");
+    const m = it.k === "v" ? `<video muted loop playsinline preload="none" poster="${it.s.poster}" src="${it.s.src}" data-l1v></video>` : `<img class="on" src="${it.k === "f" ? p.src : it.s.src}" alt="" loading="lazy" decoding="async">${alt}`;
+    return `<button type="button" class="l1-it l1-it-${it.k} lv" style="--ar:${it.ar};--c:${p.color};--i:${i % 3}" data-go="#/product/${p.id}/all" data-h="${(1 / it.ar).toFixed(3)}" aria-label="${esc(p.name)} — ${esc(lab)}"><span class="l1-m${alt ? " l1-cy" : ""}">${m}</span><span class="l1-cap"><b>${esc(p.name)}</b><small>${esc(lab)}</small></span></button>`; };
   const l1Sel = () => { const L = l1Items();
     return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
@@ -5248,24 +5255,32 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       wall.innerHTML = ""; cols = Array.from({ length: n }, (_, i) => { const c = document.createElement("div"); c.className = "l1-col"; c.dataset.c = i; wall.append(c); return c; });
       const h = new Array(n).fill(0); items.forEach((it) => { const j = h.indexOf(Math.min(...h)); cols[j].append(it); h[j] += +it.dataset.h + .12; }); };
     layout();
-    /* the wall sits behind the collections (z-index -1), held still while they slide up and off it */
-    const rv = sel && !RM && innerWidth > 760, cov = sel && $(".l1-cols", pg)?.closest(".l1-sec");
-    const rvFit = () => { if (!sel) return; const on = rv && innerWidth > 760, vh = pg.clientHeight; sel.classList.toggle("l1-rv", on);
-      sel.style.marginTop = on ? `${-vh}px` : ""; sel.style.marginBottom = on ? `${vh}px` : ""; if (!on) sel.style.translate = ""; };
-    rvFit();
     /* films on the wall play only while they are on screen */
     const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !RM) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { root: pg, threshold: .25 });
     $$("[data-l1v]", pg).forEach((v) => vio.observe(v));
+    /* now and then one frame on screen turns, slowly, to a close-up of the same garment */
+    const cy = $$(".l1-cy", pg), seen = new Set();
+    if (cy.length && !RM) { const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else seen.delete(e.target); }), { root: pg, rootMargin: "200px 0px" });
+      cy.forEach((c) => cio.observe(c));
+      const turn = setInterval(() => { if (!pg.isConnected) return clearInterval(turn); const L = [...seen]; if (!L.length) return; const c = L[Math.floor(Math.random() * L.length)], im = $$("img", c), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length];
+        if (!nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 2400);
+      sig.addEventListener("abort", () => { clearInterval(turn); cio.disconnect(); }); }
+    /* smooth scrolling: the wheel eases the page instead of stepping it */
+    if (!RM && matchMedia("(pointer: fine)").matches) { let to = pg.scrollTop, cur = to, ani = 0;
+      const step = () => { cur += (to - cur) * .12; if (Math.abs(to - cur) < .5) { cur = to; ani = 0; } pg.scrollTop = cur; if (ani) ani = requestAnimationFrame(step); };
+      pg.addEventListener("wheel", (e) => { if (e.ctrlKey || e.defaultPrevented || e.target.closest(".sheet, .gsh, [data-noscroll]")) return; e.preventDefault();
+        if (!ani) { cur = to = pg.scrollTop; } const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * pg.clientHeight : e.deltaY;
+        to = Math.max(0, Math.min(pg.scrollHeight - pg.clientHeight, to + d)); if (!ani) ani = requestAnimationFrame(step); }, { passive: false, signal: sig });
+      sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
     let raf = 0;
     const run = () => { raf = 0; if (RM) return; const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
-      if (sel && sel.classList.contains("l1-rv") && cov) { const cb = cov.getBoundingClientRect().bottom - top; sel.style.translate = `0 ${Math.min(vh, Math.max(0, vh - cb)).toFixed(1)}px`; }
       if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
       if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
       };
     run();
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });
-    addEventListener("resize", () => { layout(); rvFit(); run(); }, { signal: sig });
+    addEventListener("resize", () => { layout(); run(); }, { signal: sig });
     new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); vio.disconnect(); l1AC.abort(); } }).observe($("#main"), { childList: true }); }
 
   const l1Prev = P.collection;

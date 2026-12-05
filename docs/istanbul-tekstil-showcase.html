@@ -3302,6 +3302,12 @@ html[data-skin][data-theme] .gpage .gph .ph-r { gap: 4px; }
 .ib-col b { display: none; }
 .gnav-fab { border-radius: 50%; }
 
+/* Takeover 1 bar: category beside the back arrow, the name a little larger in the middle */
+.tk1-l { justify-self: start; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tk1-l span { font: 400 13px/1.3 var(--font); color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk1-t b { font: 500 16px/1.3 var(--font); letter-spacing: -.005em; }
+@media (max-width: 900px) { .tk1-l span { display: none; } .tk1-t b { font-size: 14px; } }
+
 </style>
 </head>
 <body>
@@ -5038,8 +5044,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* Takeover 1 — bar: back · eyebrow and name in the middle · views, prev/next, close. Pictures fill the rail height
      (front 4:5, close-ups square), centred when they fit, scrolling sideways when they don't. */
-  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button>
-    <div class="tk1-t"><span>${gname(p)} · ${esc(p.cat)}</span><b>${esc(p.name)}</b></div>
+  const tkBar = (p, s, k, L, pv, nx) => `<div class="ov-bar tk1-bar"><div class="tk1-l"><button class="ib pf-back" type="button" data-pfback aria-label="Back" title="Back">${ico("back")}</button><span>${gname(p)} · ${esc(p.cat)}</span></div>
+    <div class="tk1-t"><b>${esc(p.name)}</b></div>
     <div class="tk1-r">${vsw()}<span class="pn"><button class="ib" type="button" data-go="#/product/${pv.id}/${s.id}" aria-label="Previous: ${esc(pv.name)}">${ico("l")}</button><button class="ib" type="button" data-go="#/product/${nx.id}/${s.id}" aria-label="Next: ${esc(nx.name)}">${ico("r")}</button></span><button class="ib" type="button" data-go="#/set/${s.id}" aria-label="Close" title="Close">${ico("x")}</button></div></div>`;
   PD.takeover = (p, c) => { const S0 = shotsOf(p), s = c[0];
     return `<div class="ov-scrim" data-go="#/set/${s.id}"></div><div class="pov ov-take tk1" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">${tkBar(p, ...c)}<div class="ov-in">

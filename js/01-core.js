@@ -187,5 +187,7 @@
   const curLayout = (kind, ctx) => { const v = S.L[kind], o = LAYOUTS[kind].find((x) => x[0] === v); return o && (!o[3] || !ctx || o[3](ctx)) ? v : LAYOUTS[kind][0][0]; };
   const navBtns = (pv, nx) => `<span class="pn"><button class="ib" type="button" data-go="${pv[1]}" aria-label="Previous: ${esc(pv[0])}" title="${esc(pv[0])}">${ico("l")}</button><button class="ib" type="button" data-go="${nx[1]}" aria-label="Next: ${esc(nx[0])}" title="${esc(nx[0])}">${ico("r")}</button></span>`;
 
-  function page(html, cls = "") { const el = document.createElement("div"); el.className = "page " + cls; el.innerHTML = html; return el; }
+  function page(html, cls = "") { const el = document.createElement("div"); el.className = "page " + cls; el.innerHTML = html;
+    /* once the page has animated in, drop the animation so fixed buttons inside it stay put while it scrolls */
+    el.addEventListener("animationend", (e) => { if (e.target === el) el.style.animation = "none"; }); return el; }
   const P = {}, ctxOf = {};

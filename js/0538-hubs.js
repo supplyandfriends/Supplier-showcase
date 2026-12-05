@@ -82,12 +82,17 @@
      turning in a slow loop like a live board; the name and the count sit in the picture. Edge to edge, or with an even margin. ---------- */
   const BENTO = [["bentof", "Bento, full screen", "Edge to edge, no margins; the header sits inverted on the pictures"], ["bentom", "Bento, framed", "The same space all round as between the header and the pictures"]];
   const BSPL = [[1, 1], [7, 3], [1, 1, 1], [1, 1], [3, 2], [2, 3, 2]];
-  const bFrames = (x) => { const F = []; facesOf(x, 8).forEach((p, i) => { const d = (p.shots || []).filter((q) => q.type !== "video" && q.src); F.push({ src: p.src, f: 1, c: p.color }); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F; };
-  /* each frame is one collection; the frames go into columns of a few heights so the board fills the screen */
-  const BW = [5, 3, 4, 6, 3, 5, 4, 3, 6, 4];
-  const bento = (I) => { const nc = innerWidth > 760 ? Math.min(4, I.length) : 2, per = Array.from({ length: nc }, (_, c) => Math.floor(I.length / nc) + (c < I.length % nc ? 1 : 0)); let at = 0;
-    return `<div class="hx-bn" style="--n:${nc}">${per.map((n, c) => `<div class="hx-bcol">${I.slice(at, at += n).map((x, j) => { const F = bFrames(x).slice(0, 6), i = at - n + j;
-      return `<button type="button" class="hx-bt" data-go="${x.h}" style="--g:${BW[(i * 3 + c) % BW.length]}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.f ? "bf" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b></span></button>`; }).join("")}</div>`).join("")}</div>`; };
+  /* close-ups only (a zoomed-in crop of the photo where a style has none); they drift slowly closer while shown */
+  const bFrames = (x) => { const D = [], Z = []; facesOf(x, 10).forEach((p) => { (p.shots || []).filter((q) => q.type !== "video" && q.src).slice(0, 2).forEach((q) => D.push({ src: q.src })); Z.push({ src: p.src, z: 1 }); });
+    return (D.length >= 3 ? D : [...D, ...Z]).slice(0, 6); };
+  /* five arrangements on a 6 × 4 board; each letter is one collection's frame */
+  const BGA = [["feature", "Feature", ["AABCDD", "AAEFDD", "GHHIJK", "GLMINN"]], ["columns", "Columns", ["ABBCDE", "AFGCHE", "IFJKHL", "IMJKNL"]],
+    ["centre", "Centre", ["ABCCDE", "FBCCDG", "HIJKLG", "HIMMLN"]], ["rows", "Rows", ["AAABBC", "DEEEFF", "GGHIII", "JKKLMN"]], ["even", "Even", ["ABCDEFG", "HIJKLMN"]]];
+  if (!BGA.some((x) => x[0] === S.L.bga)) S.L.bga = "feature";
+  const areas = (rows) => { const R0 = {}; rows.forEach((r, y) => [...r].forEach((ch, x) => { const a = R0[ch] || (R0[ch] = { x0: x, y0: y, x1: x, y1: y }); a.x1 = Math.max(a.x1, x); a.y1 = Math.max(a.y1, y); })); return Object.keys(R0).sort().map((k) => R0[k]); };
+  const bento = (I) => { const g = BGA.find((x) => x[0] === S.L.bga), rows = g[2], A = areas(rows);
+    return `<div class="hx-bn hx-bn-${g[0]}" style="--bc:${rows[0].length};--br:${rows.length}">${I.slice(0, A.length).map((x, i) => { const F = bFrames(x), a = A[i];
+      return `<button type="button" class="hx-bt" data-go="${x.h}" style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b></span></button>`; }).join("")}</div>`; };
   HL5.bentof = bento; HL5.bentom = bento;
   function hubWire(pg, v, I) {
     if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
@@ -114,11 +119,11 @@
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
-      <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
+      <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) || (k === "collections" && v === "index") ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${HUBT[k]} and the other three pages</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`,
-        onClick: (ev) => { const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
+        onClick: (ev) => { const ga = ev.target.closest("[data-bga]"); if (ga) { S.L.bga = ga.dataset.bga; closeSheet(true); route(); return; } const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));
     return pg; };

@@ -15,6 +15,11 @@
     ["u3", "Uniform · 3", "Three across, bigger, no backgrounds"],
     ["n4", "Non-uniform · 4", "Large and small pieces, four across"],
     ["n3", "Non-uniform · 3", "Large and small pieces, three across"],
+    ["fpin", "Framed · Pinterest", "Each style on its own frame, frames of different heights"],
+    ["feven", "Framed · Even", "Each style on its own frame, four across, all one size"],
+    ["f3", "Framed · 3", "Three big frames across"],
+    ["f5", "Framed · 5", "Five frames across, more at a glance"],
+    ["f2", "Framed · 2 edge to edge", "Two across, a 1px line between, right to the screen edges"],
     ["mz2", "Mosaic · 2", "Each style with three close-ups, two across"],
     ["mz1", "Mosaic · 1", "One style a row, with three close-ups"],
     ["shelves", "Shelves", "A shelf for each category, scroll sideways"],
@@ -22,7 +27,7 @@
     ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/v04", "Rail", "Big images, two to a screen, scroll sideways"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  const GRIDK = ["u4", "u3", "n4", "n3"], MOSK = ["mz2", "mz1"];
+  const GRIDK = ["u4", "u3", "n4", "n3"], MOSK = ["mz2", "mz1"], FRK = ["fpin", "feven", "f3", "f5", "f2"];
   /* small drawings of each layout for the sheet */
   const rc = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const tee = (x, y, s = 1, o = .9) => `<path transform="translate(${x} ${y}) scale(${s})" d="M3 0h6l3 3-2 2v9H2V5L0 3z" opacity="${o}"/>`;
@@ -31,6 +36,11 @@
     u3: [0, 1, 2].flatMap((c) => [0, 1].map((rw) => tee(8 + c * 18.5, 4 + rw * 20, 1.25))).join(""),
     n4: tee(5, 4, 2.2) + tee(36, 4, .9) + tee(50, 4, .9) + tee(36, 20, .9) + tee(50, 20, .9) + [0, 1, 2, 3].map((c) => tee(6 + c * 14.5, 36, .5, .5)).join(""),
     n3: tee(6, 4, 2.6) + tee(46, 4, 1.05) + tee(46, 22, 1.05),
+    fpin: [[4, 6, 18], [4, 26, 12], [22, 6, 11], [22, 19, 19], [40, 6, 21], [40, 29, 9]].map(([x, y, h]) => rc(x, y, 16, h, .45) + tee(x + 2.5, y + h / 2 - 7, .92)).join(""),
+    feven: [0, 1, 2, 3].flatMap((c) => [0, 1].map((rw) => rc(4 + c * 14.5, 5 + rw * 18, 12.5, 16, .45) + tee(5.2 + c * 14.5, 6 + rw * 18, .85))).join(""),
+    f3: [0, 1, 2].flatMap((c) => [0, 1].map((rw) => rc(4 + c * 19, 3 + rw * 20, 17, 18.5, .45) + tee(6.5 + c * 19, 4.5 + rw * 20, 1))).join(""),
+    f5: [0, 1, 2, 3, 4].flatMap((c) => [0, 1, 2].map((rw) => rc(4 + c * 11.5, 4 + rw * 12.5, 10, 11.5, .45) + tee(5.3 + c * 11.5, 4.8 + rw * 12.5, .62))).join(""),
+    f2: [0, 1].flatMap((c) => [0, 1].map((rw) => rc(c * 32.25, rw * 22.25, 31.75, 21.75, .45) + tee(10 + c * 32.25, 3 + rw * 22.25, 1.1))).join(""),
     mz2: [0, 1].map((c) => rc(3 + c * 31, 6, 20, 30) + rc(24.5 + c * 31, 6, 7, 9.3, .55) + rc(24.5 + c * 31, 16.4, 7, 9.3, .55) + rc(24.5 + c * 31, 26.7, 7, 9.3, .55)).join(""),
     mz1: rc(4, 4, 44, 36) + rc(50, 4, 10, 11.3, .55) + rc(50, 16.4, 10, 11.3, .55) + rc(50, 28.7, 10, 11.3, .55),
     shelves: [0, 1].map((rw) => [0, 1, 2, 3, 4].map((c) => rc(4 + c * 12.5, 6 + rw * 18, 10, 13, c > 3 ? .4 : .9)).join("")).join(""),
@@ -46,7 +56,7 @@
   const pass = (p, f) => (!f.cat || p.cat === f.cat) && (!f.g || p.group === f.g) && (!f.look || LOOKS.find((l) => l[0] === f.look)[2].has(orig(p))) && (!f.tone || toneOf(p) === f.tone) && (!f.spec || p.spec);
   const applyF = (s) => { const f = fOf(s.id); return s.list.filter((p) => pass(p, f)); };
   const countF = (s, k, v) => { const f = { ...fOf(s.id), [k]: v }; return s.list.filter((p) => pass(p, f)).length; };
-  const nActive = (f) => (f.g ? 1 : 0) + (f.look ? 1 : 0) + (f.tone ? 1 : 0) + (f.spec ? 1 : 0);
+  const nActive = (f) => (f.cat ? 1 : 0) + (f.g ? 1 : 0) + (f.look ? 1 : 0) + (f.tone ? 1 : 0) + (f.spec ? 1 : 0);
 
   /* ---------- side sheet (primitives: min(440px, 94%), inset 8, radius 16; a bottom sheet on phones) ---------- */
   let SH = null;
@@ -85,8 +95,13 @@
   const PINR = [1.32, 1, 1.18, 1.46, 1.08, 1.26, .96, 1.4, 1.12, 1.22, 1.04, 1.34];
   const nu = (k) => (L, sid) => `<div class="gx gx-pin gx-${k}" data-pin="${k}">${L.map((p, i) => bcard(p, sid, "pinc", 0).replace('style="--d:0"', `style="--d:0;--r:${PINR[(i * 7) % PINR.length]}"`)).join("")}</div>`;
   RL.n4 = nu("n4"); RL.n3 = nu("n3");
+  /* Framed: each garment on a frame tinted from its own photograph */
+  const fcard = (p, sid, d, r) => `<div class="gc gb gf rv" style="--d:${d};--c:${p.color}${r ? `;--r:${r}` : ""}"><button class="gc-o" type="button" data-go="#/product/${p.id}/${sid}" aria-label="${esc(p.name)}"><span class="gb-p gf-p"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span></button>${hrt(p)}</div>`;
+  const FR = (k, n) => (L, sid) => `<div class="gx gx-f gx-${k}">${L.map((p, i) => fcard(p, sid, n ? i % n : 0)).join("")}</div>`;
+  RL.feven = FR("feven", 4); RL.f3 = FR("f3", 3); RL.f5 = FR("f5", 5); RL.f2 = FR("f2", 2);
+  RL.fpin = (L, sid) => `<div class="gx gx-pin gx-f gx-fpin" data-pin="fpin">${L.map((p, i) => fcard(p, sid, 0, PINR[(i * 7) % PINR.length])).join("")}</div>`;
   function pinLay(box) { const g = $(".gx-pin", box); if (!g) return;
-    const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
+    const W = g.clientWidth || box.clientWidth, k = g.dataset.pin, n = k === "n4" || k === "fpin" ? (W > 1000 ? 4 : W > 700 ? 3 : 2) : (W > 700 ? 3 : 2);
     if (+g.dataset.n === n) return; g.dataset.n = n;
     const items = $$(".gc", g).sort((a, b) => (+a.dataset.i || 0) - (+b.dataset.i || 0)); items.forEach((x, i) => { if (!x.dataset.i) x.dataset.i = i; });
     const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "pin-c"; return c; }), h = new Array(n).fill(0);
@@ -107,14 +122,16 @@
     return `<nav class="ctabs" aria-label="Categories">${b("", "All")}${cats.map((c) => b(c, c)).join("")}</nav>`; };
   /* the filters in use, each one removable, under the header */
   const actives = (s, f, n) => { const L = [];
+    if (f.cat) L.push(["cat", f.cat]);
     if (f.g) L.push(["g", f.g === "Mens" ? "Men" : "Women"]); if (f.look) L.push(["look", LOOKS.find((l) => l[0] === f.look)[1]]);
     if (f.tone) L.push(["tone", TONES.find((t) => t[0] === f.tone)[1] + " tones"]); if (f.spec) L.push(["spec", "Spec recorded"]);
     return L.length ? `<div class="fact"><span class="fcount">${n} of ${s.list.length} styles</span>${L.map(([k, l]) => `<button type="button" class="fc on" data-fx="${k}">${esc(l)}${ico("x")}</button>`).join("")}<button type="button" class="fclr" data-fx="all">Clear all</button></div>` : ""; };
 
   const layoutSheet = (s, v) => { const opt = (k) => { const o = LAYOUTS.prodList.find((x) => x[0] === k); return `<button type="button" class="lo${k === v ? " on" : ""}" data-gl="${k}" aria-pressed="${k === v}">${sch(k)}<b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`; };
     return `<span class="eyebrow">Grids</span><div class="los">${GRIDK.map(opt).join("")}</div>
+      <span class="eyebrow">Framed</span><div class="los">${FRK.map(opt).join("")}</div>
       <span class="eyebrow">Mosaic</span><div class="los">${MOSK.map(opt).join("")}</div>
-      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0]) && !MOSK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>`; };
+      <span class="eyebrow">Views</span><div class="los">${LAYOUTS.prodList.filter((x) => !GRIDK.includes(x[0]) && !MOSK.includes(x[0]) && !FRK.includes(x[0])).map((x) => opt(x[0])).join("")}</div>`; };
   /* the filter sheet as a visual menu: every choice is a card with the garments it would show */
   const filterSheet = (s) => { const f = fOf(s.id), g2 = new Set(s.list.map((p) => p.group)).size > 1, cats = CATS.filter((c) => s.list.some((p) => p.cat === c));
     const pics = (L, n) => { const seen = new Set(), out = []; for (const p of L) { if (seen.has(orig(p))) continue; seen.add(orig(p)); out.push(p); if (out.length === n) break; } return out; };
@@ -162,10 +179,13 @@
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
     const right = `<button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
-    const pg = page(`<header class="ph gph"><h1>${esc(s.title)}</h1>${ctabs(s, f)}<div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : ""));
+    const pg = page(`<header class="ph gph"><h1>${esc(s.title)}</h1><span class="gph-sp"></span><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div>`, "gpage" + (isF(v) ? " fp" : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
-    pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
+    /* the header steps out of the way while the list moves, and comes back once scrolling stops */
+    let hT = 0;
+    pg.addEventListener("scroll", () => { const y = pg.scrollTop; hd.classList.toggle("stuck", y > 6);
+      if (y > 80) { hd.classList.add("hide"); clearTimeout(hT); hT = setTimeout(() => hd.classList.remove("hide"), 260); } else { clearTimeout(hT); hd.classList.remove("hide"); } }, { passive: true });
     gGlide(pg);
     let lastKey = "";
     const draw = (anim) => { const L = applyF(s), key = v + "|" + L.length + "|" + JSON.stringify(f);
@@ -175,7 +195,7 @@
       if (key === lastKey) return; lastKey = key; pg._stopGlide && pg._stopGlide();
       if (!L.length) body.innerHTML = `<div class="empty"><b>No styles match</b><p>Try another category or remove a filter.</p><button class="btn" type="button" data-fx="all">Clear filters</button></div>`;
       else if (isF(v)) { body.textContent = ""; body.append(frameEl(v, L.length === PRODUCTS.length ? null : L)); }
-      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); if (v === "n4" || v === "n3") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
+      else { body.innerHTML = RL[v](L, s.id); if (v === "shelves") $$(".gx-shelf", body).forEach(hscroll); if (v === "n4" || v === "n3" || v === "fpin") requestAnimationFrame(() => { pinLay(body); reveal(pg, body); }); else reveal(pg, body); }
       if (anim && !RMQ.matches) body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
     draw(false);
     requestAnimationFrame(() => { pg.scrollTop = SCR[s.id] || 0; });

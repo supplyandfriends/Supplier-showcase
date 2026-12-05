@@ -68,7 +68,7 @@
       <div class="hx-stc"><span class="hx-stn">01 / ${String(I.length).padStart(2, "0")}</span><b class="hx-stt">${esc(I[0].t)}</b><small class="hx-sts">${I[0].L.length} styles</small></div>
       <button type="button" class="ib hx-stb hx-stp" data-stp="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib hx-stb hx-stx" data-stp="1" aria-label="Next">${ico("r")}</button>
       <nav class="hx-sdots">${I.map((x, i) => `<button type="button" class="${i ? "" : "on"}" data-sto="${i}" aria-label="${esc(x.t)}"><span>${esc(x.t)}</span></button>`).join("")}</nav></div>`;
-  HL5.index = (I) => `<div class="hx-ix"><ol>${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-ixi="${i}"><b>${esc(x.t)}</b><sup>${x.L.length}</sup></button></li>`).join("")}</ol>
+  HL5.index = (I) => `<div class="hx-ix"><ol style="--r:${Math.ceil(I.length / 2)}">${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-ixi="${i}"><b>${esc(x.t)}</b><sup>${x.L.length}</sup></button></li>`).join("")}</ol>
       <div class="hx-ixp" aria-hidden="true">${I.map((x, i) => `<span data-ixp="${i}">${facesOf(x, 3).map((p, j) => pic(p, "hx-x" + j)).join("")}</span>`).join("")}</div></div>`;
 
   const face1 = (x) => facesOf(x, 1)[0];

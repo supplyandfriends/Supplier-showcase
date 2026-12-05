@@ -1883,3 +1883,11 @@ html.nav-off .l1-t { padding-left: var(--gut); }
 /* the mark that brings the menu back sits bare: no glass, no disc */
 html.nav-off .burger, html.nav-off .burger:hover { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 html.nav-off .burger:hover { opacity: .7; }
+
+/* Layout 01: the collections slide up off the wall, which waits behind them, held still; more air before the wall */
+.l1 .l1-body > .l1-sec { position: relative; background: var(--page); box-shadow: 0 0 0 100vw var(--page); clip-path: inset(0 -100vw); }
+.l1 .l1-body > .l1-sec:has(.l1-cols) { padding-bottom: clamp(120px, 18vh, 220px); }
+.l1-sel.l1-rv { position: relative; z-index: -1; padding-top: clamp(110px, 16vh, 200px); }
+/* Layout 01: every caption centred under its picture */
+.l1 .l1-cats figcaption, .l1 .l1-cols figcaption, .l1 .l1-it .l1-cap { text-align: center; align-items: center; justify-content: center; justify-items: center; }
+.l1 .l1-cols figcaption > * { margin-left: auto; margin-right: auto; }

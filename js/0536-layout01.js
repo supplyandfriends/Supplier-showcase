@@ -70,18 +70,24 @@
       wall.innerHTML = ""; cols = Array.from({ length: n }, (_, i) => { const c = document.createElement("div"); c.className = "l1-col"; c.dataset.c = i; wall.append(c); return c; });
       const h = new Array(n).fill(0); items.forEach((it) => { const j = h.indexOf(Math.min(...h)); cols[j].append(it); h[j] += +it.dataset.h + .12; }); };
     layout();
+    /* the wall sits behind the collections (z-index -1), held still while they slide up and off it */
+    const rv = sel && !RM && innerWidth > 760, cov = sel && $(".l1-cols", pg)?.closest(".l1-sec");
+    const rvFit = () => { if (!sel) return; const on = rv && innerWidth > 760, vh = pg.clientHeight; sel.classList.toggle("l1-rv", on);
+      sel.style.marginTop = on ? `${-vh}px` : ""; sel.style.marginBottom = on ? `${vh}px` : ""; if (!on) sel.style.translate = ""; };
+    rvFit();
     /* films on the wall play only while they are on screen */
     const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !RM) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), { root: pg, threshold: .25 });
     $$("[data-l1v]", pg).forEach((v) => vio.observe(v));
     let raf = 0;
     const run = () => { raf = 0; if (RM) return; const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
+      if (sel && sel.classList.contains("l1-rv") && cov) { const cb = cov.getBoundingClientRect().bottom - top; sel.style.translate = `0 ${Math.min(vh, Math.max(0, vh - cb)).toFixed(1)}px`; }
       if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
       if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }
       };
     run();
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });
-    addEventListener("resize", () => { layout(); run(); }, { signal: sig });
+    addEventListener("resize", () => { layout(); rvFit(); run(); }, { signal: sig });
     new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); vio.disconnect(); l1AC.abort(); } }).observe($("#main"), { childList: true }); }
 
   const l1Prev = P.collection;

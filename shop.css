@@ -2559,3 +2559,7 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 @media (prefers-reduced-motion: reduce) { .l1 .l1-st > *, .cg-c { opacity: 1; transform: none; transition: none; } }
 .l1 .l1-st { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; align-items: center; justify-content: stretch; }
 .l1 .l1-st > h2, .l1 .l1-st > p { justify-self: center; margin-left: auto; margin-right: auto; grid-column: 1; }
+.gn-s.on { cursor: pointer; }
+.l1-split .gn-s:hover .gn-b { background: #111; color: #fff; }
+.l1-split .gn-s .gn-im img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.l1-split .gn-s:hover .gn-im img { transform: scale(1.04); }

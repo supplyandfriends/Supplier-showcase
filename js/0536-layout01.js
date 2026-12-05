@@ -5,11 +5,12 @@
      flat-lays, close-ups and films mixed like a pin board, its columns drifting at slightly different speeds. */
   /* Layout 01 is the only home now, in four mixes of the same parts */
   LAYOUTS.prodHome.splice(0, LAYOUTS.prodHome.length,
-    ["l1drift", "01 · Wipe", "Womenswear wipes up over Menswear; categories; collections move sideways; Featured rises over them"],
-    ["l1slide", "02 · Slide", "Womenswear slides in from the side; categories; collections as a full-screen board; Featured"],
-    ["l1split", "03 · Split", "Menswear and Womenswear side by side, the one you point at opens up; categories; collections sideways; Featured"],
+    ["l1drift", "02 · Wipe", "Womenswear wipes up over Menswear; categories; collections move sideways; Featured rises over them"],
+    ["l1slide", "03 · Slide", "Womenswear slides in from the side; categories; collections as a full-screen board; Featured"],
+    ["l1split", "01 · Split", "Menswear and Womenswear side by side, the one you point at opens up; categories; collections sideways; Featured"],
     ["l1board", "04 · Fade", "Menswear dissolves into Womenswear; categories; collections as a full-screen board; Featured"]);
-  if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome)) { S.L.prodHome = "l1drift"; save(); }
+  if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) || !S.L.l1def) { S.L.prodHome = "l1split"; S.L.l1def = 1; save(); }
+  { const i = LAYOUTS.prodHome.findIndex((x) => x[0] === "l1split"); LAYOUTS.prodHome.unshift(...LAYOUTS.prodHome.splice(i, 1)); }
   const L1MODE = { l1drift: "drift", l1slide: "slide", l1split: "split", l1board: "board" };
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
@@ -79,7 +80,7 @@
     const lay = (x, i) => { const f = (PICK.feat || []).map((id) => PR[id]).filter((p) => p && x.L.includes(p)), L = [...f, ...x.L.filter((p) => !f.includes(p) && p.src)].slice(0, 6);
       /* a steady line: the department's biggest categories */
       const top = CATS.map((c) => [c, x.L.filter((p) => p.cat === c).length]).filter((c) => c[1]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((c) => c[0]);
-      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" style="--sc:${L[0] ? L[0].color : "#c9c1bb"}"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>
+      return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-go="#/hub/${x.g}" role="link" aria-label="${x.t}" style="--sc:${L[0] ? L[0].color : "#c9c1bb"}"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>
         <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
         <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${top.join(", ")} and more</p>
           <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };

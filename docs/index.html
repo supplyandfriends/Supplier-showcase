@@ -4198,6 +4198,10 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .ty-pv img { object-fit: contain; background: #efece8; padding: 6%; }
 .atl-c, .rl-kc { z-index: 3; } .atl-t.col::after, .rl-k::after { z-index: 2; }
 @media (max-width: 760px) { .ty-d b { font-size: 13vw; } .ty-ds { padding-top: 96px; } }
+/* Featured in the default layout: columns start at different heights, then settle level */
+.l1.l1-split .l1-sel .l1-col { translate: 0 var(--o, 0px) !important; }
+.l1.l1-split .l1-sel .l1-view { padding-bottom: 0; }
+.l1.l1-split .l1-sel .l1-fh { padding-bottom: clamp(70px, 10vh, 110px); }
 
 </style>
 </head>
@@ -6108,7 +6112,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     /* the wall: items go into columns by height, shortest column first */
     const sel = $("[data-l1sel]", pg), view = sel && $(".l1-view", sel), wall = sel && $(".l1-wall", sel);
     const items = wall ? $$(".l1-it", wall) : []; let cols = [], nCols = 0;
-    const layout = () => { if (!wall) return; const W0 = view.clientWidth, n = W0 > 1700 ? 5 : W0 > 1100 ? 4 : W0 > 700 ? 3 : 2; if (n === nCols) return; nCols = n;
+    const layout = () => { if (!wall) return; const W0 = view.clientWidth, n = W0 > 1700 ? 5 : W0 > 1100 ? (mode === "split" ? 5 : 4) : W0 > 700 ? 3 : 2; if (n === nCols) return; nCols = n;
       wall.innerHTML = ""; cols = Array.from({ length: n }, (_, i) => { const c = document.createElement("div"); c.className = "l1-col"; c.dataset.c = i; wall.append(c); return c; });
       const h = new Array(n).fill(0); items.forEach((it) => { const j = h.indexOf(Math.min(...h)); cols[j].append(it); h[j] += +it.dataset.h + .12; }); };
     layout();
@@ -6166,6 +6170,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200));
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
       if (gn) { const r = gn.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, gn.offsetHeight - vh))); gnSet(p < .5 ? 0 : 1); gpin.style.setProperty("--gp", p.toFixed(4)); }
+      /* Featured opens as a skyline: the middle column highest, the outer ones lower; they settle level as you scroll in */
+      if (mode === "split" && view && cols.length) { const O = { 5: [128, 102, 0, 130, 180], 4: [100, 0, 110, 160], 3: [90, 0, 120], 2: [70, 0] }[cols.length] || [], k = pg.clientWidth / 1440, wt = view.getBoundingClientRect().top - top, p = Math.min(1, Math.max(0, (vh * .95 - wt) / (vh * .95)));
+        cols.forEach((c, i) => c.style.setProperty("--o", `${((O[i] || 0) * Math.min(1.2, Math.max(.45, k)) * (1 - p)).toFixed(1)}px`)); }
       if (cr) { const r = cr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, ctv))); ctr.style.transform = `translate3d(${(-p * ctv).toFixed(1)}px, 0, 0)`; }
       if (hn) { const mid = top + vh / 2, inS = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
         const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : !cr ? (inS($("#l1-cols", pg)) ? "cols" : "") : (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";

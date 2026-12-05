@@ -2670,3 +2670,7 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 .ty-pv img { object-fit: contain; background: #efece8; padding: 6%; }
 .atl-c, .rl-kc { z-index: 3; } .atl-t.col::after, .rl-k::after { z-index: 2; }
 @media (max-width: 760px) { .ty-d b { font-size: 13vw; } .ty-ds { padding-top: 96px; } }
+/* Featured in the default layout: columns start at different heights, then settle level */
+.l1.l1-split .l1-sel .l1-col { translate: 0 var(--o, 0px) !important; }
+.l1.l1-split .l1-sel .l1-view { padding-bottom: 0; }
+.l1.l1-split .l1-sel .l1-fh { padding-bottom: clamp(70px, 10vh, 110px); }

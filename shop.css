@@ -1489,8 +1489,8 @@ html body .gc .gpv .gpv-s.on { opacity: 1; transform: scale(1.1) translate3d(var
 
 /* ---------- Product lists: spacing choice (0 / 16 / 24 / 32) ---------- */
 .page.gpage.gsp-0 { --pad: 0px; }
-.page.gpage.gsp-4 { --pad: 4px; --gg2: 4px; --gt: 4px; }
-.page.gpage.gsp-8 { --pad: 8px; --gg2: 8px; --gt: 8px; }
+.page.gpage.gsp-4 { --pad: 4px; --gg2: 4px; --gt: 16px; }
+.page.gpage.gsp-8 { --pad: 8px; --gg2: 8px; --gt: 16px; }
 .page.gpage.gsp-16 { --pad: 16px; --gg2: 16px; --gt: 16px; }
 .page.gpage.gsp-24 { --pad: 24px; --gg2: 24px; --gt: 24px; }
 .page.gpage.gsp-32 { --pad: 32px; --gg2: 32px; --gt: 32px; }

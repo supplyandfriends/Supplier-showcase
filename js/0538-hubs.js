@@ -53,7 +53,7 @@
     const key = (e) => { if (e.key === "Escape") { e.stopImmediatePropagation(); nvpClose(); } }; addEventListener("keydown", key, true);
     NVP = { w, key }; setTimeout(() => $(".nvp-h.on", w)?.focus({ preventScroll: true }), 80); }
   /* a title that opens the switcher */
-  const ttlBtn = (t, hub, h) => `<button type="button" class="ttl" data-ttl="${hub}|${h || ""}" aria-haspopup="dialog" title="Browse">${esc(t)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>`;
+  const ttlBtn = (t) => `<span class="ttl ttl-off">${esc(t)}</span>`; /* titles are plain text: no switcher dropdown */
   document.addEventListener("click", (e) => { const t = e.target.closest("[data-ttl]"); if (!t) return; e.preventDefault(); const [hub, h] = t.dataset.ttl.split("|"); navPop(hub, h); });
 
   /* ---------- the five ways ---------- */

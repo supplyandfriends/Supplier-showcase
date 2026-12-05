@@ -3423,6 +3423,9 @@ html.nav-off .burger:hover { opacity: .7; }
 .l1-cy img.on { opacity: 1; }
 .l1-it-f .l1-m img.l1-x { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
 .l1 .l1-sel { margin-top: clamp(40px, 6vh, 80px); }
+/* product lists: the back arrow sits just right of the cutandsold mark, never under it */
+html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-left: 80px !important; }
+@media (max-width: 760px) { html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-left: 64px !important; } }
 
 </style>
 </head>

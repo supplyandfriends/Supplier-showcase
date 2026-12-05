@@ -9,7 +9,12 @@
     ["shelves", "Shelves", "A shelf of garments for each item, scroll sideways"],
     ["rail", "Rail", "Big pictures in one sideways rail"],
     ["stage", "Stage", "One item at a time, large, step through them"],
-    ["index", "Index", "Names in large type; point at one to see its garments"]];
+    ["index", "Index", "Names in large type; point at one to see its garments"],
+    ["list", "List", "Quiet rows: a small picture, the name, the count"],
+    ["words", "Words", "Only the names, set as one paragraph"],
+    ["strips", "Strips", "Tall strips side by side; the one you point at opens up"],
+    ["pairs", "Pairs", "Two large pictures to a row, staggered, lots of air"],
+    ["slides", "Slides", "One item per screen, scroll down through them"]];
   if (!S.L.hub) S.L.hub = "plates";
   const deptLine = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   /* the items of a sub-home page, each with its list, a few faces and where it leads */
@@ -25,17 +30,31 @@
   const hubOfSet = (s) => { const id = s.id || ""; if (id.startsWith("edit-") || id === "all") return "collections";
     if (id === "men" || id.startsWith("men~")) return "men"; if (id === "women" || id.startsWith("women~")) return "women"; return "categories"; };
 
-  /* ---------- the switcher: the four pages, then the lists of the current one ---------- */
-  function navSheet(hub, curH) {
-    const hx = (k) => `<button type="button" class="nv-h${k === hub ? " on" : ""}" data-go="#/hub/${k}"><b>${HUBT[k]}</b><small>${hubItems(k).length} ${k === "collections" ? "collections" : "categories"}</small></button>`;
-    const it = (x) => `<button type="button" class="nv-i${x.h === curH ? " on" : ""}" data-go="${x.h}"><span class="nv-p" style="--c:${facesOf(x, 1)[0].color}"><img src="${facesOf(x, 1)[0].thumb}" alt="" loading="lazy"></span><span><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`;
-    const extra = hub === "men" || hub === "women" ? `<button type="button" class="nv-i nv-all${curH === "#/set/" + hub ? " on" : ""}" data-go="#/set/${hub}"><span class="nv-p nv-pa">${ico("even")}</span><span><b>All ${HUBT[hub].toLowerCase()}</b><small>${setOf(hub).list.length} styles</small></span></button>` : "";
-    sheet({ title: "Browse", body: `<section class="hs-g"><h3>Pages</h3><div class="nv-hs">${HUBK.map(hx).join("")}</div></section>
-      <section class="hs-g"><h3><button type="button" class="nv-up" data-go="#/hub/${hub}">${HUBT[hub]} ${ico("arrow")}</button></h3><div class="nv-is">${extra}${hubItems(hub).map(it).join("")}</div></section>`,
-      onClick: (e) => { if (e.target.closest("[data-go]")) closeSheet(true); } }); }
+  /* ---------- the switcher: in the middle of the page over a radial blur. The four pages on top; point at one
+     to see its lists below, click to open it. ---------- */
+  let NVP = null;
+  const nvpClose = (now) => { if (!NVP) return; const { w, key } = NVP; NVP = null; removeEventListener("keydown", key, true);
+    if (now) return w.remove(); w.classList.remove("on"); setTimeout(() => w.remove(), 320); };
+  addEventListener("hashchange", () => nvpClose(true));
+  function navPop(hub, curH) { nvpClose(true);
+    const list = (k) => { const I = hubItems(k), all = k === "men" || k === "women" ? [{ t: `All ${HUBT[k].toLowerCase()}`, L: setOf(k).list, h: "#/set/" + k }] : k === "collections" ? [] : [];
+      return [...all, ...I].map((x) => `<button type="button" class="nvp-i${x.h === curH ? " on" : ""}" data-go="${x.h}">${esc(x.t)}<sup>${x.L.length}</sup></button>`).join(""); };
+    const w = document.createElement("div"); w.className = "nvp";
+    w.innerHTML = `<div class="nvp-veil" data-x></div><div class="nvp-in" role="dialog" aria-modal="true" aria-label="Browse">
+      <nav class="nvp-hs">${HUBK.map((k) => `<button type="button" class="nvp-h${k === hub ? " on" : ""}" data-go="#/hub/${k}" data-nvh="${k}">${HUBT[k]}</button>`).join("")}</nav>
+      <div class="nvp-is" data-nvl>${list(hub)}</div>
+      <button type="button" class="nvp-x" data-x aria-label="Close">${ico("x")}</button></div>`;
+    document.body.append(w); requestAnimationFrame(() => w.classList.add("on"));
+    const show = (k) => { const l = $("[data-nvl]", w); if (l.dataset.k === k) return; l.dataset.k = k; l.innerHTML = list(k); $$(".nvp-h", w).forEach((b) => b.classList.toggle("on", b.dataset.nvh === k));
+      if (!SRM) l.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); };
+    $("[data-nvl]", w).dataset.k = hub;
+    $$(".nvp-h", w).forEach((b) => { b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(b.dataset.nvh)); b.addEventListener("focus", () => show(b.dataset.nvh)); });
+    w.addEventListener("click", (e) => { if (e.target.closest("[data-x]")) return nvpClose(); if (e.target.closest("[data-go]")) nvpClose(true); });
+    const key = (e) => { if (e.key === "Escape") { e.stopImmediatePropagation(); nvpClose(); } }; addEventListener("keydown", key, true);
+    NVP = { w, key }; setTimeout(() => $(".nvp-h.on", w)?.focus({ preventScroll: true }), 80); }
   /* a title that opens the switcher */
   const ttlBtn = (t, hub, h) => `<button type="button" class="ttl" data-ttl="${hub}|${h || ""}" aria-haspopup="dialog" title="Browse">${esc(t)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>`;
-  document.addEventListener("click", (e) => { const t = e.target.closest("[data-ttl]"); if (!t) return; e.preventDefault(); const [hub, h] = t.dataset.ttl.split("|"); navSheet(hub, h); });
+  document.addEventListener("click", (e) => { const t = e.target.closest("[data-ttl]"); if (!t) return; e.preventDefault(); const [hub, h] = t.dataset.ttl.split("|"); navPop(hub, h); });
 
   /* ---------- the five ways ---------- */
   const HL5 = {};
@@ -52,9 +71,17 @@
   HL5.index = (I) => `<div class="hx-ix"><ol>${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-ixi="${i}"><b>${esc(x.t)}</b><sup>${x.L.length}</sup></button></li>`).join("")}</ol>
       <div class="hx-ixp" aria-hidden="true">${I.map((x, i) => `<span data-ixp="${i}">${facesOf(x, 3).map((p, j) => pic(p, "hx-x" + j)).join("")}</span>`).join("")}</div></div>`;
 
+  const face1 = (x) => facesOf(x, 1)[0];
+  const det = (x) => { for (const p of facesOf(x, 4)) { const d = (p.shots || []).filter((q) => q.type !== "video" && q.src); if (d.length) return d[0].src; } return face1(x).src; };
+  HL5.list = (I) => `<ol class="hx-ls">${I.map((x, i) => `<li class="lv" style="--i:${i % 6}"><button type="button" data-go="${x.h}"><span class="hx-lsn">${String(i + 1).padStart(2, "0")}</span>${pic(face1(x))}<b>${esc(x.t)}</b><small>${x.L.length} styles</small>${ico("arrow")}</button></li>`).join("")}</ol>`;
+  HL5.words = (I) => `<p class="hx-wd">${I.map((x) => `<button type="button" data-go="${x.h}">${esc(x.t)}<sup>${x.L.length}</sup></button>`).join(`<i>/</i>`)}</p>`;
+  HL5.strips = (I) => `<div class="hx-sp">${I.map((x, i) => `<button type="button" class="hx-spi" data-go="${x.h}" style="--i:${i}"><span class="hx-spm"><img src="${det(x)}" alt="" loading="lazy" decoding="async"></span><span class="hx-spc"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}</div>`;
+  HL5.pairs = (I) => `<div class="hx-pr">${I.map((x, i) => `<button type="button" class="hx-pri lv" data-go="${x.h}" style="--i:${i % 2}">${pic(face1(x))}<span class="hx-c"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`).join("")}</div>`;
+  HL5.slides = (I) => `<div class="hx-sl">${I.map((x, i) => `<section class="hx-sli"><button type="button" data-go="${x.h}">${pic(face1(x))}<span class="hx-slc"><small>${String(i + 1).padStart(2, "0")} / ${String(I.length).padStart(2, "0")}</small><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? ` · ${esc(x.sub)}` : ""}</small></span></button></section>`).join("")}</div>`;
   function hubWire(pg, v, I) {
     if (v === "rail") { const r = $(".hx-rail", pg); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { e.preventDefault(); r.scrollBy({ left: e.deltaY * 1.2, behavior: "auto" }); } }, { passive: false }); shelfDrag(r); }
     if (v === "shelves") $$(".hx-row", pg).forEach(shelfDrag);
+    if (v === "strips") { const sp = $(".hx-sp", pg); sp.addEventListener("wheel", (e) => { if (innerWidth > 760 && Math.abs(e.deltaY) > Math.abs(e.deltaX) && sp.scrollWidth > sp.clientWidth + 4) { e.preventDefault(); sp.scrollBy({ left: e.deltaY }); } }, { passive: false }); }
     if (v === "stage") { const st = $(".hx-st", pg), its = $$(".hx-sti", st), dots = $$("[data-sto]", st); let k = 0;
       const to = (n) => { k = (n + I.length) % I.length; its.forEach((x, i) => x.classList.toggle("on", i === k)); dots.forEach((x, i) => x.classList.toggle("on", i === k));
         $(".hx-stt", st).textContent = I[k].t; $(".hx-sts", st).textContent = `${I[k].L.length} styles`; $(".hx-stn", st).textContent = `${String(k + 1).padStart(2, "0")} / ${String(I.length).padStart(2, "0")}`; };
@@ -70,7 +97,7 @@
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
-      <div class="hx hx-${v}">${HL5[v](I)}</div>${v === "stage" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
+      <div class="hx hx-${v}">${HL5[v](I)}</div>${v === "stage" || v === "slides" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
       sheet({ title: "Layout", body: `<section class="hs-g"><h3>${HUBT[k]} and the other three pages</h3><div class="los">${LAYOUTS.hub.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`,

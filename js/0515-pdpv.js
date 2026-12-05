@@ -31,7 +31,7 @@
   const titleBlock = (p, h = "h2") => `<div class="tb"><span class="eyebrow">${pdpEye(p)}${p.spec ? ` · ${esc(p.spec.status)}` : ""}</span><div class="tb-r"><${h}>${esc(p.name)}</${h}>${heart(p)}</div></div>`;
   const cropNote = (p) => !p.spec && p.crops ? `<small class="cropn">Close-ups are crops of the catalogue photo</small>` : "";
   /* the view picker: a button in the header opens a sheet of drawn views (a bottom sheet on phones) */
-  const vsw = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change" title="View: ${esc(o[1])}">${ico("layout")}</button>`; };
+  const vsw = () => ""; const vsw0 = () => { const v = curLayout("pdp"), o = LAYOUTS.pdp.find((x) => x[0] === v); return `<button type="button" class="vsw-b" data-pdpviews aria-label="Product view: ${esc(o[1])}. Change" title="View: ${esc(o[1])}">${ico("layout")}</button>`; };
   const pr = (x, y, w, h, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" opacity="${o}"/>`;
   const PSCH = {
     studio: pr(3, 6, 14, 3, .7) + pr(3, 12, 10, 2, .5) + pr(3, 17, 12, 2, .5) + pr(20, 4, 26, 30) + pr(49, 4, 12, 9, .6) + pr(49, 15, 12, 9, .6) + pr(49, 26, 12, 9, .6) + [0, 1, 2, 3, 4].map((i) => pr(20 + i * 8, 37, 6, 5, .35)).join(""),

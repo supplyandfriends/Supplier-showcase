@@ -12,8 +12,11 @@
     const grp = (t, L) => L.length ? `<section class="hs-g"><h3>${esc(t)}</h3><div class="los">${L.map(lo).join("")}</div></section>` : "";
     const sw = (k, t, on, d) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-hs="${k}" aria-pressed="${on}"><span><b>${t}</b><small>${d}</small></span><i aria-hidden="true"></i></button>`;
     sheet({ title: "Home", body: grp("Layout", main) + fams.map((f) => grp(f[0].toUpperCase() + f.slice(1), all.filter((x) => x[3] === f))).join("")
+        + (L1MODE[v] ? [["hcat", "Top categories"], ["hcol", "Collections"]].map(([k, t]) => `<section class="hs-g"><h3>${t}</h3><div class="los">${HCV.map(([x, nm, d]) => `<button type="button" class="lo${S.L[k] === x ? " on" : ""}" data-hcv="${k}|${x}" aria-pressed="${S.L[k] === x}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>`).join("") : "")
         + `<section class="hs-g"><h3>Display</h3>${sw("nav", "Menu", !NAV_OFF.on, "Off: the cutandsold mark, top left, brings it back")}${sw("shapes", "Shapes", !!S.L.shapes, "Soft shapes behind the page")}</section>`,
       onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.hcv) { const [k, x] = b.dataset.hcv.split("|"); S.L[k] = x; const pg = $("#main .page"), y = pg ? pg.scrollTop : 0; route(); requestAnimationFrame(() => { const p2 = $("#main .page"); if (p2) p2.scrollTop = y; });
+          $$(`[data-hcv^="${k}|"]`, w).forEach((q) => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); return; }
         if (b.dataset.hl) { if (S.L.prodHome !== b.dataset.hl) { S.L.prodHome = b.dataset.hl; save(); closeSheet(); route(); } else closeSheet(); return; }
         if (b.dataset.hs === "nav") { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); }
         if (b.dataset.hs === "shapes") { S.L.shapes = !S.L.shapes; save(); const pg = $("#main .page"); if (pg) bgShapes(pg); }

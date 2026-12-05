@@ -14,28 +14,43 @@
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
   /* ---------- opening ---------- */
+  let l1E = [];
+  /* once you scroll past the opening, its four entries sit small at the top centre */
+  const l1HNav = () => `<div class="l1-hnw"><nav class="l1-hnav" aria-label="Browse">${l1E.map((x, i) => `<button type="button" data-go="${x.h}" style="--i:${i}">${x.t}</button>`).join("")}</nav></div>`;
   const l1Hero = () => { const G = groups(), used = new Set(), mv = fresh(used, vidsOf(G[0].L), 3), wv = fresh(used, vidsOf(G[1].L), 3);
     const V = mv.flatMap((v, i) => wv[i] ? [v, wv[i]] : [v]).slice(0, 5), cats = catSet(), cols = colSet();
-    const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` }];
-    const peek = (x) => { const F = x.g === "cats" ? x.L : (PICK.feat || []).map((id) => PR[id]).filter((p) => p && p.group === (x.g === "men" ? "Mens" : "Womens")), L = [...F, ...x.L.filter((p) => !F.includes(p))].slice(0, 3);
+    const topC = [...cats].sort((a, b) => b.n - a.n), E = [...G.map((x) => ({ ...x, h: `#/hub/${x.g}`, s: `${x.n} styles` })), { g: "cats", t: "Categories", L: topC.slice(0, 3).map((k) => k.p), h: "#/hub/categories", s: `${cats.length} categories` },
+      { g: "cols", t: "Collections", L: EDITS.map((e) => PR[e.show[0]]).filter(Boolean), h: "#/hub/collections", s: `${hubItems("collections").length} collections` }];
+    const peek = (x) => { const F = x.g === "cats" || x.g === "cols" ? x.L : (PICK.feat || []).map((id) => PR[id]).filter((p) => p && p.group === (x.g === "men" ? "Mens" : "Womens")), L = [...F, ...x.L.filter((p) => !F.includes(p))].slice(0, 3);
       return `<div class="l1-peek" data-peek="${x.g}" aria-hidden="true">${L.map((p, i) => `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"></span>`).join("")}</div>`; };
+    l1E = E;
     return `<section class="l1-hero" data-l1hero><div class="l1-films" aria-hidden="true">${V.map((v, i) => `<video class="${i ? "" : "on"}" muted loop playsinline ${i ? "" : "autoplay"} preload="${i ? "none" : "auto"}" poster="${v.s.poster}" src="${v.s.src}"></video>`).join("")}</div>
       <div class="l1-t">
         <div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div>
         <div class="l1-mk"><div class="l1-peeks">${E.map(peek).join("")}</div><span class="l1-mkk">What we make</span>
           <ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul></div>
-        <nav class="l1-next" aria-label="On this page"><button type="button" data-l1to="cats">Top categories</button><i></i><button type="button" data-l1to="cols">Collections</button><i></i><button type="button" data-l1to="sel">Stories</button>${ico("arrow")}</nav>
+        <button type="button" class="l1-scroll" data-l1to="cats" aria-label="Scroll down"><span>Scroll</span><i></i></button>
       </div></section>`; };
 
   const l1Head = (t, n, h) => `<header class="l1-sh lv"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2>${n != null ? `<small>${n}</small>` : ""}</header>`;
   const l1All = (h, t) => `<footer class="l1-va lv"><button type="button" data-go="${h}">${t} ${ico("arrow")}</button></footer>`;
-  /* the ten categories with the most styles, on one screen */
-  const l1Cats = () => { const all = catSet(), cats = [...all].sort((a, b) => b.n - a.n).slice(0, 10);
-    return W(`<section class="l1-cats l1-full" id="l1-cats">${l1Head("Top categories", `${cats.length} of ${all.length}`, "#/hub/categories")}
-      <div class="jpl-grid l1-pg l1-pg10">${cats.map((k, i) => `<figure class="jpl-p l1-p lv" style="--i:${i % 4}">${J.g(k.p, { ar: "3/4", h: k.h, label: `${k.c}, ${k.n} styles` })}<figcaption><b>${esc(k.c)}</b><small>${deptOf(k.L)}</small></figcaption></figure>`).join("")}</div>${l1All("#/hub/categories", `View all ${all.length} categories`)}</section>`, "jv n2-jv l1-sec"); };
-  const l1Cols = () => { const cols = colSet();
-    return W(`<section class="l1-cols l1-full" id="l1-cols">${l1Head("Collections", null, "#/hub/collections")}
-      <div class="jpl-cg l1-cg">${cols.map((c, i) => `<figure class="lv" style="--i:${i}"><span class="jpl-no">Pl. ${String.fromCharCode(65 + i)}</span>${J.d(c)}<figcaption><b>${esc(c.label)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>${l1All("#/hub/collections", "View all collections")}</section>`, "jv n2-jv l1-sec"); };
+  /* ---------- top categories and collections: big cards in a sideways track ----------
+     Each card turns, in a slow loop, between front views and close-ups of its garments. Six ways to show them. */
+  const HCV = [["bleed", "Full bleed", "One card fills the screen, edge to edge"], ["wide", "Wide", "Wide cards, the next one peeking in"], ["pair", "Pair", "Two cards side by side"],
+    ["tall", "Tall", "Tall portrait cards, several in view"], ["duo", "Duo", "Front view and close-up side by side in one card"], ["cine", "Cinema", "The name large over the picture"]];
+  if (!S.L.hcat) S.L.hcat = "bleed"; if (!S.L.hcol) S.L.hcol = "bleed";
+  const hcFrames = (x) => { const F = []; facesOf(x, 5).forEach((p, i) => { F.push({ src: p.src, f: 1, c: p.color }); const d = stillsOf(p); if (d.length) F.push({ src: d[i % d.length].src, f: 0, c: p.color }); }); return F.slice(0, 8); };
+  const hcM = (F, cls = "") => `<span class="hc-m ${cls}" data-cy>${F.map((f, i) => `<img class="${f.f ? "hc-fr" : "hc-dt"}${i ? "" : " on"}" ${i ? "data-src" : "src"}="${f.src}" alt="" decoding="async" style="--c:${f.c}">`).join("")}</span>`;
+  const hcCard = (x, i, v, n) => { const F = hcFrames(x), fr = F.filter((f) => f.f), dt = F.filter((f) => !f.f);
+    const m = v === "duo" ? hcM(fr, "hc-a") + hcM(dt.length ? dt : fr.slice().reverse(), "hc-b") : hcM(F);
+    return `<button type="button" class="hc-c" data-go="${x.h}" style="--i:${i}" aria-label="${esc(x.t)}, ${x.L.length} styles">${m}<span class="hc-no">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span><span class="hc-cap"><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? ` · ${esc(x.sub)}` : ""}</small></span></button>`; };
+  const hcSec = (id, t, h, I, n, v, all) => `<section class="l1-hc hc-v-${v}" id="l1-${id}" data-hc="${id}"><header class="hc-hd"><h2><button type="button" class="hc-tt" data-go="${h}">${t}</button></h2><small>${n}</small>
+      <span class="hc-ar"><button type="button" class="ib" data-hcs="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-hcs="1" aria-label="Next">${ico("r")}</button></span></header>
+      <div class="hc-tr" data-noscroll-x>${I.map((x, i) => hcCard(x, i, v, I.length)).join("")}</div>${l1All(h, all)}</section>`;
+  /* the ten categories with the most styles */
+  const l1Cats = () => { const all = hubItems("categories"), I = [...all].sort((a, b) => b.L.length - a.L.length).slice(0, 10);
+    return hcSec("cats", "Top categories", "#/hub/categories", I, `${I.length} of ${all.length}`, S.L.hcat, `View all ${all.length} categories`); };
+  const l1Cols = () => { const I = hubItems("collections"); return hcSec("cols", "Collections", "#/hub/collections", I, `${I.length}`, S.L.hcol, "View all collections"); };
 
   /* ---------- the selected wall: flat-lays, close-ups and films, mixed ---------- */
   const stillsOf = (p) => (p.shots || []).filter((s) => s.type !== "video" && s.src);
@@ -54,7 +69,7 @@
   const l1Sel = () => { const L = l1Items();
     return `<section class="l1-sel" id="l1-sel" data-l1sel><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${l1Hero()}<div class="l1-body">${l1Cats()}${l1Cols()}${l1Sel()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${l1Cats()}${l1Cols()}${l1Sel()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -89,12 +104,25 @@
     /* smooth scrolling: the wheel eases the page instead of stepping it */
     if (!RM && matchMedia("(pointer: fine)").matches) { let to = pg.scrollTop, cur = to, ani = 0;
       const step = () => { cur += (to - cur) * .12; if (Math.abs(to - cur) < .5) { cur = to; ani = 0; } pg.scrollTop = cur; if (ani) ani = requestAnimationFrame(step); };
-      pg.addEventListener("wheel", (e) => { if (e.ctrlKey || e.defaultPrevented || e.target.closest(".sheet, .gsh, [data-noscroll]")) return; e.preventDefault();
+      pg.addEventListener("wheel", (e) => { if (e.ctrlKey || e.defaultPrevented || e.target.closest(".sheet, .gsh, [data-noscroll]") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault();
         if (!ani) { cur = to = pg.scrollTop; } const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * pg.clientHeight : e.deltaY;
         to = Math.max(0, Math.min(pg.scrollHeight - pg.clientHeight, to + d)); if (!ani) ani = requestAnimationFrame(step); }, { passive: false, signal: sig });
       sig.addEventListener("abort", () => cancelAnimationFrame(ani)); }
+    /* the small header: shows once the opening has scrolled away */
+    const hn = $(".l1-hnav", pg);
+    /* the card tracks: arrows, mouse drag, and frames that turn between front and close-up while in view */
+    $$("[data-hc]", pg).forEach((sec) => { const tr = $(".hc-tr", sec); shelfDrag(tr);
+      sec.addEventListener("click", (e) => { const b = e.target.closest("[data-hcs]"); if (!b) return; const c = $(".hc-c", tr), w = c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth;
+        tr.scrollBy({ left: +b.dataset.hcs * w, behavior: RM ? "auto" : "smooth" }); }, { signal: sig }); });
+    const hm = $$(".hc-m[data-cy]", pg), hv = new Set();
+    if (hm.length) { const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }), { rootMargin: "120px" });
+      hm.forEach((m) => hio.observe(m)); let rr = 0;
+      const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const L = [...hv]; if (!L.length) return; const m = L[rr++ % L.length], t = Date.now(); if (t - (m._t || 0) < 2800) return; m._t = t;
+        const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 700);
+      sig.addEventListener("abort", () => { clearInterval(tk); hio.disconnect(); }); }
     let raf = 0;
-    const run = () => { raf = 0; if (RM) return; const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
+    const run = () => { raf = 0; if (RM) { if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200)); return; } const vh = pg.clientHeight, top = pg.getBoundingClientRect().top;
+      if (hn) hn.classList.toggle("on", pg.scrollTop > (hero ? hero.offsetHeight * .55 : 200));
       if (hero) hero.style.setProperty("--p", Math.min(1, Math.max(0, pg.scrollTop / Math.max(1, hero.offsetHeight))).toFixed(4));
       if (!sel) return; const r = sel.getBoundingClientRect(); if (r.bottom < top || r.top > top + vh) return;
       if (innerWidth > 760) { const sp = [.05, -.04, .09, -.02]; const d = r.top + r.height / 2 - top - vh / 2; cols.forEach((c, i) => (c.style.translate = `0 ${(d * sp[i % 4]).toFixed(1)}px`)); }

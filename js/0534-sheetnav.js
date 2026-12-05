@@ -20,6 +20,7 @@
       return `<button type="button" class="lsx-hd${on ? " on" : ""}" data-ghd="${k}" data-f="hd-${k}"${ar(on)}><span class="lo-hs lo-hs-${k}"><i></i><b>Aa</b><i></i></span><span><b>${l}</b><small>${d}</small></span></button>`; }).join("");
     return `<div class="lsx lsx-2">
       <section class="lsx-sec">${head("Layout", o[1])}<div class="lsx-tiles lsx-10">${tiles}</div>${o[2] ? `<p class="lsx-desc">${esc(o[2])}</p>` : ""}</section>
+      ${COLV.includes(v) || v === "mosaic" ? `<section class="lsx-sec">${head("Background", S.L.gbg === "off" ? "Hidden" : "Shown")}<div class="lsx-pv">${[["on", "Show background"], ["off", "Hide background"]].map(([k, n]) => `<button type="button" class="lsx-pvb${(S.L.gbg || "on") === k ? " on" : ""}" data-gbg="${k}" data-f="bg-${k}"${ar((S.L.gbg || "on") === k)}><b>${n}</b></button>`).join("")}</div></section>` : ""}
       <section class="lsx-sec">${head("Spacing", spName(c.sp))}<div class="lsx-sps">${sps}</div></section>
       <section class="lsx-sec">${head("Header", c.hd === "invert" ? "Inverted" : "Solid")}<div class="lsx-hds">${hds}</div></section>
       <section class="lsx-sec">${head("A product opens as", lname("pdp", curLayout("pdp")))}<div class="lsx-pv">${LAYOUTS.pdp.map(([k, n, d]) => { const on = k === curLayout("pdp");

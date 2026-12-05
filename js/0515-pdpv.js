@@ -4,11 +4,13 @@
      Everything sits on one screen on desktop. Only recorded facts are shown; styles without close-ups
      get crops of their own catalogue photo, labelled as crops. */
   LAYOUTS.pdp = [
-    ["studio", "Studio", "Facts left, garment centre, close-ups right, more below"],
+    ["takeover", "Takeover 1", "A full sheet over the list: square pictures in a row, facts below"],
+    ["studio", "Takeover 2", "Facts left, garment centre, close-ups right, more below"],
+    ["studio2", "Takeover 2 · Side", "Garment left, the record and close-ups on the right"],
+    ["studio3", "Takeover 2 · Centre", "Title on top, garment centred, close-ups and facts under it"],
     ["split", "Split", "Two thirds image, one third record"],
     ["angles", "Angles", "Swap the photo; the facts it shows light up"],
     ["sheet", "Side sheet", "Opens beside the list; the list stays put"],
-    ["takeover", "Takeover", "A full sheet over the list for a long look"],
     ["gallery", "Gallery", "Large gallery, size, material and details"]];
   const FACTS = [["gender", "Gender"], ["cat", "Category"], ["placket", "Placket type"], ["collar", "Collar construction"], ["collarDye", "Collar colour / print"], ["bodyDye", "Body colour / print"]];
   const FNAME = Object.fromEntries([...FACTS, ["gsm", "Weight"], ["comp", "Composition"]]);
@@ -39,11 +41,13 @@
     angles: [0, 1, 2, 3].map((i) => pr(3, 4 + i * 9.5, 7, 7.5, i ? .45 : .9)).join("") + pr(13, 4, 30, 36) + pr(47, 6, 14, 3, .7) + pr(46, 12, 15, 5, .35) + pr(47, 20, 12, 2, .5),
     sheet: [0, 1, 2].flatMap((c) => [0, 1].map((r) => pr(3 + c * 11, 4 + r * 19, 9, 16, .3))).join("") + pr(37, 2, 25, 40) + pr(40, 5, 19, 18, .45) + pr(40, 26, 14, 2.5, .45),
     takeover: [0, 1, 2, 3, 4].map((c) => pr(3 + c * 12, 4, 10, 16, .25)).join("") + pr(6, 10, 52, 33) + [0, 1, 2, 3].map((i) => pr(9 + i * 12, 20, 10, 13, .45)).join(""),
+    studio2: pr(3, 4, 34, 36) + pr(41, 5, 18, 3, .7) + pr(41, 11, 12, 2, .5) + pr(41, 15, 14, 2, .5) + [0, 1, 2].map((i) => pr(41 + i * 7, 22, 6, 6, .6)).join("") + [0, 1, 2, 3].map((i) => pr(41 + i * 5, 34, 4, 5, .35)).join(""),
+    studio3: pr(22, 3, 20, 3, .7) + pr(26, 8, 12, 2, .5) + pr(20, 12, 24, 20) + [0, 1, 2, 3].map((i) => pr(18 + i * 7.5, 34, 6, 6, .6)).join("") + [0, 1, 2].map((i) => pr(12 + i * 14, 41.5, 12, 1.5, .4)).join(""),
     gallery: pr(3, 4, 18, 22) + pr(23, 4, 18, 22) + pr(3, 28, 18, 13, .6) + pr(23, 28, 18, 13, .6) + pr(45, 6, 16, 3, .7) + [0, 1, 2, 3].map((i) => pr(45 + i * 4.2, 13, 3.4, 3.4, .5)).join("") + pr(45, 20, 16, 4, .8) };
   const viewSheet = () => { const v = curLayout("pdp");
     const opt = ([k, n, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-setlay="pdp" data-v="${k}" aria-pressed="${k === v}"><svg viewBox="0 0 64 44" aria-hidden="true"><g fill="currentColor">${PSCH[k] || ""}</g></svg><b>${esc(n)}</b><small>${esc(d)}</small></button>`;
     const grp = (h, ks) => `<span class="eyebrow">${h}</span><div class="los">${LAYOUTS.pdp.filter((x) => ks.includes(x[0])).map(opt).join("")}</div>`;
-    return grp("Full screen", ["studio", "split", "angles", "gallery"]) + grp("Beside or over the list", ["sheet", "takeover"]); };
+    return grp("Takeover", ["takeover", "studio", "studio2", "studio3"]) + grp("More views", ["split", "angles", "gallery", "sheet"]); };
   document.addEventListener("click", (e) => { if (!e.target.closest("[data-pdpviews]")) return;
     sheet({ title: "Product view", body: viewSheet(), onClick: (ev) => { if (ev.target.closest("[data-setlay]")) closeSheet(); } }); });
   const related = (p) => { const a = PRODUCTS.filter((x) => x !== p && x.cat === p.cat), b = PRODUCTS.filter((x) => x !== p && x.cat !== p.cat && x.group === p.group); return [...a, ...b].slice(0, 10); };
@@ -83,6 +87,8 @@
     pg.addEventListener("click", (e) => { const t = e.target.closest(".pt.sel"); if (!t) return; e.stopPropagation();
       const i = +t.dataset.shot, d = S0[i], st = t.closest(".ov-in, .pdx-b").querySelector("[data-stage]"); if (!st) return;
       const b = $(".stage-b", st), im = $("img", b); b.dataset.shot = i; im.src = d.src; im.alt = d.label; st.classList.toggle("is-close", !d.front);
+      let vv = $("video.stage-v", b); if (d.video) { if (!vv) { vv = document.createElement("video"); vv.className = "stage-v"; vv.muted = true; vv.loop = true; vv.playsInline = true; b.append(vv); } vv.poster = d.src; vv.src = d.video; const pr = vv.play(); if (pr) pr.catch(() => {}); } else if (vv) vv.remove();
+      st.classList.toggle("is-vid", !!d.video);
       im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
       const c = $(".stage-c", st) || $(".stage-c", pg); if (c) c.textContent = d.label + (d.crop ? " · crop" : "");
       $$(".pt.sel", t.parentNode).forEach((x) => x.classList.toggle("on", x === t));

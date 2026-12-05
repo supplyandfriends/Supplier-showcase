@@ -1382,3 +1382,29 @@ html.nav-off .burger i + i { width: 8px; }
 html.nav-off .burger:hover { background: var(--ink); transform: scale(1.08); }
 html.nav-off.nav-open .burger { opacity: 1; pointer-events: auto; }
 @media (max-width: 760px) { html.nav-off .burger { top: 18px; left: 16px; } }
+
+/* the show-menu button: frosted glass, the same size and line as the header's own buttons */
+html.nav-off .burger { top: 20px; left: 24px; width: 34px; height: 34px; gap: 3.5px; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
+html.nav-off .burger:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); transform: none; }
+html.nav-off .burger i { width: 13px; height: 2px; } html.nav-off .burger i + i { width: 9px; }
+html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-top: 20px; padding-bottom: 16px; padding-left: 72px; }
+@media (max-width: 760px) {
+  html.nav-off .burger { top: 14px; left: 16px; }
+  html.nav-off .gpage .gph, html.nav-off .gpage .gph.stuck { padding-top: 14px; padding-bottom: 10px; padding-left: 62px; } }
+
+/* one line across the top: logo, hide icon, page title and the header buttons share a centre (37px) */
+@media (min-width: 761px) {
+  html[data-skin="stream"] .side { padding-top: 13px; }
+  html .gpage .gph, html .gpage .gph.stuck { padding-top: 20px; padding-bottom: 16px; }
+}
+/* hide icon: two short lines, the same mark as the button that brings the menu back */
+html .side .s-nb { top: 24px; left: 64px; width: 26px; height: 26px; display: grid; place-content: center; justify-items: start; gap: 3.5px; border-radius: 50%; opacity: .5; }
+html .side .s-nb i { display: block; width: 13px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease), width .3s var(--ease); }
+html .side .s-nb i + i { width: 9px; }
+html .side .s-nb:hover, html .side .s-nb:focus-visible { opacity: 1; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+html .side .s-nb:hover i { transform: translateX(-2px); } html .side .s-nb:hover i + i { width: 6px; }
+/* pointing at the hide icon keeps the rail narrow, so the icon stays under the pointer */
+html[data-skin="stream"] .side:has(.s-nb:hover) { width: 88px; background: linear-gradient(90deg, var(--page) 55%, color-mix(in srgb, var(--page) 0%, transparent)); }
+html[data-skin="stream"] .side:has(.s-nb:hover) .s-lab { opacity: 0; transition-delay: 0s; }
+html[data-skin="stream"] .side:has(.s-nb:hover) .s-nb { left: 64px; }

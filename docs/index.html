@@ -2990,6 +2990,8 @@ html[data-skin][data-theme] .gpage .gph .ib:hover, html[data-skin][data-theme] .
 .lo-hs i { width: 12px; height: 2px; background: currentColor; } .lo-hs b { font: 500 12px/1 var(--font); }
 .lo-hs-invert { background: linear-gradient(90deg, #f1eee8 0 50%, #1d1d1d 50%); color: #fff; }
 .lo-hs-invert > * { mix-blend-mode: difference; }
+/* inverted: the header stays exactly where it is while scrolling; only its colour changes */
+html .gpage.gh-inv .gph, html .gpage.gh-inv .gph.hide, html .gpage.gh-inv .gph.stuck { opacity: 1; transform: none; pointer-events: auto; transition: none; }
 
 </style>
 </head>

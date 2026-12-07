@@ -4343,267 +4343,276 @@ html .page.hbp-gridm .hx-gd { height: calc(100svh - 3 * var(--bm)); gap: clamp(1
 .hcm-run { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); }
 .sk-cat { background: var(--page); }
 
-/* =================== More variants: Categories, Collections, product home (mv-*), People (mp-*) =================== */
-/* People is in the menu again: its title clears the logo in the corner */
+/* =================== Fashion layouts (fz-*: Categories, Collections, product home; fp-*: People) =================== */
+/* People is in the menu: its title clears the logo in the corner */
 html[data-skin="stream"] .page:not(.gpage) > .ph { padding-left: 64px; }
-.mv-g, .mv-d { display: block; }
-.mv-g { object-fit: contain; object-position: 50% 100%; filter: var(--gsh); }
-.mv-d { object-fit: cover; }
-.mv-m { position: relative; display: block; overflow: hidden; }
-.mv-m img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s var(--ease), transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.mv-m img.on { opacity: 1; }
-.mv-m img.mv-g { inset: 6% 8% 8%; width: 84%; height: 86%; }
-.mv-cap { display: grid; gap: 2px; text-align: left; min-width: 0; }
-.mv-cap b { font: 500 15px/1.25 var(--font); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mv-cap small { font-size: 12px; color: var(--label); }
-.mv-r { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--ri, 0) * 60ms); }
-.mv-r.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .mv-r { opacity: 1; transform: none; transition: none; } .mv-tk-t { animation: none !important; } }
-.hx[class*="hx-mv"] { padding: 8px var(--hx, 32px) 72px; }
-.mv-h { padding: clamp(64px, 7vw, 120px) clamp(16px, 2.2vw, 36px) 0; }
-.mv-h .l1-st { margin-bottom: clamp(20px, 2.4vw, 36px); }
-.mv-h-all { padding-top: clamp(48px, 5vw, 80px); }
+html .pe[class*="pe-fz"] { padding: 8px 40px 96px 64px; }
+.hx[class*="hx-fz"] { padding: 16px var(--hx, 32px) 96px; }
+.fz-h { padding: clamp(80px, 8vw, 136px) clamp(20px, 3vw, 48px) 0; }
+.fz-g, .fz-d { display: block; width: 100%; height: 100%; }
+.fz-g { object-fit: contain; object-position: 50% 100%; filter: var(--gsh); }
+.fz-d { object-fit: cover; }
+.fz-d.fz-z { transform: scale(2.1); transform-origin: 50% 40%; }
+.fz-f { position: relative; display: block; overflow: hidden; }
+/* captions: small capitals, the count below in grey */
+.fz-cap { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 3px; margin-top: 14px; text-align: left; min-width: 0; }
+.fz-cap i { grid-row: span 2; font: 400 11px/1.5 var(--font); font-style: normal; color: var(--label); font-variant-numeric: tabular-nums; }
+.fz-cap b { font: 500 12px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-cap small { font: 400 12px/1.4 var(--font); color: var(--label); }
+.fz-cap:not(:has(i)) { grid-template-columns: 1fr; }
+.fz-va { display: inline-flex; align-items: center; gap: 8px; font: 500 11.5px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fz-va svg { width: 13px; height: 13px; transition: transform .4s var(--ease); } .fz-va:hover svg { transform: translateX(4px); }
+.fz-r { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease), transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--ri, 0) * 80ms); }
+.fz-r.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fz-r { opacity: 1; transform: none; transition: none; } }
+/* home section heads: a quiet eyebrow, the title, the count, a link */
+.fz-hh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 24px; row-gap: 10px; margin-bottom: clamp(28px, 3vw, 48px); }
+.fz-hh > span { grid-column: 1 / -1; font: 500 11px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+.fz-hh h2 { margin: 0; font: 300 clamp(34px, 4vw, 64px)/1 var(--font); letter-spacing: -.035em; color: var(--ink); }
+.fz-hh h2 button { font: inherit; letter-spacing: inherit; color: inherit; }
+.fz-hh small { grid-column: 1; font-size: 12.5px; color: var(--label); }
+.fz-hh .fz-va { grid-column: 2; grid-row: 2 / 4; align-self: end; }
 
-/* Mosaic */
-.mv-mo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 15vw, 260px); grid-auto-flow: row dense; gap: clamp(20px, 2vw, 32px) clamp(14px, 1.4vw, 24px); }
-.mv-mo-i { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; min-width: 0; text-align: left; }
-.mv-mo-i .mv-m { height: 100%; }
-.mv-mo-i.mv-b { grid-column: span 2; grid-row: span 2; }
-.mv-mo-i.mv-w { grid-column: span 2; }
-.mv-mo-i.mv-t { grid-row: span 2; }
-.mv-mo-i.mv-b .mv-cap b { font-size: clamp(18px, 1.6vw, 24px); }
-.mv-mo-i:hover .mv-m img.on { transform: scale(1.03); }
+/* Lookbook */
+.fz-lb { display: grid; gap: clamp(72px, 8vw, 144px); }
+.fz-lb-s { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); row-gap: clamp(32px, 3vw, 48px); align-items: start; }
+.fz-lb-i { display: block; text-align: left; }
+.fz-lb-i .fz-f { aspect-ratio: 1; }
+.fz-lb-i:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / span 2; } .fz-lb-i:nth-child(1) .fz-f { aspect-ratio: 4 / 5; }
+.fz-lb-i:nth-child(2) { grid-column: 9 / 13; } .fz-lb-i:nth-child(3) { grid-column: 9 / 12; grid-row: 2; align-self: end; }
+.fz-lb-s.flip .fz-lb-i:nth-child(1) { grid-column: 6 / 13; } .fz-lb-s.flip .fz-lb-i:nth-child(2) { grid-column: 1 / 5; } .fz-lb-s.flip .fz-lb-i:nth-child(3) { grid-column: 2 / 5; }
+.fz-lb-s.n1 .fz-lb-i:nth-child(1) { grid-column: 3 / 11; } .fz-lb-s.n1 .fz-lb-i .fz-f { aspect-ratio: 16 / 10; }
+.fz-lb-i:not(.det) .fz-f .fz-g { position: absolute; inset: 7% 9% 5%; width: 82%; height: 88%; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.fz-lb-i .fz-d { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.fz-lb-i:hover .fz-g { transform: translateY(-1.5%); } .fz-lb-i:hover .fz-d:not(.fz-z) { transform: scale(1.03); }
+.fz-lb-i:nth-child(1) .fz-cap b { font-size: 13px; }
 
-/* Accordion */
-.mv-ac { display: flex; gap: 6px; height: calc(100svh - 130px); min-height: 440px; }
-.mv-h .mv-ac { height: min(82svh, 760px); }
-.mv-ac-i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; text-align: left; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); }
-.mv-ac-i .mv-m { position: absolute; inset: 0 0 58px; }
-.mv-ac-i:not(.det) .mv-m img.mv-g { inset: 4% 4% 2%; width: 92%; height: 94%; }
-.mv-ac-n { position: absolute; left: 2px; bottom: 40px; font-size: 11px; color: var(--label); transition: opacity .3s; }
-.mv-ac-i .mv-cap { position: absolute; left: 0; right: 0; bottom: 6px; opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
-.mv-ac-i.on { flex-grow: 7; }
-.mv-ac:hover .mv-ac-i { flex-grow: 1; }
-.mv-ac:hover .mv-ac-i:hover { flex-grow: 7; }
-.mv-ac-i.on .mv-cap, .mv-ac:hover .mv-ac-i:hover .mv-cap { opacity: 1; transform: none; }
-.mv-ac:hover .mv-ac-i.on:not(:hover) .mv-cap { opacity: 0; }
-.mv-ac-i.on .mv-ac-n, .mv-ac:hover .mv-ac-i:hover .mv-ac-n { opacity: 0; }
-.mv-ac.few .mv-ac-i, .mv-ac.few .mv-ac-i.on { flex-grow: 1; }
-.mv-ac.few:hover .mv-ac-i:hover { flex-grow: 1.6; }
-.mv-ac.few .mv-ac-i .mv-cap { opacity: 1; transform: none; } .mv-ac.few .mv-ac-n { opacity: 0; }
+/* Rails */
+.fz-rl { margin-bottom: clamp(56px, 6vw, 96px); }
+.fz-rl header { display: grid; grid-template-columns: 36px auto auto minmax(0, 1fr); align-items: baseline; column-gap: 14px; margin-bottom: 18px; }
+.fz-rl header i { font: 400 11px var(--font); font-style: normal; color: var(--label); }
+.fz-rl header b { font: 300 clamp(26px, 2.6vw, 40px)/1 var(--font); letter-spacing: -.03em; color: var(--ink); }
+.fz-rl header small { font-size: 12px; color: var(--label); }
+.fz-rl header .fz-va { justify-self: end; }
+.fz-rl-r { display: flex; gap: clamp(18px, 2vw, 32px); overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--hx, 32px)); padding: 6px var(--hx, 32px) 4px; cursor: grab; }
+.fz-h .fz-rl-r { margin: 0 calc(-1 * clamp(20px, 3vw, 48px)); padding-inline: clamp(20px, 3vw, 48px); }
+.fz-rl-r::-webkit-scrollbar { display: none; } .fz-rl-r.drag { cursor: grabbing; }
+.fz-rl-g { flex: none; display: grid; gap: 12px; width: clamp(150px, 13vw, 210px); text-align: left; }
+.fz-rl-g > span { display: block; height: clamp(200px, 19vw, 300px); }
+.fz-rl-g .fz-g { object-position: 50% 0; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fz-rl-g:hover .fz-g { transform: translateY(-3px); }
+.fz-rl-g small { font-size: 11.5px; line-height: 1.35; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Ticker */
-.mv-tk { display: grid; gap: clamp(10px, 1.4vw, 22px); overflow: hidden; margin: 0 calc(-1 * var(--hx, 32px)); }
-.mv-h .mv-tk { margin: 0 calc(-1 * clamp(16px, 2.2vw, 36px)); }
-.mv-tk-r { display: block; width: 100%; overflow: hidden; padding: 6px 0; text-align: left; }
-.mv-tk-t { display: inline-flex; align-items: center; gap: clamp(22px, 2.6vw, 44px); white-space: nowrap; animation: mvtk var(--d, 80s) linear infinite; will-change: transform; }
-.mv-tk-r.rev .mv-tk-t { animation-direction: reverse; }
-.mv-tk-r:hover .mv-tk-t, .mv-tk-r:focus-visible .mv-tk-t { animation-play-state: paused; }
-.mv-tk-t b { font: 400 clamp(44px, 7vw, 116px)/1 var(--font); letter-spacing: -.04em; color: var(--ink); transition: color .4s; }
-.mv-tk-t b sup { font-size: 12px; letter-spacing: 0; vertical-align: top; margin-left: 6px; color: var(--label); }
-.mv-tk-r:hover .mv-tk-t b { color: var(--label); }
-.mv-tk-t img { flex: none; height: clamp(76px, 9vw, 150px); }
-.mv-tk-t img.mv-g { width: auto; max-width: 180px; }
-.mv-tk-t img.mv-d { width: auto; aspect-ratio: 4 / 5; }
-@keyframes mvtk { to { transform: translateX(-50%); } }
+/* Campaign */
+.fz-cp { display: grid; gap: clamp(16px, 1.6vw, 24px); }
+.fz-cp-r { display: grid; gap: clamp(16px, 1.6vw, 24px); }
+.fz-cp-r.n2 { grid-template-columns: 1fr 1fr; }
+.fz-cp-i { position: relative; display: block; text-align: left; }
+.fz-cp-r.n1 .fz-f { height: min(88svh, 900px); } .fz-cp-r.n2 .fz-f { height: min(76svh, 780px); }
+.fz-cp-i:not(.det) .fz-f .fz-g { position: absolute; inset: 7% 18% 12%; width: 64%; height: 81%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.fz-cp-r.n2 .fz-cp-i:not(.det) .fz-f .fz-g { inset: 8% 10% 16%; width: 80%; height: 76%; }
+.fz-cp-i .fz-d { transition: transform 2s cubic-bezier(.2,.7,.2,1); }
+.fz-cp-i:hover .fz-g { transform: scale(1.02); } .fz-cp-i:hover .fz-d:not(.fz-z) { transform: scale(1.03); }
+.fz-cp-c { position: absolute; left: clamp(20px, 2.4vw, 40px); right: clamp(20px, 2.4vw, 40px); bottom: clamp(20px, 2.4vw, 36px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 20px; row-gap: 6px; color: var(--ink); }
+.fz-cp-c i { grid-column: 1 / -1; font: 500 11px/1 var(--font); font-style: normal; letter-spacing: .12em; color: var(--label); }
+.fz-cp-c b { font: 300 clamp(36px, 4.6vw, 76px)/.95 var(--font); letter-spacing: -.04em; }
+.fz-cp-r.n2 .fz-cp-c b { font-size: clamp(28px, 3vw, 48px); }
+.fz-cp-c small { grid-column: 1; font-size: 12.5px; color: var(--label); }
+.fz-cp-c em { grid-column: 2; grid-row: 2 / 4; display: inline-flex; align-items: center; gap: 8px; font: 500 11.5px/1 var(--font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
+.fz-cp-c em svg { width: 13px; height: 13px; transition: transform .4s var(--ease); } .fz-cp-i:hover .fz-cp-c em svg { transform: translateX(4px); }
+.fz-cp-i.det .fz-f::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 52%, rgba(0,0,0,.46)); pointer-events: none; }
+.fz-cp-i.det .fz-cp-c, .fz-cp-i.det .fz-cp-c i, .fz-cp-i.det .fz-cp-c small { color: #fff; } .fz-cp-i.det .fz-cp-c i, .fz-cp-i.det .fz-cp-c small { opacity: .82; }
 
-/* Split */
-.mv-sp, .mp-sp { display: grid; grid-template-columns: minmax(260px, 34%) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); height: calc(100svh - 120px); min-height: 480px; }
-.mv-h .mv-sp { height: min(84svh, 780px); }
-.mv-sp-l { list-style: none; margin: 0; padding: 0; overflow-y: auto; align-self: center; max-height: 100%; scrollbar-width: none; }
-.mv-sp-l::-webkit-scrollbar { display: none; }
-.mv-sp-l button { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: baseline; gap: 6px; width: 100%; padding: 5px 0; text-align: left; color: var(--label); transition: color .35s var(--ease); }
-.mv-sp-l button b { font: 400 clamp(22px, 2.3vw, 36px)/1.15 var(--font); letter-spacing: -.022em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mv-sp-l button i { font-style: normal; font-size: 11px; }
-.mv-sp-l button small { font-size: 12px; }
-.mv-sp-l button.on { color: var(--ink); }
-.mv-sp-v, .mp-sp-v { position: relative; min-height: 0; }
-.mv-sp-p { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }
-.mv-sp-p.on { opacity: 1; pointer-events: auto; }
-.mv-sp-f { position: absolute; display: block; transform: translateY(16px); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-.mv-sp-f:nth-child(2) { transition-delay: .06s; } .mv-sp-f:nth-child(3) { transition-delay: .12s; }
-.mv-sp-p.on .mv-sp-f { transform: none; }
-.mv-sp-f img { width: 100%; height: 100%; }
-.mv-sp-p:not(.det) .mv-sp-f { bottom: 4%; width: 36%; height: 70%; }
-.mv-sp-p:not(.det) .mv-sp-f:nth-child(1) { left: 32%; height: 88%; z-index: 2; }
-.mv-sp-p:not(.det) .mv-sp-f:nth-child(2) { left: 0; }
-.mv-sp-p:not(.det) .mv-sp-f:nth-child(3) { right: 0; }
-.mv-sp-p.det .mv-sp-f:nth-child(1) { left: 0; top: 0; width: 64%; height: 100%; }
-.mv-sp-p.det .mv-sp-f:nth-child(2) { right: 0; top: 0; width: calc(36% - 8px); height: calc(50% - 4px); }
-.mv-sp-p.det .mv-sp-f:nth-child(3) { right: 0; bottom: 0; width: calc(36% - 8px); height: calc(50% - 4px); }
+/* Line-up */
+.fz-lu { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: clamp(8px, 1.2vw, 20px); row-gap: clamp(40px, 4vw, 64px); max-width: calc(var(--n) * 260px); margin: 0 auto; padding-top: 12px; }
+.fz-lu-i { display: grid; justify-items: center; gap: 4px; text-align: center; transition: opacity .5s var(--ease); }
+.fz-lu-i .fz-f { width: 100%; height: clamp(260px, 46svh, 520px); overflow: visible; margin-bottom: 14px; }
+.fz-lu.two .fz-lu-i .fz-f { height: clamp(200px, 30svh, 340px); }
+.fz-lu-i .fz-g { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fz-lu-i i { font: 400 10.5px/1 var(--font); font-style: normal; color: var(--label); }
+.fz-lu-i b { font: 500 11.5px/1.3 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fz-lu-i small { font-size: 11.5px; color: var(--label); }
+.fz-lu:hover .fz-lu-i:not(:hover) { opacity: .32; }
+.fz-lu-i:hover .fz-g { transform: translateY(-2.5%); }
 
-/* Catalogue */
-.mv-ct { display: grid; gap: 2px; }
-.mv-ct-r { display: grid; grid-template-columns: 44px minmax(160px, 1.1fr) minmax(0, 1fr) 84px auto 20px; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 12px; margin: 0 -12px; text-align: left; color: var(--ink); transition: background .3s var(--ease); }
-.mv-ct-r:hover { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
-.mv-ct-r i { font-style: normal; font-size: 12px; color: var(--label); }
-.mv-ct-r b { font: 400 clamp(20px, 2vw, 30px)/1.15 var(--font); letter-spacing: -.02em; }
-.mv-ct-s { font-size: 13px; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mv-ct-r small { font-size: 12.5px; color: var(--label); }
-.mv-ct-p { display: flex; gap: 8px; }
-.mv-ct-p span { display: block; width: clamp(48px, 4.6vw, 70px); aspect-ratio: 5 / 6; }
-.mv-ct-p img { width: 100%; height: 100%; }
-.mv-ct-r > svg { width: 16px; height: 16px; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .4s var(--ease); }
-.mv-ct-r:hover > svg { opacity: 1; transform: none; }
+/* Shop */
+.fz-sg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(44px, 4vw, 72px) clamp(14px, 1.6vw, 24px); }
+.fz-sg-i { display: block; text-align: left; }
+.fz-sg-i .fz-f { aspect-ratio: 3 / 4; }
+.fz-sg-i .fz-a, .fz-sg-i .fz-b { position: absolute; inset: 0; transition: opacity .7s var(--ease); }
+.fz-sg-i .fz-b { opacity: 0; }
+.fz-sg-i:hover .fz-a { opacity: 0; } .fz-sg-i:hover .fz-b { opacity: 1; }
+.fz-sg-i:not(.det) .fz-a, .fz-sg-i.det .fz-b { padding: 10% 9% 8%; }
 
-/* Spotlight */
-.hbp-mvso { scroll-snap-type: y proximity; }
-.mv-so-s { position: relative; height: calc(100svh - 96px); min-height: 520px; scroll-snap-align: end; }
-.mv-so-s > button { position: absolute; inset: 0 0 20px; display: block; width: 100%; overflow: hidden; }
-.mv-so-w { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); white-space: nowrap; font: 500 clamp(80px, 15vw, 260px)/.9 var(--font); letter-spacing: -.055em; color: color-mix(in srgb, var(--ink) 7%, var(--page)); pointer-events: none; }
-.mv-so-s .mv-m { position: absolute; inset: 5% 24% 13%; overflow: visible; }
-.mv-so-s .mv-m img.mv-g { inset: 0; width: 100%; height: 100%; }
-.mv-so-c { position: absolute; left: 0; bottom: 3%; display: grid; gap: 4px; text-align: left; z-index: 2; }
-.mv-so-c i { font-style: normal; font-size: 12px; color: var(--label); }
-.mv-so-c b { font: 400 clamp(28px, 3vw, 44px)/1.1 var(--font); letter-spacing: -.02em; color: var(--ink); }
-.mv-so-c small { font-size: 13px; color: var(--label); }
-.mv-so-s.det .mv-m { inset: 0; overflow: hidden; }
-.mv-so-s.det .mv-m::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.42)); }
-.mv-so-s.det .mv-so-w { z-index: 2; top: 50%; font-size: clamp(56px, 9vw, 150px); color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
-.mv-so-s.det .mv-so-c { left: 28px; bottom: 26px; } .mv-so-s.det .mv-so-c b { display: none; }
-.mv-so-s.det .mv-so-c i, .mv-so-s.det .mv-so-c small { color: rgba(255,255,255,.86); }
+/* Diptych */
+.fz-dp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 5vw, 88px) clamp(20px, 2.4vw, 40px); }
+.fz-dp-i { display: block; text-align: left; }
+.fz-dp-m { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; aspect-ratio: 8 / 5; }
+.fz-dp-i.flip .fz-dp-g { order: 2; }
+.fz-dp-g, .fz-dp-d { display: block; position: relative; overflow: hidden; min-height: 0; }
+.fz-dp-g .fz-g { position: absolute; inset: 9% 8% 7%; width: 84%; height: 84%; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.fz-dp-d .fz-d { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.fz-dp-i:hover .fz-dp-g .fz-g { transform: translateY(-2%); } .fz-dp-i:hover .fz-dp-d .fz-d:not(.fz-z) { transform: scale(1.05); }
 
-/* Showroom */
-.mv-sr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 5.6vw, 96px) clamp(28px, 3.4vw, 64px); padding-top: 12px; }
-.mv-sr-i { display: grid; gap: 16px; justify-items: center; }
-.mv-sr-i .mv-cap { text-align: center; justify-items: center; }
-.mv-sr-st { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
-.mv-sr-st::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -3%; height: 12%; background: radial-gradient(closest-side, rgba(0,0,0,.09), transparent); }
-.mv-sr-st > span { position: absolute; bottom: 3%; width: 46%; height: 76%; z-index: 1; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.mv-sr-st > span:nth-child(1) { left: 27%; height: 94%; z-index: 3; }
-.mv-sr-st > span:nth-child(2) { left: 3%; }
-.mv-sr-st > span:nth-child(3) { right: 3%; }
-.mv-sr-st img { width: 100%; height: 100%; }
-.mv-sr-i:hover .mv-sr-st > span:nth-child(2) { transform: translateX(-5%); }
-.mv-sr-i:hover .mv-sr-st > span:nth-child(3) { transform: translateX(5%); }
-.mv-sr-i:hover .mv-sr-st > span:nth-child(1) { transform: translateY(-2%); }
-.mv-sr-i.det .mv-sr-st::after { display: none; }
-.mv-sr-i.det .mv-sr-st > span { top: 14%; bottom: auto; width: 30%; height: 64%; box-shadow: 0 14px 26px rgba(0,0,0,.12); }
-.mv-sr-i.det .mv-sr-st > span:nth-child(1) { left: 35%; top: 6%; height: 80%; }
-.mv-sr-i.det .mv-sr-st > span:nth-child(2) { left: 2%; }
-.mv-sr-i.det .mv-sr-st > span:nth-child(3) { right: 2%; }
+/* Covers */
+.fz-cv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) clamp(16px, 2vw, 32px); }
+.fz-cv.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fz-cv-i { display: block; text-align: left; }
+.fz-cv-i .fz-f { aspect-ratio: 3 / 4; background: var(--page); }
+.fz-cv-t { position: absolute; z-index: 1; left: 7%; right: 7%; top: 6%; font: 700 clamp(30px, 3.6vw, 60px)/.9 var(--font); letter-spacing: -.035em; text-transform: uppercase; color: var(--ink); overflow-wrap: break-word; }
+.fz-cv.few .fz-cv-t { font-size: clamp(40px, 5.4vw, 92px); }
+.fz-cv-i:not(.det) .fz-g { position: absolute; z-index: 2; inset: 26% 9% 11%; width: 82%; height: 63%; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.fz-cv-i:hover .fz-g { transform: translateY(-2%); }
+.fz-cv-no, .fz-cv-n { position: absolute; z-index: 3; bottom: 4.5%; font: 500 10.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.fz-cv-no { left: 7%; } .fz-cv-n { right: 7%; color: var(--label); }
+.fz-cv-i.det .fz-d { position: absolute; inset: 0; transition: transform 1.8s cubic-bezier(.2,.7,.2,1); }
+.fz-cv-i.det:hover .fz-d:not(.fz-z) { transform: scale(1.04); }
+.fz-cv-i.det .fz-f::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0,0,0,.34), transparent 40%, transparent 78%, rgba(0,0,0,.3)); }
+.fz-cv-i.det .fz-cv-t { z-index: 2; color: #fff; } .fz-cv-i.det .fz-cv-no, .fz-cv-i.det .fz-cv-n { color: #fff; }
 
-/* Drift */
-.mv-dr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); align-items: start; padding-top: 24px; }
-.mv-dr-c { display: grid; gap: clamp(32px, 3.4vw, 56px); will-change: transform; }
-.mv-dr-c:nth-child(2) { padding-top: 12vh; } .mv-dr-c:nth-child(4) { padding-top: 20vh; }
-.mv-dr-i { display: grid; gap: 10px; text-align: left; }
-.mv-dr-i .mv-m { aspect-ratio: var(--ar); }
-.mv-dr-i:hover .mv-m img.on { transform: scale(1.03); }
+/* Swatch book */
+.fz-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: clamp(44px, 4vw, 64px) clamp(16px, 1.8vw, 28px); }
+.fz-sw-i { display: grid; gap: 12px; text-align: left; }
+.fz-sw-m { display: block; aspect-ratio: 1; overflow: hidden; position: relative; }
+.fz-sw-m .fz-d { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); } .fz-sw-i:hover .fz-sw-m .fz-d:not(.fz-z) { transform: scale(1.06); }
+.fz-sw-t { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 3px; }
+.fz-sw-t i { grid-row: span 2; font: 400 11px/1.5 var(--font); font-style: normal; color: var(--label); }
+.fz-sw-t b { font: 500 12px/1.4 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fz-sw-t small { font-size: 12px; color: var(--label); }
+.fz-sw-s { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.fz-sw-s span { display: block; aspect-ratio: 1; overflow: hidden; position: relative; }
+.fz-sw-c { display: flex; gap: 4px; }
+.fz-sw-c i { width: 14px; height: 14px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 
-/* Quads */
-.mv-qd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 3.6vw, 60px) clamp(20px, 2vw, 32px); }
-.mv-qd-i { display: grid; gap: 12px; text-align: left; }
-.mv-qd-g { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; aspect-ratio: 1; }
-.mv-qd-g span { display: block; min-height: 0; overflow: hidden; }
-.mv-qd-g img { width: 100%; height: 100%; transition: transform .9s var(--ease); }
-.mv-qd-i:not(.det) .mv-qd-g img { padding: 7%; }
-.mv-qd-i:hover .mv-qd-g img { transform: scale(1.04); }
+/* Index */
+.fz-ix, .fp-ix { display: grid; grid-template-columns: minmax(240px, 30%) minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: start; }
+.fz-ix ol, .fp-ix ol { list-style: none; margin: 0; padding: 8px 0; }
+.fz-ix ol button, .fp-ix ol button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; width: 100%; padding: 9px 0; text-align: left; color: var(--label); transition: color .3s var(--ease), padding .4s var(--ease); }
+.fz-ix ol button i, .fp-ix ol button i { font: 400 10.5px var(--font); font-style: normal; }
+.fz-ix ol button b, .fp-ix ol button b { font: 500 12.5px/1.3 var(--font); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-ix ol button small, .fp-ix ol button small { font-size: 11.5px; }
+.fz-ix ol button.on, .fp-ix ol button.on { color: var(--ink); padding-left: 8px; }
+.fz-ix-v { position: sticky; top: 96px; height: min(76svh, 760px); }
+.fz-ix-p { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; text-align: left; opacity: 0; pointer-events: none; transition: opacity .55s var(--ease); }
+.fz-ix-p.on { opacity: 1; pointer-events: auto; }
+.fz-ix-g { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; min-height: 0; }
+.fz-ix-g span { display: block; position: relative; overflow: hidden; min-height: 0; transform: translateY(10px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fz-ix-g span:nth-child(2) { transition-delay: .05s; } .fz-ix-g span:nth-child(3) { transition-delay: .1s; } .fz-ix-g span:nth-child(4) { transition-delay: .15s; }
+.fz-ix-p.on .fz-ix-g span { transform: none; }
+.fz-ix-p:not(.det) .fz-g { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.fz-ix-c { display: flex; align-items: baseline; gap: 14px; }
+.fz-ix-c b { font: 300 clamp(26px, 2.6vw, 42px)/1 var(--font); letter-spacing: -.03em; color: var(--ink); }
+.fz-ix-c small { font-size: 12.5px; color: var(--label); }
 
-/* Spreads */
-.mv-sd { display: grid; gap: clamp(64px, 7vw, 128px); padding-top: 24px; }
-.mv-sd-i { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 80px); align-items: center; text-align: left; }
-.mv-sd-i.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-.mv-sd-i.flip .mv-sd-m { order: 2; }
-.mv-sd-m { display: block; height: min(72svh, 660px); overflow: hidden; }
-.mv-sd-m img { width: 100%; height: 100%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-.mv-sd-i:hover .mv-sd-m img { transform: scale(1.025); }
-.mv-sd-t { display: grid; gap: 10px; align-content: center; justify-items: start; }
-.mv-sd-t i { font-style: normal; font-size: 12px; color: var(--label); }
-.mv-sd-t b { font: 400 clamp(34px, 4.4vw, 68px)/1.02 var(--font); letter-spacing: -.035em; color: var(--ink); }
-.mv-sd-t small { font-size: 13.5px; line-height: 1.5; color: var(--label); max-width: 46ch; }
-.mv-sd-s { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 420px); margin-top: 18px; }
-.mv-sd-s span { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
-.mv-sd-s img { width: 100%; height: 100%; }
-.mv-sd-a { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--ink); }
-.mv-sd-a svg { width: 14px; height: 14px; transition: transform .4s var(--ease); }
-.mv-sd-i:hover .mv-sd-a svg { transform: translateX(4px); }
+/* Slideshow */
+.fz-ss { position: relative; display: grid; gap: 20px; outline: none; }
+.fz-ss-st { position: relative; height: min(74svh, 760px); min-height: 440px; }
+.fz-ss-s { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: clamp(20px, 3vw, 56px); text-align: left; opacity: 0; pointer-events: none; transition: opacity .7s var(--ease); }
+.fz-ss-s.on { opacity: 1; pointer-events: auto; }
+.fz-ss-m { grid-row: 1 / 3; position: relative; display: block; overflow: hidden; }
+.fz-ss-s:not(.det) .fz-ss-m .fz-g { position: absolute; inset: 5% 8% 3%; width: 84%; height: 92%; }
+.fz-ss-m > * { transform: scale(1.02); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); } .fz-ss-s.on .fz-ss-m > * { transform: none; }
+.fz-ss-a { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-self: start; }
+.fz-ss-a span { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.fz-ss-s.det .fz-ss-a .fz-g { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.fz-ss-c { display: grid; gap: 8px; align-content: end; padding-bottom: 8px; transform: translateY(12px); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fz-ss-s.on .fz-ss-c { transform: none; }
+.fz-ss-c i { font: 500 11px/1 var(--font); font-style: normal; letter-spacing: .12em; color: var(--label); }
+.fz-ss-c b { font: 300 clamp(36px, 4.4vw, 72px)/.95 var(--font); letter-spacing: -.04em; color: var(--ink); }
+.fz-ss-c small { font-size: 13px; line-height: 1.5; color: var(--label); max-width: 42ch; }
+.fz-ss-c em { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 500 11.5px/1 var(--font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fz-ss-c em svg { width: 13px; height: 13px; }
+.fz-ss-n { position: absolute; right: 0; top: 0; display: flex; gap: 6px; z-index: 2; }
+.fz-ss-f { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+.fz-ss-f::-webkit-scrollbar { display: none; }
+.fz-ss-f button { flex: none; display: grid; gap: 6px; width: 92px; text-align: left; opacity: .42; transition: opacity .35s var(--ease); }
+.fz-ss-f button:hover, .fz-ss-f button.on { opacity: 1; }
+.fz-ss-f button > span { position: relative; display: block; height: 104px; overflow: hidden; }
+.fz-ss-f small { font: 500 10px/1.2 var(--font); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-ss-f .fz-g { padding: 6%; }
 
 /* ---------- People ---------- */
-.mp-ph { display: block; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--page)); }
-.mp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
-.mp-ph i { display: grid; place-items: center; width: 100%; height: 100%; font: 400 clamp(22px, 2.4vw, 40px)/1 var(--font); font-style: normal; color: var(--label); }
-.pe[class*="pe-mv"] { padding-bottom: 72px; }
-.mp-ov { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 2px; padding: 40px 16px 14px; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.5)); opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .5s var(--ease); }
-.mp-ov b { font: 500 16px/1.2 var(--font); } .mp-ov small { font-size: 12px; opacity: .85; }
-/* Portraits */
-.mp-po { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(36px, 3.4vw, 56px) clamp(16px, 1.8vw, 28px); }
-.mp-po-i { display: grid; gap: 12px; text-align: left; }
-.mp-po-i .mp-ph { aspect-ratio: 3 / 4; }
-.mp-po-i:hover .mp-ph img { transform: scale(1.03); }
-/* Wall */
-.mp-wl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 calc(-1 * var(--pad, 32px)); }
-.mp-wl-i { position: relative; display: block; overflow: hidden; }
-.mp-wl-i .mp-ph { aspect-ratio: 4 / 5; }
-.mp-wl-i:hover .mp-ov, .mp-wl-i:focus-visible .mp-ov { opacity: 1; transform: none; }
-.mp-wl-i:hover .mp-ph img { transform: scale(1.04); }
-/* Roster */
-.mp-ro { display: grid; gap: 2px; }
-.mp-ro-r { display: grid; grid-template-columns: 40px 64px minmax(160px, 1fr) minmax(0, 1fr) minmax(0, 1fr) 20px; align-items: center; gap: clamp(14px, 2vw, 28px); padding: 10px 12px; margin: 0 -12px; text-align: left; color: var(--ink); transition: background .3s var(--ease); }
-.mp-ro-r:hover { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
-.mp-ro-r i { font-style: normal; font-size: 12px; color: var(--label); }
-.mp-ro-r .mp-ph { width: 64px; height: 80px; }
-.mp-ro-r b { font: 400 clamp(19px, 1.8vw, 26px)/1.2 var(--font); letter-spacing: -.018em; }
-.mp-ro-r > span:not(.mp-ph) { font-size: 14px; }
-.mp-ro-r small { font-size: 12.5px; color: var(--label); }
-.mp-ro-r > svg { width: 16px; height: 16px; opacity: 0; transition: opacity .3s; } .mp-ro-r:hover > svg { opacity: 1; }
+.fp-ph { display: block; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--page)); }
+.fp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.fp-ph i { display: grid; place-items: center; width: 100%; height: 100%; font: 300 clamp(22px, 2.4vw, 44px)/1 var(--font); font-style: normal; letter-spacing: .04em; color: var(--label); }
+/* Editorial and Teams */
+.fp-pg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(44px, 4vw, 72px) clamp(14px, 1.6vw, 24px); }
+.fp-pg-i { display: block; text-align: left; }
+.fp-pg-i .fp-ph { aspect-ratio: 3 / 4; }
+.fp-pg-i:hover .fp-ph img, .fp-cv-i:hover .fp-ph img, .fp-cc-i:hover .fp-ph img, .fp-cs-i:hover .fp-ph img, .fz-lb-i:hover .fp-ph img { transform: scale(1.03); }
+/* Covers */
+.fp-cv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); }
+.fp-cv-i { position: relative; display: block; text-align: left; }
+.fp-cv-i .fp-ph { aspect-ratio: 3 / 4; }
+.fp-cv-i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.18), transparent 26%, transparent 64%, rgba(0,0,0,.52)); pointer-events: none; }
+.fp-cv-no { position: absolute; z-index: 1; left: 7%; top: 5.5%; font: 500 10.5px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.fp-cv-t { position: absolute; z-index: 1; left: 7%; right: 7%; bottom: 6%; display: grid; gap: 8px; color: #fff; }
+.fp-cv-t b { font: 700 clamp(32px, 3.6vw, 60px)/.9 var(--font); letter-spacing: -.035em; text-transform: uppercase; }
+.fp-cv-t small { font: 500 11px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; opacity: .86; }
+/* Masthead */
+.fp-mh { position: relative; }
+.fp-mh-c { columns: 3 240px; column-gap: clamp(32px, 4vw, 72px); text-align: center; padding: 24px 0; }
+.fp-mh section { break-inside: avoid; margin-bottom: clamp(40px, 4vw, 64px); }
+.fp-mh h3 { margin: 0 0 18px; font: 500 11px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--label); }
+.fp-mh button { display: grid; gap: 4px; width: 100%; padding: 8px 0; text-align: center; transition: opacity .35s var(--ease); }
+.fp-mh button small { font: 400 11.5px/1.3 var(--font); color: var(--label); }
+.fp-mh button b { font: 300 clamp(24px, 2.2vw, 34px)/1.1 var(--font); letter-spacing: -.025em; color: var(--ink); }
+.fp-mh.hov button:not(:hover) { opacity: .3; }
+.fp-mh-pv { position: absolute; left: 0; top: 0; z-index: 5; width: 200px; aspect-ratio: 3 / 4; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); box-shadow: 0 24px 48px rgba(0,0,0,.16); }
+.fp-mh-pv.on { opacity: 1; }
+.fp-mh-pv img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+/* Lookbook */
+.pe-fzlb .fz-lb-i .fz-f .fp-ph { position: absolute; inset: 0; }
+.pe-fzlb .fz-lb-i:nth-child(n+2) .fz-f { aspect-ratio: 4 / 5; }
+/* Casting */
+.fp-cs { display: flex; gap: clamp(12px, 1.4vw, 20px); overflow-x: auto; scrollbar-width: none; margin: 0 -40px 0 -64px; padding: 8px 40px 4px 64px; cursor: grab; }
+.fp-cs::-webkit-scrollbar { display: none; } .fp-cs.drag { cursor: grabbing; }
+.fp-cs-i { flex: none; display: block; width: clamp(240px, 22vw, 340px); text-align: left; }
+.fp-cs-i .fp-ph { height: min(66svh, 600px); }
+/* Comp cards */
+.fp-cc { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(20px, 2.4vw, 40px); }
+.fp-cc-i { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; text-align: left; }
+.fp-cc-i .fp-ph { aspect-ratio: 3 / 4; }
+.fp-cc-t { display: grid; align-content: start; gap: 10px; padding-top: 4px; }
+.fp-cc-t > i { font: 500 10.5px/1 var(--font); font-style: normal; letter-spacing: .14em; color: var(--label); }
+.fp-cc-t > b { font: 300 clamp(26px, 2.2vw, 34px)/1.05 var(--font); letter-spacing: -.03em; color: var(--ink); margin-bottom: 10px; }
+.fp-cc-t dl { display: grid; gap: 4px; margin: 0; }
+.fp-cc-t dt { font: 500 10px/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--label); margin-top: 8px; }
+.fp-cc-t dd { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+.fp-cc-t em { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font: 500 11px/1 var(--font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.fp-cc-t em svg { width: 13px; height: 13px; transition: transform .4s var(--ease); } .fp-cc-i:hover .fp-cc-t em svg { transform: translateX(4px); }
+/* Teams */
+.fp-tm { display: grid; grid-template-columns: minmax(180px, 22%) minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); margin-bottom: clamp(56px, 6vw, 96px); }
+.fp-tm header { position: sticky; top: 96px; align-self: start; display: grid; gap: 8px; }
+.fp-tm header i { font: 400 11px var(--font); font-style: normal; color: var(--label); }
+.fp-tm h3 { margin: 0; font: 300 clamp(30px, 3vw, 48px)/1 var(--font); letter-spacing: -.035em; }
+.fp-tm header small { font-size: 12px; color: var(--label); }
+.fp-tm-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px clamp(14px, 1.6vw, 24px); }
 /* Index */
-.mp-ix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 36%); gap: clamp(24px, 4vw, 72px); align-items: start; }
-.mp-ix ol { list-style: none; margin: 0; padding: 0; }
-.mp-ix ol button { display: flex; align-items: baseline; gap: 16px; padding: 4px 0; text-align: left; color: var(--label); transition: color .35s var(--ease); }
-.mp-ix ol button b { font: 400 clamp(36px, 5vw, 80px)/1.05 var(--font); letter-spacing: -.04em; }
-.mp-ix ol button small { font-size: 13px; opacity: 0; transition: opacity .35s; }
-.mp-ix ol button.on { color: var(--ink); } .mp-ix ol button.on small { opacity: 1; color: var(--label); }
-.mp-ix-v { position: sticky; top: 110px; aspect-ratio: 3 / 4; }
-.mp-ix-p { position: absolute; inset: 0; opacity: 0; transform: scale(.98); transition: opacity .5s var(--ease), transform .7s var(--ease); }
-.mp-ix-p.on { opacity: 1; transform: none; }
-.mp-ix-p .mp-ph { width: 100%; height: 100%; }
-/* Spotlight */
-.mp-so-s { height: calc(100svh - 170px); min-height: 460px; margin-bottom: 28px; }
-.mp-so-s > button { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); width: 100%; height: 100%; text-align: left; }
-.mp-so-s .mp-ph { height: 100%; }
-.mp-so-t { display: grid; gap: 10px; align-content: end; padding-bottom: 4%; }
-.mp-so-t i { font-style: normal; font-size: 12px; color: var(--label); }
-.mp-so-t b { font: 400 clamp(44px, 6vw, 104px)/1 var(--font); letter-spacing: -.045em; color: var(--ink); }
-.mp-so-t span { font-size: 17px; color: var(--ink); } .mp-so-t small { font-size: 13px; color: var(--label); }
-.mp-so-s:hover .mp-ph img { transform: scale(1.02); }
-/* By team */
-.mp-tm { margin-bottom: clamp(48px, 5vw, 80px); }
-.mp-tm header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
-.mp-tm h3 { font: 400 clamp(24px, 2.4vw, 34px)/1.1 var(--font); letter-spacing: -.02em; margin: 0; }
-.mp-tm header small { font-size: 12.5px; color: var(--label); }
-.mp-tm-r { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px clamp(16px, 1.8vw, 28px); }
-/* Strips */
-.mp-st { display: flex; gap: 6px; height: calc(100svh - 200px); min-height: 440px; }
-.mp-st-i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); }
-.mp-st-i .mp-ph { position: absolute; inset: 0; }
-.mp-st-i.on { flex-grow: 4; }
-.mp-st:hover .mp-st-i { flex-grow: 1; } .mp-st:hover .mp-st-i:hover { flex-grow: 4; }
-.mp-st-i.on .mp-ov, .mp-st:hover .mp-st-i:hover .mp-ov { opacity: 1; transform: none; }
-.mp-st:hover .mp-st-i.on:not(:hover) .mp-ov { opacity: 0; }
-/* Split */
-.mp-sp-p { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; text-align: left; opacity: 0; pointer-events: none; transition: opacity .5s var(--ease); }
-.mp-sp-p.on { opacity: 1; pointer-events: auto; }
-.mp-sp-p .mp-ph { height: 100%; }
-.mp-sp-t { display: grid; gap: 8px; padding-bottom: 4%; transform: translateY(12px); transition: transform .8s var(--ease); }
-.mp-sp-p.on .mp-sp-t { transform: none; }
-.mp-sp-t b { font: 400 clamp(32px, 3.6vw, 56px)/1.05 var(--font); letter-spacing: -.035em; color: var(--ink); }
-.mp-sp-t span { font-size: 16px; color: var(--ink); } .mp-sp-t small { font-size: 13px; color: var(--label); }
-.mp-sp { height: calc(100svh - 190px); }
-/* Spreads */
-.mp-sd .mv-sd-m { height: min(70svh, 640px); }
-.mp-sd .mv-sd-m .mp-ph { width: 100%; height: 100%; }
-.mp-sd.mv-sd .mv-sd-i { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .mp-sd.mv-sd .mv-sd-i.flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-/* Badges */
-.mp-bd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
-.mp-bd-i { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center; padding: 12px; text-align: left; transition: background .3s var(--ease); }
-.mp-bd-i:hover { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
-.mp-bd-i .mp-ph { width: 112px; height: 140px; }
-.mp-bd-i > span:last-child { display: grid; gap: 4px; }
-.mp-bd-i b { font: 500 17px/1.2 var(--font); color: var(--ink); } .mp-bd-i span span { font-size: 13.5px; color: var(--ink); } .mp-bd-i small { font-size: 12px; color: var(--label); }
-@media (max-width: 900px) { .mv-mo { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mv-sr, .mp-bd { grid-template-columns: 1fr 1fr; } .mv-qd, .mp-po, .mv-dr { grid-template-columns: 1fr 1fr; } .mp-wl { grid-template-columns: repeat(3, 1fr); } }
-html .pe[class*="pe-mv"] { padding: 8px 40px 72px 64px; }
-html .pe[class*="pe-mv"] .mp-wl { margin: 0 -40px 0 -64px; }
+.fp-ix-v { position: sticky; top: 96px; height: min(76svh, 760px); }
+.fp-ix-p { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; opacity: 0; transition: opacity .55s var(--ease); }
+.fp-ix-p.on { opacity: 1; }
+.fp-ix-p .fp-ph { width: min(100%, 560px); }
+.fp-ix-p .fp-ph img { transform: scale(1.03); } .fp-ix-p.on .fp-ph img { transform: none; }
+/* Wall */
+.fp-wl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 -40px 0 -64px; }
+.fp-wl-i { position: relative; display: block; overflow: hidden; transition: opacity .5s var(--ease); }
+.fp-wl-i .fp-ph { aspect-ratio: 4 / 5; }
+.fp-wl-i .fz-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; margin: 0; opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.fp-wl-i .fz-cap b, .fp-wl-i .fz-cap small { color: #fff; }
+.fp-wl-i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(0,0,0,.45)); opacity: 0; transition: opacity .4s var(--ease); pointer-events: none; }
+.fp-wl-i .fz-cap { z-index: 1; }
+.fp-wl:hover .fp-wl-i:not(:hover) { opacity: .4; }
+.fp-wl-i:hover::after, .fp-wl-i:hover .fz-cap { opacity: 1; transform: none; }
+/* Slideshow */
+.fp-ss .fz-ss-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.fp-ss .fz-ss-m .fp-ph { position: absolute; inset: 0; }
+.fp-ss .fz-ss-c { align-content: end; padding-bottom: 6%; }
+.fp-ss .fz-ss-f button > span { height: 116px; }
+.fp-ss .fz-ss-f .fp-ph { height: 100%; }
+@media (max-width: 900px) { .fz-sg, .fp-pg { grid-template-columns: 1fr 1fr; } .fz-cv, .fp-cv, .fz-dp { grid-template-columns: 1fr; } .fz-cp-r.n2 { grid-template-columns: 1fr; } .fp-wl { grid-template-columns: repeat(3, 1fr); } .fz-ix, .fp-ix, .fp-tm { grid-template-columns: 1fr; } }
+.fz-cv-t { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.fz-cv.few .fz-cv-t { font-size: clamp(34px, 4.4vw, 76px); }
 
 </style>
 </head>
@@ -5165,7 +5174,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const pg = page(head({ crumb: [], title: "People", meta: `${L.length} ${teamOf() ? "in " + teamOf().label.toLowerCase() : "people"}`, right: layoutBtn("people") }) + teamChips() + `<div class="pe pe-${v}">${PE[v](L)}</div>`);
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
-    if (v.startsWith("mv")) requestAnimationFrame(() => mvWire(pg));
+    if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));
     return pg; };
   P.team = P.people;
   P.person = (r) => {
@@ -6912,7 +6921,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
-      <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom", "mvso", "mvac", "mvsp"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
+      <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom", "fzss", "fzix", "fzcp"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
       sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
@@ -6921,130 +6930,141 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     requestAnimationFrame(() => hubWire(pg, v, I));
     return pg; };
 
-  /* =================== More variants ===================
-     Ten new ways to show Categories and Collections (Menswear and Womenswear share them), ten more product homes
-     built from the same ten ways, and ten for People. Garments stand free on a soft shadow, no frame behind them;
-     collections show close-ups only. */
-  const mvN = (i) => String(i + 1).padStart(2, "0");
-  const mvT = (n) => String(n).padStart(2, "0");
-  const mvPics = (x, n, det) => det ? hxCD(x).slice(0, n).map((f) => f.src) : facesOf(x, n).map((p) => p.src);
-  const mvIm = (src, det) => `<img class="${det ? "mv-d" : "mv-g"}" src="${src}" alt="" loading="lazy" decoding="async">`;
-  /* a stack of pictures that take turns while in view */
-  const mvStack = (srcs, det) => `<span class="mv-m mv-cy">${srcs.map((s, i) => `<img class="${det ? "mv-d" : "mv-g"}${i ? "" : " on"}" ${i ? "data-src" : "src"}="${s}" alt="" decoding="async">`).join("")}</span>`;
-  const mvCap = (x) => `<span class="mv-cap"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
-  const mvI = (I, det) => I.map((x) => ({ ...x, det }));
+  /* =================== Fashion layouts ===================
+     Ten editorial ways to show Categories and Collections (Menswear and Womenswear share them): Lookbook, Rails,
+     Campaign, Line-up, Shop, Diptych, Covers, Swatch book, Index and Slideshow. Ten product homes are built from
+     them, and People has ten portrait layouts in the same spirit. Garments stand free on a soft shadow; collections
+     lead with close-ups and pair them with the garments they come from. */
+  const fzN = (i) => String(i + 1).padStart(2, "0");
+  const fzT = (n) => String(n).padStart(2, "0");
+  const fzSet = (x) => x.h.split("/").pop();
+  const fzGs = (x, n) => facesOf(x, n).filter((p) => p && p.src);
+  /* close-ups: a collection's own; for a category, the first close-up of each of its garments */
+  const fzDs = (x, n) => { if (x.det) return hxCD(x).slice(0, n); const out = [];
+    for (const p of facesOf(x, 16)) { const d = stillsOf(p); if (d.length) out.push({ src: d[0].src }); if (out.length >= n) break; }
+    const G = fzGs(x, n); for (let k = 0; out.length < n && k < G.length; k++) out.push({ src: G[k].src, z: 1 }); return out; };
+  const fzG = (p) => p ? `<img class="fz-g" src="${p.src}" alt="" loading="lazy" decoding="async">` : "";
+  const fzD = (f) => f ? `<img class="fz-d${f.z ? " fz-z" : ""}" src="${f.src}" alt="" loading="lazy" decoding="async">` : "";
+  const fzLead = (x, k = 0) => x.det ? fzD(fzDs(x, k + 1)[k]) : fzG(fzGs(x, k + 1)[k]);
+  const fzCap = (x, i) => `<span class="fz-cap">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
+  const fzI = (I, det) => I.map((x) => ({ ...x, det }));
+  const chunk = (L, n) => { const C = []; for (let i = 0; i < L.length; i += n) C.push(L.slice(i, i + n)); return C; };
 
-  const MVL = {};
-  /* Mosaic: large and small tiles locked together */
-  const MVSZ = ["b", "", "", "t", "w", "", "", "", "w", "", "t", "", "", "b", "", ""];
-  const MVC = { "": 1, w: 2, t: 2, b: 4 };
-  /* sizes that add up to whole rows of six, so the board ends without holes */
-  const mvSizes = (I) => { const Z = I.map((x, i) => x.sz || MVSZ[i % MVSZ.length]); let n = Z.reduce((a, z) => a + MVC[z], 0);
-    for (let i = Z.length - 1; i >= 0 && n % 6; i--) if (!Z[i] && !I[i].sz) { Z[i] = "w"; n++; }
-    return Z; };
-  MVL.mosaic = (I) => { const Z = mvSizes(I); return `<div class="mv-mo">${I.map((x, i) => { const sz = Z[i];
-    return `<button type="button" class="mv-mo-i mv-r${sz ? " mv-" + sz : ""}${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}" aria-label="${esc(x.t)}, ${x.L.length} styles">${mvStack(mvPics(x, 3, x.det), x.det)}${mvCap(x)}</button>`; }).join("")}</div>`; };
-  /* Accordion: panels across the screen; the one you point at opens */
-  MVL.acc = (I) => `<div class="mv-ac${I.length <= 3 ? " few" : ""}">${I.map((x, i) => `<button type="button" class="mv-ac-i${x.det ? " det" : ""}${i ? "" : " on"}" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles">${mvStack(mvPics(x, 3, x.det), x.det)}<span class="mv-ac-n">${mvN(i)}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Ticker: each name runs across with its pictures; rows run in opposite directions */
-  MVL.ticker = (I) => `<div class="mv-tk">${I.map((x, i) => { const P = mvPics(x, 3, x.det), one = P.map((s) => `<b>${esc(x.t)}<sup>${x.L.length}</sup></b>${mvIm(s, x.det)}`).join("");
-    return `<button type="button" class="mv-tk-r${i % 2 ? " rev" : ""}${x.det ? " det" : ""}" data-go="${x.h}" style="--d:${70 + (i % 4) * 10}s" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="mv-tk-t">${one}${one}${one}${one}</span></button>`; }).join("")}</div>`;
-  /* Split: names on the left; point at one to see it large on the right */
-  MVL.split = (I) => `<div class="mv-sp" data-mvx><ol class="mv-sp-l">${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-mvs="${i}" class="${i ? "" : "on"}"><i>${mvN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length}</small></button></li>`).join("")}</ol>
-      <div class="mv-sp-v">${I.map((x, i) => `<button type="button" class="mv-sp-p${x.det ? " det" : ""}${i ? "" : " on"}" data-mvp="${i}" data-go="${x.h}" tabindex="-1" aria-hidden="true">${mvPics(x, 3, x.det).map((s) => `<span class="mv-sp-f"><img class="${x.det ? "mv-d" : "mv-g"}" ${i ? "data-src" : "src"}="${s}" alt="" decoding="async"></span>`).join("")}</button>`).join("")}</div></div>`;
-  /* Catalogue: numbered rows with a strip of pictures */
-  MVL.catalog = (I) => `<div class="mv-ct">${I.map((x, i) => `<button type="button" class="mv-ct-r mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 6}"><i>${mvN(i)}</i><b>${esc(x.t)}</b><span class="mv-ct-s">${esc(x.sub || "")}</span><small>${x.L.length} styles</small><span class="mv-ct-p">${mvPics(x, 5, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${ico("arrow")}</button>`).join("")}</div>`;
-  /* Spotlight: one per screen, the name huge behind it */
-  MVL.spot = (I) => `<div class="mv-so">${I.map((x, i) => `<section class="mv-so-s${x.det ? " det" : ""}"><button type="button" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="mv-so-w" aria-hidden="true">${esc(x.t)}</span>${mvStack(mvPics(x, 4, x.det), x.det)}<span class="mv-so-c"><i>${mvN(i)} / ${mvT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button></section>`).join("")}</div>`;
-  /* Showroom: small groups standing on the floor (collections: three close-ups hung side by side) */
-  MVL.showroom = (I) => `<div class="mv-sr">${I.map((x, i) => `<button type="button" class="mv-sr-i mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 3}"><span class="mv-sr-st">${mvPics(x, 3, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Drift: four columns that slide at different speeds as you scroll */
-  MVL.drift = (I) => { const C = [[], [], [], []]; I.forEach((x, i) => C[i % 4].push([x, i]));
-    return `<div class="mv-dr" data-mvdr>${C.map((c, j) => `<div class="mv-dr-c" data-dr="${[0, .16, .05, .24][j]}">${c.map(([x, i]) => `<button type="button" class="mv-dr-i${x.det ? " det" : ""}" data-go="${x.h}" style="--ar:${[.8, 1, .72, .9, 1.1, .78][i % 6]}">${mvStack(mvPics(x, 3, x.det), x.det)}${mvCap(x)}</button>`).join("")}</div>`).join("")}</div>`; };
-  /* Quads: four pictures to a tile */
-  MVL.quads = (I) => `<div class="mv-qd">${I.map((x, i) => `<button type="button" class="mv-qd-i mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}"><span class="mv-qd-g">${mvPics(x, 4, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Spreads: one large picture, the name and three more, sides alternating */
-  MVL.spreads = (I) => `<div class="mv-sd">${I.map((x, i) => { const P = mvPics(x, 4, x.det);
-    return `<button type="button" class="mv-sd-i mv-r${i % 2 ? " flip" : ""}${x.det ? " det" : ""}" data-go="${x.h}"><span class="mv-sd-m">${mvIm(P[0], x.det)}</span><span class="mv-sd-t"><i>${mvN(i)} / ${mvT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small>${P.length > 1 ? `<span class="mv-sd-s">${P.slice(1).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>` : ""}<span class="mv-sd-a">View ${ico("arrow")}</span></span></button>`; }).join("")}</div>`;
+  const FZ = {};
+  /* Lookbook: spreads of three, one large and two small, sides alternating */
+  FZ.lookbook = (I, pic = fzLead) => `<div class="fz-lb">${chunk(I, 3).map((c, k) => `<div class="fz-lb-s${k % 2 ? " flip" : ""} n${c.length}">${c.map((x, j) =>
+    `<button type="button" class="fz-lb-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${j}"><span class="fz-f">${pic(x)}</span>${x.cap || fzCap(x, k * 3 + j)}</button>`).join("")}</div>`).join("")}</div>`;
+  /* Rails: each one's garments hung in a row, shoulders level */
+  FZ.rails = (I) => I.map((x, i) => `<section class="fz-rl fz-r"><header><i>${fzN(i)}</i><button type="button" data-go="${x.h}"><b>${esc(x.t)}</b></button><small>${x.L.length} styles</small><button type="button" class="fz-va" data-go="${x.h}">View all ${ico("arrow")}</button></header>
+      <div class="fz-rl-r">${x.L.filter((p) => p.src).slice(0, 16).map((p) => `<button type="button" class="fz-rl-g" data-go="#/product/${p.id}/${fzSet(x)}" aria-label="${esc(p.name)}"><span>${fzG(p)}</span><small>${esc(p.name)}</small></button>`).join("")}</div></section>`).join("");
+  /* Campaign: one full screen, then two side by side, in turn */
+  FZ.campaign = (I) => { const R = []; let i = 0, k = 0; while (i < I.length) { const two = k % 2 && I.length - i >= 2; R.push(I.slice(i, i + (two ? 2 : 1))); i += two ? 2 : 1; k++; }
+    let n = 0; return `<div class="fz-cp">${R.map((r) => `<div class="fz-cp-r n${r.length}">${r.map((x) => { const j = n++;
+      return `<button type="button" class="fz-cp-i fz-r${x.det ? " det" : ""}" data-go="${x.h}"><span class="fz-f">${fzLead(x)}</span><span class="fz-cp-c"><i>${fzN(j)} / ${fzT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small><em>Discover ${ico("arrow")}</em></span></button>`; }).join("")}</div>`).join("")}</div>`; };
+  /* Line-up: one garment each, standing in a line like the end of a show */
+  FZ.lineup = (I) => `<div class="fz-lu${I.length > 8 ? " two" : ""}" style="--n:${I.length > 8 ? Math.ceil(I.length / 2) : I.length}">${I.map((x, i) => `<button type="button" class="fz-lu-i" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="fz-f">${fzG(fzGs(x, 1)[0])}</span><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></button>`).join("")}</div>`;
+  /* Shop: an even grid; pointing turns the picture to its close-up (collections: to the garment) */
+  FZ.shop = (I) => `<div class="fz-sg">${I.map((x, i) => { const g = fzG(fzGs(x, 1)[0]), d = fzD(fzDs(x, 1)[0]);
+    return `<button type="button" class="fz-sg-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}"><span class="fz-f"><span class="fz-a">${x.det ? d : g}</span><span class="fz-b">${x.det ? g : d}</span></span>${fzCap(x)}</button>`; }).join("")}</div>`;
+  /* Diptych: the garment and its close-up side by side */
+  FZ.diptych = (I) => `<div class="fz-dp">${I.map((x, i) => `<button type="button" class="fz-dp-i fz-r${i % 2 ? " flip" : ""}" data-go="${x.h}" style="--ri:${i % 2}"><span class="fz-dp-m"><span class="fz-dp-g">${fzG(fzGs(x, 1)[0])}</span><span class="fz-dp-d">${fzD(fzDs(x, 1)[0])}</span></span>${fzCap(x, i)}</button>`).join("")}</div>`;
+  /* Covers: a magazine cover each, the garment standing over its name */
+  FZ.covers = (I) => `<div class="fz-cv${I.length <= 2 ? " few" : ""}">${I.map((x, i) => `<button type="button" class="fz-cv-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 3}"><span class="fz-f"><span class="fz-cv-t">${esc(x.t)}</span>${fzLead(x)}<span class="fz-cv-no">No. ${fzN(i)}</span><span class="fz-cv-n">${x.L.length} styles</span></span></button>`).join("")}</div>`;
+  /* Swatch book: a large swatch, four small ones and the colours of its garments */
+  FZ.swatch = (I) => `<div class="fz-sw">${I.map((x, i) => { const D = fzDs(x, 5), C = [...new Set(fzGs(x, 10).map((p) => p.color).filter(Boolean))].slice(0, 6);
+    return `<button type="button" class="fz-sw-i fz-r" data-go="${x.h}" style="--ri:${i % 5}"><span class="fz-sw-m">${fzD(D[0])}</span><span class="fz-sw-t"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>
+      <span class="fz-sw-s">${D.slice(1, 5).map((f) => `<span>${fzD(f)}</span>`).join("")}</span>${C.length ? `<span class="fz-sw-c">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span>` : ""}</button>`; }).join("")}</div>`;
+  /* Index: the names in small type; point at one to see four of its pictures */
+  FZ.index = (I) => `<div class="fz-ix" data-fzx><ol>${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-fzs="${i}" class="${i ? "" : "on"}"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length}</small></button></li>`).join("")}</ol>
+      <div class="fz-ix-v">${I.map((x, i) => `<button type="button" class="fz-ix-p${x.det ? " det" : ""}${i ? "" : " on"}" data-fzp="${i}" data-go="${x.h}" tabindex="-1" aria-hidden="true"><span class="fz-ix-g">${(x.det ? fzDs(x, 4).map(fzD) : fzGs(x, 4).map(fzG)).map((m) => `<span>${m}</span>`).join("")}</span><span class="fz-ix-c"><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small></span></button>`).join("")}</div></div>`;
+  /* Slideshow: one at a time, large, with a strip of the rest below */
+  FZ.slides = (I) => `<div class="fz-ss" data-fzss><div class="fz-ss-st">${I.map((x, i) => `<button type="button" class="fz-ss-s${x.det ? " det" : ""}${i ? "" : " on"}" data-fzsl="${i}" data-go="${x.h}"><span class="fz-ss-m">${fzLead(x)}</span>
+      <span class="fz-ss-a">${(x.det ? fzGs(x, 2).map(fzG) : fzDs(x, 2).map(fzD)).map((m) => `<span>${m}</span>`).join("")}</span>
+      <span class="fz-ss-c"><i>${fzN(i)} / ${fzT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small><em>Discover ${ico("arrow")}</em></span></button>`).join("")}</div>
+      <div class="fz-ss-n"><button type="button" class="ib" data-fzsp="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-fzsp="1" aria-label="Next">${ico("r")}</button></div>
+      <nav class="fz-ss-f">${I.map((x, i) => `<button type="button" data-fzst="${i}" class="${i ? "" : "on"}" aria-label="${esc(x.t)}"><span>${fzLead(x)}</span><small>${esc(x.t)}</small></button>`).join("")}</nav></div>`;
 
   /* ---------- Categories, Collections, Menswear and Womenswear ---------- */
-  const MVH = [["mvmo", "mosaic", "Mosaic", "Large and small tiles locked together; the pictures take turns"],
-    ["mvac", "acc", "Accordion", "Panels side by side across the screen; the one you point at opens"],
-    ["mvtk", "ticker", "Ticker", "Each name runs across the screen with its pictures, rows in opposite directions"],
-    ["mvsp", "split", "Split", "Names on the left; point at one to see it large on the right"],
-    ["mvct", "catalog", "Catalogue", "Numbered rows with a strip of pictures, like a printed index"],
-    ["mvso", "spot", "Spotlight", "One per screen, the name huge behind it"],
-    ["mvsr", "showroom", "Showroom", "Small groups standing together, three to a row (collections: three close-ups hung side by side)"],
-    ["mvdr", "drift", "Drift", "Four columns that slide at different speeds as you scroll"],
-    ["mvqd", "quads", "Quads", "Four pictures to a tile, four tiles across"],
-    ["mvsd", "spreads", "Spreads", "Magazine spreads: one large picture, the name and three more, sides alternating"]];
+  const MVH = [["fzlb", "lookbook", "Lookbook", "Spreads of three: one large, two small, sides alternating"],
+    ["fzrl", "rails", "Rails", "Each one's garments hung in a row, shoulders level; drag sideways"],
+    ["fzcp", "campaign", "Campaign", "One full screen, then two side by side, like a campaign"],
+    ["fzlu", "lineup", "Line-up", "One garment each, standing in a line like the end of a show"],
+    ["fzsg", "shop", "Shop", "An even grid; point at one to turn it to its close-up"],
+    ["fzdp", "diptych", "Diptych", "The garment and its close-up side by side"],
+    ["fzcv", "covers", "Covers", "A magazine cover each, the garment standing over its name"],
+    ["fzsw", "swatch", "Swatch book", "A large swatch, four small ones and the colours of the garments"],
+    ["fzix", "index", "Index", "The names in small type; point at one to see four of its pictures"],
+    ["fzss", "slides", "Slideshow", "One at a time, large, with a strip of the rest below"]];
   const MVK = Object.fromEntries(MVH.map((x) => [x[0], x[1]]));
-  MVH.forEach(([k, f]) => { HL5[k] = (I) => MVL[f](mvI(I, isCols(I))); });
+  MVH.forEach(([k, f]) => { HL5[k] = (I) => FZ[f](fzI(I, isCols(I))); });
   const MVHL = MVH.map(([k, , t, d]) => [k, t, d]);
 
-  /* ---------- the product home: the same ten ways, with the opening film on top ---------- */
-  const mvSecs = () => [["gen", "Menswear and Womenswear", "#/hub/men", groups().map((x) => ({ t: x.t, L: x.L, h: `#/hub/${x.g}`, sub: "", det: false, sz: "b" })), "2 departments"],
-    ["cats", "Categories", "#/hub/categories", mvI(hxCats(), false), `${hxCats().length} categories across menswear and womenswear`],
-    ["cols", "Collections", "#/hub/collections", mvI(hxCols(), true), `${hxCols().length} collections of prints, textures, washes and details`]];
-  const mvSec = ([id, t, h, , n], body) => `<section class="mv-h mv-h-${id}" id="l1-${id}" data-sec="${id}"><header class="l1-st"><h2><button type="button" data-go="${h}">${t}</button></h2><p>${n}.</p></header>${body}</section>`;
-  const mvEach = (f) => () => mvSecs().map((s) => mvSec(s, MVL[f](s[3]))).join("");
-  /* one board for everything: the departments first and largest */
-  const mvAll = (f) => () => { const S0 = mvSecs(), all = S0.flatMap((s) => s[3]);
-    return `<section class="mv-h mv-h-all" id="l1-gen" data-sec="gen"><header class="l1-st"><h2>Everything we make</h2><p>2 departments, ${S0[1][3].length} categories and ${S0[2][3].length} collections.</p></header>${MVL[f](all)}</section>`; };
-  const MVHOME = [["l1mvmo", "09 · Mosaic", "The departments, every category and every collection locked together in one mosaic", mvAll("mosaic")],
-    ["l1mvac", "10 · Accordion", "Three rows of panels across the screen; the one you point at opens", mvEach("acc")],
-    ["l1mvtk", "11 · Ticker", "Names run across the screen with their pictures, rows in opposite directions", mvEach("ticker")],
-    ["l1mvsp", "12 · Split", "Names on the left, the pictures large on the right, for each part", mvEach("split")],
-    ["l1mvct", "13 · Catalogue", "A printed index: numbered rows, each with a strip of pictures", mvEach("catalog")],
-    ["l1mvso", "14 · Spotlight", "One thing per screen, its name huge behind it", mvEach("spot")],
-    ["l1mvsr", "15 · Showroom", "Garments standing in small groups; collections as close-ups hung in threes", mvEach("showroom")],
-    ["l1mvdr", "16 · Drift", "Everything in four columns that slide at different speeds as you scroll", mvAll("drift")],
-    ["l1mvqd", "17 · Quads", "Four pictures to a tile, four tiles across", mvEach("quads")],
-    ["l1mvsd", "18 · Spreads", "Magazine spreads, sides alternating", mvEach("spreads")]];
-  MVHOME.forEach(([k, t, d, f]) => { LAYOUTS.prodHome.push([k, t, d]); L1MODE[k] = k; HXB[k] = f; HXW[k] = (pg) => mvWire(pg); });
+  /* ---------- the product home: the opening film, then the departments, the categories and the collections ---------- */
+  const fzSecs = () => { const C = hxCats(), K = hxCols();
+    return [["gen", "The departments", "Menswear & Womenswear", "", groups().map((x) => ({ t: x.t, L: x.L, h: `#/hub/${x.g}`, sub: "", det: false })), "2 departments"],
+      ["cats", "Categories", "Every category", "#/hub/categories", fzI(C, false), `${C.length} categories`],
+      ["cols", "Collections", "Prints, textures and details", "#/hub/collections", fzI(K, true), `${K.length} collections`]]; };
+  const fzHome = (lay) => () => fzSecs().map(([id, eb, t, h, I, n], s) => `<section class="fz-h fz-h-${id}" id="l1-${id}" data-sec="${id}"><header class="fz-hh fz-r"><span>${fzT(s + 1)} — ${eb}</span><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2><small>${n}</small>${h ? `<button type="button" class="fz-va" data-go="${h}">View all ${ico("arrow")}</button>` : ""}</header>${FZ[lay[s]](I)}</section>`).join("");
+  const MVHOME = [["l1fzlb", "09 · Lookbook", "The departments as a campaign, categories as lookbook spreads, collections as diptychs", ["campaign", "lookbook", "diptych"]],
+    ["l1fzsg", "10 · Shop", "A calm shop: the departments large, then even grids that turn to close-ups", ["campaign", "shop", "shop"]],
+    ["l1fzrl", "11 · Rails", "Every category's garments hung on a rail; collections as magazine covers", ["covers", "rails", "covers"]],
+    ["l1fzlu", "12 · Line-up", "Categories and collections each standing in a line, like the end of a show", ["diptych", "lineup", "lineup"]],
+    ["l1fzcv", "13 · Covers", "Everything as magazine covers", ["covers", "covers", "covers"]],
+    ["l1fzsw", "14 · Swatch book", "Garments and close-ups for the departments; categories as a shop; collections as a swatch book", ["diptych", "shop", "swatch"]],
+    ["l1fzix", "15 · Index", "The departments large, then an index for categories and one for collections", ["campaign", "index", "index"]],
+    ["l1fzss", "16 · Slideshow", "Categories and collections one at a time, large, with a strip below", ["diptych", "slides", "slides"]],
+    ["l1fzdp", "17 · Diptych", "Every garment beside its close-up", ["diptych", "diptych", "diptych"]],
+    ["l1fzcp", "18 · Campaign", "Full screens and pairs all the way down", ["campaign", "campaign", "campaign"]]];
+  MVHOME.forEach(([k, t, d, lay]) => { LAYOUTS.prodHome.push([k, t, d]); L1MODE[k] = k; HXB[k] = fzHome(lay); HXW[k] = (pg) => mvWire(pg); });
 
   /* ---------- People ---------- */
-  const mpTo = (p) => `#/person/${p.id}`;
-  const mpCap = (p) => `<span class="mv-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span>`;
-  const MVP = [["mvpo", "Portraits", "An even grid of portraits, names below"], ["mvwl", "Wall", "Portraits edge to edge; the name shows when you point"],
-    ["mvro", "Roster", "Quiet rows: portrait, name, role and where they work"], ["mvix", "Index", "Names in large type; point at one to see the portrait"],
-    ["mvso", "Spotlight", "One person per screen, portrait and name large"], ["mvtm", "By team", "A row of portraits for each team"],
-    ["mvst", "Strips", "Tall portraits side by side; the one you point at opens"], ["mvsp", "Split", "Names on the left, the person large on the right"],
-    ["mvsd", "Spreads", "Magazine spreads, sides alternating"], ["mvbd", "Badges", "Small cards: portrait, name, role and where"]];
+  const fpTo = (p) => `#/person/${p.id}`;
+  const fpCap = (p, i) => `<span class="fz-cap">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(p.name)}</b><small>${esc(p.role)}</small></span>`;
+  const fpTeams = () => teamOf() ? [teamOf()] : TEAMS;
+  const MVP = [["fzpg", "Editorial", "An even grid of portraits, names in small capitals"], ["fzcv", "Covers", "A magazine cover for each person"],
+    ["fzmh", "Masthead", "Names and roles set like a magazine masthead; the portrait follows the pointer"], ["fzlb", "Lookbook", "Spreads of three portraits, one large, two small"],
+    ["fzcs", "Casting", "Tall portraits in one row, drag sideways"], ["fzcc", "Comp cards", "A card for each person: portrait, role, where they work"],
+    ["fztm", "Teams", "Each team with its own row of portraits"], ["fzix", "Index", "Names on the left; point at one to see the portrait"],
+    ["fzwl", "Wall", "Portraits edge to edge; the rest dim while you point at one"], ["fzss", "Slideshow", "One person at a time, with a strip of faces below"]];
   LAYOUTS.people.push(...MVP);
-  PE.mvpo = (L) => `<div class="mp-po">${L.map((p, i) => `<button type="button" class="mp-po-i mv-r" style="--ri:${i % 4}" data-go="${mpTo(p)}">${face(p, "mp-ph")}${mpCap(p)}</button>`).join("")}</div>`;
-  PE.mvwl = (L) => `<div class="mp-wl">${L.map((p) => `<button type="button" class="mp-wl-i" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-ov"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
-  PE.mvro = (L) => `<div class="mp-ro">${L.map((p, i) => `<button type="button" class="mp-ro-r mv-r" style="--ri:${i % 6}" data-go="${mpTo(p)}"><i>${mvN(i)}</i>${face(p, "mp-ph")}<b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small>${ico("arrow")}</button>`).join("")}</div>`;
-  PE.mvix = (L) => `<div class="mp-ix" data-mvx><ol>${L.map((p, i) => `<li><button type="button" data-go="${mpTo(p)}" data-mvs="${i}" class="${i ? "" : "on"}"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></button></li>`).join("")}</ol>
-      <div class="mp-ix-v">${L.map((p, i) => `<span class="mp-ix-p${i ? "" : " on"}" data-mvp="${i}">${face(p, "mp-ph")}</span>`).join("")}</div></div>`;
-  PE.mvso = (L) => `<div class="mp-so">${L.map((p, i) => `<section class="mp-so-s"><button type="button" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-so-t"><i>${mvN(i)} / ${mvT(L.length)}</i><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button></section>`).join("")}</div>`;
-  PE.mvtm = () => (teamOf() ? [teamOf()] : TEAMS).map((t) => `<section class="mp-tm"><header><h3>${esc(t.label)}</h3><small>${t.people.length} ${t.people.length > 1 ? "people" : "person"}</small></header>
-      <div class="mp-tm-r">${t.people.map((p, i) => `<button type="button" class="mp-po-i mv-r" style="--ri:${i % 5}" data-go="${mpTo(p)}">${face(p, "mp-ph")}${mpCap(p)}</button>`).join("")}</div></section>`).join("");
-  PE.mvst = (L) => `<div class="mp-st">${L.map((p, i) => `<button type="button" class="mp-st-i${i ? "" : " on"}" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-ov"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
-  PE.mvsp = (L) => `<div class="mp-sp" data-mvx><ol class="mv-sp-l">${L.map((p, i) => `<li><button type="button" data-go="${mpTo(p)}" data-mvs="${i}" class="${i ? "" : "on"}"><i>${mvN(i)}</i><b>${esc(p.name)}</b></button></li>`).join("")}</ol>
-      <div class="mp-sp-v">${L.map((p, i) => `<button type="button" class="mp-sp-p${i ? "" : " on"}" data-mvp="${i}" data-go="${mpTo(p)}" tabindex="-1" aria-hidden="true">${face(p, "mp-ph")}<span class="mp-sp-t"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button>`).join("")}</div></div>`;
-  PE.mvsd = (L) => `<div class="mv-sd mp-sd">${L.map((p, i) => `<button type="button" class="mv-sd-i mv-r${i % 2 ? " flip" : ""}" data-go="${mpTo(p)}"><span class="mv-sd-m">${face(p, "mp-ph")}</span><span class="mv-sd-t"><i>${mvN(i)} / ${mvT(L.length)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small><span class="mv-sd-a">Open profile ${ico("arrow")}</span></span></button>`).join("")}</div>`;
-  PE.mvbd = (L) => `<div class="mp-bd">${L.map((p, i) => `<button type="button" class="mp-bd-i mv-r" style="--ri:${i % 3}" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button>`).join("")}</div>`;
+  PE.fzpg = (L) => `<div class="fp-pg">${L.map((p, i) => `<button type="button" class="fp-pg-i fz-r" style="--ri:${i % 4}" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div>`;
+  PE.fzcv = (L) => `<div class="fp-cv">${L.map((p, i) => `<button type="button" class="fp-cv-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cv-no">No. ${fzN(i)}</span><span class="fp-cv-t"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.fzmh = () => `<div class="fp-mh" data-fzpv><div class="fp-mh-c">${fpTeams().map((t) => `<section><h3>${esc(t.label)}</h3>${t.people.map((p) => `<button type="button" data-go="${fpTo(p)}" data-pv="${p.photo && M[p.photo] ? M[p.photo].src : ""}"><small>${esc(p.role)}</small><b>${esc(p.name)}</b></button>`).join("")}</section>`).join("")}</div><span class="fp-mh-pv" aria-hidden="true"><img alt=""></span></div>`;
+  PE.fzlb = (L) => FZ.lookbook(L.map((p, i) => ({ t: p.name, h: fpTo(p), L: [], p, cap: fpCap(p, i) })), (x) => face(x.p, "fp-ph"));
+  PE.fzcs = (L) => `<div class="fp-cs">${L.map((p, i) => `<button type="button" class="fp-cs-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p, i)}</button>`).join("")}</div>`;
+  PE.fzcc = (L) => `<div class="fp-cc">${L.map((p, i) => `<button type="button" class="fp-cc-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cc-t"><i>No. ${fzN(i)}</i><b>${esc(p.name)}</b><dl><dt>Role</dt><dd>${esc(p.role)}</dd>${where(p) ? `<dt>Works in</dt><dd>${esc(where(p))}</dd>` : ""}</dl><em>Profile ${ico("arrow")}</em></span></button>`).join("")}</div>`;
+  PE.fztm = () => fpTeams().map((t, k) => `<section class="fp-tm fz-r"><header><i>${fzN(k)}</i><h3>${esc(t.label)}</h3><small>${t.people.length} ${t.people.length > 1 ? "people" : "person"}</small></header><div class="fp-tm-g">${t.people.map((p) => `<button type="button" class="fp-pg-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div></section>`).join("");
+  PE.fzix = (L) => `<div class="fp-ix" data-fzx><ol>${L.map((p, i) => `<li><button type="button" data-go="${fpTo(p)}" data-fzs="${i}" class="${i ? "" : "on"}"><i>${fzN(i)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}</small></button></li>`).join("")}</ol>
+      <div class="fp-ix-v">${L.map((p, i) => `<span class="fp-ix-p${i ? "" : " on"}" data-fzp="${i}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small></span></span>`).join("")}</div></div>`;
+  PE.fzwl = (L) => `<div class="fp-wl">${L.map((p) => `<button type="button" class="fp-wl-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.fzss = (L) => `<div class="fz-ss fp-ss" data-fzss><div class="fz-ss-st">${L.map((p, i) => `<button type="button" class="fz-ss-s${i ? "" : " on"}" data-fzsl="${i}" data-go="${fpTo(p)}"><span class="fz-ss-m">${face(p, "fp-ph")}</span>
+      <span class="fz-ss-c"><i>${fzN(i)} / ${fzT(L.length)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small><em>Profile ${ico("arrow")}</em></span></button>`).join("")}</div>
+      <div class="fz-ss-n"><button type="button" class="ib" data-fzsp="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-fzsp="1" aria-label="Next">${ico("r")}</button></div>
+      <nav class="fz-ss-f">${L.map((p, i) => `<button type="button" data-fzst="${i}" class="${i ? "" : "on"}" aria-label="${esc(p.name)}"><span>${face(p, "fp-ph")}</span><small>${esc(p.name)}</small></button>`).join("")}</nav></div>`;
 
-  /* ---------- the motion all of these share ---------- */
+  /* ---------- the motion these share ---------- */
   function mvWire(pg) {
-    const live = () => pg.isConnected;
     /* tiles rise in as they come into view */
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".mv-r", pg).forEach((x) => rio.observe(x));
-    /* picture stacks take turns while in view */
-    const seen = new Set(), cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else seen.delete(e.target); }), { rootMargin: "120px" });
-    $$(".mv-cy", pg).forEach((m) => cio.observe(m)); let rr = 0;
-    const tk = SRM ? 0 : setInterval(() => { if (!live()) { clearInterval(tk); rio.disconnect(); cio.disconnect(); return; } const L = [...seen]; if (!L.length) return; const m = L[(rr += 3) % L.length], t = Date.now(); if (t - (m._t || 0) < 3200) return; m._t = t;
-      const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 600);
+    $$(".fz-r", pg).forEach((x) => rio.observe(x));
+    new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); rio.disconnect(); } }).observe($("#main"), { childList: true });
+    /* rails and casting: drag sideways */
+    $$(".fz-rl-r, .fp-cs", pg).forEach(shelfDrag);
     /* lists that show the one you point at */
-    $$("[data-mvx]", pg).forEach((x) => { const S0 = $$("[data-mvs]", x), V = $$("[data-mvp]", x);
-      const show = (i) => { S0.forEach((b) => b.classList.toggle("on", b.dataset.mvs === i)); V.forEach((v) => { const on = v.dataset.mvp === i; v.classList.toggle("on", on); if (on) $$("img[data-src]", v).forEach((m) => { m.src = m.dataset.src; m.removeAttribute("data-src"); }); }); };
-      S0.forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.mvs)); b.addEventListener("focus", () => show(b.dataset.mvs)); }); });
-    /* Drift: the columns slide at their own speeds */
-    $$("[data-mvdr]", pg).forEach((d) => { const C = $$(".mv-dr-c", d); let raf = 0;
-      const run = () => { raf = 0; const r = d.getBoundingClientRect(), y = Math.max(0, pg.clientHeight - r.top); C.forEach((c) => { c.style.transform = `translate3d(0, ${(-y * +c.dataset.dr).toFixed(1)}px, 0)`; }); };
-      if (!SRM) { pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run(); } }); }
+    $$("[data-fzx]", pg).forEach((x) => { const S0 = $$("[data-fzs]", x), V = $$("[data-fzp]", x);
+      const show = (i) => { S0.forEach((b) => b.classList.toggle("on", b.dataset.fzs === i)); V.forEach((v) => v.classList.toggle("on", v.dataset.fzp === i)); };
+      S0.forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.fzs)); b.addEventListener("focus", () => show(b.dataset.fzs)); }); });
+    /* slideshows: arrows, the strip, and the arrow keys */
+    $$("[data-fzss]", pg).forEach((ss, n) => { const S0 = $$("[data-fzsl]", ss), T = $$("[data-fzst]", ss), f = $(".fz-ss-f", ss); let k = 0;
+      const to = (i) => { k = (i + S0.length) % S0.length; S0.forEach((s, j) => s.classList.toggle("on", j === k)); T.forEach((t, j) => t.classList.toggle("on", j === k));
+        const t = T[k]; if (t) f.scrollTo({ left: t.offsetLeft - f.clientWidth / 2 + t.clientWidth / 2, behavior: SRM ? "auto" : "smooth" }); };
+      ss.addEventListener("click", (e) => { const b = e.target.closest("[data-fzsp]"), t = e.target.closest("[data-fzst]"); if (b) to(k + +b.dataset.fzsp); else if (t) to(+t.dataset.fzst); });
+      if (!n && !pg._keys) pg._keys = (e) => { if (e.key === "ArrowRight") to(k + 1); if (e.key === "ArrowLeft") to(k - 1); }; shelfDrag(f); });
+    /* masthead: the portrait follows the pointer */
+    $$("[data-fzpv]", pg).forEach((m) => { const pv = $(".fp-mh-pv", m), im = $("img", pv);
+      m.addEventListener("pointermove", (e) => { const r = m.getBoundingClientRect(); pv.style.transform = `translate3d(${(e.clientX - r.left + 24).toFixed(0)}px, ${(e.clientY - r.top - 120).toFixed(0)}px, 0)`; });
+      $$("[data-pv]", m).forEach((b) => { b.addEventListener("pointerenter", () => { if (!b.dataset.pv) return; im.src = b.dataset.pv; pv.classList.add("on"); m.classList.add("hov"); });
+        b.addEventListener("pointerleave", () => { pv.classList.remove("on"); m.classList.remove("hov"); }); }); }); }
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

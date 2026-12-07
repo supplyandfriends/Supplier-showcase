@@ -1,124 +1,135 @@
-  /* =================== More variants ===================
-     Ten new ways to show Categories and Collections (Menswear and Womenswear share them), ten more product homes
-     built from the same ten ways, and ten for People. Garments stand free on a soft shadow, no frame behind them;
-     collections show close-ups only. */
-  const mvN = (i) => String(i + 1).padStart(2, "0");
-  const mvT = (n) => String(n).padStart(2, "0");
-  const mvPics = (x, n, det) => det ? hxCD(x).slice(0, n).map((f) => f.src) : facesOf(x, n).map((p) => p.src);
-  const mvIm = (src, det) => `<img class="${det ? "mv-d" : "mv-g"}" src="${src}" alt="" loading="lazy" decoding="async">`;
-  /* a stack of pictures that take turns while in view */
-  const mvStack = (srcs, det) => `<span class="mv-m mv-cy">${srcs.map((s, i) => `<img class="${det ? "mv-d" : "mv-g"}${i ? "" : " on"}" ${i ? "data-src" : "src"}="${s}" alt="" decoding="async">`).join("")}</span>`;
-  const mvCap = (x) => `<span class="mv-cap"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
-  const mvI = (I, det) => I.map((x) => ({ ...x, det }));
+  /* =================== Fashion layouts ===================
+     Ten editorial ways to show Categories and Collections (Menswear and Womenswear share them): Lookbook, Rails,
+     Campaign, Line-up, Shop, Diptych, Covers, Swatch book, Index and Slideshow. Ten product homes are built from
+     them, and People has ten portrait layouts in the same spirit. Garments stand free on a soft shadow; collections
+     lead with close-ups and pair them with the garments they come from. */
+  const fzN = (i) => String(i + 1).padStart(2, "0");
+  const fzT = (n) => String(n).padStart(2, "0");
+  const fzSet = (x) => x.h.split("/").pop();
+  const fzGs = (x, n) => facesOf(x, n).filter((p) => p && p.src);
+  /* close-ups: a collection's own; for a category, the first close-up of each of its garments */
+  const fzDs = (x, n) => { if (x.det) return hxCD(x).slice(0, n); const out = [];
+    for (const p of facesOf(x, 16)) { const d = stillsOf(p); if (d.length) out.push({ src: d[0].src }); if (out.length >= n) break; }
+    const G = fzGs(x, n); for (let k = 0; out.length < n && k < G.length; k++) out.push({ src: G[k].src, z: 1 }); return out; };
+  const fzG = (p) => p ? `<img class="fz-g" src="${p.src}" alt="" loading="lazy" decoding="async">` : "";
+  const fzD = (f) => f ? `<img class="fz-d${f.z ? " fz-z" : ""}" src="${f.src}" alt="" loading="lazy" decoding="async">` : "";
+  const fzLead = (x, k = 0) => x.det ? fzD(fzDs(x, k + 1)[k]) : fzG(fzGs(x, k + 1)[k]);
+  const fzCap = (x, i) => `<span class="fz-cap">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
+  const fzI = (I, det) => I.map((x) => ({ ...x, det }));
+  const chunk = (L, n) => { const C = []; for (let i = 0; i < L.length; i += n) C.push(L.slice(i, i + n)); return C; };
 
-  const MVL = {};
-  /* Mosaic: large and small tiles locked together */
-  const MVSZ = ["b", "", "", "t", "w", "", "", "", "w", "", "t", "", "", "b", "", ""];
-  const MVC = { "": 1, w: 2, t: 2, b: 4 };
-  /* sizes that add up to whole rows of six, so the board ends without holes */
-  const mvSizes = (I) => { const Z = I.map((x, i) => x.sz || MVSZ[i % MVSZ.length]); let n = Z.reduce((a, z) => a + MVC[z], 0);
-    for (let i = Z.length - 1; i >= 0 && n % 6; i--) if (!Z[i] && !I[i].sz) { Z[i] = "w"; n++; }
-    return Z; };
-  MVL.mosaic = (I) => { const Z = mvSizes(I); return `<div class="mv-mo">${I.map((x, i) => { const sz = Z[i];
-    return `<button type="button" class="mv-mo-i mv-r${sz ? " mv-" + sz : ""}${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}" aria-label="${esc(x.t)}, ${x.L.length} styles">${mvStack(mvPics(x, 3, x.det), x.det)}${mvCap(x)}</button>`; }).join("")}</div>`; };
-  /* Accordion: panels across the screen; the one you point at opens */
-  MVL.acc = (I) => `<div class="mv-ac${I.length <= 3 ? " few" : ""}">${I.map((x, i) => `<button type="button" class="mv-ac-i${x.det ? " det" : ""}${i ? "" : " on"}" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles">${mvStack(mvPics(x, 3, x.det), x.det)}<span class="mv-ac-n">${mvN(i)}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Ticker: each name runs across with its pictures; rows run in opposite directions */
-  MVL.ticker = (I) => `<div class="mv-tk">${I.map((x, i) => { const P = mvPics(x, 3, x.det), one = P.map((s) => `<b>${esc(x.t)}<sup>${x.L.length}</sup></b>${mvIm(s, x.det)}`).join("");
-    return `<button type="button" class="mv-tk-r${i % 2 ? " rev" : ""}${x.det ? " det" : ""}" data-go="${x.h}" style="--d:${70 + (i % 4) * 10}s" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="mv-tk-t">${one}${one}${one}${one}</span></button>`; }).join("")}</div>`;
-  /* Split: names on the left; point at one to see it large on the right */
-  MVL.split = (I) => `<div class="mv-sp" data-mvx><ol class="mv-sp-l">${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-mvs="${i}" class="${i ? "" : "on"}"><i>${mvN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length}</small></button></li>`).join("")}</ol>
-      <div class="mv-sp-v">${I.map((x, i) => `<button type="button" class="mv-sp-p${x.det ? " det" : ""}${i ? "" : " on"}" data-mvp="${i}" data-go="${x.h}" tabindex="-1" aria-hidden="true">${mvPics(x, 3, x.det).map((s) => `<span class="mv-sp-f"><img class="${x.det ? "mv-d" : "mv-g"}" ${i ? "data-src" : "src"}="${s}" alt="" decoding="async"></span>`).join("")}</button>`).join("")}</div></div>`;
-  /* Catalogue: numbered rows with a strip of pictures */
-  MVL.catalog = (I) => `<div class="mv-ct">${I.map((x, i) => `<button type="button" class="mv-ct-r mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 6}"><i>${mvN(i)}</i><b>${esc(x.t)}</b><span class="mv-ct-s">${esc(x.sub || "")}</span><small>${x.L.length} styles</small><span class="mv-ct-p">${mvPics(x, 5, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${ico("arrow")}</button>`).join("")}</div>`;
-  /* Spotlight: one per screen, the name huge behind it */
-  MVL.spot = (I) => `<div class="mv-so">${I.map((x, i) => `<section class="mv-so-s${x.det ? " det" : ""}"><button type="button" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="mv-so-w" aria-hidden="true">${esc(x.t)}</span>${mvStack(mvPics(x, 4, x.det), x.det)}<span class="mv-so-c"><i>${mvN(i)} / ${mvT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button></section>`).join("")}</div>`;
-  /* Showroom: small groups standing on the floor (collections: three close-ups hung side by side) */
-  MVL.showroom = (I) => `<div class="mv-sr">${I.map((x, i) => `<button type="button" class="mv-sr-i mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 3}"><span class="mv-sr-st">${mvPics(x, 3, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Drift: four columns that slide at different speeds as you scroll */
-  MVL.drift = (I) => { const C = [[], [], [], []]; I.forEach((x, i) => C[i % 4].push([x, i]));
-    return `<div class="mv-dr" data-mvdr>${C.map((c, j) => `<div class="mv-dr-c" data-dr="${[0, .16, .05, .24][j]}">${c.map(([x, i]) => `<button type="button" class="mv-dr-i${x.det ? " det" : ""}" data-go="${x.h}" style="--ar:${[.8, 1, .72, .9, 1.1, .78][i % 6]}">${mvStack(mvPics(x, 3, x.det), x.det)}${mvCap(x)}</button>`).join("")}</div>`).join("")}</div>`; };
-  /* Quads: four pictures to a tile */
-  MVL.quads = (I) => `<div class="mv-qd">${I.map((x, i) => `<button type="button" class="mv-qd-i mv-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}"><span class="mv-qd-g">${mvPics(x, 4, x.det).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>${mvCap(x)}</button>`).join("")}</div>`;
-  /* Spreads: one large picture, the name and three more, sides alternating */
-  MVL.spreads = (I) => `<div class="mv-sd">${I.map((x, i) => { const P = mvPics(x, 4, x.det);
-    return `<button type="button" class="mv-sd-i mv-r${i % 2 ? " flip" : ""}${x.det ? " det" : ""}" data-go="${x.h}"><span class="mv-sd-m">${mvIm(P[0], x.det)}</span><span class="mv-sd-t"><i>${mvN(i)} / ${mvT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small>${P.length > 1 ? `<span class="mv-sd-s">${P.slice(1).map((s) => `<span>${mvIm(s, x.det)}</span>`).join("")}</span>` : ""}<span class="mv-sd-a">View ${ico("arrow")}</span></span></button>`; }).join("")}</div>`;
+  const FZ = {};
+  /* Lookbook: spreads of three, one large and two small, sides alternating */
+  FZ.lookbook = (I, pic = fzLead) => `<div class="fz-lb">${chunk(I, 3).map((c, k) => `<div class="fz-lb-s${k % 2 ? " flip" : ""} n${c.length}">${c.map((x, j) =>
+    `<button type="button" class="fz-lb-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${j}"><span class="fz-f">${pic(x)}</span>${x.cap || fzCap(x, k * 3 + j)}</button>`).join("")}</div>`).join("")}</div>`;
+  /* Rails: each one's garments hung in a row, shoulders level */
+  FZ.rails = (I) => I.map((x, i) => `<section class="fz-rl fz-r"><header><i>${fzN(i)}</i><button type="button" data-go="${x.h}"><b>${esc(x.t)}</b></button><small>${x.L.length} styles</small><button type="button" class="fz-va" data-go="${x.h}">View all ${ico("arrow")}</button></header>
+      <div class="fz-rl-r">${x.L.filter((p) => p.src).slice(0, 16).map((p) => `<button type="button" class="fz-rl-g" data-go="#/product/${p.id}/${fzSet(x)}" aria-label="${esc(p.name)}"><span>${fzG(p)}</span><small>${esc(p.name)}</small></button>`).join("")}</div></section>`).join("");
+  /* Campaign: one full screen, then two side by side, in turn */
+  FZ.campaign = (I) => { const R = []; let i = 0, k = 0; while (i < I.length) { const two = k % 2 && I.length - i >= 2; R.push(I.slice(i, i + (two ? 2 : 1))); i += two ? 2 : 1; k++; }
+    let n = 0; return `<div class="fz-cp">${R.map((r) => `<div class="fz-cp-r n${r.length}">${r.map((x) => { const j = n++;
+      return `<button type="button" class="fz-cp-i fz-r${x.det ? " det" : ""}" data-go="${x.h}"><span class="fz-f">${fzLead(x)}</span><span class="fz-cp-c"><i>${fzN(j)} / ${fzT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small><em>Discover ${ico("arrow")}</em></span></button>`; }).join("")}</div>`).join("")}</div>`; };
+  /* Line-up: one garment each, standing in a line like the end of a show */
+  FZ.lineup = (I) => `<div class="fz-lu${I.length > 8 ? " two" : ""}" style="--n:${I.length > 8 ? Math.ceil(I.length / 2) : I.length}">${I.map((x, i) => `<button type="button" class="fz-lu-i" data-go="${x.h}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="fz-f">${fzG(fzGs(x, 1)[0])}</span><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></button>`).join("")}</div>`;
+  /* Shop: an even grid; pointing turns the picture to its close-up (collections: to the garment) */
+  FZ.shop = (I) => `<div class="fz-sg">${I.map((x, i) => { const g = fzG(fzGs(x, 1)[0]), d = fzD(fzDs(x, 1)[0]);
+    return `<button type="button" class="fz-sg-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 4}"><span class="fz-f"><span class="fz-a">${x.det ? d : g}</span><span class="fz-b">${x.det ? g : d}</span></span>${fzCap(x)}</button>`; }).join("")}</div>`;
+  /* Diptych: the garment and its close-up side by side */
+  FZ.diptych = (I) => `<div class="fz-dp">${I.map((x, i) => `<button type="button" class="fz-dp-i fz-r${i % 2 ? " flip" : ""}" data-go="${x.h}" style="--ri:${i % 2}"><span class="fz-dp-m"><span class="fz-dp-g">${fzG(fzGs(x, 1)[0])}</span><span class="fz-dp-d">${fzD(fzDs(x, 1)[0])}</span></span>${fzCap(x, i)}</button>`).join("")}</div>`;
+  /* Covers: a magazine cover each, the garment standing over its name */
+  FZ.covers = (I) => `<div class="fz-cv${I.length <= 2 ? " few" : ""}">${I.map((x, i) => `<button type="button" class="fz-cv-i fz-r${x.det ? " det" : ""}" data-go="${x.h}" style="--ri:${i % 3}"><span class="fz-f"><span class="fz-cv-t">${esc(x.t)}</span>${fzLead(x)}<span class="fz-cv-no">No. ${fzN(i)}</span><span class="fz-cv-n">${x.L.length} styles</span></span></button>`).join("")}</div>`;
+  /* Swatch book: a large swatch, four small ones and the colours of its garments */
+  FZ.swatch = (I) => `<div class="fz-sw">${I.map((x, i) => { const D = fzDs(x, 5), C = [...new Set(fzGs(x, 10).map((p) => p.color).filter(Boolean))].slice(0, 6);
+    return `<button type="button" class="fz-sw-i fz-r" data-go="${x.h}" style="--ri:${i % 5}"><span class="fz-sw-m">${fzD(D[0])}</span><span class="fz-sw-t"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>
+      <span class="fz-sw-s">${D.slice(1, 5).map((f) => `<span>${fzD(f)}</span>`).join("")}</span>${C.length ? `<span class="fz-sw-c">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span>` : ""}</button>`; }).join("")}</div>`;
+  /* Index: the names in small type; point at one to see four of its pictures */
+  FZ.index = (I) => `<div class="fz-ix" data-fzx><ol>${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-fzs="${i}" class="${i ? "" : "on"}"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length}</small></button></li>`).join("")}</ol>
+      <div class="fz-ix-v">${I.map((x, i) => `<button type="button" class="fz-ix-p${x.det ? " det" : ""}${i ? "" : " on"}" data-fzp="${i}" data-go="${x.h}" tabindex="-1" aria-hidden="true"><span class="fz-ix-g">${(x.det ? fzDs(x, 4).map(fzD) : fzGs(x, 4).map(fzG)).map((m) => `<span>${m}</span>`).join("")}</span><span class="fz-ix-c"><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small></span></button>`).join("")}</div></div>`;
+  /* Slideshow: one at a time, large, with a strip of the rest below */
+  FZ.slides = (I) => `<div class="fz-ss" data-fzss><div class="fz-ss-st">${I.map((x, i) => `<button type="button" class="fz-ss-s${x.det ? " det" : ""}${i ? "" : " on"}" data-fzsl="${i}" data-go="${x.h}"><span class="fz-ss-m">${fzLead(x)}</span>
+      <span class="fz-ss-a">${(x.det ? fzGs(x, 2).map(fzG) : fzDs(x, 2).map(fzD)).map((m) => `<span>${m}</span>`).join("")}</span>
+      <span class="fz-ss-c"><i>${fzN(i)} / ${fzT(I.length)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles${x.sub ? " · " + esc(x.sub) : ""}</small><em>Discover ${ico("arrow")}</em></span></button>`).join("")}</div>
+      <div class="fz-ss-n"><button type="button" class="ib" data-fzsp="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-fzsp="1" aria-label="Next">${ico("r")}</button></div>
+      <nav class="fz-ss-f">${I.map((x, i) => `<button type="button" data-fzst="${i}" class="${i ? "" : "on"}" aria-label="${esc(x.t)}"><span>${fzLead(x)}</span><small>${esc(x.t)}</small></button>`).join("")}</nav></div>`;
 
   /* ---------- Categories, Collections, Menswear and Womenswear ---------- */
-  const MVH = [["mvmo", "mosaic", "Mosaic", "Large and small tiles locked together; the pictures take turns"],
-    ["mvac", "acc", "Accordion", "Panels side by side across the screen; the one you point at opens"],
-    ["mvtk", "ticker", "Ticker", "Each name runs across the screen with its pictures, rows in opposite directions"],
-    ["mvsp", "split", "Split", "Names on the left; point at one to see it large on the right"],
-    ["mvct", "catalog", "Catalogue", "Numbered rows with a strip of pictures, like a printed index"],
-    ["mvso", "spot", "Spotlight", "One per screen, the name huge behind it"],
-    ["mvsr", "showroom", "Showroom", "Small groups standing together, three to a row (collections: three close-ups hung side by side)"],
-    ["mvdr", "drift", "Drift", "Four columns that slide at different speeds as you scroll"],
-    ["mvqd", "quads", "Quads", "Four pictures to a tile, four tiles across"],
-    ["mvsd", "spreads", "Spreads", "Magazine spreads: one large picture, the name and three more, sides alternating"]];
+  const MVH = [["fzlb", "lookbook", "Lookbook", "Spreads of three: one large, two small, sides alternating"],
+    ["fzrl", "rails", "Rails", "Each one's garments hung in a row, shoulders level; drag sideways"],
+    ["fzcp", "campaign", "Campaign", "One full screen, then two side by side, like a campaign"],
+    ["fzlu", "lineup", "Line-up", "One garment each, standing in a line like the end of a show"],
+    ["fzsg", "shop", "Shop", "An even grid; point at one to turn it to its close-up"],
+    ["fzdp", "diptych", "Diptych", "The garment and its close-up side by side"],
+    ["fzcv", "covers", "Covers", "A magazine cover each, the garment standing over its name"],
+    ["fzsw", "swatch", "Swatch book", "A large swatch, four small ones and the colours of the garments"],
+    ["fzix", "index", "Index", "The names in small type; point at one to see four of its pictures"],
+    ["fzss", "slides", "Slideshow", "One at a time, large, with a strip of the rest below"]];
   const MVK = Object.fromEntries(MVH.map((x) => [x[0], x[1]]));
-  MVH.forEach(([k, f]) => { HL5[k] = (I) => MVL[f](mvI(I, isCols(I))); });
+  MVH.forEach(([k, f]) => { HL5[k] = (I) => FZ[f](fzI(I, isCols(I))); });
   const MVHL = MVH.map(([k, , t, d]) => [k, t, d]);
 
-  /* ---------- the product home: the same ten ways, with the opening film on top ---------- */
-  const mvSecs = () => [["gen", "Menswear and Womenswear", "#/hub/men", groups().map((x) => ({ t: x.t, L: x.L, h: `#/hub/${x.g}`, sub: "", det: false, sz: "b" })), "2 departments"],
-    ["cats", "Categories", "#/hub/categories", mvI(hxCats(), false), `${hxCats().length} categories across menswear and womenswear`],
-    ["cols", "Collections", "#/hub/collections", mvI(hxCols(), true), `${hxCols().length} collections of prints, textures, washes and details`]];
-  const mvSec = ([id, t, h, , n], body) => `<section class="mv-h mv-h-${id}" id="l1-${id}" data-sec="${id}"><header class="l1-st"><h2><button type="button" data-go="${h}">${t}</button></h2><p>${n}.</p></header>${body}</section>`;
-  const mvEach = (f) => () => mvSecs().map((s) => mvSec(s, MVL[f](s[3]))).join("");
-  /* one board for everything: the departments first and largest */
-  const mvAll = (f) => () => { const S0 = mvSecs(), all = S0.flatMap((s) => s[3]);
-    return `<section class="mv-h mv-h-all" id="l1-gen" data-sec="gen"><header class="l1-st"><h2>Everything we make</h2><p>2 departments, ${S0[1][3].length} categories and ${S0[2][3].length} collections.</p></header>${MVL[f](all)}</section>`; };
-  const MVHOME = [["l1mvmo", "09 · Mosaic", "The departments, every category and every collection locked together in one mosaic", mvAll("mosaic")],
-    ["l1mvac", "10 · Accordion", "Three rows of panels across the screen; the one you point at opens", mvEach("acc")],
-    ["l1mvtk", "11 · Ticker", "Names run across the screen with their pictures, rows in opposite directions", mvEach("ticker")],
-    ["l1mvsp", "12 · Split", "Names on the left, the pictures large on the right, for each part", mvEach("split")],
-    ["l1mvct", "13 · Catalogue", "A printed index: numbered rows, each with a strip of pictures", mvEach("catalog")],
-    ["l1mvso", "14 · Spotlight", "One thing per screen, its name huge behind it", mvEach("spot")],
-    ["l1mvsr", "15 · Showroom", "Garments standing in small groups; collections as close-ups hung in threes", mvEach("showroom")],
-    ["l1mvdr", "16 · Drift", "Everything in four columns that slide at different speeds as you scroll", mvAll("drift")],
-    ["l1mvqd", "17 · Quads", "Four pictures to a tile, four tiles across", mvEach("quads")],
-    ["l1mvsd", "18 · Spreads", "Magazine spreads, sides alternating", mvEach("spreads")]];
-  MVHOME.forEach(([k, t, d, f]) => { LAYOUTS.prodHome.push([k, t, d]); L1MODE[k] = k; HXB[k] = f; HXW[k] = (pg) => mvWire(pg); });
+  /* ---------- the product home: the opening film, then the departments, the categories and the collections ---------- */
+  const fzSecs = () => { const C = hxCats(), K = hxCols();
+    return [["gen", "The departments", "Menswear & Womenswear", "", groups().map((x) => ({ t: x.t, L: x.L, h: `#/hub/${x.g}`, sub: "", det: false })), "2 departments"],
+      ["cats", "Categories", "Every category", "#/hub/categories", fzI(C, false), `${C.length} categories`],
+      ["cols", "Collections", "Prints, textures and details", "#/hub/collections", fzI(K, true), `${K.length} collections`]]; };
+  const fzHome = (lay) => () => fzSecs().map(([id, eb, t, h, I, n], s) => `<section class="fz-h fz-h-${id}" id="l1-${id}" data-sec="${id}"><header class="fz-hh fz-r"><span>${fzT(s + 1)} — ${eb}</span><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2><small>${n}</small>${h ? `<button type="button" class="fz-va" data-go="${h}">View all ${ico("arrow")}</button>` : ""}</header>${FZ[lay[s]](I)}</section>`).join("");
+  const MVHOME = [["l1fzlb", "09 · Lookbook", "The departments as a campaign, categories as lookbook spreads, collections as diptychs", ["campaign", "lookbook", "diptych"]],
+    ["l1fzsg", "10 · Shop", "A calm shop: the departments large, then even grids that turn to close-ups", ["campaign", "shop", "shop"]],
+    ["l1fzrl", "11 · Rails", "Every category's garments hung on a rail; collections as magazine covers", ["covers", "rails", "covers"]],
+    ["l1fzlu", "12 · Line-up", "Categories and collections each standing in a line, like the end of a show", ["diptych", "lineup", "lineup"]],
+    ["l1fzcv", "13 · Covers", "Everything as magazine covers", ["covers", "covers", "covers"]],
+    ["l1fzsw", "14 · Swatch book", "Garments and close-ups for the departments; categories as a shop; collections as a swatch book", ["diptych", "shop", "swatch"]],
+    ["l1fzix", "15 · Index", "The departments large, then an index for categories and one for collections", ["campaign", "index", "index"]],
+    ["l1fzss", "16 · Slideshow", "Categories and collections one at a time, large, with a strip below", ["diptych", "slides", "slides"]],
+    ["l1fzdp", "17 · Diptych", "Every garment beside its close-up", ["diptych", "diptych", "diptych"]],
+    ["l1fzcp", "18 · Campaign", "Full screens and pairs all the way down", ["campaign", "campaign", "campaign"]]];
+  MVHOME.forEach(([k, t, d, lay]) => { LAYOUTS.prodHome.push([k, t, d]); L1MODE[k] = k; HXB[k] = fzHome(lay); HXW[k] = (pg) => mvWire(pg); });
 
   /* ---------- People ---------- */
-  const mpTo = (p) => `#/person/${p.id}`;
-  const mpCap = (p) => `<span class="mv-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span>`;
-  const MVP = [["mvpo", "Portraits", "An even grid of portraits, names below"], ["mvwl", "Wall", "Portraits edge to edge; the name shows when you point"],
-    ["mvro", "Roster", "Quiet rows: portrait, name, role and where they work"], ["mvix", "Index", "Names in large type; point at one to see the portrait"],
-    ["mvso", "Spotlight", "One person per screen, portrait and name large"], ["mvtm", "By team", "A row of portraits for each team"],
-    ["mvst", "Strips", "Tall portraits side by side; the one you point at opens"], ["mvsp", "Split", "Names on the left, the person large on the right"],
-    ["mvsd", "Spreads", "Magazine spreads, sides alternating"], ["mvbd", "Badges", "Small cards: portrait, name, role and where"]];
+  const fpTo = (p) => `#/person/${p.id}`;
+  const fpCap = (p, i) => `<span class="fz-cap">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(p.name)}</b><small>${esc(p.role)}</small></span>`;
+  const fpTeams = () => teamOf() ? [teamOf()] : TEAMS;
+  const MVP = [["fzpg", "Editorial", "An even grid of portraits, names in small capitals"], ["fzcv", "Covers", "A magazine cover for each person"],
+    ["fzmh", "Masthead", "Names and roles set like a magazine masthead; the portrait follows the pointer"], ["fzlb", "Lookbook", "Spreads of three portraits, one large, two small"],
+    ["fzcs", "Casting", "Tall portraits in one row, drag sideways"], ["fzcc", "Comp cards", "A card for each person: portrait, role, where they work"],
+    ["fztm", "Teams", "Each team with its own row of portraits"], ["fzix", "Index", "Names on the left; point at one to see the portrait"],
+    ["fzwl", "Wall", "Portraits edge to edge; the rest dim while you point at one"], ["fzss", "Slideshow", "One person at a time, with a strip of faces below"]];
   LAYOUTS.people.push(...MVP);
-  PE.mvpo = (L) => `<div class="mp-po">${L.map((p, i) => `<button type="button" class="mp-po-i mv-r" style="--ri:${i % 4}" data-go="${mpTo(p)}">${face(p, "mp-ph")}${mpCap(p)}</button>`).join("")}</div>`;
-  PE.mvwl = (L) => `<div class="mp-wl">${L.map((p) => `<button type="button" class="mp-wl-i" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-ov"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
-  PE.mvro = (L) => `<div class="mp-ro">${L.map((p, i) => `<button type="button" class="mp-ro-r mv-r" style="--ri:${i % 6}" data-go="${mpTo(p)}"><i>${mvN(i)}</i>${face(p, "mp-ph")}<b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small>${ico("arrow")}</button>`).join("")}</div>`;
-  PE.mvix = (L) => `<div class="mp-ix" data-mvx><ol>${L.map((p, i) => `<li><button type="button" data-go="${mpTo(p)}" data-mvs="${i}" class="${i ? "" : "on"}"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></button></li>`).join("")}</ol>
-      <div class="mp-ix-v">${L.map((p, i) => `<span class="mp-ix-p${i ? "" : " on"}" data-mvp="${i}">${face(p, "mp-ph")}</span>`).join("")}</div></div>`;
-  PE.mvso = (L) => `<div class="mp-so">${L.map((p, i) => `<section class="mp-so-s"><button type="button" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-so-t"><i>${mvN(i)} / ${mvT(L.length)}</i><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button></section>`).join("")}</div>`;
-  PE.mvtm = () => (teamOf() ? [teamOf()] : TEAMS).map((t) => `<section class="mp-tm"><header><h3>${esc(t.label)}</h3><small>${t.people.length} ${t.people.length > 1 ? "people" : "person"}</small></header>
-      <div class="mp-tm-r">${t.people.map((p, i) => `<button type="button" class="mp-po-i mv-r" style="--ri:${i % 5}" data-go="${mpTo(p)}">${face(p, "mp-ph")}${mpCap(p)}</button>`).join("")}</div></section>`).join("");
-  PE.mvst = (L) => `<div class="mp-st">${L.map((p, i) => `<button type="button" class="mp-st-i${i ? "" : " on"}" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span class="mp-ov"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
-  PE.mvsp = (L) => `<div class="mp-sp" data-mvx><ol class="mv-sp-l">${L.map((p, i) => `<li><button type="button" data-go="${mpTo(p)}" data-mvs="${i}" class="${i ? "" : "on"}"><i>${mvN(i)}</i><b>${esc(p.name)}</b></button></li>`).join("")}</ol>
-      <div class="mp-sp-v">${L.map((p, i) => `<button type="button" class="mp-sp-p${i ? "" : " on"}" data-mvp="${i}" data-go="${mpTo(p)}" tabindex="-1" aria-hidden="true">${face(p, "mp-ph")}<span class="mp-sp-t"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button>`).join("")}</div></div>`;
-  PE.mvsd = (L) => `<div class="mv-sd mp-sd">${L.map((p, i) => `<button type="button" class="mv-sd-i mv-r${i % 2 ? " flip" : ""}" data-go="${mpTo(p)}"><span class="mv-sd-m">${face(p, "mp-ph")}</span><span class="mv-sd-t"><i>${mvN(i)} / ${mvT(L.length)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small><span class="mv-sd-a">Open profile ${ico("arrow")}</span></span></button>`).join("")}</div>`;
-  PE.mvbd = (L) => `<div class="mp-bd">${L.map((p, i) => `<button type="button" class="mp-bd-i mv-r" style="--ri:${i % 3}" data-go="${mpTo(p)}">${face(p, "mp-ph")}<span><b>${esc(p.name)}</b><span>${esc(p.role)}</span><small>${esc(where(p))}</small></span></button>`).join("")}</div>`;
+  PE.fzpg = (L) => `<div class="fp-pg">${L.map((p, i) => `<button type="button" class="fp-pg-i fz-r" style="--ri:${i % 4}" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div>`;
+  PE.fzcv = (L) => `<div class="fp-cv">${L.map((p, i) => `<button type="button" class="fp-cv-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cv-no">No. ${fzN(i)}</span><span class="fp-cv-t"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.fzmh = () => `<div class="fp-mh" data-fzpv><div class="fp-mh-c">${fpTeams().map((t) => `<section><h3>${esc(t.label)}</h3>${t.people.map((p) => `<button type="button" data-go="${fpTo(p)}" data-pv="${p.photo && M[p.photo] ? M[p.photo].src : ""}"><small>${esc(p.role)}</small><b>${esc(p.name)}</b></button>`).join("")}</section>`).join("")}</div><span class="fp-mh-pv" aria-hidden="true"><img alt=""></span></div>`;
+  PE.fzlb = (L) => FZ.lookbook(L.map((p, i) => ({ t: p.name, h: fpTo(p), L: [], p, cap: fpCap(p, i) })), (x) => face(x.p, "fp-ph"));
+  PE.fzcs = (L) => `<div class="fp-cs">${L.map((p, i) => `<button type="button" class="fp-cs-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p, i)}</button>`).join("")}</div>`;
+  PE.fzcc = (L) => `<div class="fp-cc">${L.map((p, i) => `<button type="button" class="fp-cc-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cc-t"><i>No. ${fzN(i)}</i><b>${esc(p.name)}</b><dl><dt>Role</dt><dd>${esc(p.role)}</dd>${where(p) ? `<dt>Works in</dt><dd>${esc(where(p))}</dd>` : ""}</dl><em>Profile ${ico("arrow")}</em></span></button>`).join("")}</div>`;
+  PE.fztm = () => fpTeams().map((t, k) => `<section class="fp-tm fz-r"><header><i>${fzN(k)}</i><h3>${esc(t.label)}</h3><small>${t.people.length} ${t.people.length > 1 ? "people" : "person"}</small></header><div class="fp-tm-g">${t.people.map((p) => `<button type="button" class="fp-pg-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div></section>`).join("");
+  PE.fzix = (L) => `<div class="fp-ix" data-fzx><ol>${L.map((p, i) => `<li><button type="button" data-go="${fpTo(p)}" data-fzs="${i}" class="${i ? "" : "on"}"><i>${fzN(i)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}</small></button></li>`).join("")}</ol>
+      <div class="fp-ix-v">${L.map((p, i) => `<span class="fp-ix-p${i ? "" : " on"}" data-fzp="${i}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small></span></span>`).join("")}</div></div>`;
+  PE.fzwl = (L) => `<div class="fp-wl">${L.map((p) => `<button type="button" class="fp-wl-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.fzss = (L) => `<div class="fz-ss fp-ss" data-fzss><div class="fz-ss-st">${L.map((p, i) => `<button type="button" class="fz-ss-s${i ? "" : " on"}" data-fzsl="${i}" data-go="${fpTo(p)}"><span class="fz-ss-m">${face(p, "fp-ph")}</span>
+      <span class="fz-ss-c"><i>${fzN(i)} / ${fzT(L.length)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}${where(p) ? " · " + esc(where(p)) : ""}</small><em>Profile ${ico("arrow")}</em></span></button>`).join("")}</div>
+      <div class="fz-ss-n"><button type="button" class="ib" data-fzsp="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="ib" data-fzsp="1" aria-label="Next">${ico("r")}</button></div>
+      <nav class="fz-ss-f">${L.map((p, i) => `<button type="button" data-fzst="${i}" class="${i ? "" : "on"}" aria-label="${esc(p.name)}"><span>${face(p, "fp-ph")}</span><small>${esc(p.name)}</small></button>`).join("")}</nav></div>`;
 
-  /* ---------- the motion all of these share ---------- */
+  /* ---------- the motion these share ---------- */
   function mvWire(pg) {
-    const live = () => pg.isConnected;
     /* tiles rise in as they come into view */
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".mv-r", pg).forEach((x) => rio.observe(x));
-    /* picture stacks take turns while in view */
-    const seen = new Set(), cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else seen.delete(e.target); }), { rootMargin: "120px" });
-    $$(".mv-cy", pg).forEach((m) => cio.observe(m)); let rr = 0;
-    const tk = SRM ? 0 : setInterval(() => { if (!live()) { clearInterval(tk); rio.disconnect(); cio.disconnect(); return; } const L = [...seen]; if (!L.length) return; const m = L[(rr += 3) % L.length], t = Date.now(); if (t - (m._t || 0) < 3200) return; m._t = t;
-      const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 600);
+    $$(".fz-r", pg).forEach((x) => rio.observe(x));
+    new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); rio.disconnect(); } }).observe($("#main"), { childList: true });
+    /* rails and casting: drag sideways */
+    $$(".fz-rl-r, .fp-cs", pg).forEach(shelfDrag);
     /* lists that show the one you point at */
-    $$("[data-mvx]", pg).forEach((x) => { const S0 = $$("[data-mvs]", x), V = $$("[data-mvp]", x);
-      const show = (i) => { S0.forEach((b) => b.classList.toggle("on", b.dataset.mvs === i)); V.forEach((v) => { const on = v.dataset.mvp === i; v.classList.toggle("on", on); if (on) $$("img[data-src]", v).forEach((m) => { m.src = m.dataset.src; m.removeAttribute("data-src"); }); }); };
-      S0.forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.mvs)); b.addEventListener("focus", () => show(b.dataset.mvs)); }); });
-    /* Drift: the columns slide at their own speeds */
-    $$("[data-mvdr]", pg).forEach((d) => { const C = $$(".mv-dr-c", d); let raf = 0;
-      const run = () => { raf = 0; const r = d.getBoundingClientRect(), y = Math.max(0, pg.clientHeight - r.top); C.forEach((c) => { c.style.transform = `translate3d(0, ${(-y * +c.dataset.dr).toFixed(1)}px, 0)`; }); };
-      if (!SRM) { pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run(); } }); }
+    $$("[data-fzx]", pg).forEach((x) => { const S0 = $$("[data-fzs]", x), V = $$("[data-fzp]", x);
+      const show = (i) => { S0.forEach((b) => b.classList.toggle("on", b.dataset.fzs === i)); V.forEach((v) => v.classList.toggle("on", v.dataset.fzp === i)); };
+      S0.forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.fzs)); b.addEventListener("focus", () => show(b.dataset.fzs)); }); });
+    /* slideshows: arrows, the strip, and the arrow keys */
+    $$("[data-fzss]", pg).forEach((ss, n) => { const S0 = $$("[data-fzsl]", ss), T = $$("[data-fzst]", ss), f = $(".fz-ss-f", ss); let k = 0;
+      const to = (i) => { k = (i + S0.length) % S0.length; S0.forEach((s, j) => s.classList.toggle("on", j === k)); T.forEach((t, j) => t.classList.toggle("on", j === k));
+        const t = T[k]; if (t) f.scrollTo({ left: t.offsetLeft - f.clientWidth / 2 + t.clientWidth / 2, behavior: SRM ? "auto" : "smooth" }); };
+      ss.addEventListener("click", (e) => { const b = e.target.closest("[data-fzsp]"), t = e.target.closest("[data-fzst]"); if (b) to(k + +b.dataset.fzsp); else if (t) to(+t.dataset.fzst); });
+      if (!n && !pg._keys) pg._keys = (e) => { if (e.key === "ArrowRight") to(k + 1); if (e.key === "ArrowLeft") to(k - 1); }; shelfDrag(f); });
+    /* masthead: the portrait follows the pointer */
+    $$("[data-fzpv]", pg).forEach((m) => { const pv = $(".fp-mh-pv", m), im = $("img", pv);
+      m.addEventListener("pointermove", (e) => { const r = m.getBoundingClientRect(); pv.style.transform = `translate3d(${(e.clientX - r.left + 24).toFixed(0)}px, ${(e.clientY - r.top - 120).toFixed(0)}px, 0)`; });
+      $$("[data-pv]", m).forEach((b) => { b.addEventListener("pointerenter", () => { if (!b.dataset.pv) return; im.src = b.dataset.pv; pv.classList.add("on"); m.classList.add("hov"); });
+        b.addEventListener("pointerleave", () => { pv.classList.remove("on"); m.classList.remove("hov"); }); }); }); }

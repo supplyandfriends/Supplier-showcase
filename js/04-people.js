@@ -23,7 +23,7 @@
     const pg = page(head({ crumb: [], title: "People", meta: `${L.length} ${teamOf() ? "in " + teamOf().label.toLowerCase() : "people"}`, right: layoutBtn("people") }) + teamChips() + `<div class="pe pe-${v}">${PE[v](L)}</div>`);
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
-    if (v.startsWith("mv")) requestAnimationFrame(() => mvWire(pg));
+    if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));
     return pg; };
   P.team = P.people;
   P.person = (r) => {

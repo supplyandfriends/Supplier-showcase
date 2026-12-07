@@ -2814,5 +2814,3 @@ html .page.hbp-gridm .hx-gd { height: calc(100svh - 3 * var(--bm)); gap: clamp(1
 .hbp-gridf .hx-gc.bl .hx-gl { left: 64px; }
 .hcm-run { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); }
 .sk-cat { background: var(--page); }
-/* factory pages back in the menu: their titles clear the logo in the corner */
-html[data-skin="stream"] .page:not(.gpage) > .ph { padding-left: 64px; }

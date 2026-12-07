@@ -4342,8 +4342,6 @@ html .page.hbp-gridm .hx-gd { height: calc(100svh - 3 * var(--bm)); gap: clamp(1
 .hbp-gridf .hx-gc.bl .hx-gl { left: 64px; }
 .hcm-run { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); }
 .sk-cat { background: var(--page); }
-/* factory pages back in the menu: their titles clear the logo in the corner */
-html[data-skin="stream"] .page:not(.gpage) > .ph { padding-left: 64px; }
 
 </style>
 </head>
@@ -4667,11 +4665,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
   /* Product-only: the other sections are switched off for now (set to false to bring them back) */
-  const PRODUCT_ONLY = false, OPEN = ["collection", "hub", "set", "product", "saved"];
+  const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
-  /* the menu: every page — the home, the factory (production, office, people), then the products: their home, the two departments, categories and collections */
-  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"],
-    ["collection", "Product home", "coll"], ["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"]];
+  /* the menu: the two departments, then categories and collections */
+  const NAV = [["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"]];
   /* which menu entry a page belongs to: a list or a product belongs to the page above it */
   const navKey = (r) => r.name === "hub" ? "hub/" + r.a : r.name === "set" ? "hub/" + hubOfSet(setOf(r.a)) : r.name === "product" ? "hub/" + hubOfSet(setOf(r.b || "all")) : secOf(r);
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
@@ -4687,7 +4684,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
         <button class="s-tog" type="button" data-act="side" aria-label="${root.classList.contains("side-open") ? "Collapse" : "Expand"} sidebar" title="${root.classList.contains("side-open") ? "Collapse" : "Expand"}">${ico("side")}</button></div>
-      <nav class="s-nav">${NAV.map(([k, l, i], n) => `${n === 1 ? '<span class="s-grp">Factory</span>' : n === 4 ? '<span class="s-grp">Products</span>' : ""}<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
+      <nav class="s-nav">${NAV.map(([k, l, i], n) => `<div class="s-g${cur === k ? " on" : ""}"><button class="s-i" type="button" data-go="#/${k}" data-tip="${esc(l)}" ${ac(cur === k)}><span class="s-num">${pad2(n)}</span>${ico(i)}<span class="s-lab">${esc(l)}</span>${badge(k)}</button>${cur === k && sub(k) ? `<div class="s-sub">${sub(k)}</div>` : ""}</div>`).join("")}</nav>
       <div class="s-foot"><button class="s-i s-thm" type="button" data-act="theme" data-tip="${thmL()}" aria-label="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}<span class="s-lab">${thmL()}</span></button></div>`;
     $("#topnav").innerHTML = `<button class="t-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span>${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>
       <nav class="t-nav">${NAV.filter(([k]) => k !== "saved").map(([k, l]) => `<button class="t-i" type="button" data-go="#/${k}" ${ac(cur === k)}>${esc(l)}</button>`).join("")}</nav>

@@ -152,10 +152,10 @@
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
   /* Product-only: the other sections are switched off for now (set to false to bring them back) */
-  const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved"];
+  const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved", "people", "person"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
   /* the menu: the two departments, then categories and collections */
-  const NAV = [["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"]];
+  const NAV = [["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"], ["people", "People", "team"]];
   /* which menu entry a page belongs to: a list or a product belongs to the page above it */
   const navKey = (r) => r.name === "hub" ? "hub/" + r.a : r.name === "set" ? "hub/" + hubOfSet(setOf(r.a)) : r.name === "product" ? "hub/" + hubOfSet(setOf(r.b || "all")) : secOf(r);
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];

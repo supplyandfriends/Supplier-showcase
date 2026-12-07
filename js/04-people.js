@@ -20,9 +20,10 @@
   PE.directory = (L) => `<div class="dir2"><div class="dir-l">${L.map((p, i) => `<button type="button" data-pick="${p.id}" aria-current="${i === 0}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div><div class="dir-r">${L[0] ? profile(L[0], { compact: true }) : ""}</div></div>`;
   P.people = () => {
     const v = curLayout("people"), L = peopleNow();
-    const pg = page(head({ crumb: [["Home", "#/home"], ["People"]], title: "People", meta: `${L.length} ${teamOf() ? "in " + teamOf().label.toLowerCase() : "people"}`, right: layoutBtn("people") }) + teamChips() + `<div class="pe pe-${v}">${PE[v](L)}</div>`);
+    const pg = page(head({ crumb: [], title: "People", meta: `${L.length} ${teamOf() ? "in " + teamOf().label.toLowerCase() : "people"}`, right: layoutBtn("people") }) + teamChips() + `<div class="pe pe-${v}">${PE[v](L)}</div>`);
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
+    if (v.startsWith("mv")) requestAnimationFrame(() => mvWire(pg));
     return pg; };
   P.team = P.people;
   P.person = (r) => {

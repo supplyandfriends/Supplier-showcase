@@ -15,6 +15,8 @@
     ["l1sheet", "08 · Contact sheet", "Every garment on one sheet, no frames; tabs sort it and the garments slide into their new places"]);
   if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) || !S.L.l1def) { S.L.prodHome = "l1split"; S.L.l1def = 1; save(); }
   const L1MODE = { l1split: "split", l1type: "type", l1words: "words", l1wordsin: "wordsin", l1stack: "stack", l1colm: "colm", l1boards: "boards", l1sheet: "sheet" };
+  /* bodies and wiring added by later files (the variants in 0539) */
+  const HXB = {}, HXW = {};
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
@@ -104,7 +106,7 @@
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel(), colm: () => hxColm(), boards: () => hxBoards(), sheet: () => hxSheet() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel(), colm: () => hxColm(), boards: () => hxBoards(), sheet: () => hxSheet() }[L1MODE[k]] || HXB[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -158,7 +160,7 @@
     crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
-    ({ type: wireType, words: wireWords, wordsin: wireWords, stack: wireStack, sheet: wireSheet }[mode] || (() => {}))(pg, sig);
+    ({ type: wireType, words: wireWords, wordsin: wireWords, stack: wireStack, sheet: wireSheet }[mode] || HXW[mode] || (() => {}))(pg, sig);
     /* section titles and category tiles rise in from below as they come into view */
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".l1-st, .cg-c", pg).forEach((x, i) => { x.style.setProperty("--ri", x.classList.contains("cg-c") ? i % 6 : 0); rio.observe(x); }); sig.addEventListener("abort", () => rio.disconnect());

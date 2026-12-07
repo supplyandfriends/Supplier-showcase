@@ -5,6 +5,8 @@
   const HUBK = ["men", "women", "categories", "collections"];
   const HUBT = { men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" };
   LAYOUTS.hub = [
+    ["gridf", "Grid, full screen", "Every item on one screen, edge to edge, fine lines between; the garments take turns, each on a soft shadow"],
+    ["gridm", "Grid, framed", "The same grid with an even margin all round and open space between"],
     ["plates", "Plates", "Every item as a picture with its name, in a grid"],
     ["shelves", "Shelves", "A shelf of garments for each item, scroll sideways"],
     ["rail", "Rail", "Big pictures in one sideways rail"],
@@ -93,9 +95,19 @@
   const bento = (I) => { const g = BGA.find((x) => x[0] === S.L.bga), rows = g[2], A = areas(rows);
     return `<div class="hx-bn hx-bn-${g[0]}" style="--bc:${rows[0].length};--br:${rows.length}">${I.slice(0, A.length).map((x, i) => { const F = bFrames(x), a = A[i];
       return `<button type="button" class="hx-bt" data-go="${x.h}" style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; }).join("")}</div>`; };
-  HL5.bentof = bento; HL5.bentom = bento;
+  /* rows and columns that fill one screen: 2 rows up to 16 items, 3 above; spare cells go to the first items, which stand two rows tall */
+  const fitRC = (n) => { const r = n <= 6 ? 1 : n <= 16 ? 2 : 3, c = Math.ceil(n / r); return { r, c, x: r > 1 ? r * c - n : 0 }; };
+  /* the full-screen grid: garments only, no frame behind them, a soft shadow under each; they take turns */
+  const hubGrid = (I) => { const { r, c, x } = fitRC(I.length);
+    return `<div class="hx-gd" style="--gc:${c};--gr:${r}">${I.map((it, i) => `<button type="button" class="hx-gc${i < x ? " tall" : ""}${i === (x ? 0 : (r - 1) * c) ? " bl" : ""}" data-go="${it.h}" aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-gm" data-cy>${facesOf(it, 4).map((p, k) => `<img class="${k ? "" : "on"}" ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async">`).join("")}</span><span class="hx-gl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
+  /* the close-up board for any set of items (Collections keep their own arrangements) */
+  const hubBoard = (I) => { const { r, c, x } = fitRC(I.length);
+    return `<div class="hx-bn hx-bn-fit" style="--bc:${c};--br:${r}">${I.map((it, i) => `<button type="button" class="hx-bt" data-go="${it.h}"${i < x ? ' style="grid-row: span 2"' : ""} aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-bm" data-cy>${bFrames(it).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
+  const isCols = (I) => I.some((x) => x.h.startsWith("#/set/edit-"));
+  HL5.bentof = (I) => isCols(I) ? bento(I) : hubBoard(I); HL5.bentom = HL5.bentof;
+  HL5.gridf = hubGrid; HL5.gridm = hubGrid;
   function hubWire(pg, v, I) {
-    if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
+    if (v === "bentof" || v === "bentom" || v === "gridf" || v === "gridm") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
       $$("[data-cy]", pg).forEach((m) => io.observe(m)); let rr = 0;
       const tk = SRM ? 0 : setInterval(() => { if (!pg.isConnected) { clearInterval(tk); io.disconnect(); return; } const L = [...hv]; if (!L.length) return; const m = L[(rr += 3) % L.length], t = Date.now(); if (t - (m._t || 0) < 3000) return; m._t = t;
         const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 450); }
@@ -114,15 +126,15 @@
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0])), vk = k === "collections" ? "hubc" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : [...LAYOUTS.hub.filter((x) => x[0] === "gridf" || x[0] === "gridm"), ...BENTO, ...LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0]))], vk = k === "collections" ? "hubc" : "hub";
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
         onClick: (ev) => { const ga = ev.target.closest("[data-bga]"); if (ga) { S.L.bga = ga.dataset.bga; closeSheet(true); route(); return; } const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));

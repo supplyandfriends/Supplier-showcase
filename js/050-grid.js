@@ -18,7 +18,7 @@
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
     ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  if (!S.L.gbg) S.L.gbg = "on";
+  if (!S.L.gbg2) { S.L.gbg = "off"; S.L.gbg2 = 1; }
   /* layouts that take a column count (2–8, set from the header) */
   const COLV = ["funi", "fmas"];
   const GC = () => Math.min(8, Math.max(2, +S.L.gcols || 5));

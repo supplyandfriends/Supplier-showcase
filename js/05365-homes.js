@@ -101,3 +101,46 @@
     const sk = $("[data-sk]", pg); if (!sk) return; const C = $$(".sk-c", sk);
     hxOnScroll(pg, sig, () => { C.forEach((c, i) => { const nx = C[i + 1]; if (!nx) return; const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(), k = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
       c.style.setProperty("--k", k.toFixed(4)); }); }); }
+
+  /* ---------- 06 Columns ----------
+     Menswear and Womenswear as two full-height columns, their garments drifting past without stop (up on one side,
+     down on the other); then every category on one screen; then the collections board. */
+  const hxCatGrid = () => { const C = hxCats(); return `<section class="hm-cg" id="l1-cats"><header class="l1-st"><h2><button type="button" data-go="#/hub/categories">Categories</button></h2><p>${C.length} categories across menswear and womenswear.</p></header>${hubGrid(C)}</section>`; };
+  const hxColm = () => { const G = groups();
+    const col = (x, i) => { const L = hxPick(x.L, 10);
+      return `<button type="button" class="hcm-c${i ? " hcm-r" : ""}" data-go="#/hub/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="hcm-run" aria-hidden="true"><span class="hcm-tr" style="--n:${L.length}">${[...L, ...L].map((p) => `<img src="${p.src}" alt="" loading="lazy" decoding="async">`).join("")}</span></span>
+        <span class="hcm-t"><b>${x.t}</b><small>${x.n} styles</small><span class="gn-b">View ${x.t.toLowerCase()} ${ico("arrow")}</span></span></button>`; };
+    return `<section class="hcm" id="l1-gen">${G.map(col).join("")}</section>${hxCatGrid()}${l1ColB()}`; };
+
+  /* ---------- 07 Boards ----------
+     Three full screens of close-up photographs: the two departments side by side, then every category, then every collection.
+     The pictures take turns; the names sit inside over a soft shade. */
+  const hxBoards = () => { const G = groups(), C = hxCats(), K = hxCols();
+    const dep = G.map((x) => `<button type="button" class="hx-bt hbd-d" data-go="#/hub/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="hx-bm" data-cy>${hxDet(hxPick(x.L, 20), 6).map((s, k) => `<img class="bd${k ? "" : " on"}" ${k ? "data-src" : "src"}="${s}" alt="" decoding="async">`).join("")}</span><span class="hbd-t"><b>${x.t}</b><small>${x.n} styles</small></span></button>`).join("");
+    const head = (t, h, n) => `<header class="hbd-h"><h2><button type="button" data-go="${h}">${t}</button></h2><small>${n}</small></header>`;
+    return `<section class="hbd hbd-g" id="l1-gen"><div class="hx-bn" style="--bc:2;--br:1">${dep}</div></section>
+      <section class="hbd" id="l1-cats">${head("Categories", "#/hub/categories", `${C.length} categories`)}${hubBoard(C)}</section>
+      <section class="hbd" id="l1-cols">${head("Collections", "#/hub/collections", `${K.length} collections`)}${bento(K)}</section>`; };
+
+  /* ---------- 08 Contact sheet ----------
+     Every garment on one sheet, no frames, a soft shadow under each. Tabs along the top sort the sheet: the garments
+     that stay slide to their new places, the others step aside. */
+  const hxSheet = () => { const G = groups(), C = hxCats(), L = PRODUCTS.filter((p) => p.src);
+    const T = [["all", "All", L.length], ...G.map((x) => [x.g, x.t, x.n]), ...C.map((x) => ["c:" + x.t, x.t, x.L.length])];
+    return `<section class="hsh" id="l1-gen" data-sh><header class="hsh-h"><div class="hsh-tt"><h2>Every style</h2><p><b data-shn>${L.length}</b> styles</p></div>
+      <nav class="hsh-tabs" aria-label="Sort the sheet">${T.map(([k, t, n], i) => `<button type="button" data-shk="${esc(k)}" class="${i ? "" : "on"}${i === 2 ? " hsh-sep" : ""}" aria-pressed="${!i}">${esc(t)}<sup>${n}</sup></button>`).join("")}</nav></header>
+      <div class="hsh-g">${L.map((p) => `<button type="button" class="hsh-i" data-go="#/product/${p.id}/all" data-g="${p.group === "Mens" ? "men" : "women"}" data-c="${esc(p.cat)}" aria-label="${esc(p.name)}"><span class="hsh-m"><img src="${p.thumb || p.src}" alt="" loading="lazy" decoding="async"></span><span class="hsh-n">${esc(p.name)}</span></button>`).join("")}</div></section>`; };
+  function wireSheet(pg, sig) {
+    const sh = $("[data-sh]", pg); if (!sh) return; const I = $$(".hsh-i", sh), n = $("[data-shn]", sh), g = $(".hsh-g", sh);
+    sh.addEventListener("click", (e) => { const b = e.target.closest("[data-shk]"); if (!b) return; e.stopPropagation(); const k = b.dataset.shk;
+      $$("[data-shk]", sh).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      /* bring the top of the sheet into view first, then move */
+      const gt = g.getBoundingClientRect().top - pg.getBoundingClientRect().top - $(".hsh-h", sh).offsetHeight; if (gt < 0) pg.scrollTop += gt;
+      const vis = (x) => k === "all" || (k.startsWith("c:") ? x.dataset.c === k.slice(2) : x.dataset.g === k);
+      const R0 = new Map(I.filter((x) => !x.hidden).map((x) => [x, x.getBoundingClientRect()]));
+      I.forEach((x) => { x.hidden = !vis(x); }); n.textContent = I.filter((x) => !x.hidden).length;
+      const st = sh.getBoundingClientRect().top - pg.getBoundingClientRect().top; if (gt < 0 && Math.abs(st) > 1) pg.scrollTop += st;
+      if (SRM) return; const vh = innerHeight;
+      I.forEach((x) => { if (x.hidden) return; const r = x.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; const a = R0.get(x);
+        if (a && (a.top < vh && a.bottom > 0)) x.animate([{ transform: `translate(${(a.left - r.left).toFixed(1)}px, ${(a.top - r.top).toFixed(1)}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+        else x.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 550, delay: Math.min(400, (r.top / vh) * 300), easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); }); }, { signal: sig }); }

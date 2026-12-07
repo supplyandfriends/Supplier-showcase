@@ -4231,6 +4231,118 @@ html .page.gpage.hbp-bentof:not(.fp), html .page.gpage.hbp-bentom:not(.fp) { -we
 @media (max-width: 760px) { .sk-c { height: auto; min-height: 100svh; position: relative; transform: none; filter: none; } .sk-in, .sk-r .sk-in { grid-template-columns: 1fr; align-content: start; } .sk-r .sk-t { order: 0; } .sk-m { height: 60svh; } .sk-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sk-t h2 { font-size: 15vw; } }
 
 
+/* ===== garments without frames: no tinted pad behind a cut-out garment; a soft shadow under it instead ===== */
+:root { --gsh: drop-shadow(0 18px 16px rgba(0,0,0,.11)) drop-shadow(0 3px 5px rgba(0,0,0,.07)); }
+html[data-theme="dark"] { --gsh: drop-shadow(0 18px 18px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+.hx-f, html[data-theme] .hx-f, .cg-c, .ty-cc, .fd-c:not(.fd-dk) .fd-m, .sk-ct, .l1-it-f .l1-m, .l1-peek:not(.pk-d) span { background: transparent; }
+.sk-dep { background: var(--page); }
+.hc-m img.hc-fr, .hx-bm img.bf { background: var(--page); }
+.hx-f img, .cg-m img, .ty-ccm img, .hx2-m.fl img, .sk-ct img, .l1-it-f .l1-m img:not(.l1-x), .l1-peek:not(.pk-d) span img, .page.gpage.gbg-off .gf-p img { filter: var(--gsh); }
+.ty-pv img { background: transparent; padding: 0; box-shadow: none; filter: var(--gsh); }
+/* names inside cards on a plain ground: dark type, no shade */
+.fd-in .fd-c:not(.fd-dk) .fd-t { background: none; } .fd-in .fd-c:not(.fd-dk) .fd-t b { color: var(--ink); text-shadow: none; } .fd-in .fd-c:not(.fd-dk) .fd-t small { color: var(--label); }
+/* hero peeks for garments: the name under the garment, no shade */
+.l1-peek.pk-n:not(.pk-d) span { overflow: visible; } .l1-peek.pk-n:not(.pk-d) span img { inset: 2% 6% 18%; width: 88%; height: 80%; }
+.l1-peek.pk-n:not(.pk-d) span em { inset: auto 0 0; padding: 0; background: none; place-items: end center; font-size: 10.5px; }
+
+/* ===== the full-screen grid (Menswear, Womenswear, Categories; and the home page) ===== */
+.hx-gd { display: grid; grid-template-columns: repeat(var(--gc), minmax(0, 1fr)); grid-template-rows: repeat(var(--gr), minmax(0, 1fr)); gap: 1px; background: var(--hair); }
+.hx-gc { position: relative; min-height: 0; padding: 0; overflow: hidden; background: var(--page); text-align: left; }
+.hx-gm { position: absolute; inset: 9% 14% 25%; }
+.hx-gm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: var(--gsh); opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.hx-gm img.on { opacity: 1; transform: none; }
+/* a soft contact shadow on the ground under the garment */
+.hx-gc::before { content: ""; position: absolute; left: 24%; right: 24%; bottom: 21%; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.13), transparent); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .9s; pointer-events: none; }
+html[data-theme="dark"] .hx-gc::before { background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+.hx-gc:hover .hx-gm { transform: translateY(-8px); } .hx-gm { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.hx-gc:hover::before { transform: scale(.82); opacity: .65; }
+.hx-gc.tall .hx-gm { inset: 10% 12% 17%; } .hx-gc.tall::before { bottom: 13%; height: 18px; }
+.hx-gl { position: absolute; left: clamp(12px, 1.2vw, 20px); right: 12px; bottom: clamp(12px, 1.4vw, 20px); display: grid; gap: 3px; }
+.hx-gl b { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.2; } .hx-gl small { font-size: 12px; color: var(--label); }
+.hx-gc.tall .hx-gl b { font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -.02em; }
+.hx-gc:hover .hx-gl b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* on the hub pages: one screen, a plain header above */
+.hbp-gridf { --bm: clamp(16px, 2vw, 28px); } .hbp-gridm { --bm: clamp(20px, 4vw, 60px); }
+html .page.gpage.hbp-gridf, html .page.gpage.hbp-gridm { padding: 0; }
+html .gpage.hbp-gridf .gph, html .gpage.hbp-gridm .gph, html.nav-off .gpage.hbp-gridf .gph, html.nav-off .gpage.hbp-gridm .gph { margin-left: 0; margin-right: 0; width: auto; height: 76px; padding: 0 var(--bm) !important; box-sizing: border-box; }
+html .gpage.hbp-gridm .gph, html.nav-off .gpage.hbp-gridm .gph { height: calc(2 * var(--bm)); }
+html .gpage.hbp-gridf .gph::before, html .gpage.hbp-gridf .gph::after, html .gpage.hbp-gridm .gph::before, html .gpage.hbp-gridm .gph::after { display: none; }
+html .page.hbp-gridf .hx, html .page.hbp-gridm .hx { padding: 0; }
+html .page.hbp-gridf .hx-gd { height: calc(100svh - 76px); }
+html .page.hbp-gridm .hx { padding: 0 var(--bm) var(--bm); }
+html .page.hbp-gridm .hx-gd { height: calc(100svh - 3 * var(--bm)); gap: clamp(16px, 2vw, 32px); background: none; }
+.page.hbp-gridf, .page.hbp-gridm { overflow: hidden; }
+/* the close-up board for categories and departments: spare cells stand two rows tall */
+.hx-bn.hx-bn-fit { grid-auto-flow: row dense; }
+@media (max-width: 760px) {
+  .page.hbp-gridf, .page.hbp-gridm { overflow: auto; }
+  html .page.hbp-gridf .hx-gd, html .page.hbp-gridm .hx-gd, .hx-gd { height: auto !important; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 64vw; }
+  .hx-gc.tall { grid-row: auto; grid-column: span 2; } .hx-bn.hx-bn-fit .hx-bt { grid-row: auto !important; }
+}
+
+/* ===== home 06 Columns ===== */
+.hcm { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; height: 100svh; background: var(--hair); }
+.hcm-c { position: relative; overflow: hidden; padding: 0; background: var(--page); text-align: left; }
+.hcm-run { position: absolute; inset: 0 22% 0 26%; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent 86%); mask-image: linear-gradient(transparent, #000 14%, #000 62%, transparent 86%); }
+.hcm-r .hcm-run { inset: 0 26% 0 22%; }
+.hcm-tr { display: block; animation: hcmUp calc(var(--n) * 5s) linear infinite; }
+.hcm-r .hcm-tr { animation-direction: reverse; }
+.hcm-tr img { display: block; width: 100%; aspect-ratio: 1; padding: 6% 4% 10%; box-sizing: border-box; object-fit: contain; filter: var(--gsh); }
+@keyframes hcmUp { to { transform: translateY(-50%); } }
+.hcm-c:hover .hcm-tr { animation-play-state: paused; }
+.hcm-t { position: absolute; left: clamp(24px, 3vw, 48px); bottom: clamp(28px, 6vh, 64px); z-index: 2; display: grid; justify-items: start; gap: 10px; }
+.hcm-t b { font-size: clamp(56px, 7vw, 124px); font-weight: 500; letter-spacing: -.05em; line-height: .92; color: var(--ink); }
+.hcm-t small { margin-bottom: 8px; font-size: 15px; color: var(--label); }
+.hm-cg { position: relative; z-index: 1; background: var(--page); }
+.hm-cg .hx-gd { height: 100svh; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+@media (max-width: 760px) { .hcm { grid-template-columns: 1fr; height: auto; } .hcm-c { height: 80svh; } .hcm-run, .hcm-r .hcm-run { inset: 0 14%; } .hcm-t b { font-size: 15vw; } }
+@media (prefers-reduced-motion: reduce) { .hcm-tr { animation: none; } }
+
+/* ===== home 07 Boards ===== */
+.hbd { position: relative; z-index: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; background: var(--page); }
+.hbd-g { grid-template-rows: minmax(0, 1fr); }
+.hbd .hx-bn, .hbd .hx-bn[style] { height: 100%; gap: 1px; }
+.hbd-h { display: flex; align-items: baseline; gap: 16px; padding: clamp(84px, 11vh, 110px) clamp(16px, 2vw, 28px) clamp(16px, 2vh, 24px); }
+.hbd-h h2 { margin: 0; font-size: clamp(36px, 4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.hbd-h h2 button { font: inherit; letter-spacing: inherit; color: inherit; } .hbd-h h2 button:hover { opacity: .6; }
+.hbd-h small { font-size: 14px; color: var(--label); }
+.hbd-d .hbd-t { position: absolute; left: clamp(24px, 3vw, 48px); bottom: clamp(28px, 5vh, 56px); z-index: 2; display: grid; gap: 8px; color: #fff; pointer-events: none; }
+.hbd-d .hbd-t b { font-size: clamp(56px, 7vw, 124px); font-weight: 500; letter-spacing: -.05em; line-height: .92; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.hbd-d .hbd-t small { font-size: 15px; color: rgba(255,255,255,.8); }
+.hbd-d.hx-bt::after { inset: 40% 0 0; }
+@media (max-width: 760px) { .hbd { height: auto; } .hbd .hx-bn, .hbd .hx-bn[style] { height: 160svh; } .hbd-g .hx-bn, .hbd-g .hx-bn[style] { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 100svh; } .hbd-d .hbd-t b { font-size: 15vw; } }
+
+/* ===== home 08 Contact sheet ===== */
+.hsh { position: relative; z-index: 1; background: var(--page); overflow-anchor: none; }
+.hsh-h { position: sticky; top: 0; z-index: 4; display: grid; gap: 18px; padding: clamp(84px, 11vh, 104px) clamp(16px, 2vw, 28px) 18px; background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hsh-tt { display: flex; align-items: baseline; gap: 16px; }
+.hsh-tt h2 { margin: 0; font-size: clamp(36px, 4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.hsh-tt p { margin: 0; font-size: 14px; color: var(--label); } .hsh-tt p b { font-weight: 500; color: var(--ink); }
+.hsh-tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.hsh-tabs button { padding: 4px 0; font-size: 14px; color: var(--label); transition: color .25s; box-shadow: inset 0 -1px 0 transparent; }
+.hsh-tabs button sup { margin-left: 3px; font-size: 10px; }
+.hsh-tabs button:hover { color: var(--ink); } .hsh-tabs button.on { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+.hsh-tabs .hsh-sep { margin-right: 22px; }
+.hsh-g { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 40px) clamp(12px, 1.4vw, 24px); padding: 24px clamp(16px, 2vw, 28px) clamp(80px, 12vh, 140px); }
+.hsh-i { display: grid; gap: 10px; padding: 0; text-align: left; }
+.hsh-i[hidden] { display: none; }
+.hsh-m { position: relative; display: block; aspect-ratio: 4 / 5; }
+.hsh-m img { position: absolute; inset: 6% 4% 10%; width: 92%; height: 84%; object-fit: contain; filter: var(--gsh); transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.hsh-m::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 6%; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.12), transparent); transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .8s; }
+.hsh-i:hover .hsh-m img { transform: translateY(-6px); } .hsh-i:hover .hsh-m::after { transform: scale(.8); opacity: .6; }
+.hsh-n { font-size: 12px; line-height: 1.3; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .25s; } .hsh-i:hover .hsh-n { color: var(--ink); }
+@media (max-width: 1100px) { .hsh-g { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .hsh-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hsh-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .hsh-tabs button { flex: 0 0 auto; } }
+/* grid fixes: the first item stands two rows tall; garments stand on the ground, their shadow just under them */
+.hx-gc.tall { grid-row: span 2; }
+.hx-gm img { object-position: 50% 100%; }
+.hx-gc::before { bottom: calc(25% - 7px); } .hx-gc.tall::before { bottom: calc(17% - 9px); }
+.hsh-m img { object-position: 50% 100%; } .hsh-m::after { bottom: calc(10% - 5px); }
+/* clear of the menu button in the bottom-left corner */
+.hbp-gridf .hx-gc.bl .hx-gl { left: 64px; }
+.hcm-run { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); mask-image: linear-gradient(transparent, #000 12%, #000 48%, transparent 66%); }
+.sk-cat { background: var(--page); }
+
 </style>
 </head>
 <body>
@@ -4877,7 +4989,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
     ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];
-  if (!S.L.gbg) S.L.gbg = "on";
+  if (!S.L.gbg2) { S.L.gbg = "off"; S.L.gbg2 = 1; }
   /* layouts that take a column count (2–8, set from the header) */
   const COLV = ["funi", "fmas"];
   const GC = () => Math.min(8, Math.max(2, +S.L.gcols || 5));
@@ -6039,9 +6151,12 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     ["l1type", "02 · Index", "Giant names; categories fall into place; collections one at a time, full screen; a masonry wall to end"],
     ["l1words", "03 · Words", "Four huge words with pictures inside the letters; then every card, names set below the pictures"],
     ["l1wordsin", "04 · Words, names inside", "The same, with the names set inside the cards over a soft shade"],
-    ["l1stack", "05 · Stack", "Menswear, Womenswear, Categories and Collections as large cards stacking over each other"]);
+    ["l1stack", "05 · Stack", "Menswear, Womenswear, Categories and Collections as large cards stacking over each other"],
+    ["l1colm", "06 · Columns", "Menswear and Womenswear as two tall columns of garments drifting past; every category on one screen; the collections board"],
+    ["l1boards", "07 · Boards", "Three full screens of close-up photographs: the two departments, every category, every collection"],
+    ["l1sheet", "08 · Contact sheet", "Every garment on one sheet, no frames; tabs sort it and the garments slide into their new places"]);
   if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) || !S.L.l1def) { S.L.prodHome = "l1split"; S.L.l1def = 1; save(); }
-  const L1MODE = { l1split: "split", l1type: "type", l1words: "words", l1wordsin: "wordsin", l1stack: "stack" };
+  const L1MODE = { l1split: "split", l1type: "type", l1words: "words", l1wordsin: "wordsin", l1stack: "stack", l1colm: "colm", l1boards: "boards", l1sheet: "sheet" };
   const deptOf = (L) => [["Mens", "Menswear"], ["Womens", "Womenswear"]].filter(([g]) => L.some((p) => p.group === g)).map((x) => x[1]).join(" · ");
   const arOf = (w, h, d = .8) => (w && h ? Math.min(1.5, Math.max(.62, w / h)) : d).toFixed(3);
 
@@ -6131,7 +6246,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel(), colm: () => hxColm(), boards: () => hxBoards(), sheet: () => hxSheet() }[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -6185,7 +6300,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     crSize(); addEventListener("resize", crSize, { signal: sig });
     /* the small header: shows once the opening has scrolled away */
     const hn = $(".l1-hnav", pg);
-    ({ type: wireType, words: wireWords, wordsin: wireWords, stack: wireStack }[mode] || (() => {}))(pg, sig);
+    ({ type: wireType, words: wireWords, wordsin: wireWords, stack: wireStack, sheet: wireSheet }[mode] || (() => {}))(pg, sig);
     /* section titles and category tiles rise in from below as they come into view */
     const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".l1-st, .cg-c", pg).forEach((x, i) => { x.style.setProperty("--ri", x.classList.contains("cg-c") ? i % 6 : 0); rio.observe(x); }); sig.addEventListener("abort", () => rio.disconnect());
@@ -6196,7 +6311,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (false) { const on = new Map(), sio = new IntersectionObserver((es) => { es.forEach((e) => on.set(e.target.dataset.hc, e.intersectionRatio)); const best = [...on].filter(([, r]) => r > .45).sort((a, b) => b[1] - a[1])[0];
         $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", !!best && b.dataset.hsec === best[0])); }, { threshold: [0, .25, .45, .6, .8, 1] });
       $$("[data-hc]", pg).forEach((x) => sio.observe(x)); sig.addEventListener("abort", () => sio.disconnect()); }
-    const hm = $$(".hc-m[data-cy], .hx-bm[data-cy], .hx2-m[data-cy]", pg), hv = new Set();
+    const hm = $$(".hc-m[data-cy], .hx-bm[data-cy], .hx2-m[data-cy], .hx-gm[data-cy]", pg), hv = new Set();
     if (hm.length) { const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }), { rootMargin: "120px" });
       hm.forEach((m) => hio.observe(m)); let rr = 0;
       const tk = RM ? 0 : setInterval(() => { if (!pg.isConnected) return clearInterval(tk); const L = [...hv]; if (!L.length) return; const m = L[rr++ % L.length], t = Date.now(); if (t - (m._t || 0) < 2800) return; m._t = t;
@@ -6330,6 +6445,49 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     hxOnScroll(pg, sig, () => { C.forEach((c, i) => { const nx = C[i + 1]; if (!nx) return; const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(), k = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
       c.style.setProperty("--k", k.toFixed(4)); }); }); }
 
+  /* ---------- 06 Columns ----------
+     Menswear and Womenswear as two full-height columns, their garments drifting past without stop (up on one side,
+     down on the other); then every category on one screen; then the collections board. */
+  const hxCatGrid = () => { const C = hxCats(); return `<section class="hm-cg" id="l1-cats"><header class="l1-st"><h2><button type="button" data-go="#/hub/categories">Categories</button></h2><p>${C.length} categories across menswear and womenswear.</p></header>${hubGrid(C)}</section>`; };
+  const hxColm = () => { const G = groups();
+    const col = (x, i) => { const L = hxPick(x.L, 10);
+      return `<button type="button" class="hcm-c${i ? " hcm-r" : ""}" data-go="#/hub/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="hcm-run" aria-hidden="true"><span class="hcm-tr" style="--n:${L.length}">${[...L, ...L].map((p) => `<img src="${p.src}" alt="" loading="lazy" decoding="async">`).join("")}</span></span>
+        <span class="hcm-t"><b>${x.t}</b><small>${x.n} styles</small><span class="gn-b">View ${x.t.toLowerCase()} ${ico("arrow")}</span></span></button>`; };
+    return `<section class="hcm" id="l1-gen">${G.map(col).join("")}</section>${hxCatGrid()}${l1ColB()}`; };
+
+  /* ---------- 07 Boards ----------
+     Three full screens of close-up photographs: the two departments side by side, then every category, then every collection.
+     The pictures take turns; the names sit inside over a soft shade. */
+  const hxBoards = () => { const G = groups(), C = hxCats(), K = hxCols();
+    const dep = G.map((x) => `<button type="button" class="hx-bt hbd-d" data-go="#/hub/${x.g}" aria-label="${x.t}, ${x.n} styles"><span class="hx-bm" data-cy>${hxDet(hxPick(x.L, 20), 6).map((s, k) => `<img class="bd${k ? "" : " on"}" ${k ? "data-src" : "src"}="${s}" alt="" decoding="async">`).join("")}</span><span class="hbd-t"><b>${x.t}</b><small>${x.n} styles</small></span></button>`).join("");
+    const head = (t, h, n) => `<header class="hbd-h"><h2><button type="button" data-go="${h}">${t}</button></h2><small>${n}</small></header>`;
+    return `<section class="hbd hbd-g" id="l1-gen"><div class="hx-bn" style="--bc:2;--br:1">${dep}</div></section>
+      <section class="hbd" id="l1-cats">${head("Categories", "#/hub/categories", `${C.length} categories`)}${hubBoard(C)}</section>
+      <section class="hbd" id="l1-cols">${head("Collections", "#/hub/collections", `${K.length} collections`)}${bento(K)}</section>`; };
+
+  /* ---------- 08 Contact sheet ----------
+     Every garment on one sheet, no frames, a soft shadow under each. Tabs along the top sort the sheet: the garments
+     that stay slide to their new places, the others step aside. */
+  const hxSheet = () => { const G = groups(), C = hxCats(), L = PRODUCTS.filter((p) => p.src);
+    const T = [["all", "All", L.length], ...G.map((x) => [x.g, x.t, x.n]), ...C.map((x) => ["c:" + x.t, x.t, x.L.length])];
+    return `<section class="hsh" id="l1-gen" data-sh><header class="hsh-h"><div class="hsh-tt"><h2>Every style</h2><p><b data-shn>${L.length}</b> styles</p></div>
+      <nav class="hsh-tabs" aria-label="Sort the sheet">${T.map(([k, t, n], i) => `<button type="button" data-shk="${esc(k)}" class="${i ? "" : "on"}${i === 2 ? " hsh-sep" : ""}" aria-pressed="${!i}">${esc(t)}<sup>${n}</sup></button>`).join("")}</nav></header>
+      <div class="hsh-g">${L.map((p) => `<button type="button" class="hsh-i" data-go="#/product/${p.id}/all" data-g="${p.group === "Mens" ? "men" : "women"}" data-c="${esc(p.cat)}" aria-label="${esc(p.name)}"><span class="hsh-m"><img src="${p.thumb || p.src}" alt="" loading="lazy" decoding="async"></span><span class="hsh-n">${esc(p.name)}</span></button>`).join("")}</div></section>`; };
+  function wireSheet(pg, sig) {
+    const sh = $("[data-sh]", pg); if (!sh) return; const I = $$(".hsh-i", sh), n = $("[data-shn]", sh), g = $(".hsh-g", sh);
+    sh.addEventListener("click", (e) => { const b = e.target.closest("[data-shk]"); if (!b) return; e.stopPropagation(); const k = b.dataset.shk;
+      $$("[data-shk]", sh).forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      /* bring the top of the sheet into view first, then move */
+      const gt = g.getBoundingClientRect().top - pg.getBoundingClientRect().top - $(".hsh-h", sh).offsetHeight; if (gt < 0) pg.scrollTop += gt;
+      const vis = (x) => k === "all" || (k.startsWith("c:") ? x.dataset.c === k.slice(2) : x.dataset.g === k);
+      const R0 = new Map(I.filter((x) => !x.hidden).map((x) => [x, x.getBoundingClientRect()]));
+      I.forEach((x) => { x.hidden = !vis(x); }); n.textContent = I.filter((x) => !x.hidden).length;
+      const st = sh.getBoundingClientRect().top - pg.getBoundingClientRect().top; if (gt < 0 && Math.abs(st) > 1) pg.scrollTop += st;
+      if (SRM) return; const vh = innerHeight;
+      I.forEach((x) => { if (x.hidden) return; const r = x.getBoundingClientRect(); if (r.top > vh || r.bottom < 0) return; const a = R0.get(x);
+        if (a && (a.top < vh && a.bottom > 0)) x.animate([{ transform: `translate(${(a.left - r.left).toFixed(1)}px, ${(a.top - r.top).toFixed(1)}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+        else x.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 550, delay: Math.min(400, (r.top / vh) * 300), easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }); }); }, { signal: sig }); }
+
   /* =================== Product home: one corner button instead of the switch bars ===================
      The layouts, the earlier ones, Shapes and the menu all live in one side sheet that opens from a
      round button in the bottom-right corner. The menu starts tucked away; the cutandsold mark top-left
@@ -6362,6 +6520,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const HUBK = ["men", "women", "categories", "collections"];
   const HUBT = { men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" };
   LAYOUTS.hub = [
+    ["gridf", "Grid, full screen", "Every item on one screen, edge to edge, fine lines between; the garments take turns, each on a soft shadow"],
+    ["gridm", "Grid, framed", "The same grid with an even margin all round and open space between"],
     ["plates", "Plates", "Every item as a picture with its name, in a grid"],
     ["shelves", "Shelves", "A shelf of garments for each item, scroll sideways"],
     ["rail", "Rail", "Big pictures in one sideways rail"],
@@ -6450,9 +6610,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const bento = (I) => { const g = BGA.find((x) => x[0] === S.L.bga), rows = g[2], A = areas(rows);
     return `<div class="hx-bn hx-bn-${g[0]}" style="--bc:${rows[0].length};--br:${rows.length}">${I.slice(0, A.length).map((x, i) => { const F = bFrames(x), a = A[i];
       return `<button type="button" class="hx-bt" data-go="${x.h}" style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-bm" data-cy>${F.map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; }).join("")}</div>`; };
-  HL5.bentof = bento; HL5.bentom = bento;
+  /* rows and columns that fill one screen: 2 rows up to 16 items, 3 above; spare cells go to the first items, which stand two rows tall */
+  const fitRC = (n) => { const r = n <= 6 ? 1 : n <= 16 ? 2 : 3, c = Math.ceil(n / r); return { r, c, x: r > 1 ? r * c - n : 0 }; };
+  /* the full-screen grid: garments only, no frame behind them, a soft shadow under each; they take turns */
+  const hubGrid = (I) => { const { r, c, x } = fitRC(I.length);
+    return `<div class="hx-gd" style="--gc:${c};--gr:${r}">${I.map((it, i) => `<button type="button" class="hx-gc${i < x ? " tall" : ""}${i === (x ? 0 : (r - 1) * c) ? " bl" : ""}" data-go="${it.h}" aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-gm" data-cy>${facesOf(it, 4).map((p, k) => `<img class="${k ? "" : "on"}" ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async">`).join("")}</span><span class="hx-gl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
+  /* the close-up board for any set of items (Collections keep their own arrangements) */
+  const hubBoard = (I) => { const { r, c, x } = fitRC(I.length);
+    return `<div class="hx-bn hx-bn-fit" style="--bc:${c};--br:${r}">${I.map((it, i) => `<button type="button" class="hx-bt" data-go="${it.h}"${i < x ? ' style="grid-row: span 2"' : ""} aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-bm" data-cy>${bFrames(it).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
+  const isCols = (I) => I.some((x) => x.h.startsWith("#/set/edit-"));
+  HL5.bentof = (I) => isCols(I) ? bento(I) : hubBoard(I); HL5.bentom = HL5.bentof;
+  HL5.gridf = hubGrid; HL5.gridm = hubGrid;
   function hubWire(pg, v, I) {
-    if (v === "bentof" || v === "bentom") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
+    if (v === "bentof" || v === "bentom" || v === "gridf" || v === "gridm") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
       $$("[data-cy]", pg).forEach((m) => io.observe(m)); let rr = 0;
       const tk = SRM ? 0 : setInterval(() => { if (!pg.isConnected) { clearInterval(tk); io.disconnect(); return; } const L = [...hv]; if (!L.length) return; const m = L[(rr += 3) % L.length], t = Date.now(); if (t - (m._t || 0) < 3000) return; m._t = t;
         const im = $$("img", m), at = im.findIndex((i) => i.classList.contains("on")), nx = im[(at + 1) % im.length]; if (nx === im[at] || !nx.complete || !nx.naturalWidth) return; im[at].classList.remove("on"); nx.classList.add("on"); }, 450); }
@@ -6471,15 +6641,15 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0])), vk = k === "collections" ? "hubc" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index")] : [...LAYOUTS.hub.filter((x) => x[0] === "gridf" || x[0] === "gridm"), ...BENTO, ...LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0]))], vk = k === "collections" ? "hubc" : "hub";
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
       <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
         onClick: (ev) => { const ga = ev.target.closest("[data-bga]"); if (ga) { S.L.bga = ga.dataset.bga; closeSheet(true); route(); return; } const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));

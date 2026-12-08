@@ -92,13 +92,16 @@
       <div class="sx-ft-s">${F.map(({ m }, i) => `<button type="button" data-fs="${i}" class="${i ? "" : "on"}">${img(m, { small: true })}</button>`).join("")}</div></div></div>`; }],
     ["Side by side", "Every film in one row, playing as you scroll to them", (X) => `<div class="sx-fg n${sxFilms(X).length}">${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-fg-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fg-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`]];
   const SXL = { hero: SXH, topics: SXT, films: SXF };
-  const sxGet = (k) => { const n = +((S.L.sx2 || {})[k] || 1); return n >= 1 && n <= SXL[k].length ? n : 1; };
-  const sxSet = (k, n) => { const N = SXL[k].length; S.L.sx2 = { ...(S.L.sx2 || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
+  /* each section opens on its own variants: Production on Film, split, Bento and Feature; Offices on Film, split, peeks, Index and Feature */
+  const SXDEF = { production: { hero: 3, topics: 3, films: 1 }, office: { hero: 4, topics: 4, films: 1 } };
+  let sxCur = "production";
+  const sxGet = (k) => { const d = (SXDEF[sxCur] || SXDEF.production)[k] || 1, n = +(((S.L.sx3 || {})[sxCur] || {})[k] || d); return n >= 1 && n <= SXL[k].length ? n : d; };
+  const sxSet = (k, n) => { const N = SXL[k].length, all = S.L.sx3 || {}; S.L.sx3 = { ...all, [sxCur]: { ...(all[sxCur] || {}), [k]: ((n - 1 + N) % N) + 1 } }; save(); route();
     requestAnimationFrame(() => requestAnimationFrame(() => { const p2 = $("#main .page"), el = p2 && $("#sx-" + k, p2); if (p2 && el) p2.scrollTop = el.offsetTop; })); };
 
   /* ---------- the section home ---------- */
   function sxHome(sec) {
-    const X = sxCtx(sec);
+    sxCur = sec; const X = sxCtx(sec);
     const pg = page(SXS.map(([k]) => { const n = sxGet(k); return `<section class="sx-sec sx-${k} sx-${k}${n}" id="sx-${k}" data-sx="${k}">${SXL[k][n - 1][2](X)}</section>`; }).join(""), "sx-page");
     const items = { f: sxFilms(X), p: X.photos };
     pg.addEventListener("click", (e) => { const b = e.target.closest("[data-sxlb]"); if (!b) return;
@@ -219,7 +222,7 @@
     sxBar(pg, ["topics", "By topic", SXC, () => v, sxPS("topics")]); return pg; }
 
   /* ---------- the corner sheet ---------- */
-  function sxSheet() { const r = parse(), a = r.a, home = !a, sec = r.name === "place" ? (D[r.a] || PLACES[0]).sec : r.name;
+  function sxSheet() { const r = parse(), a = r.a, home = !a, sec = r.name === "place" ? (D[r.a] || PLACES[0]).sec : r.name; sxCur = sec;
     const lo = (on, attr, nm, d, i) => `<button type="button" class="lo${on ? " on" : ""}" ${attr} aria-pressed="${on}"><b>${i ? fzT(i) + " · " : ""}${esc(nm)}</b><small>${esc(d)}</small></button>`;
     const grp = (t, inner) => `<section class="hs-g"><h3>${t}</h3><div class="los">${inner}</div></section>`;
     const pgGrp = (t, k, L) => grp(t, L.map(([v, nm, d], i) => lo(sxPV(k, L) === v, `data-sxpv="${k}|${v}"`, nm, d, i + 1)).join(""));

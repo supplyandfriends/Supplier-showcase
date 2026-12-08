@@ -4108,7 +4108,7 @@ html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { pad
 .sx-sec.sx-films1 { height: auto; overflow: visible; }
 .sx-sec.sx-films1 > * { transform: none; }
 .sx-ftw { position: relative; height: calc(var(--n) * 70svh + 30svh); }
-.sx-ftw > .sx-ft { position: sticky; top: 0; inset: auto; height: 100svh; overflow: hidden; }
+.sx-ftw > .sx-ft { position: sticky; inset: auto; top: 0; height: 100svh; overflow: hidden; }
 .sx-ft::after { content: ""; position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(var(--ftp, 0)); transform-origin: 0 50%; opacity: .8; }
 .sx-ft-s button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sx-tb-r button, .sx-fr2 li > button, .sx-pk3 span { transition: none; } .sx-tb-r button:hover { transform: none; } }
@@ -4237,3 +4237,9 @@ html .l1 #l1-cats + #l1-cols.hv-nohd { margin-top: clamp(40px, 6vh, 80px); }
 .hx-gc.tall .hx-gm img { object-position: 50% 50%; }
 .hx-gc.tall::before { display: none; }
 .hx-gc.tall .hx-gl b { font-size: clamp(16px, 1.25vw, 20px); }
+/* Offices opening, peeks: the film dims and a soft dark ground sits behind the three photos */
+.sx-fs2.pk .sx-shade { transition: background-color .5s var(--ease); }
+.sx-fs2.pk:has(.sx-fr2 li:hover) .sx-shade { background-color: rgba(0,0,0,.35); }
+.sx-pk3::before { content: ""; position: absolute; z-index: -1; inset: -70px -60px; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); opacity: 0; transition: opacity .5s var(--ease); }
+.sx-fs2.pk li.on .sx-pk3::before { opacity: 1; }
+.sx-ft-c { width: min(680px, 58vw); } .sx-ft-t h2 { max-width: 16ch; text-wrap: balance; }

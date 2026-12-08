@@ -5636,7 +5636,7 @@ html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { pad
 .sx-sec.sx-films1 { height: auto; overflow: visible; }
 .sx-sec.sx-films1 > * { transform: none; }
 .sx-ftw { position: relative; height: calc(var(--n) * 70svh + 30svh); }
-.sx-ftw > .sx-ft { position: sticky; top: 0; inset: auto; height: 100svh; overflow: hidden; }
+.sx-ftw > .sx-ft { position: sticky; inset: auto; top: 0; height: 100svh; overflow: hidden; }
 .sx-ft::after { content: ""; position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(var(--ftp, 0)); transform-origin: 0 50%; opacity: .8; }
 .sx-ft-s button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sx-tb-r button, .sx-fr2 li > button, .sx-pk3 span { transition: none; } .sx-tb-r button:hover { transform: none; } }
@@ -5765,6 +5765,12 @@ html .l1 #l1-cats + #l1-cols.hv-nohd { margin-top: clamp(40px, 6vh, 80px); }
 .hx-gc.tall .hx-gm img { object-position: 50% 50%; }
 .hx-gc.tall::before { display: none; }
 .hx-gc.tall .hx-gl b { font-size: clamp(16px, 1.25vw, 20px); }
+/* Offices opening, peeks: the film dims and a soft dark ground sits behind the three photos */
+.sx-fs2.pk .sx-shade { transition: background-color .5s var(--ease); }
+.sx-fs2.pk:has(.sx-fr2 li:hover) .sx-shade { background-color: rgba(0,0,0,.35); }
+.sx-pk3::before { content: ""; position: absolute; z-index: -1; inset: -70px -60px; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); opacity: 0; transition: opacity .5s var(--ease); }
+.sx-fs2.pk li.on .sx-pk3::before { opacity: 1; }
+.sx-ft-c { width: min(680px, 58vw); } .sx-ft-t h2 { max-width: 16ch; text-wrap: balance; }
 
 </style>
 </head>
@@ -6042,7 +6048,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "mosaic", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
   /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
@@ -8476,6 +8482,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   PE.strip = (L) => `<div class="pe-st">${L.map((p, i) => `<button type="button" class="pe-st-i${i ? "" : " on"}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
   PE.wallf = (L) => PE.fzwl(L);
   if (S.L.people === "strip") S.L.people = "sheet";
+  /* Faces is the default; earlier choices give way to it once */
+  if (!S.L.pe2) { S.L.people = "faces"; S.L.pe2 = 1; save(); }
   /* three ways for a picture to move when you point at it */
   const PFX = [["zoom", "Zoom", "The picture draws slowly closer inside its frame"], ["lift", "Lift", "The whole card rises a little"], ["follow", "Follow", "The picture drifts with the pointer, gently"]];
   const peFx = () => PFX.some((x) => x[0] === S.L.peFx) ? S.L.peFx : "zoom";
@@ -8748,13 +8756,16 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="sx-ft-s">${F.map(({ m }, i) => `<button type="button" data-fs="${i}" class="${i ? "" : "on"}">${img(m, { small: true })}</button>`).join("")}</div></div></div>`; }],
     ["Side by side", "Every film in one row, playing as you scroll to them", (X) => `<div class="sx-fg n${sxFilms(X).length}">${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-fg-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fg-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`]];
   const SXL = { hero: SXH, topics: SXT, films: SXF };
-  const sxGet = (k) => { const n = +((S.L.sx2 || {})[k] || 1); return n >= 1 && n <= SXL[k].length ? n : 1; };
-  const sxSet = (k, n) => { const N = SXL[k].length; S.L.sx2 = { ...(S.L.sx2 || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
+  /* each section opens on its own variants: Production on Film, split, Bento and Feature; Offices on Film, split, peeks, Index and Feature */
+  const SXDEF = { production: { hero: 3, topics: 3, films: 1 }, office: { hero: 4, topics: 4, films: 1 } };
+  let sxCur = "production";
+  const sxGet = (k) => { const d = (SXDEF[sxCur] || SXDEF.production)[k] || 1, n = +(((S.L.sx3 || {})[sxCur] || {})[k] || d); return n >= 1 && n <= SXL[k].length ? n : d; };
+  const sxSet = (k, n) => { const N = SXL[k].length, all = S.L.sx3 || {}; S.L.sx3 = { ...all, [sxCur]: { ...(all[sxCur] || {}), [k]: ((n - 1 + N) % N) + 1 } }; save(); route();
     requestAnimationFrame(() => requestAnimationFrame(() => { const p2 = $("#main .page"), el = p2 && $("#sx-" + k, p2); if (p2 && el) p2.scrollTop = el.offsetTop; })); };
 
   /* ---------- the section home ---------- */
   function sxHome(sec) {
-    const X = sxCtx(sec);
+    sxCur = sec; const X = sxCtx(sec);
     const pg = page(SXS.map(([k]) => { const n = sxGet(k); return `<section class="sx-sec sx-${k} sx-${k}${n}" id="sx-${k}" data-sx="${k}">${SXL[k][n - 1][2](X)}</section>`; }).join(""), "sx-page");
     const items = { f: sxFilms(X), p: X.photos };
     pg.addEventListener("click", (e) => { const b = e.target.closest("[data-sxlb]"); if (!b) return;
@@ -8875,7 +8886,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     sxBar(pg, ["topics", "By topic", SXC, () => v, sxPS("topics")]); return pg; }
 
   /* ---------- the corner sheet ---------- */
-  function sxSheet() { const r = parse(), a = r.a, home = !a, sec = r.name === "place" ? (D[r.a] || PLACES[0]).sec : r.name;
+  function sxSheet() { const r = parse(), a = r.a, home = !a, sec = r.name === "place" ? (D[r.a] || PLACES[0]).sec : r.name; sxCur = sec;
     const lo = (on, attr, nm, d, i) => `<button type="button" class="lo${on ? " on" : ""}" ${attr} aria-pressed="${on}"><b>${i ? fzT(i) + " · " : ""}${esc(nm)}</b><small>${esc(d)}</small></button>`;
     const grp = (t, inner) => `<section class="hs-g"><h3>${t}</h3><div class="los">${inner}</div></section>`;
     const pgGrp = (t, k, L) => grp(t, L.map(([v, nm, d], i) => lo(sxPV(k, L) === v, `data-sxpv="${k}|${v}"`, nm, d, i + 1)).join(""));

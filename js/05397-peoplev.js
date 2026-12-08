@@ -11,6 +11,8 @@
   PE.strip = (L) => `<div class="pe-st">${L.map((p, i) => `<button type="button" class="pe-st-i${i ? "" : " on"}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
   PE.wallf = (L) => PE.fzwl(L);
   if (S.L.people === "strip") S.L.people = "sheet";
+  /* Faces is the default; earlier choices give way to it once */
+  if (!S.L.pe2) { S.L.people = "faces"; S.L.pe2 = 1; save(); }
   /* three ways for a picture to move when you point at it */
   const PFX = [["zoom", "Zoom", "The picture draws slowly closer inside its frame"], ["lift", "Lift", "The whole card rises a little"], ["follow", "Follow", "The picture drifts with the pointer, gently"]];
   const peFx = () => PFX.some((x) => x[0] === S.L.peFx) ? S.L.peFx : "zoom";

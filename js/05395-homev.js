@@ -13,22 +13,18 @@
       ["Grid", "Films and close-ups in a grid, the words in one light column"],
       ["Quiet", "A light page: the line in three lines of large type, garments passing slowly below"]],
     gen: [["Pinned, side by side", "The original: both departments on one pinned screen, garments taking turns"],
-      ["Framed grid", "Each department in a frame of four garments, side by side"],
-      ["Bento", "One board: a large garment for each department, two smaller beside it"],
+      ["Bento", "One board: a large garment for each department in the middle, two smaller beside it"],
       ["Plates", "Five garments each on soft plates tinted with their own colour"],
-      ["Line-up", "Garments standing in a line on a soft band, one band per department"],
-      ["Small title", "The framed grid under a small headline"]],
-    cats: [["Grid", "Eight categories in two rows; three garments standing in each frame"], ["Fan", "Three garments fanned out on a soft card"], ["Lead and two", "One large garment, two small beside it"],
-      ["Tinted", "One garment on a card tinted with its colour"], ["Close-up", "A close-up above, the garment standing in front"], ["Numbered", "A large number, three small garments in a row"],
-      ["Turn", "One garment at a time; point to turn through three"], ["Stacked", "Three garments laid over each other, like a pile"], ["Small title", "The grid under a small headline"]],
-    cols: [["Sideways", "The original: full-screen close-ups moving sideways as you scroll"], ["Bento", "One board that fits the screen, the pictures taking turns"], ["Shop", "An even grid; point to see the garment"],
-      ["Mosaic", "Twelve close-ups in one screen, names on them"], ["Accordion", "Tall slices side by side; the one you point at opens"], ["Contact sheet", "Small squares in two rows, names below"],
-      ["Feature", "One large close-up; point at the small ones to change it"], ["Sample cards", "A close-up with a label: name, styles and the colours"], ["Moving rows", "Two rows of close-ups drifting in opposite directions"],
-      ["Names", "The names in large type; point at one to see its close-up behind"], ["Swatch and garment", "A close-up with one of its garments standing in front"], ["Strip", "Tall frames in one row; drag sideways"],
+      ["Line-up", "Garments standing in a line on a soft band, one band per department"]],
+    cats: [["Grid", "Eight categories in two rows; three garments standing in the middle of each frame"], ["Tinted", "Ten categories, five to a row; one garment on a softly tinted card"]],
+    cols: [["Sideways", "Full-screen close-ups in a row; the arrows move along"], ["Bento", "One board that fits the screen, the pictures taking turns"], ["Shop", "An even grid; point to see the garment"],
+      ["Mosaic", "Twelve close-ups in one screen, names on them"], ["Contact sheet", "Small squares in two rows, names below"],
+      ["Feature", "One large close-up; point at the small ones to change it"], ["Moving rows", "Two rows of close-ups drifting in opposite directions"],
+      ["Names", "The names over a close-up; point at one to see its own"], ["Strip", "Tall frames in one row; drag sideways"],
       ["Moodboard", "Close-ups of different sizes, pinned up together"]] };
   const HVS = [["hero", "Opening"], ["gen", "Menswear & Womenswear"], ["cats", "Categories"], ["cols", "Collections"]];
-  const hvGet = (k) => { const n = +((S.L.hv || {})[k] || 1); return n >= 1 && n <= HVL[k].length ? n : 1; };
-  const hvSet = (k, n) => { const N = HVL[k].length; S.L.hv = { ...(S.L.hv || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
+  const hvGet = (k) => { const n = +((S.L.hv2 || {})[k] || 1); return n >= 1 && n <= HVL[k].length ? n : 1; };
+  const hvSet = (k, n) => { const N = HVL[k].length; S.L.hv2 = { ...(S.L.hv2 || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
     const land = () => { const p2 = $("#main .page"); if (!p2) return; const el = k === "hero" ? null : $("#l1-" + k, p2); p2.scrollTop = el ? el.getBoundingClientRect().top - p2.getBoundingClientRect().top + p2.scrollTop : 0; };
     requestAnimationFrame(() => requestAnimationFrame(land)); };
   const hvSheet = () => HVS.map(([k, t]) => `<section class="hs-g"><h3>${t}</h3><div class="los">${HVL[k].map(([nm, d], i) => `<button type="button" class="lo${hvGet(k) === i + 1 ? " on" : ""}" data-hvo="${k}|${i + 1}" aria-pressed="${hvGet(k) === i + 1}"><b>${fzT(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div></section>`).join("");
@@ -58,30 +54,31 @@
       if (out.length < n - 1 && left && (len >= goal * 1.05 || (x.endsWith(",") && len >= goal * .8))) { out.push(cur.join(" ")); cur = []; } });
     if (cur.length) out.push(cur.join(" ")); return out; };
 
+  const hvT = (n) => hvLines(HTITLE, n).map((l) => `<span class="hv-ln">${l}</span>`).join(" ");
   /* ---------- the opening ---------- */
   const HVH = [
     () => l1Hero(),
     () => { const { V } = hvVids(), E = hvEnt();
-      return `${hvFilms(V)}<div class="hv2"><div class="hv2-c"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div><nav class="hv2-e">${E.map((x, i) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${fzN(i)} — ${x.s}</small><b>${x.t}</b></button>`).join("")}</nav></div>${hvPks(E)}`; },
+      return `${hvFilms(V)}<div class="hv2"><div class="hv2-c"><p class="hv-st">${hvT(2)}</p>${heroOwn()}</div><nav class="hv2-e">${E.map((x, i) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${fzN(i)} — ${x.s}</small><b>${x.t}</b></button>`).join("")}</nav></div>${hvPks(E)}`; },
     () => { const { V } = hvVids(), E = hvEnt();
-      return `<div class="hv3"><div class="hv3-l"><div class="hv3-top"><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul class="hv3-e">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div><div class="hv3-r">${hvFilms(V)}</div></div>${hvPks(E)}`; },
+      return `<div class="hv3"><div class="hv3-l"><div class="hv3-top"><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${hvT(2)}</p></div><ul class="hv3-e">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div><div class="hv3-r">${hvFilms(V)}</div></div>${hvPks(E)}`; },
     () => { const E = hvEnt(), P = hvLeads(5);
-      return `<div class="hv4"><p class="hv-st">${HTITLE}</p>${heroOwn()}<h1 class="hv4-w" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1>
+      return `<div class="hv4"><p class="hv-st">${hvT(3)}</p>${heroOwn()}<h1 class="hv4-w" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1>
         <div class="hv4-g" aria-hidden="true">${P.map((p, i) => `<img src="${p.src}" alt="" style="--i:${i}" decoding="async">`).join("")}</div>
         <nav class="hv4-e">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</nav></div>${hvPks(E)}`; },
     () => { const { mv, wv } = hvVids(), E = hvEnt(), D = hvDet(2), C = fzDs({ ...hxCats()[0], det: false }, 1)[0];
       const m = [hvVid(mv[0]), hvVid(wv[0]), C ? `<img class="fz-d${C.z ? " fz-z" : ""}" src="${C.src}" alt="">` : "", `<img class="fz-d" src="${D[0]}" alt="">`];
       return `<div class="hv5">${E.map((x, i) => `<button type="button" class="hv5-d" data-go="${x.h}"><span class="hv5-m">${m[i]}</span><span class="hv5-c"><small>${fzN(i)}</small><b>${x.t}</b><em>${x.s}</em></span></button>`).join("")}</div>
-        <div class="hv5-top"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div>`; },
+        <div class="hv5-top"><p class="hv-st">${hvT(3)}</p>${heroOwn()}</div>`; },
     () => { const { V } = hvVids(), E = hvEnt();
-      return `${hvFilms(V)}<div class="hv6"><h1 class="hv6-m" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1><div class="hv6-l">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${x.s}</small><b>${x.t}</b></button>`).join("")}</div><div class="hv6-r"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div></div>${hvPks(E)}`; },
+      return `${hvFilms(V)}<div class="hv6"><h1 class="hv6-m" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1><div class="hv6-l">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${x.s}</small><b>${x.t}</b></button>`).join("")}</div><div class="hv6-r"><p class="hv-st">${hvT(2)}</p>${heroOwn()}</div></div>${hvPks(E)}`; },
     () => { const { V } = hvVids(), E = hvEnt();
-      return `<div class="hv7"><div class="hv7-f">${hvFilms(V)}<div class="hv7-t"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div></div><nav class="hv7-s">${E.map((x) => `<button type="button" data-go="${x.h}"><span class="hv7-m${x.g === "cols" ? " det" : ""}">${hvEImg(x)}</span><span><b>${x.t}</b><small>${x.s}</small></span>${ico("arrow")}</button>`).join("")}</nav></div>`; },
+      return `<div class="hv7"><div class="hv7-f">${hvFilms(V)}<div class="hv7-t"><p class="hv-st">${hvT(3)}</p>${heroOwn()}</div></div><nav class="hv7-s">${E.map((x) => `<button type="button" data-go="${x.h}"><span class="hv7-m${x.g === "cols" ? " det" : ""}">${hvEImg(x)}</span><span><b>${x.t}</b><small>${x.s}</small></span>${ico("arrow")}</button>`).join("")}</nav></div>`; },
     () => { const E = hvEnt(), D = hvDet(5);
-      return `<div class="hv8">${D.map((s, i) => `<img class="hv8-i${i ? "" : " on"}" src="${s}" alt="" decoding="async">`).join("")}<i class="hv8-s"></i></div><div class="l1-t"><div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div><div class="l1-mk"><div class="l1-peeks">${E.map(hvPeek).join("")}</div><span class="l1-mkk">What we make</span>${hvMk(E)}</div></div>`; },
+      return `<div class="hv8">${D.map((s, i) => `<img class="hv8-i${i ? "" : " on"}" src="${s}" alt="" decoding="async">`).join("")}<i class="hv8-s"></i></div><div class="l1-t"><div class="l1-hl"><p>${hvT(2)}</p>${heroOwn()}</div><div class="l1-mk"><div class="l1-peeks">${E.map(hvPeek).join("")}</div><span class="l1-mkk">What we make</span>${hvMk(E)}</div></div>`; },
     () => { const { mv, wv } = hvVids(), E = hvEnt(), D = hvDet(3);
       const T = [[hvVid(mv[0]), "Menswear", "#/hub/men"], [`<img class="fz-d" src="${D[0]}" alt="">`, "Collections", "#/hub/collections"], [`<img class="fz-d" src="${D[1]}" alt="">`, "Collections", "#/hub/collections"], [hvVid(wv[0]), "Womenswear", "#/hub/women"]];
-      return `<div class="hv9"><div class="hv9-t"><div><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul>${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div>
+      return `<div class="hv9"><div class="hv9-t"><div><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${hvT(3)}</p></div><ul>${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div>
         ${T.map(([m, t, h]) => `<button type="button" class="hv9-m" data-go="${h}" aria-label="${t}">${m}<small>${t}</small></button>`).join("")}</div>${hvPks(E)}`; },
     () => { const E = hvEnt(), P = hvLeads(10), run = P.map((p) => `<img src="${p.src}" alt="" decoding="async">`).join("");
       return `<div class="hv10"><div class="hv10-c"><span class="hv-eb">Istanbul Tekstil</span><p class="hv10-s">${hvLines(HTITLE, 3).map((l) => `<span>${l}</span>`).join("")}</p>${heroOwn()}<nav class="hv10-e">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><sup>${x.n}</sup></button>`).join("<i>/</i>")}</nav></div>
@@ -92,72 +89,67 @@
   const hvTop = (L, n) => CATS.map((c) => [c, L.filter((p) => p.cat === c).length]).filter((c) => c[1]).sort((a, b) => b[1] - a[1]).slice(0, n).map((c) => c[0]);
   const hvDI = () => groups().map((x) => ({ t: x.t, L: x.L, h: `#/hub/${x.g}`, g: x.g, sub: hvTop(x.L, 3).join(", "), det: false }));
   const hvSec = (id, h, t, p, body, cls = "") => `<section class="fz-h hv-sec ${cls}" id="l1-${id}" data-sec="${id}"><header class="l1-st"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2><p>${p}</p></header>${body}</section>`;
-  const hvGenSec = (body, cls) => { const G = groups(); return hvSec("gen", "", "Menswear & Womenswear", `${G[0].n} menswear and ${G[1].n} womenswear styles.`, body, cls); };
+  const hvNH = (id, body, cls = "") => `<section class="fz-h hv-sec hv-nohd ${cls}" id="l1-${id}" data-sec="${id}">${body}</section>`;
+  const hvGenSec = (body, cls) => hvNH("gen", body, cls);
+  const hvAr = `<i class="hv-ar" aria-hidden="true">${ico("arrow")}</i>`;
   const hvPG = (p, g) => `#/product/${p.id}/${g}`;
   const hvVA = (h, t) => `<button type="button" class="fz-va" data-go="${h}">${t} ${ico("arrow")}</button>`;
-  const hvTile = (p, g, cls = "hv-tl") => `<button type="button" class="${cls}" data-go="${hvPG(p, g)}" style="--c:${p.color}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small></button>`;
+  const hvTile = (p, g, cls = "hv-tl") => `<button type="button" class="${cls}" data-go="${hvPG(p, g)}" style="--c:${p.color}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small>${hvAr}</button>`;
   const hvFG = () => `<div class="hv-fg">${groups().map((x, i) => `<div class="hv-fg-p fz-r" style="--ri:${i}"><header><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small>${hvVA(`#/hub/${x.g}`, "View all")}</header>
       <div class="hv-fg-g">${hxPick(x.L, 4).map((p) => hvTile(p, x.g)).join("")}</div></div>`).join("")}</div>`;
   const HVG = [
     () => l1Gen(),
-    () => hvGenSec(hvFG(), "hv-fit"),
     () => hvGenSec(`<div class="hv-bn">${groups().map((x) => { const P = hxPick(x.L, 3);
-      return `<button type="button" class="hv-tl hv-bn-a" data-go="#/hub/${x.g}" style="--c:${P[0].color}" aria-label="${x.t}">${fzG(P[0])}<span class="hv-bn-c"><b>${x.t}</b><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small><em>View ${x.t.toLowerCase()} ${ico("arrow")}</em></span></button>${P.slice(1).map((p) => hvTile(p, x.g)).join("")}`; }).join("")}</div>`, "hv-fit"),
+      return `<button type="button" class="hv-tl hv-bn-a" data-go="#/hub/${x.g}" style="--c:${P[0].color}" aria-label="${x.t}">${fzG(P[0])}<span class="hv-bn-c"><b>${x.t}</b><small>${x.n} styles</small></span>${hvAr}</button>${P.slice(1).map((p) => hvTile(p, x.g)).join("")}`; }).join("")}</div>`, "hv-fit"),
     () => hvGenSec(`<div class="hv-pl">${groups().map((x, i) => `<div class="hv-pl-r"><header><i>${fzN(i)}</i><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><small>${x.n} styles</small>${hvVA(`#/hub/${x.g}`, "View all")}</header>
       <div class="hv-pl-g">${hxPick(x.L, 5).map((p) => `<button type="button" class="hv-plt" data-go="${hvPG(p, x.g)}" style="--c:${p.color}" aria-label="${esc(p.name)}"><span class="hv-plt-m">${fzG(p)}</span><span class="hv-plt-c"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span></button>`).join("")}</div></div>`).join("")}</div>`),
-    () => hvGenSec(`<div class="hv-lb">${groups().map((x, i) => `<div class="hv-lb-b fz-r" style="--ri:${i}"><div class="hv-lb-h"><small>${fzN(i)} — ${x.n} styles</small><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><span>${hvTop(x.L, 3).join(", ")}</span>${hvVA(`#/hub/${x.g}`, "View all")}</div>
-      <div class="hv-lb-r">${hxPick(x.L, 6).map((p) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"),
-    () => hvGenSec(hvFG(), "hv-fit hv-sm")];
+    () => hvGenSec(`<div class="hv-lb">${groups().map((x, i) => `<div class="hv-lb-b fz-r" style="--ri:${i}"><button type="button" class="hv-lb-h" data-go="#/hub/${x.g}"><b>${x.t}</b><small>${x.n} styles</small>${hvAr}</button>
+      <div class="hv-lb-r">${hxPick(x.L, 6).map((p) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small>${hvAr}</button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit")];
 
   /* ---------- Categories: the eight largest, in two rows ---------- */
-  const hvCI = () => hxCats().slice(0, 8);
+  const hvCI = (n = 8) => hxCats().slice(0, n);
   const hvCard = (kind) => (x, i) => { const G = fzGs(x, 3), c = (G[0] || {}).color || "#ddd";
     let m;
     if (kind === "tint") m = `<span>${fzG(G[0])}</span>`;
     else if (kind === "close") { const d = fzDs({ ...x, det: false }, 1)[0]; m = `<span class="hv-cc-d">${fzD(d)}</span><span class="hv-cc-p">${fzG(G[0])}</span>`; }
     else m = G.map((p, k) => `<span style="--k:${k}" class="${k ? "" : "on"}">${fzG(p)}</span>`).join("") + (kind === "turn" ? `<i class="hv-cc-dots">${G.map((p, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</i>` : "");
-    return `<button type="button" class="hv-cc hv-cc-${kind} fz-r" data-go="${x.h}" style="--c:${c};--ri:${i % 4}" aria-label="${esc(x.t)}, ${x.L.length} styles"${kind === "turn" ? " data-hvturn" : ""}>${kind === "num" ? `<i class="hv-cc-n">${fzN(i)}</i>` : ""}<span class="hv-cc-m n${G.length}">${m}</span>
-      <span class="hv-cc-t"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; };
-  const hvCatsK = (kind, cls = "") => () => { const all = hxCats(), I = hvCI();
-    return hvSec("cats", "#/hub/categories", "Categories", `${all.length} categories across menswear and womenswear.`, `<div class="hv-cg">${I.map(hvCard(kind)).join("")}</div><div class="hv-more">${hvVA("#/hub/categories", `All ${all.length} categories`)}</div>`, `hv-fit hv-cats ${cls}`); };
-  const HVC = [hvCatsK("grid"), hvCatsK("fan"), hvCatsK("lead"), hvCatsK("tint"), hvCatsK("close"), hvCatsK("num"), hvCatsK("turn"), hvCatsK("stack"), hvCatsK("grid", "hv-sm")];
+    return `<button type="button" class="hv-cc hv-cc-${kind} fz-r" data-go="${x.h}" style="--c:${c};--ri:${i % 4}" aria-label="${esc(x.t)}, ${x.L.length} styles"${kind === "turn" ? " data-hvturn" : ""}><span class="hv-cc-m n${G.length}">${m}</span>
+      <span class="hv-cc-t"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>${hvAr}</button>`; };
+  const hvCatsK = (kind, cls = "", n = 8) => () => { const all = hxCats(), I = hvCI(n);
+    return hvNH("cats", `<div class="hv-cg n${I.length}">${I.map(hvCard(kind)).join("")}</div><div class="hv-more">${hvVA("#/hub/categories", `All ${all.length} categories`)}</div>`, `hv-fit hv-cats hv-cats-${kind} ${cls}`); };
+  const HVC = [hvCatsK("grid"), hvCatsK("tint", "", 10)];
 
   /* ---------- Collections: each one fits on a screen ---------- */
   const hvKI = () => hxCols().filter((k) => k.h !== "#/set/all");
   const hvKD = (x, n = 1) => hxCD(x).slice(0, n).map((f) => f.src);
   const hvKCap = (x, i) => `<span class="hv-kc">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
   const hvKImg = (src) => src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : "";
-  const hvColsK = (body, cls = "") => () => { const K = hxCols();
+  const hvColsK = (body, cls = "", bare = false) => () => { const K = hxCols();
+    if (bare) return hvNH("cols", body(hvKI()), `hv-fit hv-cols ${cls}`);
     return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, body(hvKI()), `hv-fit hv-cols ${cls}`); };
   const HVKB = {};
-  const HVK = [() => l1ColR(), () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, `<div class="hv-bento">${bento(K)}</div>`); },
+  /* sideways: no pinning; the arrows move along */
+  const hvSide = () => l1ColR().replace("data-cr data-sec", "data-crx data-sec").replace(/<\/div><\/div><\/section>$/, `</div></div><div class="crx-a"><button type="button" data-crs="-1" aria-label="Previous collections" disabled>${ico("l")}</button><button type="button" data-crs="1" aria-label="More collections">${ico("r")}</button></div></section>`);
+  const HVK = [hvSide, () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, `<div class="hv-bento">${bento(K)}</div>`); },
     () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, FZ.shop(K)); },
     /* mosaic */
     hvColsK(HVKB.mosaic = (K, n = 12) => `<div class="hv-km">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join("")}</div>`),
-    /* accordion */
-    hvColsK(HVKB.accordion = (K, n = 9) => `<div class="hv-ka">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="${i ? "" : "on"}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>`),
     /* contact sheet */
     hvColsK(HVKB.sheet = (K, n = 12) => `<div class="hv-ks">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 6}"><span>${hvKImg(hvKD(x)[0])}</span>${hvKCap(x, i)}</button>`).join("")}</div>`),
     /* feature */
     hvColsK(HVKB.feature = (K, n = 9) => { const L = K.slice(0, n);
       return `<div class="hv-kf" data-hvkf><div class="hv-kf-big">${L.map((x, i) => `<button type="button" data-go="${x.h}" data-kfb="${i}" class="${i ? "" : "on"}" tabindex="${i ? -1 : 0}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>
         <div class="hv-kf-g">${L.map((x, i) => `<button type="button" data-go="${x.h}" data-kfs="${i}" class="${i ? "" : "on"}" aria-label="${esc(x.t)}">${hvKImg(hvKD(x, 2)[1] || hvKD(x)[0])}<small>${esc(x.t)}</small></button>`).join("")}</div></div>`; }),
-    /* sample cards */
-    hvColsK(HVKB.cards = (K, n = 8) => `<div class="hv-kp">${K.slice(0, n).map((x, i) => { const C = [...new Set(facesOf(x, 8).map((p) => p.color).filter(Boolean))].slice(0, 5);
-      return `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}"><span class="hv-kp-m">${hvKImg(hvKD(x)[0])}</span><span class="hv-kp-l"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small><span class="hv-kp-c">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span></span></button>`; }).join("")}</div>`),
     /* moving rows */
     hvColsK(HVKB.rows = (K) => { const row = (L) => L.map((x) => `<button type="button" data-go="${x.h}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join(""), a = K.filter((x, i) => i % 2 === 0), b = K.filter((x, i) => i % 2);
       return `<div class="hv-kr"><div class="hv-kr-r"><div class="hv-kr-t">${row(a)}${row(a)}</div></div><div class="hv-kr-r rev"><div class="hv-kr-t">${row(b)}${row(b)}</div></div></div>`; }),
     /* names */
-    hvColsK(HVKB.names = (K) => `<div class="hv-kn" data-hvkn><div class="hv-kn-bg" aria-hidden="true">${K.map((x, i) => `<img data-knb="${i}" src="${hvKD(x)[0]}" alt="" loading="lazy" decoding="async">`).join("")}</div>
+    hvColsK(HVKB.names = (K) => `<div class="hv-kn" data-hvkn><div class="hv-kn-bg" aria-hidden="true">${K.map((x, i) => `<img data-knb="${i}" class="${i ? "" : "on"}" src="${hvKD(x)[0]}" alt="" loading="lazy" decoding="async">`).join("")}</div>
       <p>${K.map((x, i) => `<button type="button" data-go="${x.h}" data-kn="${i}">${esc(x.t)}<sup>${x.L.length}</sup></button>`).join("<i>/</i>")}</p></div>`),
-    /* swatch and garment */
-    hvColsK(HVKB.swatch = (K, n = 8) => `<div class="hv-kg">${K.slice(0, n).map((x, i) => { const g = fzGs(x, 1)[0];
-      return `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}"><span class="hv-kg-d">${hvKImg(hvKD(x)[0])}</span><span class="hv-kg-g">${fzG(g)}</span>${hvKCap(x)}</button>`; }).join("")}</div>`),
     /* strip */
     hvColsK(HVKB.strip = (K) => `<div class="hv-kt" data-noscroll-x>${K.map((x, i) => `<button type="button" data-go="${x.h}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>`),
     /* moodboard */
-    hvColsK(HVKB.board = (K) => `<div class="hv-kb">${K.slice(0, 10).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 5}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join("")}</div>`)];
+    hvColsK(HVKB.board = (K) => `<div class="hv-kb">${K.slice(0, 10).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 5}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join("")}</div>`, "", true)];
   const hvBody = () => HVG[hvGet("gen") - 1]() + HVC[hvGet("cats") - 1]() + HVK[hvGet("cols") - 1]();
 
   /* ---------- wiring, and the bar at the bottom ---------- */
@@ -198,6 +190,11 @@
       const to = (i) => { B.forEach((b) => { const on = b.dataset.kfb === i; b.classList.toggle("on", on); b.tabIndex = on ? 0 : -1; }); Sm.forEach((b) => b.classList.toggle("on", b.dataset.kfs === i)); };
       Sm.forEach((b) => { b.addEventListener("pointerenter", () => to(b.dataset.kfs)); b.addEventListener("focus", () => to(b.dataset.kfs)); }); });
     $$("[data-hvkn]", pg).forEach((w) => { const bg = $$("[data-knb]", w);
-      const to = (i) => { w.classList.toggle("hov", i != null); bg.forEach((im) => im.classList.toggle("on", im.dataset.knb === i)); };
+      const to = (i) => { w.classList.toggle("hov", i != null); bg.forEach((im) => im.classList.toggle("on", im.dataset.knb === (i == null ? "0" : i))); };
       $$("[data-kn]", w).forEach((b) => { b.addEventListener("pointerenter", () => to(b.dataset.kn)); b.addEventListener("focus", () => to(b.dataset.kn)); b.addEventListener("pointerleave", () => to(null)); b.addEventListener("blur", () => to(null)); }); });
+    $$("[data-crx]", pg).forEach((sec) => { const tr = $(".cr-tr", sec), A = $$("[data-crs]", sec); let x = 0;
+      const max = () => Math.max(0, tr.scrollWidth - sec.clientWidth), upd = () => { A[0].disabled = x <= 1; A[1].disabled = x >= max() - 1; };
+      const step = () => { const c = $(".cr-c", tr); return c ? (c.getBoundingClientRect().width + 1) * Math.max(1, Math.floor(sec.clientWidth / (c.getBoundingClientRect().width + 1)) - 1) : sec.clientWidth * .8; };
+      A.forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); x = clampN(x + +b.dataset.crs * step(), 0, max()); tr.style.transform = `translate3d(${-x}px,0,0)`; upd(); }));
+      addEventListener("resize", () => { x = clampN(x, 0, max()); tr.style.transform = `translate3d(${-x}px,0,0)`; upd(); }); upd(); });
     $$(".hv-kt", pg).forEach((r) => { shelfDrag(r); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); }); }

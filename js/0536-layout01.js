@@ -180,8 +180,8 @@
         cols.forEach((c, i) => c.style.setProperty("--o", `${((O[i] || 0) * Math.min(1.2, Math.max(.45, k)) * (1 - p)).toFixed(1)}px`)); }
       if (cr) { const r = cr.getBoundingClientRect(), p = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, ctv))); ctr.style.transform = `translate3d(${(-p * ctv).toFixed(1)}px, 0, 0)`; }
       if (hn) { const mid = top + vh / 2, inS = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; };
-        const cur = inS(gn) ? (gk ? "women" : "men") : inS($("#l1-cats", pg)) ? "cats" : !cr ? (inS($("#l1-cols", pg)) ? "cols" : "") : (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
-        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", b.dataset.hsec === cur)); }
+        const cur = inS(gn) ? (gk ? "women" : "men") : !gn && inS($("#l1-gen", pg)) ? "gen" : inS($("#l1-cats", pg)) ? "cats" : !cr ? (inS($("#l1-cols", pg)) ? "cols" : "") : (() => { const r = cr.getBoundingClientRect(); return r.top <= mid && r.top + ctv + vh * .5 > top; })() ? "cols" : "";
+        $$("[data-hsec]", hn).forEach((b) => b.classList.toggle("cur", b.dataset.hsec === cur || (cur === "gen" && (b.dataset.hsec === "men" || b.dataset.hsec === "women")))); }
       };
     run();
     pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true, signal: sig });

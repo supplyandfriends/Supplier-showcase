@@ -3359,6 +3359,7 @@ html .l1 .hv-sm > .l1-st > p { margin: 0; justify-self: auto; max-width: none; f
 .hv-lb-r button { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; height: 100%; min-height: 0; }
 .hv-lb-r .fz-g { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: var(--gsh); transition: transform 1s cubic-bezier(.2,.7,.2,1); } .hv-lb-r button:hover .fz-g { transform: translateY(-6px); }
 .hv-lb-r small { font: 500 10px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--label); text-align: center; }
+.hv-lb-r small { display: none; } .hv-lb-r button { grid-template-rows: minmax(0, 1fr); }
 
 /* categories: eight cards, two rows */
 .hv-cg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -4168,3 +4169,53 @@ html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { pad
 .page.sx-old-carousel .cr-pl button { border-radius: 0; color: var(--label); } .page.sx-old-carousel .cr-pl button:hover { color: var(--ink); }
 .page.sx-old-carousel .cr-pl button[aria-current="true"] { background: var(--inv); color: var(--invc); }
 .page.sx-old-carousel .cr-n { color: var(--label); }
+
+/* ===== Product home rework ===== */
+/* the line: a little bolder, in two or three set lines that never break further */
+.hv-st, .l1-hl p, .hv10-s { font-weight: 500 !important; }
+.hv-ln { display: block; white-space: nowrap; }
+.hv-st:has(.hv-ln) { max-width: none !important; }
+.hv3-top .hv-st { font-size: clamp(20px, 1.75vw, 28px); line-height: 1.25; letter-spacing: -.02em; }
+.hv3-l { align-content: stretch; } .hv3-top, .hv3-e, .hv3-l > .du-own { justify-self: start; }
+.hv7-t .hv-st { font-size: clamp(24px, 2.3vw, 38px); }
+/* the tabs at the top: in the middle, following the part in view */
+@media (min-width: 761px) { .l1-hnav, html[data-theme] .l1-hnav { left: 50%; right: auto; transform: translateX(-50%); } }
+/* parts with no large title */
+html .l1 .hv-sec.hv-nohd.hv-fit { padding-top: clamp(64px, 8.5vh, 84px); }
+html .l1 .hv-sec.hv-nohd:not(.hv-fit) { padding-top: clamp(64px, 8.5vh, 84px); }
+/* an arrow in a circle shows on whatever you point at */
+.hv-ar { position: absolute; top: 14px; right: 14px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--inv); color: var(--invc); opacity: 0; transform: scale(.7) rotate(-45deg); transition: opacity .3s, transform .45s var(--ease); pointer-events: none; }
+.hv-ar svg { width: 14px; height: 14px; }
+button:hover > .hv-ar, button:focus-visible > .hv-ar { opacity: 1; transform: none; }
+.hv-lb-r button, .hv-cc { position: relative; }
+/* Bento: the big garment in the middle, no extra words */
+.hv-bn-a > .fz-g { width: 66%; height: 66%; margin: 0 0 4%; }
+.hv-bn-c { left: 22px; right: auto; bottom: 18px; gap: 4px; }
+.hv-bn-c b { font-size: clamp(20px, 1.7vw, 26px); }
+/* Line-up: the name on the left, garments in the middle of the band */
+.hv-lb-h { position: relative; align-content: center; justify-items: start; gap: 6px; grid-template-rows: none; }
+.hv-lb-h b { font-size: clamp(22px, 2vw, 32px); } .hv-lb-h small { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.hv-lb-h > .hv-ar { top: 50%; right: 8px; margin-top: -18px; }
+.hv-lb-r { align-items: center; }
+.hv-lb-r button { height: 92%; align-self: center; } .hv-lb-r .fz-g { object-position: 50% 50%; }
+/* Categories, Grid: the three garments in the middle of the frame */
+.hv-cats-grid .hv-cc-m > span { bottom: auto !important; top: 12%; height: 76% !important; }
+.hv-cats-grid .hv-cc-m > span:nth-child(2) { top: 5%; height: 90% !important; }
+.hv-cats-grid .hv-cc-m img { object-position: 50% 50%; }
+.hv-cats-grid .hv-cc:hover .hv-cc-m > span { transform: translateY(-4px); }
+/* Categories, Tinted: five to a row, two rows, a quieter tint */
+.hv-cg.n10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hv-cc-tint { background: color-mix(in srgb, var(--c) 7%, var(--page)); }
+/* Collections, Sideways: no pinning, arrows to move along */
+.l1-cr[data-crx] { height: 100svh; overflow: hidden; }
+.l1-cr[data-crx] .cr-pin { position: relative; height: 100%; }
+.l1-cr[data-crx] .cr-tr { transition: transform .9s var(--ease); }
+.crx-a { position: absolute; left: 50%; transform: translateX(-50%); bottom: clamp(20px, 3vh, 36px); z-index: 3; display: flex; gap: 8px; }
+.crx-a button { width: 52px; height: 52px; display: grid; place-items: center; background: #fff; color: #111; transition: opacity .3s, transform .3s var(--ease); }
+.crx-a button:hover:not(:disabled) { transform: scale(1.06); } .crx-a button:disabled { opacity: .35; cursor: default; }
+.crx-a svg { width: 18px; height: 18px; }
+/* Collections, Names: a close-up always behind, the names always readable */
+.hv-kn-bg::after { opacity: 1 !important; background: rgba(0,0,0,.5); }
+.hv-kn p, .hv-kn.hov p { color: #fff; }
+.hv-kn-bg img { transition: opacity .6s var(--ease); }
+html .l1 .l1-cr[data-crx] + .l1-sel { margin-top: clamp(110px, 15vh, 170px) !important; box-shadow: none; }

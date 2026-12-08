@@ -73,7 +73,7 @@
     const m = it.k === "v" ? `<video muted loop playsinline preload="none" poster="${it.s.poster}" src="${it.s.src}" data-l1v></video>` : `<img class="on" src="${it.k === "f" ? p.src : it.s.src}" alt="" loading="lazy" decoding="async">${alt}`;
     return `<button type="button" class="l1-it l1-it-${it.k} lv" style="--ar:${it.ar};--c:${p.color};--i:${i % 3}" data-go="#/product/${p.id}/all" data-h="${(1 / it.ar).toFixed(3)}" aria-label="${esc(p.name)} — ${esc(lab)}"><span class="l1-m${alt ? " l1-cy" : ""}">${m}</span><span class="l1-cap"><b>${esc(p.name)}</b><small>${esc(lab)}</small></span></button>`; };
   const l1Sel = () => { const L = l1Items();
-    return `<section class="l1-sel" id="l1-sel" data-l1sel><header class="l1-st l1-fh"><h2>Featured</h2><p>Flat-lays, close-ups and films from across the catalogue.</p></header><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
+    return `<section class="l1-sel" id="l1-sel" data-l1sel aria-label="Featured"><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
   /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
      stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */

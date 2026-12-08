@@ -98,7 +98,8 @@
   /* rows and columns that fill one screen: 2 rows up to 16 items, 3 above; spare cells go to the first items, which stand two rows tall */
   const fitRC = (n) => { const r = n <= 6 ? 1 : n <= 16 ? 2 : 3, c = Math.ceil(n / r); return { r, c, x: r > 1 ? r * c - n : 0 }; };
   /* the full-screen grid: garments only, no frame behind them, a soft shadow under each; they take turns */
-  const hubGrid = (I) => { const { r, c, x } = fitRC(I.length);
+  /* Categories keep to five columns at most */
+  const hubGrid = (I) => { const { r, c, x } = I.some((y) => y.h.startsWith("#/set/cat-")) && fitRC(I.length).c > 5 ? (() => { const c0 = 5, r0 = Math.ceil(I.length / c0); return { r: r0, c: c0, x: r0 * c0 - I.length }; })() : fitRC(I.length);
     return `<div class="hx-gd" style="--gc:${c};--gr:${r}">${I.map((it, i) => `<button type="button" class="hx-gc${i < x ? " tall" : ""}${i === (x ? 0 : (r - 1) * c) ? " bl" : ""}" data-go="${it.h}" aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-gm" data-cy>${facesOf(it, 4).map((p, k) => `<img class="${k ? "" : "on"}" ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async">`).join("")}</span><span class="hx-gl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
   /* the close-up board for any set of items (Collections keep their own arrangements) */
   const hubBoard = (I) => { const { r, c, x } = fitRC(I.length);
@@ -125,17 +126,18 @@
       show("0");
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     if (MVK[v]) mvWire(pg);
+    if (v[0] === "k" && !MVK[v]) mvWire(pg); hvKWire(pg);
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index"), ...MVHL] : [...LAYOUTS.hub.filter((x) => x[0] === "gridf" || x[0] === "gridm"), ...BENTO, ...LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0])), ...MVHL], vk = k === "collections" ? "hubc" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = hubList(k), vk = k === "collections" ? "hubc" : k === "categories" ? "hubk" : "hub";
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "gridf"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom", "fzss", "fzix", "fzcp"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
-      <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
+      <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v + " hbk-" + k);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : k === "categories" ? "Categories" : "Menswear and Womenswear"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
         onClick: (ev) => { const ga = ev.target.closest("[data-bga]"); if (ga) { S.L.bga = ga.dataset.bga; closeSheet(true); route(); return; } const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));

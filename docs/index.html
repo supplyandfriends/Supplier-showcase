@@ -4819,6 +4819,227 @@ html .pe[class*="pe-fz"] .fp-wl { grid-template-rows: repeat(2, calc((100svh - 9
 html .pe-fzcs .fp-cs-i .fp-ph { height: calc(var(--pvh) - 136px); }
 html .l1 .hv-sec#l1-cols + .l1-sel { margin-top: clamp(110px, 15vh, 170px) !important; box-shadow: none; }
 
+/* ===== Product home, Split: second round ===== */
+:root { --hvbg: color-mix(in srgb, var(--ink) 3.5%, var(--page)); }
+/* opening: pictures beside the word you point at */
+html .hv-h .l1-peeks.hv-pks { right: auto; bottom: auto; left: 0; top: 0; width: min(460px, 38vw); min-width: 0; height: clamp(150px, 22vh, 210px); z-index: 6; }
+.hv-pks .l1-peek { justify-content: var(--pj, flex-start); }
+.hv-h [data-l1g] { transition: opacity .35s var(--ease); }
+.hv-h.l1-hov [data-l1g]:not(:hover):not(:focus-visible) { opacity: .4; }
+.hv-h4.l1-hov .hv4-g, .hv-h10.l1-hov .hv10-m { opacity: .12; } .hv4-g, .hv10-m { transition: opacity .5s var(--ease); }
+/* 07: everything in the strip on one centre line */
+.hv7-s button { grid-template-columns: 72px minmax(0, 1fr) 16px; align-items: center; }
+.hv7-m { width: 72px; height: 72px; display: grid; place-items: center; } .hv7-m img { width: 100%; height: 100%; object-fit: contain; } .hv7-m.det img { object-fit: cover; }
+.hv7-s button > span:not(.hv7-m) { display: grid; gap: 4px; align-content: center; }
+/* 09: the words take the whole left column, smaller, with room round them */
+.hv9-t { grid-row: 1 / 3; grid-column: 1; grid-template-rows: auto 1fr auto; gap: 24px; padding: clamp(104px, 14vh, 150px) 36px 36px clamp(84px, 7vw, 116px); }
+.hv9-t > div { gap: 14px; } .hv9-t .hv-st { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.45; max-width: 30ch; }
+.hv9-t ul { gap: 4px; } .hv9-t ul b { font-size: clamp(19px, 1.6vw, 26px); } .hv9-t ul small { font-size: 11.5px; }
+.hv9-t .du-own { align-self: end; }
+/* 10: three lines */
+.hv10-s { max-width: none; font-size: clamp(30px, 3.3vw, 54px); line-height: 1.12; } .hv10-s span { display: block; white-space: nowrap; }
+
+/* sections that fit one screen */
+html .l1 .hv-sec.hv-fit { height: 100svh; min-height: 560px; display: flex; flex-direction: column; padding-top: 0; padding-bottom: 28px; }
+html .l1 .hv-fit > .l1-st { flex: none; padding: clamp(60px, 8vh, 92px) 24px clamp(22px, 3.4vh, 40px); }
+html .l1 .hv-fit > .l1-st h2 { font-size: clamp(40px, 4.4vw, 72px); }
+.hv-fit > :not(.l1-st):not(.hv-more) { flex: 1 1 auto; min-height: 0; }
+/* small title */
+html .l1 .hv-sm > .l1-st { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(80px, 10vh, 100px) 0 18px; text-align: left; }
+html .l1 .hv-sm > .l1-st > h2 { margin: 0; justify-self: auto; font: 500 13px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; }
+html .l1 .hv-sm > .l1-st > p { margin: 0; justify-self: auto; max-width: none; font-size: 13px; }
+
+/* tiles: a garment standing on a very soft ground */
+.hv-tl { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; background: var(--hvbg); color: var(--ink); }
+.hv-tl > .fz-g { width: 76%; height: 80%; object-fit: contain; filter: var(--gsh); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.hv-tl:hover > .fz-g { transform: scale(1.04); }
+.hv-tl > small { position: absolute; left: 14px; bottom: 12px; font: 500 10.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+/* framed grid */
+.hv-fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); }
+.hv-fg-p { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; min-height: 0; }
+.hv-fg-p header, .hv-pl-r header { display: flex; align-items: baseline; gap: 12px; }
+.hv-fg-p header b, .hv-pl-r header b { font: 500 clamp(20px, 1.7vw, 26px)/1 var(--font); letter-spacing: -.02em; }
+.hv-fg-p header small, .hv-pl-r header small { font-size: 12.5px; color: var(--label); } .hv-fg-p .fz-va, .hv-pl-r .fz-va { margin-left: auto; }
+.hv-fg-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+/* bento */
+.hv-bn { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hv-bn > :nth-child(1) { grid-area: 1 / 1 / 3 / 3; } .hv-bn > :nth-child(2) { grid-area: 1 / 3 / 2 / 4; } .hv-bn > :nth-child(3) { grid-area: 2 / 3 / 3 / 4; }
+.hv-bn > :nth-child(4) { grid-area: 1 / 4 / 3 / 6; } .hv-bn > :nth-child(5) { grid-area: 1 / 6 / 2 / 7; } .hv-bn > :nth-child(6) { grid-area: 2 / 6 / 3 / 7; }
+.hv-bn-a > .fz-g { width: 70%; height: 72%; margin-bottom: 8%; }
+.hv-bn-c { position: absolute; left: 22px; right: 22px; bottom: 20px; display: grid; gap: 6px; text-align: left; }
+.hv-bn-c b { font: 500 clamp(24px, 2.2vw, 34px)/1 var(--font); letter-spacing: -.025em; } .hv-bn-c small { font-size: 12.5px; color: var(--label); }
+.hv-bn-c em { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--font); font-style: normal; letter-spacing: .12em; text-transform: uppercase; } .hv-bn-c em svg { width: 13px; height: 13px; }
+/* plates */
+.hv-pl { display: grid; gap: clamp(36px, 5vh, 56px); }
+.hv-pl-r header i { font: 500 11px/1 var(--font); font-style: normal; color: var(--label); }
+.hv-pl-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.hv-plt { display: grid; gap: 10px; text-align: left; color: var(--ink); }
+.hv-plt-m { aspect-ratio: 1; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 9%, var(--page)); overflow: hidden; }
+.hv-plt-m .fz-g { width: 74%; height: 78%; object-fit: contain; filter: var(--gsh); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); } .hv-plt:hover .fz-g { transform: scale(1.05); }
+.hv-plt-c { display: grid; gap: 3px; } .hv-plt-c b { font: 500 13px/1.3 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hv-plt-c small { font-size: 12px; color: var(--label); }
+/* line-up on a soft band */
+.hv-lb { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hv-lb-b { display: grid; grid-template-columns: clamp(190px, 16vw, 250px) minmax(0, 1fr); gap: 24px; padding: 22px 28px 18px; background: var(--hvbg); min-height: 0; }
+.hv-lb-h { display: grid; grid-template-rows: auto auto auto 1fr; gap: 8px; align-content: start; text-align: left; }
+.hv-lb-h small { font: 500 10.5px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+.hv-lb-h b { font: 500 clamp(26px, 2.4vw, 38px)/1 var(--font); letter-spacing: -.03em; } .hv-lb-h > span { font-size: 13px; color: var(--label); } .hv-lb-h .fz-va { align-self: end; justify-self: start; }
+.hv-lb-r { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: end; min-height: 0; }
+.hv-lb-r button { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; height: 100%; min-height: 0; }
+.hv-lb-r .fz-g { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: var(--gsh); transition: transform 1s cubic-bezier(.2,.7,.2,1); } .hv-lb-r button:hover .fz-g { transform: translateY(-6px); }
+.hv-lb-r small { font: 500 10px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--label); text-align: center; }
+
+/* categories: eight cards, two rows */
+.hv-cg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hv-more { flex: none; display: flex; justify-content: center; padding-top: 16px; }
+.hv-cc { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; min-height: 0; padding: 18px 18px 14px; overflow: hidden; background: var(--hvbg); color: var(--ink); text-align: left; }
+.hv-cc-m { position: relative; min-height: 0; }
+.hv-cc-m img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: var(--gsh); }
+.hv-cc-t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hv-cc-t b { font: 500 15px/1.2 var(--font); letter-spacing: -.01em; } .hv-cc-t small { flex: none; font-size: 12px; color: var(--label); }
+.hv-cc-m > span { transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .6s var(--ease); }
+/* grid: three standing side by side, the middle one a little taller */
+.hv-cc-grid .hv-cc-m, .hv-cc-num .hv-cc-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 6px; }
+.hv-cc-grid .hv-cc-m > span, .hv-cc-num .hv-cc-m > span { height: 86%; min-height: 0; } .hv-cc-grid .hv-cc-m > span:nth-child(2), .hv-cc-num .hv-cc-m > span:nth-child(2) { height: 100%; }
+.hv-cc-grid:hover .hv-cc-m > span { transform: translateY(-4px); } .hv-cc-grid:hover .hv-cc-m > span:nth-child(2) { transform: translateY(-8px); }
+/* fan */
+.hv-cc-fan .hv-cc-m > span { position: absolute; inset: 4% 22% 0; transform-origin: 50% 100%; transform: translateX(calc((var(--k) - 1) * 30%)) rotate(calc((var(--k) - 1) * 8deg)); }
+.hv-cc-fan .hv-cc-m > span:nth-child(2) { z-index: 2; } .hv-cc-fan:hover .hv-cc-m > span { transform: translateX(calc((var(--k) - 1) * 40%)) rotate(calc((var(--k) - 1) * 11deg)); }
+/* lead and two */
+.hv-cc-lead .hv-cc-m { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.hv-cc-lead .hv-cc-m > span { min-height: 0; } .hv-cc-lead .hv-cc-m > span:first-child { grid-row: 1 / 3; }
+/* tinted */
+.hv-cc-tint { background: color-mix(in srgb, var(--c) 15%, var(--page)); } .hv-cc-tint .hv-cc-m { display: grid; place-items: center; }
+.hv-cc-tint .hv-cc-m > span { width: 78%; height: 92%; } .hv-cc-tint .hv-cc-m img { object-position: 50% 50%; } .hv-cc-tint:hover .hv-cc-m > span { transform: scale(1.04); }
+/* close-up behind, garment in front */
+.hv-cc-close { padding: 0 0 14px; } .hv-cc-close .hv-cc-t { padding: 0 18px; }
+.hv-cc-d { position: absolute; inset: 0 0 26% 0; overflow: hidden; } .hv-cc-d img { object-fit: cover; object-position: 50% 50%; filter: none; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.hv-cc-close:hover .hv-cc-d img { transform: scale(1.05); }
+.hv-cc-p { position: absolute; right: 6%; bottom: 0; width: 46%; height: 70%; }
+/* numbered */
+.hv-cc-n { position: absolute; top: 14px; left: 18px; font: 300 clamp(34px, 3vw, 48px)/1 var(--font); font-style: normal; letter-spacing: -.04em; color: var(--label); }
+.hv-cc-num .hv-cc-m { margin-top: clamp(44px, 6vh, 64px); }
+/* turn */
+.hv-cc-turn .hv-cc-m > span { position: absolute; inset: 0 8%; opacity: 0; } .hv-cc-turn .hv-cc-m > span.on { opacity: 1; }
+.hv-cc-dots { position: absolute; right: 0; top: 0; display: flex; gap: 5px; z-index: 2; } .hv-cc-dots i { width: 5px; height: 5px; background: var(--ink); opacity: .2; transition: opacity .3s; } .hv-cc-dots i.on { opacity: .8; }
+/* stacked */
+.hv-cc-stack .hv-cc-m > span { position: absolute; width: 58%; height: 76%; }
+.hv-cc-stack .hv-cc-m > span:nth-child(1) { left: 4%; top: 0; z-index: 1; } .hv-cc-stack .hv-cc-m > span:nth-child(2) { left: 21%; top: 12%; z-index: 2; } .hv-cc-stack .hv-cc-m > span:nth-child(3) { left: 38%; top: 24%; z-index: 3; }
+.hv-cc-stack:hover .hv-cc-m > span:nth-child(1) { transform: translate(-6%, -4%); } .hv-cc-stack:hover .hv-cc-m > span:nth-child(3) { transform: translate(6%, 4%); }
+
+/* collections that fit one screen */
+.hv-cols button { position: relative; overflow: hidden; color: #fff; text-align: left; }
+.hv-cols button > img, .hv-kp-m img, .hv-ks button > span:first-child img, .hv-kg-d img, .hv-kn-bg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s cubic-bezier(.2,.7,.2,1), opacity .6s var(--ease); }
+.hv-cols button:hover > img, .hv-kp button:hover .hv-kp-m img, .hv-ks button:hover > span:first-child img, .hv-kg button:hover .hv-kg-d img { transform: scale(1.05); }
+.hv-km button::after, .hv-ka button::after, .hv-kf-big button::after, .hv-kr button::after, .hv-kg button::after, .hv-kt button::after, .hv-kb button::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.45)); pointer-events: none; }
+.hv-kc { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: grid; gap: 4px; text-shadow: 0 1px 12px rgba(0,0,0,.3); }
+.hv-kc i { font: 500 10px/1 var(--font); font-style: normal; letter-spacing: .12em; opacity: .8; } .hv-kc b { font: 500 15px/1.2 var(--font); } .hv-kc small { font-size: 11.5px; opacity: .85; }
+.hv-km { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hv-ka { display: flex; gap: 6px; } .hv-ka button { flex: 1 1 0; min-width: 0; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); }
+.hv-ka button.on, .hv-ka:hover button:hover { flex-grow: 4.5; } .hv-ka:hover button.on:not(:hover) { flex-grow: 1; }
+.hv-ka .hv-kc { opacity: 0; transition: opacity .4s; white-space: nowrap; } .hv-ka button.on .hv-kc, .hv-ka:hover button:hover .hv-kc { opacity: 1; } .hv-ka:hover button.on:not(:hover) .hv-kc { opacity: 0; }
+.hv-ks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 12px; align-content: center; }
+.hv-ks button { display: grid; gap: 10px; color: var(--ink); } .hv-ks button > span:first-child { aspect-ratio: 1; overflow: hidden; display: block; }
+.hv-ks .hv-kc { position: static; text-shadow: none; gap: 3px; } .hv-ks .hv-kc i, .hv-ks .hv-kc small { color: var(--label); opacity: 1; } .hv-ks .hv-kc b { font-size: 13.5px; }
+.hv-kf { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
+.hv-kf-big { position: relative; min-height: 0; } .hv-kf-big button { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); } .hv-kf-big button.on { opacity: 1; pointer-events: auto; }
+.hv-kf-big .hv-kc { left: 26px; bottom: 24px; } .hv-kf-big .hv-kc b { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -.02em; }
+.hv-kf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; min-height: 0; }
+.hv-kf-g button > img { opacity: .72; } .hv-kf-g button.on > img, .hv-kf-g button:hover > img { opacity: 1; }
+.hv-kf-g small { position: absolute; left: 10px; bottom: 9px; z-index: 2; font: 500 10.5px/1.2 var(--font); letter-spacing: .06em; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.hv-kp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hv-kp button { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--hvbg); color: var(--ink); }
+.hv-kp-m { overflow: hidden; min-height: 0; display: block; }
+.hv-kp-l { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 8px 10px; padding: 12px 14px 14px; }
+.hv-kp-l > i { font: 500 10.5px/1 var(--font); font-style: normal; color: var(--label); } .hv-kp-l b { font: 500 14px/1.2 var(--font); } .hv-kp-l small { font-size: 12px; color: var(--label); }
+.hv-kp-c { grid-column: 1 / -1; display: flex; gap: 4px; } .hv-kp-c i { width: 14px; height: 14px; }
+.hv-kr { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: hidden; margin: 0 calc(-1 * clamp(20px, 3vw, 48px)); }
+.hv-kr-r { overflow: hidden; min-height: 0; } .hv-kr-t { display: flex; gap: 8px; width: max-content; height: 100%; animation: hvMq 120s linear infinite; }
+.hv-kr-r.rev .hv-kr-t { animation-direction: reverse; } .hv-kr:hover .hv-kr-t { animation-play-state: paused; }
+.hv-kr button { flex: none; height: 100%; aspect-ratio: 4 / 5; }
+.hv-kn { position: relative; display: grid; place-items: center; overflow: hidden; }
+.hv-kn-bg { position: absolute; inset: 0; } .hv-kn-bg img { position: absolute; inset: 0; opacity: 0; } .hv-kn-bg img.on { opacity: 1; }
+.hv-kn-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.42); opacity: 0; transition: opacity .5s; } .hv-kn.hov .hv-kn-bg::after { opacity: 1; }
+.hv-kn p { position: relative; z-index: 2; margin: 0; max-width: 1180px; padding: 0 24px; text-align: center; font: 300 clamp(28px, 3.3vw, 54px)/1.28 var(--font); letter-spacing: -.03em; color: var(--ink); transition: color .5s; }
+.hv-kn.hov p { color: #fff; }
+.hv-kn p button { position: static; overflow: visible; color: inherit; font: inherit; letter-spacing: inherit; transition: opacity .35s; } .hv-kn.hov p button:not(:hover):not(:focus-visible) { opacity: .35; }
+.hv-kn sup { margin-left: 3px; font-size: 12px; letter-spacing: 0; opacity: .6; } .hv-kn p > i { margin: 0 .32em; font-style: normal; opacity: .3; }
+.hv-kg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hv-kg-d { position: absolute; inset: 0; } .hv-kg-g { position: absolute; z-index: 1; right: 5%; bottom: 4%; width: 46%; height: 64%; }
+.hv-kg-g .fz-g { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 14px 22px rgba(0,0,0,.35)); transition: transform 1s cubic-bezier(.2,.7,.2,1); } .hv-kg button:hover .hv-kg-g .fz-g { transform: translateY(-6px); }
+.hv-kg .hv-kc { right: 52%; }
+.hv-kt { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; cursor: grab; margin-right: calc(-1 * clamp(20px, 3vw, 48px)); } .hv-kt::-webkit-scrollbar { display: none; }
+.hv-kt button { flex: none; height: 100%; aspect-ratio: 3 / 5; }
+.hv-kb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 10px;
+  grid-template-areas: "a a a b b c c c d d e e" "a a a b b c c c d d e e" "a a a f f f g g d d h h" "i i i f f f g g j j h h" "i i i f f f g g j j h h" "i i i f f f g g j j h h"; }
+.hv-kb > :nth-child(1) { grid-area: a; } .hv-kb > :nth-child(2) { grid-area: b; } .hv-kb > :nth-child(3) { grid-area: c; } .hv-kb > :nth-child(4) { grid-area: d; } .hv-kb > :nth-child(5) { grid-area: e; }
+.hv-kb > :nth-child(6) { grid-area: f; } .hv-kb > :nth-child(7) { grid-area: g; } .hv-kb > :nth-child(8) { grid-area: h; } .hv-kb > :nth-child(9) { grid-area: i; } .hv-kb > :nth-child(10) { grid-area: j; }
+@media (prefers-reduced-motion: reduce) { .hv-kr-t { animation: none; } }
+
+/* categories: the three garments overlap a little, standing together, the middle one in front */
+.hv-cc-grid .hv-cc-m, .hv-cc-num .hv-cc-m { display: block; }
+.hv-cc-grid .hv-cc-m > span, .hv-cc-num .hv-cc-m > span { position: absolute; bottom: 0; width: 46%; height: 84%; }
+.hv-cc-grid .hv-cc-m > span:nth-child(1), .hv-cc-num .hv-cc-m > span:nth-child(1) { left: 2%; }
+.hv-cc-grid .hv-cc-m > span:nth-child(2), .hv-cc-num .hv-cc-m > span:nth-child(2) { left: 27%; height: 100%; z-index: 2; }
+.hv-cc-grid .hv-cc-m > span:nth-child(3), .hv-cc-num .hv-cc-m > span:nth-child(3) { left: 52%; z-index: 1; }
+.hv-cc-tint .hv-cc-m { display: block; } .hv-cc-tint .hv-cc-m > span { position: absolute; inset: 3% 12%; width: auto; height: auto; }
+
+/* ===== Sub-home pages: second round ===== */
+html .page.hbp-plates .hx-pi .hx-f { background: color-mix(in srgb, var(--ink) 3.5%, var(--page)); }
+/* three garments to a category, edge to edge, fine lines between */
+.hx-t3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(260px, 36svh, 360px); gap: 0; }
+.hx-t3c { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 26px 24px 20px; background: var(--page); color: var(--ink); text-align: left; overflow: hidden; }
+.hx-t3m { position: relative; min-height: 0; }
+.hx-t3m > span { position: absolute; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.hx-t3m img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: var(--gsh); }
+.hx-t3l { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.hx-t3l b { font: 500 15px/1.2 var(--font); } .hx-t3l small { font-size: 12px; color: var(--label); }
+/* three together */
+.hx-t3-trio .hx-t3m > span, .hx-t3-triot .hx-t3m > span { bottom: 0; width: 46%; height: 88%; }
+.hx-t3-trio .hx-t3m > span:nth-child(1), .hx-t3-triot .hx-t3m > span:nth-child(1) { left: 0; }
+.hx-t3-trio .hx-t3m > span:nth-child(2), .hx-t3-triot .hx-t3m > span:nth-child(2) { left: 27%; height: 100%; z-index: 2; }
+.hx-t3-trio .hx-t3m > span:nth-child(3), .hx-t3-triot .hx-t3m > span:nth-child(3) { left: 54%; z-index: 1; }
+.hx-t3-trio .hx-t3c:hover .hx-t3m > span:nth-child(1), .hx-t3-triot .hx-t3c:hover .hx-t3m > span:nth-child(1) { transform: translateX(-5%); }
+.hx-t3-trio .hx-t3c:hover .hx-t3m > span:nth-child(3), .hx-t3-triot .hx-t3c:hover .hx-t3m > span:nth-child(3) { transform: translateX(5%); }
+.hx-t3-triot .hx-t3c { background: color-mix(in srgb, var(--c) 12%, var(--page)); }
+/* stepped */
+.hx-t3-trios .hx-t3m > span { bottom: 6%; width: 40%; height: 62%; } .hx-t3-trios .hx-t3m > span:nth-child(1) { left: 2%; } .hx-t3-trios .hx-t3m > span:nth-child(3) { right: 2%; }
+.hx-t3-trios .hx-t3m > span:nth-child(2) { left: 22%; bottom: 0; width: 56%; height: 96%; z-index: 2; }
+.hx-t3-trios .hx-t3c:hover .hx-t3m > span:nth-child(2) { transform: translateY(-3%) scale(1.03); }
+/* lead and two */
+.hx-t3-triol .hx-t3m { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hx-t3-triol .hx-t3m > span { position: static; min-height: 0; } .hx-t3-triol .hx-t3m > span:first-child { grid-row: 1 / 3; }
+.hx-t3-triol .hx-t3m.n1 { grid-template-columns: 1fr; }
+/* fanned */
+.hx-t3-triof .hx-t3m > span { inset: 4% 24% 0; transform-origin: 50% 100%; transform: translateX(calc((var(--k) - 1) * 32%)) rotate(calc((var(--k) - 1) * 8deg)); }
+.hx-t3-triof .hx-t3m > span:nth-child(2) { z-index: 2; } .hx-t3-triof .hx-t3c:hover .hx-t3m > span { transform: translateX(calc((var(--k) - 1) * 42%)) rotate(calc((var(--k) - 1) * 11deg)); }
+@media (max-width: 760px) { .hx-t3 { grid-template-columns: 1fr 1fr; grid-auto-rows: 72vw; } }
+
+/* collections: grids of close-ups */
+.hx-kw { padding: 0 var(--bm, 24px) var(--bm, 24px); }
+.hx-kw-m .hv-km { grid-template-rows: none; grid-auto-rows: clamp(200px, 24vh, 260px); } .hx-kw-m .hv-km > :first-child { grid-column: span 2; grid-row: span 2; }
+.hx-kw-s .hv-ks { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.hx-kw-c .hv-kp { grid-template-rows: none; grid-auto-rows: clamp(300px, 40vh, 380px); }
+.hx-kw-g .hv-kg { grid-template-rows: none; grid-auto-rows: clamp(280px, 38vh, 360px); }
+.hx-kw-f .hv-kf { height: calc(100svh - 110px); } .hx-kw-f .hv-kf-g { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); }
+.hx-kw-a .hv-ka { height: calc(100svh - 110px); }
+.hx-t3c { box-shadow: inset -1px -1px 0 var(--hair); }
+
+/* ===== People: second round ===== */
+html.pset-on .hset { display: grid; }
+/* mosaic: even margins all round; the department line comes up only when you point */
+html .pe-mosaic { padding: 6px 64px 24px; }
+html .pe-mosaic.fit10 .pmos { gap: 8px; }
+html .pe-mosaic .pm-t .eyebrow { display: block; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .35s var(--ease), margin .4s var(--ease); margin-bottom: 0; }
+html .pe-mosaic .pm:hover .pm-t .eyebrow, html .pe-mosaic .pm:focus-visible .pm-t .eyebrow { max-height: 2.6em; opacity: 1; margin-bottom: 4px; }
+/* casting: the pictures take the height of the screen, the names just below */
+html .pe-fzcs .fp-cs-i .fp-ph { height: calc(100svh - 252px); min-height: 360px; } html .gpage.pe-gp .pe-fzcs .fp-cs-i .fp-ph { height: calc(100svh - 236px); }
+/* wall: nothing dims; the person's name and role come up on the one you point at */
+html .fp-wl:hover .fp-wl-i:not(:hover) { opacity: 1; }
+/* the slim header */
+html .gpage.pe-gp .pe { padding-top: 8px; }
+html .gpage.pe-gp .pe-mosaic.fit10 .pmos { height: calc(100svh - 110px); }
+html .pe-mosaic.fit10 { padding-bottom: 18px; }
+
 </style>
 </head>
 <body>
@@ -5376,12 +5597,27 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   PE.directory = (L) => `<div class="dir2"><div class="dir-l">${L.map((p, i) => `<button type="button" data-pick="${p.id}" aria-current="${i === 0}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div><div class="dir-r">${L[0] ? profile(L[0], { compact: true }) : ""}</div></div>`;
   P.people = () => {
     S.team = "all"; const v = curLayout("people"), L = peopleNow();
-    const pg = page(head({ crumb: [], title: "People", right: layoutBtn("people") }) + `<div class="pe pe-${v}${v === "mosaic" && L.length === 10 ? " fit10" : ""}">${PE[v](L)}</div>`);
+    /* two headers: the large title, or the slim one the product pages use */
+    const ph = S.L.peHead === "product", hd = ph ? `<header class="ph gph hbh pe-gph"><div class="gph-l"></div><h1><span class="ttl ttl-off">People</span></h1><div class="ph-r"><span class="hbh-n">${L.length} people</span><button class="ib" type="button" data-pset aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>`
+      : head({ crumb: [], title: "People", right: layoutBtn("people") });
+    const pg = page(hd + `<div class="pe pe-${v}${v === "mosaic" && L.length === 10 ? " fit10" : ""}">${PE[v](L)}</div>`, ph ? "gpage pe-gp" : "");
+    pg.addEventListener("click", (e) => { if (e.target.closest("[data-pset]")) peopleSheet(); });
+    if (ph) { const h0 = $(".gph", pg); pg.addEventListener("scroll", () => h0.classList.toggle("stuck", pg.scrollTop > 6), { passive: true }); }
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
     if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));
     return pg; };
   P.team = P.people;
+  /* the corner button on People: layout, header and the menu, as on the product home */
+  function peopleSheet() { const v = curLayout("people"), ph = S.L.peHead === "product";
+    const sw = (on) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-pnav aria-pressed="${on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button>`;
+    sheet({ title: "People", body: `<section class="hs-g"><h3>Layout</h3><div class="los">${LAYOUTS.people.map(([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-pl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`).join("")}</div></section>
+        <section class="hs-g"><h3>Header</h3><div class="los">${[["title", "Large title", "The word People, large, with the layout button"], ["product", "Like the product pages", "A slim bar: the title small, the count and the layout button"]].map(([k, nm, d]) => `<button type="button" class="lo${(k === "product") === ph ? " on" : ""}" data-phd="${k}" aria-pressed="${(k === "product") === ph}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>
+        <section class="hs-g"><h3>Display</h3>${sw(!NAV_OFF.on)}</section>`,
+      onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.pl) { S.L.people = b.dataset.pl; save(); closeSheet(); route(); return; }
+        if (b.dataset.phd) { S.L.peHead = b.dataset.phd; save(); closeSheet(); route(); return; }
+        if (b.hasAttribute("data-pnav")) { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); b.classList.toggle("on", !NAV_OFF.on); b.setAttribute("aria-pressed", !NAV_OFF.on); } } }); }
   P.person = (r) => {
     const p = PP[r.a] || PEOPLE[0], k = PEOPLE.indexOf(p), pv = PEOPLE[(k - 1 + PEOPLE.length) % PEOPLE.length], nx = PEOPLE[(k + 1) % PEOPLE.length];
     const pg = page(head({ crumb: [["People", "#/people"], [p.name]], title: p.name, meta: `${k + 1} of ${PEOPLE.length}`, right: navBtns([pv.name, "#/person/" + pv.id], [nx.name, "#/person/" + nx.id]) }) + profile(p) +
@@ -6692,7 +6928,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const m = it.k === "v" ? `<video muted loop playsinline preload="none" poster="${it.s.poster}" src="${it.s.src}" data-l1v></video>` : `<img class="on" src="${it.k === "f" ? p.src : it.s.src}" alt="" loading="lazy" decoding="async">${alt}`;
     return `<button type="button" class="l1-it l1-it-${it.k} lv" style="--ar:${it.ar};--c:${p.color};--i:${i % 3}" data-go="#/product/${p.id}/all" data-h="${(1 / it.ar).toFixed(3)}" aria-label="${esc(p.name)} — ${esc(lab)}"><span class="l1-m${alt ? " l1-cy" : ""}">${m}</span><span class="l1-cap"><b>${esc(p.name)}</b><small>${esc(lab)}</small></span></button>`; };
   const l1Sel = () => { const L = l1Items();
-    return `<section class="l1-sel" id="l1-sel" data-l1sel><header class="l1-st l1-fh"><h2>Featured</h2><p>Flat-lays, close-ups and films from across the catalogue.</p></header><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
+    return `<section class="l1-sel" id="l1-sel" data-l1sel aria-label="Featured"><div class="l1-pin"><div class="l1-view"><div class="l1-wall">${L.map(l1Item).join("")}</div></div></div></section>`; };
 
   /* ---------- after the opening: Menswear, then Womenswear, on one pinned screen. Garments take turns while you
      stay; scrolling on swaps to the other department. Behind them a soft weave drifts slowly. ---------- */
@@ -6967,7 +7203,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   NAV_OFF.on = true;
   { const b = $("#burger"); if (b) { b.innerHTML = window.CS_MARK || ""; b.setAttribute("aria-label", "Show menu"); b.title = "Show menu"; } }
   const hsetBtn = () => { let b = $("#hset"); if (!b) { b = document.createElement("button"); b.id = "hset"; b.type = "button"; b.className = "hset";
-      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", homeSheet); } return b; };
+      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => parse().name === "people" ? peopleSheet() : homeSheet()); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
   function homeSheet() {
     const v = curHome(), all = LAYOUTS.prodHome, main = all.filter((x) => !x[3]), fams = [...new Set(all.map((x) => x[3]).filter(Boolean))];
     const lo = ([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-hl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`;
@@ -7086,7 +7322,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* rows and columns that fill one screen: 2 rows up to 16 items, 3 above; spare cells go to the first items, which stand two rows tall */
   const fitRC = (n) => { const r = n <= 6 ? 1 : n <= 16 ? 2 : 3, c = Math.ceil(n / r); return { r, c, x: r > 1 ? r * c - n : 0 }; };
   /* the full-screen grid: garments only, no frame behind them, a soft shadow under each; they take turns */
-  const hubGrid = (I) => { const { r, c, x } = fitRC(I.length);
+  /* Categories keep to five columns at most */
+  const hubGrid = (I) => { const { r, c, x } = I.some((y) => y.h.startsWith("#/set/cat-")) && fitRC(I.length).c > 5 ? (() => { const c0 = 5, r0 = Math.ceil(I.length / c0); return { r: r0, c: c0, x: r0 * c0 - I.length }; })() : fitRC(I.length);
     return `<div class="hx-gd" style="--gc:${c};--gr:${r}">${I.map((it, i) => `<button type="button" class="hx-gc${i < x ? " tall" : ""}${i === (x ? 0 : (r - 1) * c) ? " bl" : ""}" data-go="${it.h}" aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-gm" data-cy>${facesOf(it, 4).map((p, k) => `<img class="${k ? "" : "on"}" ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async">`).join("")}</span><span class="hx-gl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
   /* the close-up board for any set of items (Collections keep their own arrangements) */
   const hubBoard = (I) => { const { r, c, x } = fitRC(I.length);
@@ -7113,17 +7350,18 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       show("0");
       $$("[data-ixi]", ix).forEach((b) => { b.addEventListener("pointerenter", () => show(b.dataset.ixi)); b.addEventListener("focus", () => show(b.dataset.ixi)); b.addEventListener("pointerleave", () => show(null)); b.addEventListener("blur", () => show(null)); }); }
     if (MVK[v]) mvWire(pg);
+    if (v[0] === "k" && !MVK[v]) mvWire(pg); hvKWire(pg);
     looksWire(pg); }
 
-  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = k === "collections" ? [...BENTO, LAYOUTS.hub.find((x) => x[0] === "index"), ...MVHL] : [...LAYOUTS.hub.filter((x) => x[0] === "gridf" || x[0] === "gridm"), ...BENTO, ...LAYOUTS.hub.filter((x) => ["plates", "shelves", "index"].includes(x[0])), ...MVHL], vk = k === "collections" ? "hubc" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+  P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = hubList(k), vk = k === "collections" ? "hubc" : k === "categories" ? "hubk" : "hub";
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "gridf"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
       <div class="hx hx-${v}">${HL5[v](I)}</div>${["stage", "slides", "bentof", "bentom", "fzss", "fzix", "fzcp"].includes(v) || v === "index" || k !== "collections" ? "" : `<footer class="hx-end"><button type="button" data-go="${k === "men" || k === "women" ? "#/set/" + k : "#/set/all"}">All ${k === "men" || k === "women" ? HUBT[k].toLowerCase() : "styles"} ${ico("arrow")}</button></footer>`}
-      <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v);
+      <button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage hbp hbp-" + v + " hbk-" + k);
     pg.addEventListener("click", (e) => { if (!e.target.closest("[data-hubl]")) return;
-      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : HUBT[k] + " and the other three pages"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
+      sheet({ title: "Layout", body: `<section class="hs-g"><h3>${k === "collections" ? "Collections" : k === "categories" ? "Categories" : "Menswear and Womenswear"}</h3><div class="los">${HL.map(([x, nm, d]) => `<button type="button" class="lo${x === v ? " on" : ""}" data-hv="${x}" aria-pressed="${x === v}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>${v.startsWith("bento") && k === "collections" ? `<section class="hs-g"><h3>Bento arrangement</h3><div class="bga">${BGA.map(([x, nm, rows]) => `<button type="button" class="bga-b${x === S.L.bga ? " on" : ""}" data-bga="${x}" aria-pressed="${x === S.L.bga}"><span class="bga-m" style="--bc:${rows[0].length};--br:${rows.length}">${areas(rows).map((a) => `<i style="grid-area:${a.y0 + 1} / ${a.x0 + 1} / ${a.y1 + 2} / ${a.x1 + 2}"></i>`).join("")}</span><b>${nm}</b></button>`).join("")}</div></section>` : ""}`,
         onClick: (ev) => { const ga = ev.target.closest("[data-bga]"); if (ga) { S.L.bga = ga.dataset.bga; closeSheet(true); route(); return; } const b = ev.target.closest("[data-hv]"); if (!b) return; S.L[vk] = b.dataset.hv; save(); closeSheet(true); route(); } }); });
     const hd = $(".gph", pg); pg.addEventListener("scroll", () => hd.classList.toggle("stuck", pg.scrollTop > 6), { passive: true });
     requestAnimationFrame(() => hubWire(pg, v, I));
@@ -7267,9 +7505,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       $$("[data-pv]", m).forEach((b) => { b.addEventListener("pointerenter", () => { if (!b.dataset.pv) return; im.src = b.dataset.pv; pv.classList.add("on"); m.classList.add("hov"); });
         b.addEventListener("pointerleave", () => { pv.classList.remove("on"); m.classList.remove("hov"); }); }); }); }
 
-  /* =================== Product home, Split: ten variants for each part ===================
-     The opening, Menswear and Womenswear, Categories and Collections each have ten variants; 01 is the original.
-     A bar at the bottom names the part in view and steps through its variants; the corner sheet lists them all. */
+  /* =================== Product home, Split: variants for each part ===================
+     The opening, Menswear and Womenswear, Categories and Collections each have their own variants; 01 is the original.
+     A bar at the top names the part in view and steps through its variants; the corner sheet lists them all. */
   const HVL = {
     hero: [["Film, split", "The films behind; the line and the owner on the left, what we make on the right"],
       ["Centred", "The films behind; the line in the middle, what we make in a row along the bottom"],
@@ -7279,27 +7517,25 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       ["Cover", "A magazine cover: the name as a masthead, what we make as cover lines"],
       ["Film and strip", "The film above, a strip of four entries below on the page"],
       ["Close-up", "Close-ups of the fabrics, slowly drawing in, one after another"],
-      ["Grid", "Films and close-ups in a grid, the words in one light tile"],
-      ["Quiet", "A light page: the line in large type, garments passing slowly below"]],
+      ["Grid", "Films and close-ups in a grid, the words in one light column"],
+      ["Quiet", "A light page: the line in three lines of large type, garments passing slowly below"]],
     gen: [["Pinned, side by side", "The original: both departments on one pinned screen, garments taking turns"],
-      ["Campaign", "Two tall panels, a group of garments standing in each"],
-      ["Rails", "Each department's garments hung in a row, shoulders level"],
-      ["Diptych", "A garment and its close-up for each department"],
-      ["Line-up", "Seven garments from each department standing in a line"],
-      ["Covers", "A magazine cover for each department"],
-      ["Tabs", "Switch between the two; eight garments each, turning to close-ups as you point"],
-      ["Index", "Each department with its categories; point at one to see it"],
-      ["Lookbook", "A spread for each: one large garment, two small"],
-      ["Stacked", "Full screens that stack over each other as you scroll"]],
-    cats: [["Grid", "The original: every category in two rows, edge to edge"], ["Line-up", "One garment each, standing in a line"], ["Rails", "Each category's garments in a row"],
-      ["Shop", "An even grid; point to see a close-up"], ["Diptych", "Garment and close-up side by side"], ["Covers", "A magazine cover each"],
-      ["Index", "Names in small type; point to see four garments"], ["Slideshow", "One at a time, large, with a strip below"], ["Lookbook", "Spreads of three"], ["Swatch book", "Swatches and the colours of the garments"]],
-    cols: [["Sideways", "The original: full-screen close-ups moving sideways as you scroll"], ["Campaign", "One full screen, then two side by side"], ["Covers", "A magazine cover each"],
-      ["Swatch book", "A large swatch, four small ones and the colours"], ["Diptych", "Close-up and garment side by side"], ["Index", "Names in small type; point to see four close-ups"],
-      ["Slideshow", "One at a time, large, with a strip below"], ["Bento", "One board that fits the screen, the pictures taking turns"], ["Shop", "An even grid; point to see the garment"], ["Lookbook", "Spreads of three"]] };
+      ["Framed grid", "Each department in a frame of four garments, side by side"],
+      ["Bento", "One board: a large garment for each department, two smaller beside it"],
+      ["Plates", "Five garments each on soft plates tinted with their own colour"],
+      ["Line-up", "Garments standing in a line on a soft band, one band per department"],
+      ["Small title", "The framed grid under a small headline"]],
+    cats: [["Grid", "Eight categories in two rows; three garments standing in each frame"], ["Fan", "Three garments fanned out on a soft card"], ["Lead and two", "One large garment, two small beside it"],
+      ["Tinted", "One garment on a card tinted with its colour"], ["Close-up", "A close-up above, the garment standing in front"], ["Numbered", "A large number, three small garments in a row"],
+      ["Turn", "One garment at a time; point to turn through three"], ["Stacked", "Three garments laid over each other, like a pile"], ["Small title", "The grid under a small headline"]],
+    cols: [["Sideways", "The original: full-screen close-ups moving sideways as you scroll"], ["Bento", "One board that fits the screen, the pictures taking turns"], ["Shop", "An even grid; point to see the garment"],
+      ["Mosaic", "Twelve close-ups in one screen, names on them"], ["Accordion", "Tall slices side by side; the one you point at opens"], ["Contact sheet", "Small squares in two rows, names below"],
+      ["Feature", "One large close-up; point at the small ones to change it"], ["Sample cards", "A close-up with a label: name, styles and the colours"], ["Moving rows", "Two rows of close-ups drifting in opposite directions"],
+      ["Names", "The names in large type; point at one to see its close-up behind"], ["Swatch and garment", "A close-up with one of its garments standing in front"], ["Strip", "Tall frames in one row; drag sideways"],
+      ["Moodboard", "Close-ups of different sizes, pinned up together"]] };
   const HVS = [["hero", "Opening"], ["gen", "Menswear & Womenswear"], ["cats", "Categories"], ["cols", "Collections"]];
-  const hvGet = (k) => { const n = +((S.L.hv || {})[k] || 1); return n >= 1 && n <= 10 ? n : 1; };
-  const hvSet = (k, n) => { S.L.hv = { ...(S.L.hv || {}), [k]: ((n - 1 + 10) % 10) + 1 }; save(); route();
+  const hvGet = (k) => { const n = +((S.L.hv || {})[k] || 1); return n >= 1 && n <= HVL[k].length ? n : 1; };
+  const hvSet = (k, n) => { const N = HVL[k].length; S.L.hv = { ...(S.L.hv || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
     const land = () => { const p2 = $("#main .page"); if (!p2) return; const el = k === "hero" ? null : $("#l1-" + k, p2); p2.scrollTop = el ? el.getBoundingClientRect().top - p2.getBoundingClientRect().top + p2.scrollTop : 0; };
     requestAnimationFrame(() => requestAnimationFrame(land)); };
   const hvSheet = () => HVS.map(([k, t]) => `<section class="hs-g"><h3>${t}</h3><div class="los">${HVL[k].map(([nm, d], i) => `<button type="button" class="lo${hvGet(k) === i + 1 ? " on" : ""}" data-hvo="${k}|${i + 1}" aria-pressed="${hvGet(k) === i + 1}"><b>${fzT(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div></section>`).join("");
@@ -7315,36 +7551,48 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const hvLeads = (n) => { const out = [leadOf("men"), leadOf("women")]; (PICK.feat || []).map((id) => PR[id]).forEach((p) => { if (p && p.src && !out.includes(p) && out.length < n) out.push(p); });
     PRODUCTS.forEach((p) => { if (p.src && !out.includes(p) && out.length < n) out.push(p); }); return out.filter(Boolean).slice(0, n); };
   const hvEImg = (x) => x.g === "men" || x.g === "women" ? fzG(leadOf(x.g)) : x.g === "cats" ? fzG(facesOf(hxCats()[0], 1)[0]) : `<img class="fz-d" src="${hvDet(1)[0]}" alt="" loading="lazy">`;
-  const hvMk = (E) => `<ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>`;
+  /* pointing at Menswear, Womenswear, Categories or Collections brings up three pictures, as in the original opening */
+  const hvPeek = (x) => {
+    if (x.g === "cats") return `<div class="l1-peek pk-n" data-peek="cats" aria-hidden="true">${hxCats().slice(0, 3).map((k, i) => { const p = facesOf(k, 1)[0]; return `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"><em>${esc(k.t)}</em></span>`; }).join("")}</div>`;
+    if (x.g === "cols") return `<div class="l1-peek pk-n pk-d" data-peek="cols" aria-hidden="true">${hxCols().filter((k) => k.h !== "#/set/all").map((k) => ({ k, f: bFrames(k).find((q) => !q.z) })).filter((o) => o.f).slice(0, 3).map((o, i) => `<span style="--i:${i}"><img src="${o.f.src}" alt="" loading="lazy"><em>${esc(o.k.t)}</em></span>`).join("")}</div>`;
+    const G = groups().find((y) => y.g === x.g); return `<div class="l1-peek" data-peek="${x.g}" aria-hidden="true">${hxPick(G.L, 3).map((p, i) => `<span style="--i:${i};--c:${p.color}"><img src="${tn(p)}" alt="" loading="lazy"></span>`).join("")}</div>`; };
+  const hvPks = (E) => `<div class="l1-peeks hv-pks">${E.map(hvPeek).join("")}</div>`;
+  const hvMk = (E) => `<ul class="l1-g">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>`;
+
+  /* the line split into n lines of about equal length, breaking after a comma where one is close */
+  const hvLines = (s0, n) => { const w = s0.replace(/<br\s*\/?>/g, " ").split(/\s+/).filter(Boolean), goal = w.join(" ").length / n, out = []; let cur = [];
+    w.forEach((x, i) => { cur.push(x); const len = cur.join(" ").length, left = w.length - i - 1;
+      if (out.length < n - 1 && left && (len >= goal * 1.05 || (x.endsWith(",") && len >= goal * .8))) { out.push(cur.join(" ")); cur = []; } });
+    if (cur.length) out.push(cur.join(" ")); return out; };
 
   /* ---------- the opening ---------- */
   const HVH = [
     () => l1Hero(),
     () => { const { V } = hvVids(), E = hvEnt();
-      return `${hvFilms(V)}<div class="hv2"><div class="hv2-c"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div><nav class="hv2-e">${E.map((x, i) => `<button type="button" data-go="${x.h}"><small>${fzN(i)} — ${x.s}</small><b>${x.t}</b></button>`).join("")}</nav></div>`; },
+      return `${hvFilms(V)}<div class="hv2"><div class="hv2-c"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div><nav class="hv2-e">${E.map((x, i) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${fzN(i)} — ${x.s}</small><b>${x.t}</b></button>`).join("")}</nav></div>${hvPks(E)}`; },
     () => { const { V } = hvVids(), E = hvEnt();
-      return `<div class="hv3"><div class="hv3-l"><div class="hv3-top"><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul class="hv3-e">${E.map((x) => `<li><button type="button" data-go="${x.h}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div><div class="hv3-r">${hvFilms(V)}</div></div>`; },
+      return `<div class="hv3"><div class="hv3-l"><div class="hv3-top"><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul class="hv3-e">${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div><div class="hv3-r">${hvFilms(V)}</div></div>${hvPks(E)}`; },
     () => { const E = hvEnt(), P = hvLeads(5);
       return `<div class="hv4"><p class="hv-st">${HTITLE}</p>${heroOwn()}<h1 class="hv4-w" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1>
         <div class="hv4-g" aria-hidden="true">${P.map((p, i) => `<img src="${p.src}" alt="" style="--i:${i}" decoding="async">`).join("")}</div>
-        <nav class="hv4-e">${E.map((x) => `<button type="button" data-go="${x.h}"><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</nav></div>`; },
+        <nav class="hv4-e">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button>`).join("")}</nav></div>${hvPks(E)}`; },
     () => { const { mv, wv } = hvVids(), E = hvEnt(), D = hvDet(2), C = fzDs({ ...hxCats()[0], det: false }, 1)[0];
       const m = [hvVid(mv[0]), hvVid(wv[0]), C ? `<img class="fz-d${C.z ? " fz-z" : ""}" src="${C.src}" alt="">` : "", `<img class="fz-d" src="${D[0]}" alt="">`];
       return `<div class="hv5">${E.map((x, i) => `<button type="button" class="hv5-d" data-go="${x.h}"><span class="hv5-m">${m[i]}</span><span class="hv5-c"><small>${fzN(i)}</small><b>${x.t}</b><em>${x.s}</em></span></button>`).join("")}</div>
         <div class="hv5-top"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div>`; },
     () => { const { V } = hvVids(), E = hvEnt();
-      return `${hvFilms(V)}<div class="hv6"><h1 class="hv6-m" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1><div class="hv6-l">${E.map((x) => `<button type="button" data-go="${x.h}"><small>${x.s}</small><b>${x.t}</b></button>`).join("")}</div><div class="hv6-r"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div></div>`; },
+      return `${hvFilms(V)}<div class="hv6"><h1 class="hv6-m" aria-label="Istanbul Tekstil">Istanbul<br>Tekstil</h1><div class="hv6-l">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><small>${x.s}</small><b>${x.t}</b></button>`).join("")}</div><div class="hv6-r"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div></div>${hvPks(E)}`; },
     () => { const { V } = hvVids(), E = hvEnt();
       return `<div class="hv7"><div class="hv7-f">${hvFilms(V)}<div class="hv7-t"><p class="hv-st">${HTITLE}</p>${heroOwn()}</div></div><nav class="hv7-s">${E.map((x) => `<button type="button" data-go="${x.h}"><span class="hv7-m${x.g === "cols" ? " det" : ""}">${hvEImg(x)}</span><span><b>${x.t}</b><small>${x.s}</small></span>${ico("arrow")}</button>`).join("")}</nav></div>`; },
     () => { const E = hvEnt(), D = hvDet(5);
-      return `<div class="hv8">${D.map((s, i) => `<img class="hv8-i${i ? "" : " on"}" src="${s}" alt="" decoding="async">`).join("")}<i class="hv8-s"></i></div><div class="l1-t"><div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div><div class="l1-mk"><span class="l1-mkk">What we make</span>${hvMk(E)}</div></div>`; },
+      return `<div class="hv8">${D.map((s, i) => `<img class="hv8-i${i ? "" : " on"}" src="${s}" alt="" decoding="async">`).join("")}<i class="hv8-s"></i></div><div class="l1-t"><div class="l1-hl"><p>${HTITLE}</p>${heroOwn()}</div><div class="l1-mk"><div class="l1-peeks">${E.map(hvPeek).join("")}</div><span class="l1-mkk">What we make</span>${hvMk(E)}</div></div>`; },
     () => { const { mv, wv } = hvVids(), E = hvEnt(), D = hvDet(3);
-      const T = [[hvVid(mv[0]), "Menswear", "#/hub/men"], [`<img class="fz-d" src="${D[0]}" alt="">`, "Collections", "#/hub/collections"], [`<img class="fz-d" src="${D[1]}" alt="">`, "Collections", "#/hub/collections"], [hvVid(wv[0]), "Womenswear", "#/hub/women"], [`<img class="fz-d" src="${D[2]}" alt="">`, "Collections", "#/hub/collections"]];
-      return `<div class="hv9"><div class="hv9-t"><div><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul>${E.map((x) => `<li><button type="button" data-go="${x.h}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div>
-        ${T.map(([m, t, h]) => `<button type="button" class="hv9-m" data-go="${h}" aria-label="${t}">${m}<small>${t}</small></button>`).join("")}</div>`; },
+      const T = [[hvVid(mv[0]), "Menswear", "#/hub/men"], [`<img class="fz-d" src="${D[0]}" alt="">`, "Collections", "#/hub/collections"], [`<img class="fz-d" src="${D[1]}" alt="">`, "Collections", "#/hub/collections"], [hvVid(wv[0]), "Womenswear", "#/hub/women"]];
+      return `<div class="hv9"><div class="hv9-t"><div><span class="hv-eb">Istanbul Tekstil</span><p class="hv-st">${HTITLE}</p></div><ul>${E.map((x) => `<li><button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><small>${x.s}</small></button></li>`).join("")}</ul>${heroOwn()}</div>
+        ${T.map(([m, t, h]) => `<button type="button" class="hv9-m" data-go="${h}" aria-label="${t}">${m}<small>${t}</small></button>`).join("")}</div>${hvPks(E)}`; },
     () => { const E = hvEnt(), P = hvLeads(10), run = P.map((p) => `<img src="${p.src}" alt="" decoding="async">`).join("");
-      return `<div class="hv10"><div class="hv10-c"><span class="hv-eb">Istanbul Tekstil</span><p class="hv10-s">${HTITLE}</p>${heroOwn()}<nav class="hv10-e">${E.map((x) => `<button type="button" data-go="${x.h}"><b>${x.t}</b><sup>${x.n}</sup></button>`).join("<i>/</i>")}</nav></div>
-        <div class="hv10-m" aria-hidden="true"><div class="hv10-t">${run}${run}</div></div></div>`; }];
+      return `<div class="hv10"><div class="hv10-c"><span class="hv-eb">Istanbul Tekstil</span><p class="hv10-s">${hvLines(HTITLE, 3).map((l) => `<span>${l}</span>`).join("")}</p>${heroOwn()}<nav class="hv10-e">${E.map((x) => `<button type="button" data-go="${x.h}" data-l1g="${x.g}"><b>${x.t}</b><sup>${x.n}</sup></button>`).join("<i>/</i>")}</nav></div>
+        <div class="hv10-m" aria-hidden="true"><div class="hv10-t">${run}${run}</div></div></div>${hvPks(E)}`; }];
   const hvHero = () => { const n = hvGet("hero"); return n === 1 ? HVH[0]() : `<section class="l1-hero hv-h hv-h${n}" data-l1hero>${HVH[n - 1]()}</section>`; };
 
   /* ---------- Menswear and Womenswear ---------- */
@@ -7353,35 +7601,70 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const hvSec = (id, h, t, p, body, cls = "") => `<section class="fz-h hv-sec ${cls}" id="l1-${id}" data-sec="${id}"><header class="l1-st"><h2>${h ? `<button type="button" data-go="${h}">${t}</button>` : t}</h2><p>${p}</p></header>${body}</section>`;
   const hvGenSec = (body, cls) => { const G = groups(); return hvSec("gen", "", "Menswear & Womenswear", `${G[0].n} menswear and ${G[1].n} womenswear styles.`, body, cls); };
   const hvPG = (p, g) => `#/product/${p.id}/${g}`;
+  const hvVA = (h, t) => `<button type="button" class="fz-va" data-go="${h}">${t} ${ico("arrow")}</button>`;
+  const hvTile = (p, g, cls = "hv-tl") => `<button type="button" class="${cls}" data-go="${hvPG(p, g)}" style="--c:${p.color}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small></button>`;
+  const hvFG = () => `<div class="hv-fg">${groups().map((x, i) => `<div class="hv-fg-p fz-r" style="--ri:${i}"><header><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small>${hvVA(`#/hub/${x.g}`, "View all")}</header>
+      <div class="hv-fg-g">${hxPick(x.L, 4).map((p) => hvTile(p, x.g)).join("")}</div></div>`).join("")}</div>`;
   const HVG = [
     () => l1Gen(),
-    () => hvGenSec(`<div class="hv-g2">${groups().map((x, i) => `<button type="button" class="hv-g2-i fz-r" data-go="#/hub/${x.g}" style="--ri:${i}"><span class="hv-g2-m">${hxPick(x.L, 3).map((p) => `<span>${fzG(p)}</span>`).join("")}</span>
-        <span class="hv-g2-c"><i>${fzN(i)}</i><b>${x.t}</b><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small><em>View ${x.t.toLowerCase()} ${ico("arrow")}</em></span></button>`).join("")}</div>`),
-    () => hvGenSec(FZ.rails(hvDI())),
-    () => hvGenSec(FZ.diptych(hvDI())),
-    () => hvGenSec(groups().map((x, i) => `<section class="fz-rl hv-g5"><header><i>${fzN(i)}</i><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><small>${x.n} styles</small><button type="button" class="fz-va" data-go="#/hub/${x.g}">View all ${ico("arrow")}</button></header>
-        <div class="fz-lu" style="--n:7">${hxPick(x.L, 7).map((p) => `<button type="button" class="fz-lu-i" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}"><span class="fz-f">${fzG(p)}</span><b>${esc(p.cat)}</b></button>`).join("")}</div></section>`).join("")),
-    () => hvGenSec(FZ.covers(hvDI())),
-    () => { const G = groups();
-      return hvGenSec(`<div class="hv-g7" data-hvtab><nav>${G.map((x, i) => `<button type="button" data-hvt="${i}" class="${i ? "" : "on"}" data-h="#/hub/${x.g}"><b>${x.t}</b><sup>${x.n}</sup></button>`).join("")}<button type="button" class="fz-va" data-go="#/hub/${G[0].g}" data-hvall>View all ${ico("arrow")}</button></nav>
-        ${G.map((x, i) => `<div class="hv-g7-p${i ? "" : " on"}" data-hvtp="${i}"><div class="fz-sg">${hxPick(x.L, 8).map((p) => { const d = stillsOf(p)[0];
-          return `<button type="button" class="fz-sg-i" data-go="${hvPG(p, x.g)}"><span class="fz-f"><span class="fz-a">${fzG(p)}</span><span class="fz-b">${d ? fzD({ src: d.src }) : fzG(p)}</span></span><span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span></button>`; }).join("")}</div></div>`).join("")}</div>`); },
-    () => hvGenSec(`<div class="hv-g8">${groups().map((x) => { const C = CATS.map((c) => ({ c, L: x.L.filter((p) => p.cat === c) })).filter((c) => c.L.length).sort((a, b) => b.L.length - a.L.length);
-      return `<div class="hv-g8-c" data-fzx><button type="button" class="hv-g8-h" data-go="#/hub/${x.g}"><b>${x.t}</b><small>${x.n} styles</small></button>
-        <div class="hv-g8-v">${C.map((c, i) => `<button type="button" class="hv-g8-p${i ? "" : " on"}" data-fzp="${i}" data-go="#/set/${x.g}~cat-${slug(c.c)}" tabindex="-1" aria-hidden="true">${hxPick(c.L, 2).map((p) => `<span>${fzG(p)}</span>`).join("")}</button>`).join("")}</div>
-        <ol class="hv-g8-l">${C.map((c, i) => `<li><button type="button" data-go="#/set/${x.g}~cat-${slug(c.c)}" data-fzs="${i}" class="${i ? "" : "on"}"><b>${esc(c.c)}</b><small>${c.L.length}</small></button></li>`).join("")}</ol></div>`; }).join("")}</div>`),
-    () => { const I = []; groups().forEach((x) => { const P = hxPick(x.L, 3);
-        I.push({ t: x.t, L: x.L, h: `#/hub/${x.g}`, p: P[0], cap: `<span class="fz-cap"><b>${x.t}</b><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small></span>` });
-        P.slice(1).forEach((p) => I.push({ t: p.name, L: [], h: hvPG(p, x.g), p, cap: `<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span>` })); });
-      return hvGenSec(FZ.lookbook(I, (x) => fzG(x.p))); },
-    () => hvGenSec(`<div class="hv-g10">${groups().map((x, i) => `<div class="hv-g10-c"><button type="button" data-go="#/hub/${x.g}"><span class="hv-g10-w">${x.t}</span><span class="hv-g10-g">${hxPick(x.L, 3).map((p) => `<span>${fzG(p)}</span>`).join("")}</span>
-        <span class="hv-g10-x"><i>${fzN(i)} / 02</i><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small><em>View ${x.t.toLowerCase()} ${ico("arrow")}</em></span></button></div>`).join("")}</div>`, "hv-g10s")];
+    () => hvGenSec(hvFG(), "hv-fit"),
+    () => hvGenSec(`<div class="hv-bn">${groups().map((x) => { const P = hxPick(x.L, 3);
+      return `<button type="button" class="hv-tl hv-bn-a" data-go="#/hub/${x.g}" style="--c:${P[0].color}" aria-label="${x.t}">${fzG(P[0])}<span class="hv-bn-c"><b>${x.t}</b><small>${x.n} styles · ${hvTop(x.L, 3).join(", ")}</small><em>View ${x.t.toLowerCase()} ${ico("arrow")}</em></span></button>${P.slice(1).map((p) => hvTile(p, x.g)).join("")}`; }).join("")}</div>`, "hv-fit"),
+    () => hvGenSec(`<div class="hv-pl">${groups().map((x, i) => `<div class="hv-pl-r"><header><i>${fzN(i)}</i><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><small>${x.n} styles</small>${hvVA(`#/hub/${x.g}`, "View all")}</header>
+      <div class="hv-pl-g">${hxPick(x.L, 5).map((p) => `<button type="button" class="hv-plt" data-go="${hvPG(p, x.g)}" style="--c:${p.color}" aria-label="${esc(p.name)}"><span class="hv-plt-m">${fzG(p)}</span><span class="hv-plt-c"><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></span></button>`).join("")}</div></div>`).join("")}</div>`),
+    () => hvGenSec(`<div class="hv-lb">${groups().map((x, i) => `<div class="hv-lb-b fz-r" style="--ri:${i}"><div class="hv-lb-h"><small>${fzN(i)} — ${x.n} styles</small><button type="button" data-go="#/hub/${x.g}"><b>${x.t}</b></button><span>${hvTop(x.L, 3).join(", ")}</span>${hvVA(`#/hub/${x.g}`, "View all")}</div>
+      <div class="hv-lb-r">${hxPick(x.L, 6).map((p) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}">${fzG(p)}<small>${esc(p.cat)}</small></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"),
+    () => hvGenSec(hvFG(), "hv-fit hv-sm")];
 
-  /* ---------- Categories and Collections ---------- */
-  const hvCatSec = (f) => () => { const C = fzI(hxCats(), false); return hvSec("cats", "#/hub/categories", "Categories", `${C.length} categories across menswear and womenswear.`, FZ[f](C)); };
-  const hvColSec = (f) => () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, f === "bento" ? `<div class="hv-bento">${bento(K)}</div>` : FZ[f](K)); };
-  const HVC = [() => l1CatG(), ...["lineup", "rails", "shop", "diptych", "covers", "index", "slides", "lookbook", "swatch"].map(hvCatSec)];
-  const HVK = [() => l1ColR(), ...["campaign", "covers", "swatch", "diptych", "index", "slides", "bento", "shop", "lookbook"].map(hvColSec)];
+  /* ---------- Categories: the eight largest, in two rows ---------- */
+  const hvCI = () => hxCats().slice(0, 8);
+  const hvCard = (kind) => (x, i) => { const G = fzGs(x, 3), c = (G[0] || {}).color || "#ddd";
+    let m;
+    if (kind === "tint") m = `<span>${fzG(G[0])}</span>`;
+    else if (kind === "close") { const d = fzDs({ ...x, det: false }, 1)[0]; m = `<span class="hv-cc-d">${fzD(d)}</span><span class="hv-cc-p">${fzG(G[0])}</span>`; }
+    else m = G.map((p, k) => `<span style="--k:${k}" class="${k ? "" : "on"}">${fzG(p)}</span>`).join("") + (kind === "turn" ? `<i class="hv-cc-dots">${G.map((p, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</i>` : "");
+    return `<button type="button" class="hv-cc hv-cc-${kind} fz-r" data-go="${x.h}" style="--c:${c};--ri:${i % 4}" aria-label="${esc(x.t)}, ${x.L.length} styles"${kind === "turn" ? " data-hvturn" : ""}>${kind === "num" ? `<i class="hv-cc-n">${fzN(i)}</i>` : ""}<span class="hv-cc-m n${G.length}">${m}</span>
+      <span class="hv-cc-t"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; };
+  const hvCatsK = (kind, cls = "") => () => { const all = hxCats(), I = hvCI();
+    return hvSec("cats", "#/hub/categories", "Categories", `${all.length} categories across menswear and womenswear.`, `<div class="hv-cg">${I.map(hvCard(kind)).join("")}</div><div class="hv-more">${hvVA("#/hub/categories", `All ${all.length} categories`)}</div>`, `hv-fit hv-cats ${cls}`); };
+  const HVC = [hvCatsK("grid"), hvCatsK("fan"), hvCatsK("lead"), hvCatsK("tint"), hvCatsK("close"), hvCatsK("num"), hvCatsK("turn"), hvCatsK("stack"), hvCatsK("grid", "hv-sm")];
+
+  /* ---------- Collections: each one fits on a screen ---------- */
+  const hvKI = () => hxCols().filter((k) => k.h !== "#/set/all");
+  const hvKD = (x, n = 1) => hxCD(x).slice(0, n).map((f) => f.src);
+  const hvKCap = (x, i) => `<span class="hv-kc">${i != null ? `<i>${fzN(i)}</i>` : ""}<b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>`;
+  const hvKImg = (src) => src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : "";
+  const hvColsK = (body, cls = "") => () => { const K = hxCols();
+    return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, body(hvKI()), `hv-fit hv-cols ${cls}`); };
+  const HVKB = {};
+  const HVK = [() => l1ColR(), () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, `<div class="hv-bento">${bento(K)}</div>`); },
+    () => { const K = fzI(hxCols(), true); return hvSec("cols", "#/hub/collections", "Collections", `${K.length} collections of prints, textures, washes and details.`, FZ.shop(K)); },
+    /* mosaic */
+    hvColsK(HVKB.mosaic = (K, n = 12) => `<div class="hv-km">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join("")}</div>`),
+    /* accordion */
+    hvColsK(HVKB.accordion = (K, n = 9) => `<div class="hv-ka">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="${i ? "" : "on"}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>`),
+    /* contact sheet */
+    hvColsK(HVKB.sheet = (K, n = 12) => `<div class="hv-ks">${K.slice(0, n).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 6}"><span>${hvKImg(hvKD(x)[0])}</span>${hvKCap(x, i)}</button>`).join("")}</div>`),
+    /* feature */
+    hvColsK(HVKB.feature = (K, n = 9) => { const L = K.slice(0, n);
+      return `<div class="hv-kf" data-hvkf><div class="hv-kf-big">${L.map((x, i) => `<button type="button" data-go="${x.h}" data-kfb="${i}" class="${i ? "" : "on"}" tabindex="${i ? -1 : 0}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>
+        <div class="hv-kf-g">${L.map((x, i) => `<button type="button" data-go="${x.h}" data-kfs="${i}" class="${i ? "" : "on"}" aria-label="${esc(x.t)}">${hvKImg(hvKD(x, 2)[1] || hvKD(x)[0])}<small>${esc(x.t)}</small></button>`).join("")}</div></div>`; }),
+    /* sample cards */
+    hvColsK(HVKB.cards = (K, n = 8) => `<div class="hv-kp">${K.slice(0, n).map((x, i) => { const C = [...new Set(facesOf(x, 8).map((p) => p.color).filter(Boolean))].slice(0, 5);
+      return `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}"><span class="hv-kp-m">${hvKImg(hvKD(x)[0])}</span><span class="hv-kp-l"><i>${fzN(i)}</i><b>${esc(x.t)}</b><small>${x.L.length} styles</small><span class="hv-kp-c">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span></span></button>`; }).join("")}</div>`),
+    /* moving rows */
+    hvColsK(HVKB.rows = (K) => { const row = (L) => L.map((x) => `<button type="button" data-go="${x.h}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join(""), a = K.filter((x, i) => i % 2 === 0), b = K.filter((x, i) => i % 2);
+      return `<div class="hv-kr"><div class="hv-kr-r"><div class="hv-kr-t">${row(a)}${row(a)}</div></div><div class="hv-kr-r rev"><div class="hv-kr-t">${row(b)}${row(b)}</div></div></div>`; }),
+    /* names */
+    hvColsK(HVKB.names = (K) => `<div class="hv-kn" data-hvkn><div class="hv-kn-bg" aria-hidden="true">${K.map((x, i) => `<img data-knb="${i}" src="${hvKD(x)[0]}" alt="" loading="lazy" decoding="async">`).join("")}</div>
+      <p>${K.map((x, i) => `<button type="button" data-go="${x.h}" data-kn="${i}">${esc(x.t)}<sup>${x.L.length}</sup></button>`).join("<i>/</i>")}</p></div>`),
+    /* swatch and garment */
+    hvColsK(HVKB.swatch = (K, n = 8) => `<div class="hv-kg">${K.slice(0, n).map((x, i) => { const g = fzGs(x, 1)[0];
+      return `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 4}"><span class="hv-kg-d">${hvKImg(hvKD(x)[0])}</span><span class="hv-kg-g">${fzG(g)}</span>${hvKCap(x)}</button>`; }).join("")}</div>`),
+    /* strip */
+    hvColsK(HVKB.strip = (K) => `<div class="hv-kt" data-noscroll-x>${K.map((x, i) => `<button type="button" data-go="${x.h}">${hvKImg(hvKD(x)[0])}${hvKCap(x, i)}</button>`).join("")}</div>`),
+    /* moodboard */
+    hvColsK(HVKB.board = (K) => `<div class="hv-kb">${K.slice(0, 10).map((x, i) => `<button type="button" data-go="${x.h}" class="fz-r" style="--ri:${i % 5}">${hvKImg(hvKD(x)[0])}${hvKCap(x)}</button>`).join("")}</div>`)];
   const hvBody = () => HVG[hvGet("gen") - 1]() + HVC[hvGet("cats") - 1]() + HVK[hvGet("cols") - 1]();
 
   /* ---------- wiring, and the bar at the bottom ---------- */
@@ -7390,6 +7673,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     /* Menswear and Womenswear in tabs */
     $$("[data-hvtab]", pg).forEach((t) => t.addEventListener("click", (e) => { const b = e.target.closest("[data-hvt]"); if (!b) return; e.stopPropagation();
       $$("[data-hvt]", t).forEach((x) => x.classList.toggle("on", x === b)); $$("[data-hvtp]", t).forEach((p) => p.classList.toggle("on", p.dataset.hvtp === b.dataset.hvt)); $("[data-hvall]", t).dataset.go = b.dataset.h; }));
+    /* the three pictures for Menswear, Womenswear, Categories and Collections rise in next to the word you point at */
+    const hero = $("[data-l1hero].hv-h", pg), pk = hero && $(".hv-pks", hero);
+    if (pk) { const mode = { 3: "side", 9: "side", 10: "below" }[hvGet("hero")] || "above";
+      const place = (b) => { const H = hero.getBoundingClientRect(), R = ($("b", b) || b).getBoundingClientRect(), w = pk.offsetWidth, h = pk.offsetHeight; let x, y, j = "flex-start";
+        if (mode === "side") { const col = b.closest(".hv3-l, .hv9-t").getBoundingClientRect(); x = col.right - H.left + 28; y = R.top - H.top + R.height / 2 - h * .6; }
+        else { x = R.left - H.left; if (x + w > H.width - 24) { x = R.right - H.left - w; j = "flex-end"; } y = mode === "below" ? R.bottom - H.top + 18 : R.top - H.top - h - 18; if (y < 64) y = R.bottom - H.top + 18; }
+        pk.style.left = Math.max(16, Math.min(H.width - w - 16, x)) + "px"; pk.style.top = Math.max(56, Math.min(H.height - h - 16, y)) + "px"; pk.style.setProperty("--pj", j); };
+      $$("[data-l1g]", hero).forEach((b) => { b.addEventListener("pointerenter", () => place(b)); b.addEventListener("focus", () => place(b)); }); }
+    /* a category card turns through its three garments while you point at it */
+    $$("[data-hvturn]", pg).forEach((c) => { let t = 0; const sp = $$(".hv-cc-m > span", c), dt = $$(".hv-cc-dots i", c); let k = 0;
+      const to = (n) => { k = n % sp.length; sp.forEach((x, i) => x.classList.toggle("on", i === k)); dt.forEach((x, i) => x.classList.toggle("on", i === k)); };
+      c.addEventListener("pointerenter", () => { if (sp.length > 1) { to(k + 1); t = setInterval(() => to(k + 1), 1100); } }); c.addEventListener("pointerleave", () => { clearInterval(t); to(0); }); });
+    hvKWire(pg);
     /* close-ups take turns in the opening */
     const ci = $$(".hv8-i", pg); if (ci.length > 1 && !SRM) { let k = 0; const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); ci[k].classList.remove("on"); k = (k + 1) % ci.length; ci[k].classList.add("on"); }, 6000); }
     /* the bar */
@@ -7399,9 +7695,43 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       ["gen", "cats", "cols"].forEach((k) => { const e = el(k); if (e && e.getBoundingClientRect().top < mid) best = k; }); return best; };
     let cur = "";
     const draw = () => { const k = which(); if (k === cur) return; cur = k; const n = hvGet(k), lab = HVS.find((x) => x[0] === k)[1];
-      bar.innerHTML = `<button type="button" class="hvb-s" data-hvsheet title="All variants"><small>Section</small><b>${lab}</b></button><span class="hvb-v"><button type="button" class="hvb-a" data-hvp="-1" aria-label="Previous variant">${ico("l")}</button><span class="hvb-n"><small>Variant ${fzT(n)} / 10</small><b>${esc(HVL[k][n - 1][0])}</b></span><button type="button" class="hvb-a" data-hvp="1" aria-label="Next variant">${ico("r")}</button></span>`; };
+      bar.innerHTML = `<button type="button" class="hvb-s" data-hvsheet title="All variants"><small>Section</small><b>${lab}</b></button><span class="hvb-v"><button type="button" class="hvb-a" data-hvp="-1" aria-label="Previous variant">${ico("l")}</button><span class="hvb-n"><small>Variant ${fzT(n)} / ${fzT(HVL[k].length)}</small><b>${esc(HVL[k][n - 1][0])}</b></span><button type="button" class="hvb-a" data-hvp="1" aria-label="Next variant">${ico("r")}</button></span>`; };
     draw(); let raf = 0; pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
     bar.addEventListener("click", (e) => { const p = e.target.closest("[data-hvp]"); if (p) return hvSet(cur, hvGet(cur) + +p.dataset.hvp); if (e.target.closest("[data-hvsheet]")) homeSheet(); }); }
+
+  /* collections: the feature board, the names over their close-ups, the strip you drag */
+  function hvKWire(pg) {
+    $$("[data-hvkf]", pg).forEach((f) => { const B = $$("[data-kfb]", f), Sm = $$("[data-kfs]", f);
+      const to = (i) => { B.forEach((b) => { const on = b.dataset.kfb === i; b.classList.toggle("on", on); b.tabIndex = on ? 0 : -1; }); Sm.forEach((b) => b.classList.toggle("on", b.dataset.kfs === i)); };
+      Sm.forEach((b) => { b.addEventListener("pointerenter", () => to(b.dataset.kfs)); b.addEventListener("focus", () => to(b.dataset.kfs)); }); });
+    $$("[data-hvkn]", pg).forEach((w) => { const bg = $$("[data-knb]", w);
+      const to = (i) => { w.classList.toggle("hov", i != null); bg.forEach((im) => im.classList.toggle("on", im.dataset.knb === i)); };
+      $$("[data-kn]", w).forEach((b) => { b.addEventListener("pointerenter", () => to(b.dataset.kn)); b.addEventListener("focus", () => to(b.dataset.kn)); b.addEventListener("pointerleave", () => to(null)); b.addEventListener("blur", () => to(null)); }); });
+    $$(".hv-kt", pg).forEach((r) => { shelfDrag(r); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); }); }
+
+  /* =================== Sub-home pages: which layouts each page offers ===================
+     Menswear and Womenswear share one list, Categories has its own, Collections its own.
+     New for Menswear and Womenswear: grids where each category shows three garments standing together.
+     New for Collections: grids of close-ups, borrowed from the product home. */
+  const TRIO = [["trio", "Three together", "Every category edge to edge; three of its garments standing side by side"],
+    ["trios", "Three, stepped", "The middle garment in front and larger, one either side"],
+    ["triol", "Lead and two", "One large garment, two small ones stacked beside it"],
+    ["triof", "Fanned", "Three garments fanned out from one point"],
+    ["triot", "Three on a tint", "Three garments on a ground tinted with their colour"]];
+  const HUBKL = [["kmosaic", "Mosaic", "Close-ups edge to edge, the first one large"], ["ksheet", "Contact sheet", "Small squares in rows, names below"],
+    ["kcards", "Sample cards", "A close-up with a label: name, styles and the colours"], ["kswatch", "Swatch and garment", "A close-up with one of its garments standing in front"],
+    ["kfeature", "Feature", "One large close-up; point at the small ones to change it"], ["kaccordion", "Accordion", "Tall slices side by side; the one you point at opens"]];
+  const hubList = (k) => { const all = [...LAYOUTS.hub, ...BENTO, ...TRIO, ...HUBKL], pick = (ks) => ks.map((x) => all.find((y) => y[0] === x)).filter(Boolean);
+    if (k === "collections") return pick(["bentof", "bentom", "index", ...HUBKL.map((x) => x[0])]);
+    if (k === "categories") return pick(["gridf", "plates", "shelves", "index"]);
+    return pick(["gridf", "bentof", "bentom", "plates", "shelves", "index", ...TRIO.map((x) => x[0])]); };
+  const hubTrio = (kind) => (I) => `<div class="hx-t3 hx-t3-${kind}">${I.map((x, i) => { const F = facesOf(x, 3).filter((p) => p && p.src);
+    return `<button type="button" class="hx-t3c" data-go="${x.h}" style="--c:${(F[0] || {}).color || "#ddd"}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-t3m n${F.length}">${F.map((p, k) => `<span style="--k:${k}"><img src="${p.src}" alt="" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></span>`).join("")}</span>
+      <span class="hx-t3l"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; }).join("")}</div>`;
+  TRIO.forEach(([k]) => { HL5[k] = hubTrio(k); });
+  const hubK = (f, cls) => (I) => `<div class="hv-cols hx-kw ${cls}">${HVKB[f](I.filter((x) => x.h !== "#/set/all"), 99)}</div>`;
+  HL5.kmosaic = hubK("mosaic", "hx-kw-m"); HL5.ksheet = hubK("sheet", "hx-kw-s"); HL5.kcards = hubK("cards", "hx-kw-c");
+  HL5.kswatch = hubK("swatch", "hx-kw-g"); HL5.kfeature = hubK("feature", "hx-kw-f"); HL5.kaccordion = hubK("accordion", "hx-kw-a");
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

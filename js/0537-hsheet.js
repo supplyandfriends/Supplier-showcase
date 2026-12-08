@@ -5,7 +5,7 @@
   NAV_OFF.on = true;
   { const b = $("#burger"); if (b) { b.innerHTML = window.CS_MARK || ""; b.setAttribute("aria-label", "Show menu"); b.title = "Show menu"; } }
   const hsetBtn = () => { let b = $("#hset"); if (!b) { b = document.createElement("button"); b.id = "hset"; b.type = "button"; b.className = "hset";
-      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", homeSheet); } return b; };
+      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => parse().name === "people" ? peopleSheet() : homeSheet()); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
   function homeSheet() {
     const v = curHome(), all = LAYOUTS.prodHome, main = all.filter((x) => !x[3]), fams = [...new Set(all.map((x) => x[3]).filter(Boolean))];
     const lo = ([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-hl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`;

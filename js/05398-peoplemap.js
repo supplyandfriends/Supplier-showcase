@@ -14,9 +14,9 @@
   const pmCurve = (a, b, bend = .22) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
     return `M${a[0].toFixed(0)} ${a[1].toFixed(0)}Q${(mx - dy * bend).toFixed(0)} ${(my + dx * bend).toFixed(0)} ${b[0].toFixed(0)} ${b[1].toFixed(0)}`; };
   const pmFace = (p, x, y, cls = "") => { const t = pmTeams(p).map((t) => t.label).join(" · ");
-    return `<button type="button" class="pm-f${cls}" style="${pmPt(x, y)}" data-pid="${p.id}">${face(p, "pm-ph")}<span class="pm-c"><b>${esc(p.name)}</b><small>${esc(p.role)}</small>${t ? `<i>${esc(t)}</i>` : ""}</span></button>`; };
+    return `<button type="button" class="pm-f${cls}${y > TRK.h * .55 ? " up" : ""}${x > TRK.w * .8 ? " lf" : x < TRK.w * .2 ? " rt" : ""}" style="${pmPt(x, y)}" data-pid="${p.id}">${face(p, "pm-ph")}<span class="pm-c">${face(p, "pm-cp")}<b>${esc(p.name)}</b><small>${esc(p.role)}</small>${t ? `<i>${esc(t)}</i>` : ""}</span></button>`; };
   const pmMap = (kind) => kind === "dots"
-    ? `<svg class="pm-map" viewBox="0 0 ${TRK.w} ${TRK.h}" aria-hidden="true">${TRK.dots.split(" ").map((d) => { const [x, y] = d.split(","); return `<circle cx="${x}" cy="${y}" r="2.2"/>`; }).join("")}</svg>`
+    ? `<svg class="pm-map" viewBox="0 0 ${TRK.w} ${TRK.h}" aria-hidden="true">${TRK.dots.split(" ").map((d) => { const [x, y] = d.split(","); return `<circle cx="${x}" cy="${y}" r="1.3"/>`; }).join("")}</svg>`
     : `<svg class="pm-map pm-out" viewBox="0 0 ${TRK.w} ${TRK.h}" aria-hidden="true"><path d="${TRK.d}"/></svg>`;
   const pmPin = (label) => `<span class="pm-pin" style="${pmPt(TRK.ist[0], TRK.ist[1])}"><i></i>${label ? `<b>${label}</b>` : ""}</span>`;
   const pmLines = (ls) => `<svg class="pm-ln" viewBox="0 0 ${TRK.w} ${TRK.h}" aria-hidden="true">${ls.map(([d, c, k]) => `<path d="${d}" stroke="${c}"${k ? ` data-k="${k}"` : ""}/>`).join("")}</svg>`;

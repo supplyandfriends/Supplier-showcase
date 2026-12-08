@@ -3605,3 +3605,19 @@ html .page > .pe.pe-mapn button.pm-f img, html .page > .pe.pe-mapi button.pm-f i
 .pm-c3 .pm-f:hover { animation-play-state: paused; }
 @keyframes pm-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @media (prefers-reduced-motion: reduce) { .pm-c3 .pm-f, .pm-pin i, .pmap.hot .pm-ln path.on { animation: none; } }
+
+/* =================== People map: quieter map, cards on hover =================== */
+.pm-map circle { fill: color-mix(in srgb, var(--ink, #111) 9%, transparent); }
+.pm-map.pm-out path { fill: color-mix(in srgb, var(--ink, #111) 2.2%, transparent); }
+.pm-ln path { stroke-width: 3; stroke-dasharray: 0 8; opacity: .75; }
+html .pe .pm-f:hover .pm-ph { transform: none; box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+html .pe .pm-f .pm-c { left: 50%; top: -12px; bottom: auto; width: 210px; margin: 0; padding: 0 0 14px; gap: 3px; white-space: normal; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 0; box-shadow: 0 22px 50px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.05); z-index: 2; }
+html .pe .pm-f.up .pm-c { top: auto; bottom: -12px; transform-origin: 50% 100%; transform: translate(-50%, -8px) scale(.96); }
+html .pe .pm-f.lf .pm-c { left: auto; right: -12px; translate: 50% 0; }
+html .pe .pm-f.rt .pm-c { left: -12px; translate: -50% 0; }
+html .pe .pm-f:hover .pm-c, html .pe .pm-f.own:hover .pm-c { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+html .pe .pm-f .pm-cp { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 10px; background: color-mix(in srgb, var(--ink, #111) 4%, transparent); }
+html .pe .pm-f .pm-cp img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; transform: scale(1.06); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+html .pe .pm-f:hover .pm-cp img { transform: scale(1) !important; }
+html .pe .pm-f .pm-c b, html .pe .pm-f .pm-c small, html .pe .pm-f .pm-c i { padding: 0 14px; text-align: left; }
+html .pe .pm-f .pm-c b { font-size: 15px; }

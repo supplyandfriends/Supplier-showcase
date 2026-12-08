@@ -4111,3 +4111,60 @@ html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { pad
 .sx-ft::after { content: ""; position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(var(--ftp, 0)); transform-origin: 0 50%; opacity: .8; }
 .sx-ft-s button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sx-tb-r button, .sx-fr2 li > button, .sx-pk3 span { transition: none; } .sx-tb-r button:hover { transform: none; } }
+
+/* ===== Explore all: flowing grids ===== */
+.sxf { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); align-items: start; }
+.sxf-col { display: grid; gap: inherit; will-change: transform; transform-origin: 50% 50%; }
+.sxf .sxf-i { margin: 0; }
+.sxf-c { display: grid; gap: 10px; opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+.sxf-c.in { opacity: 1; transform: none; }
+.sxf-cap { margin: 0; display: grid; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--ink); } .sxf-cap small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+/* 1, Grid: rises in with a little depth */
+.sxf-grid { gap: 12px; padding: 8px 64px 80px; perspective: 1400px; }
+.sxf-grid .sxf-c { transform: perspective(1000px) translateY(70px) rotateX(16deg) scale(.96); transform-origin: 50% 100%; transition: opacity 1s var(--ease), transform 1.3s var(--ease); transition-delay: calc(var(--ci, 0) * 0s); }
+.sxf-grid .sxf-col:nth-child(2n) .sxf-c { transition-delay: .06s; }
+.sxf-grid .sxf-c.in { transform: none; }
+/* 5, Uneven with margins; 6, Even with margins; 8, Uneven frames */
+.sxf-uneven { gap: 48px 40px; padding: 16px 64px 96px; } .sxf-uneven .sxf-col { gap: 48px; }
+.sxf-even { gap: 40px 24px; padding: 16px 64px 96px; } .sxf-even .sxf-col { gap: 40px; }
+.sxf-frames { gap: 32px 14px; padding: 16px 64px 96px; } .sxf-frames .sxf-col { gap: 32px; }
+.sxf-frames .sxf-i { background: var(--sh1); }
+/* 7, Uneven edge to edge */
+.sxf-edge { gap: 2px; padding: 0 0 2px; } .sxf-edge .sxf-col { gap: 2px; }
+.page.sx-v-edge .mx-bar { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .sxf-c, .sxf-grid .sxf-c { opacity: 1; transform: none; transition: none; } }
+
+/* ===== By topic: Wall on the page, square and quiet ===== */
+.page.sx-old-wall .wall-rail { background: none; border-radius: 0; box-shadow: none; padding: 8px 0 0; }
+.page.sx-old-wall .wall-info h2 { font-weight: 500; letter-spacing: -.035em; }
+.page.sx-old-wall .wall-steps button { border-radius: 0; padding: 0; height: 34px; color: var(--label); background: none !important; box-shadow: none !important; transition: color .25s, padding .35s var(--ease); }
+.page.sx-old-wall .wall-steps button:hover { color: var(--ink); padding-left: 6px; }
+.page.sx-old-wall .wall-steps button[aria-current="true"] { color: var(--ink); font-weight: 500; padding-left: 14px; position: relative; }
+.page.sx-old-wall .wall-steps button[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: currentColor; }
+.page.sx-old-wall .wall-rail .btn { border-radius: 0; background: var(--inv); color: var(--invc); box-shadow: none; }
+.page.sx-old-wall .wall-sec h3 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
+.page.sx-old-wall .tight button, .page.sx-old-wall .tight img { border-radius: 0 !important; }
+/* ===== By topic: Atlas as a mood board, no ground colour ===== */
+.page.sx-old-atlas .mx-bar { margin-left: 0; padding-left: 64px !important; }
+.page.sx-old-atlas .atlas { background: none; border-radius: 0; }
+.page.sx-old-atlas .at-c { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.page.sx-old-atlas .at-c header b { font-size: 34px; letter-spacing: -.035em; }
+.page.sx-old-atlas .at-g { gap: 14px; }
+.page.sx-old-atlas .at-g button { border-radius: 0; background: var(--sh1); box-shadow: 0 10px 26px rgba(0,0,0,.14); transition: transform .5s var(--ease), box-shadow .5s; }
+.page.sx-old-atlas .at-g button:nth-child(3n+1) { transform: rotate(-1.6deg) translateY(4px); }
+.page.sx-old-atlas .at-g button:nth-child(3n+2) { transform: rotate(1.1deg); }
+.page.sx-old-atlas .at-g button:nth-child(4n) { transform: rotate(2deg) translateY(-6px); }
+.page.sx-old-atlas .at-g button:nth-child(5n) { transform: rotate(-.8deg) translateY(8px) scale(1.04); z-index: 1; }
+.page.sx-old-atlas .at-g button:hover { transform: rotate(0) scale(1.08); box-shadow: 0 20px 40px rgba(0,0,0,.22); z-index: 2; }
+.page.sx-old-atlas .at-places, .page.sx-old-atlas .at-zoom, .page.sx-old-atlas .at-places button, .page.sx-old-atlas .at-zoom button { border-radius: 0 !important; }
+/* ===== By topic: Carousel with no frame ===== */
+.page.sx-old-carousel .cr { background: none; border-radius: 0; overflow: visible; }
+.page.sx-old-carousel .cr-bg, .page.sx-old-carousel .cr::after { display: none; }
+.page.sx-old-carousel .cr-card { border-radius: 0; background: var(--sh1); box-shadow: 0 24px 50px rgba(0,0,0,.18); }
+.page.sx-old-carousel .cr-card.is-front { box-shadow: 0 34px 70px rgba(0,0,0,.25); }
+.page.sx-old-carousel .cr-cap { color: var(--ink); } .page.sx-old-carousel .cr-cap .eyebrow { color: var(--label); } .page.sx-old-carousel .cr-cap p { text-shadow: none; color: var(--ink); }
+.page.sx-old-carousel .cr-bar { border-radius: 0; background: var(--sh2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.page.sx-old-carousel .cr-bar .ib { border-radius: 0; background: none !important; color: var(--ink); }
+.page.sx-old-carousel .cr-pl button { border-radius: 0; color: var(--label); } .page.sx-old-carousel .cr-pl button:hover { color: var(--ink); }
+.page.sx-old-carousel .cr-pl button[aria-current="true"] { background: var(--inv); color: var(--invc); }
+.page.sx-old-carousel .cr-n { color: var(--label); }

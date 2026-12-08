@@ -162,38 +162,52 @@
     bar.addEventListener("click", (e) => { const p = e.target.closest("[data-sxp]"); if (p) return sxSet(cur, sxGet(cur) + +p.dataset.sxp); if (e.target.closest("[data-sxsheet]")) sxSheet(); }); }
 
   /* ---------- inner pages: everything, choose a topic, one topic ---------- */
-  const SXV = [["grid", "Grid", "Every photo and film at its own shape"], ["reels", "Reels", "One at a time at full height, snapping as you scroll"], ["squares", "Squares", "An even grid of squares, edge to edge"],
-    ["bleed", "Full bleed", "One photo per screen, the caption over it"], ["strip", "Film strip", "One at a time, large, with a strip to choose from"], ["rows", "Rows", "Tight rows of even height, edge to edge"]];
-  const SXV_T = [...SXV, ["notes", "Wall with notes", "The topic's notes on the left, its photos on the right"]];
-  const SXC = [["cards", "Tall cards", "Every topic as a tall card, side by side"], ["rooms", "Rooms", "Every topic fills the screen"], ["cards3d", "Tilting cards", "Cards that tilt toward the pointer"],
-    ["full", "Full screen", "One topic at a time; large tabs along the bottom"], ["editorial", "Editorial", "Wide margins, one topic per row"], ["wall", "Wall", "Explainer on the left, photos on the right"],
-    ["morph", "Morph", "The photos rearrange as you choose a topic"], ["atlas", "Atlas", "Every photo on one plane; zoom and pan"], ["carousel", "Carousel", "A curved carousel; the colour follows the photo in front"], ["library", "Library", "Every photo in a masonry index"]];
+  const SXV = [["grid", "Grid", "Columns at each photo's own shape that glide, trail and tilt a little as you scroll"], ["reels", "Reels", "One at a time at full height, snapping as you scroll"],
+    ["squares", "Squares", "An even grid of squares, edge to edge"], ["bleed", "Full bleed", "One photo per screen, the caption over it"],
+    ["uneven", "Uneven, with margins", "Each photo at its own shape, wide margins and gaps, captions underneath"], ["even", "Even, with margins", "One shape for every photo, wide margins, captions underneath"],
+    ["edge", "Uneven, edge to edge", "Each photo at its own shape, filling the screen with a hairline gap"], ["frames", "Uneven frames", "Frames of three heights packed into columns, as in the product listing"]];
+  const SXV_T = SXV;
+  const SXC = [["cards", "Tall cards", "Every topic as a tall card, side by side"], ["rooms", "Rooms", "Every topic fills the screen"], ["wall", "Wall", "The topic on the left, its photos on the right"],
+    ["atlas", "Atlas", "A mood board of every topic; zoom and pan"], ["carousel", "Carousel", "A curved carousel on the page, no frame"],
+    ["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["editorial", "Editorial", "Wide margins, one topic per row"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
   const sxPV = (k, L) => { const v = (S.L.sxp || {})[k]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
   const sxPS = (k) => (v) => { S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save(); route(); };
 
   const sxSquares = (L) => `<div class="sx-sq">${L.map(({ m, d }, j) => `<button type="button" class="mx-t sx-sq-i" data-j="${j}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}<span class="mx-cap"><i>${esc(d.label)}</i><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`;
-  const sxRows = (L) => `<div class="sx-rw">${L.map(({ m, d }, j) => `<button type="button" class="mx-t sx-rw-i" data-j="${j}" style="--w:${(m.w / m.h).toFixed(3)}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}<span class="mx-cap"><i>${esc(d.label)}</i><b>${esc(m.caption)}</b></span></button>`).join("")}<i class="sx-rw-end"></i></div>`;
   const sxBleed = (L) => `<div class="sx-bl">${L.map(({ m, d }, j) => `<section class="sx-bl-s">${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>` : img(m, { lazy: j > 1 })}
       <div class="sx-bl-t"><small>${pad2(j + 1)} / ${pad2(L.length)} · ${esc(d.label)}</small><b>${esc(m.caption)}</b><button type="button" class="mx-ro" data-j="${j}">${m.type === "video" ? "Watch larger" : "View larger"} ${ico("arrow")}</button></div></section>`).join("")}</div>`;
-  const sxStrip = (L) => `<div class="sx-fs"><div class="sx-fs-st"></div><div class="sx-fs-c"><small></small><b></b></div><div class="sx-fs-s">${L.map(({ m }, j) => `<button type="button" data-fj="${j}">${img(m, { small: true })}${m.type === "video" ? `<i>${ico("play")}</i>` : ""}</button>`).join("")}</div></div>`;
-  function sxStripWire(pg, L) { const st = $(".sx-fs", pg); if (!st) return; let k = 0;
-    const show = (j) => { k = (j + L.length) % L.length; const { m, d } = L[k];
-      $(".sx-fs-st", pg).innerHTML = m.type === "video" ? `<video controls autoplay muted loop playsinline poster="${m.poster}" src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(m.caption)}">`;
-      $(".sx-fs-c small", pg).textContent = `${pad2(k + 1)} / ${pad2(L.length)} · ${d.label}`; $(".sx-fs-c b", pg).textContent = m.caption;
-      $$("[data-fj]", pg).forEach((b) => b.setAttribute("aria-current", String(+b.dataset.fj === k))); $(`[data-fj="${k}"]`, pg)?.scrollIntoView({ block: "nearest", inline: "center", behavior: RM ? "auto" : "smooth" }); };
-    $$("[data-fj]", pg).forEach((b) => b.addEventListener("click", () => show(+b.dataset.fj)));
-    $(".sx-fs-st", pg).addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); if (e.target.tagName === "IMG") show(k + (e.clientX - r.left > r.width / 2 ? 1 : -1)); });
-    pg._keys = (e) => { if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1); }; show(0); }
+  /* ---------- flowing grids: columns built to the screen, a gentle rise as tiles arrive, silky scrolling ---------- */
+  const SXFL = { grid: { c: [5, 4, 3, 2], cap: "over", fx: 1 }, uneven: { c: [3, 3, 2, 2], cap: "under" }, even: { c: [4, 4, 3, 2], ar: [[4, 5]], cap: "under" },
+    edge: { c: [5, 4, 3, 2], cap: "over" }, frames: { c: [4, 4, 3, 2], ar: [[4, 5], [1, 1], [3, 4], [4, 5], [3, 4], [1, 1]], cap: "under" } };
+  function sxFlow(pg, L, v, showTopic) { const C = SXFL[v], box = $(".sxf", pg); let n = 0;
+    const colsFor = (W) => C.c[W >= 1500 ? 0 : W >= 1100 ? 1 : W >= 700 ? 2 : 3];
+    const draw = () => { const W = box.clientWidth || pg.clientWidth; n = colsFor(W); const cols = Array.from({ length: n }, () => []), hs = new Array(n).fill(0);
+      L.forEach(({ m, d }, j) => { const ar = C.ar ? C.ar[j % C.ar.length] : [m.w, m.h], i = C.ar && C.ar.length === 1 ? j % n : hs.indexOf(Math.min(...hs)); hs[i] += ar[1] / ar[0];
+        cols[i].push(`<div class="sxf-c"><button type="button" class="mx-t sxf-i" data-j="${j}" style="--ar:${ar[0]}/${ar[1]}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}
+          ${C.cap === "over" ? `<span class="mx-cap">${showTopic ? `<i>${esc(d.label)}</i>` : ""}<b>${esc(m.caption)}</b></span>` : ""}</button>${C.cap === "under" ? `<p class="sxf-cap">${showTopic ? `<small>${esc(d.label)}</small>` : ""}<span>${esc(m.caption)}</span></p>` : ""}</div>`); });
+      box.style.setProperty("--n", n); box.innerHTML = cols.map((c, i) => `<div class="sxf-col" style="--ci:${i}">${c.join("")}</div>`).join("");
+      watchFilms(box);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: pg, rootMargin: "0px 0px -6% 0px" });
+      $$(".sxf-c", box).forEach((c) => io.observe(c)); };
+    requestAnimationFrame(draw);
+    let rw = 0; new ResizeObserver(() => { const W = box.clientWidth; if (W && W !== rw) { const had = rw; rw = W; if (had && colsFor(W) !== n) draw(); } }).observe(box);
+    silk(pg); if (RM) return;
+    /* the columns trail behind fast scrolling and lean back a touch, then settle */
+    let last = pg.scrollTop, vel = 0, raf = 0, lag = [], tilt = 0;
+    const tick = () => { raf = 0; if (!pg.isConnected) return; const y = pg.scrollTop, cols = $$(".sxf-col", box), mid = (cols.length - 1) / 2; vel += (y - last - vel) * .2; last = y;
+      tilt += (clampN(-vel * (C.fx ? .22 : 0), -7, 7) - tilt) * .14; let moving = Math.abs(vel) > .02 || Math.abs(tilt) > .02;
+      cols.forEach((c, i) => { const t = clampN(vel * ((C.fx ? 1.1 : .6) + Math.abs(i - mid) * (C.fx ? .7 : .35)), -40, 40); lag[i] = (lag[i] || 0) + (t - (lag[i] || 0)) * .14; if (Math.abs(lag[i]) > .05) moving = true; else lag[i] = 0;
+        c.style.transform = lag[i] || tilt ? `translate3d(0,${lag[i].toFixed(2)}px,0) rotateX(${tilt.toFixed(2)}deg)` : ""; });
+      if (moving) raf = requestAnimationFrame(tick); };
+    pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); }
 
   function sxContent(sec, L, barHtml, key, d) {
-    const VL = d ? SXV_T : SXV, v = sxPV(key, VL);
-    if (v === "notes" && d) { const h = barHtml; const pg = IN.wall(d, h); pg.classList.add("mx-page", "sx-in"); $$(".mt", pg).forEach((b) => b.addEventListener("click", () => lightbox(media(d), +b.dataset.j, media(d).map(() => d)))); watchFilms(pg); sxBar(pg, [key, d.label, VL, () => v, sxPS(key)]); return pg; }
-    let pg;
-    if (v === "grid" || v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); }
-    else { const body = v === "squares" ? sxSquares(L) : v === "rows" ? sxRows(L) : v === "bleed" ? sxBleed(L) : sxStrip(L);
-      pg = page(barHtml + body, `mx-page sx-in sx-v-${v}${v === "strip" ? " mx-on-reels" : ""}`);
+    const VL = d ? SXV_T : SXV, v = sxPV(key, VL); let pg;
+    if (v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); }
+    else { const flow = !!SXFL[v], body = flow ? `<div class="sxf sxf-${v}"></div>` : v === "squares" ? sxSquares(L) : sxBleed(L);
+      pg = page(barHtml + body, `mx-page sx-in sx-v-${v}${flow ? " sxf-page" : ""}`);
       pg.addEventListener("click", (e) => { const t = e.target.closest(".mx-t, .mx-ro"); if (t) lightbox(L.map((x) => x.m), +t.dataset.j, L.map((x) => x.d)); });
-      watchFilms(pg); if (v === "strip") sxStripWire(pg, L); }
+      if (flow) sxFlow(pg, L, v, key === "all"); else watchFilms(pg); }
     sxBar(pg, [key, key === "all" ? "Explore all" : d.label, VL, () => v, sxPS(key)]); return pg; }
 
   function sxTopics(sec) { const v = sxPV("topics", SXC);
@@ -201,6 +215,7 @@
     const h = mxBar(sec, [["By topic"]], { toggle: false }), fn = v === "cards3d" ? SL.cards : SL[v];
     const pg = fn(sec, h); pg.classList.add("mx-page", "sx-old", "sx-old-" + v);
     $$('[data-go^="#/place/"]', pg).forEach((b) => (b.dataset.go = b.dataset.go.replace("#/place/", `#/${sec}/`)));
+    const wg = $("#wall-go", pg); if (wg) { wg.innerHTML = `Open topic ${ico("arrow")}`; wg.addEventListener("click", () => { if (wg.dataset.go) wg.dataset.go = wg.dataset.go.replace("#/place/", `#/${sec}/`); }, true); }
     sxBar(pg, ["topics", "By topic", SXC, () => v, sxPS("topics")]); return pg; }
 
   /* ---------- the corner sheet ---------- */
@@ -227,7 +242,7 @@
     if (a === "all") { const L = mxAll(sec); return sxContent(sec, L, mxBar(sec, [["Explore all"]], { n: L.length, toggle: false }), "all"); }
     const d = T.find((x) => x.id === a); if (!d) return sxHome(sec);
     const L = media(d).map((m) => ({ m, d })), v = sxPV("topic", SXV_T);
-    const intro = v === "grid" ? `<header class="mx-intro"><span class="eyebrow">${pad2(T.indexOf(d) + 1)} / ${pad2(T.length)} · ${mxIn(d)}</span><h1>${esc(d.label)}</h1><div>${notes(d).map((n) => `<p>${esc(n)}</p>`).join("")}</div></header>` : "";
+    const intro = ["grid", "uneven", "even", "frames"].includes(v) ? `<header class="mx-intro"><span class="eyebrow">${pad2(T.indexOf(d) + 1)} / ${pad2(T.length)} · ${mxIn(d)}</span><h1>${esc(d.label)}</h1><div>${notes(d).map((n) => `<p>${esc(n)}</p>`).join("")}</div></header>` : "";
     return sxContent(sec, L, mxBar(sec, [["By topic", `#/${sec}/topics`], [d.label]], { chips: mxTopicChips(sec, d), n: L.length, toggle: false }) + intro, "topic", d); }
   P.production = (r) => sxSection("production", r); P.office = (r) => sxSection("office", r);
   P.place = (r) => { const d = D[r.a] || PLACES[0]; history.replaceState(history.state, "", `#/${d.sec}/${d.id}`); return sxSection(d.sec, { name: d.sec, a: d.id }); };

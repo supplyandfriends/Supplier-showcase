@@ -5640,6 +5640,63 @@ html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { pad
 .sx-ft-s button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sx-tb-r button, .sx-fr2 li > button, .sx-pk3 span { transition: none; } .sx-tb-r button:hover { transform: none; } }
 
+/* ===== Explore all: flowing grids ===== */
+.sxf { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); align-items: start; }
+.sxf-col { display: grid; gap: inherit; will-change: transform; transform-origin: 50% 50%; }
+.sxf .sxf-i { margin: 0; }
+.sxf-c { display: grid; gap: 10px; opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
+.sxf-c.in { opacity: 1; transform: none; }
+.sxf-cap { margin: 0; display: grid; gap: 3px; font-size: 13px; line-height: 1.4; color: var(--ink); } .sxf-cap small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+/* 1, Grid: rises in with a little depth */
+.sxf-grid { gap: 12px; padding: 8px 64px 80px; perspective: 1400px; }
+.sxf-grid .sxf-c { transform: perspective(1000px) translateY(70px) rotateX(16deg) scale(.96); transform-origin: 50% 100%; transition: opacity 1s var(--ease), transform 1.3s var(--ease); transition-delay: calc(var(--ci, 0) * 0s); }
+.sxf-grid .sxf-col:nth-child(2n) .sxf-c { transition-delay: .06s; }
+.sxf-grid .sxf-c.in { transform: none; }
+/* 5, Uneven with margins; 6, Even with margins; 8, Uneven frames */
+.sxf-uneven { gap: 48px 40px; padding: 16px 64px 96px; } .sxf-uneven .sxf-col { gap: 48px; }
+.sxf-even { gap: 40px 24px; padding: 16px 64px 96px; } .sxf-even .sxf-col { gap: 40px; }
+.sxf-frames { gap: 32px 14px; padding: 16px 64px 96px; } .sxf-frames .sxf-col { gap: 32px; }
+.sxf-frames .sxf-i { background: var(--sh1); }
+/* 7, Uneven edge to edge */
+.sxf-edge { gap: 2px; padding: 0 0 2px; } .sxf-edge .sxf-col { gap: 2px; }
+.page.sx-v-edge .mx-bar { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .sxf-c, .sxf-grid .sxf-c { opacity: 1; transform: none; transition: none; } }
+
+/* ===== By topic: Wall on the page, square and quiet ===== */
+.page.sx-old-wall .wall-rail { background: none; border-radius: 0; box-shadow: none; padding: 8px 0 0; }
+.page.sx-old-wall .wall-info h2 { font-weight: 500; letter-spacing: -.035em; }
+.page.sx-old-wall .wall-steps button { border-radius: 0; padding: 0; height: 34px; color: var(--label); background: none !important; box-shadow: none !important; transition: color .25s, padding .35s var(--ease); }
+.page.sx-old-wall .wall-steps button:hover { color: var(--ink); padding-left: 6px; }
+.page.sx-old-wall .wall-steps button[aria-current="true"] { color: var(--ink); font-weight: 500; padding-left: 14px; position: relative; }
+.page.sx-old-wall .wall-steps button[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: currentColor; }
+.page.sx-old-wall .wall-rail .btn { border-radius: 0; background: var(--inv); color: var(--invc); box-shadow: none; }
+.page.sx-old-wall .wall-sec h3 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
+.page.sx-old-wall .tight button, .page.sx-old-wall .tight img { border-radius: 0 !important; }
+/* ===== By topic: Atlas as a mood board, no ground colour ===== */
+.page.sx-old-atlas .mx-bar { margin-left: 0; padding-left: 64px !important; }
+.page.sx-old-atlas .atlas { background: none; border-radius: 0; }
+.page.sx-old-atlas .at-c { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.page.sx-old-atlas .at-c header b { font-size: 34px; letter-spacing: -.035em; }
+.page.sx-old-atlas .at-g { gap: 14px; }
+.page.sx-old-atlas .at-g button { border-radius: 0; background: var(--sh1); box-shadow: 0 10px 26px rgba(0,0,0,.14); transition: transform .5s var(--ease), box-shadow .5s; }
+.page.sx-old-atlas .at-g button:nth-child(3n+1) { transform: rotate(-1.6deg) translateY(4px); }
+.page.sx-old-atlas .at-g button:nth-child(3n+2) { transform: rotate(1.1deg); }
+.page.sx-old-atlas .at-g button:nth-child(4n) { transform: rotate(2deg) translateY(-6px); }
+.page.sx-old-atlas .at-g button:nth-child(5n) { transform: rotate(-.8deg) translateY(8px) scale(1.04); z-index: 1; }
+.page.sx-old-atlas .at-g button:hover { transform: rotate(0) scale(1.08); box-shadow: 0 20px 40px rgba(0,0,0,.22); z-index: 2; }
+.page.sx-old-atlas .at-places, .page.sx-old-atlas .at-zoom, .page.sx-old-atlas .at-places button, .page.sx-old-atlas .at-zoom button { border-radius: 0 !important; }
+/* ===== By topic: Carousel with no frame ===== */
+.page.sx-old-carousel .cr { background: none; border-radius: 0; overflow: visible; }
+.page.sx-old-carousel .cr-bg, .page.sx-old-carousel .cr::after { display: none; }
+.page.sx-old-carousel .cr-card { border-radius: 0; background: var(--sh1); box-shadow: 0 24px 50px rgba(0,0,0,.18); }
+.page.sx-old-carousel .cr-card.is-front { box-shadow: 0 34px 70px rgba(0,0,0,.25); }
+.page.sx-old-carousel .cr-cap { color: var(--ink); } .page.sx-old-carousel .cr-cap .eyebrow { color: var(--label); } .page.sx-old-carousel .cr-cap p { text-shadow: none; color: var(--ink); }
+.page.sx-old-carousel .cr-bar { border-radius: 0; background: var(--sh2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.page.sx-old-carousel .cr-bar .ib { border-radius: 0; background: none !important; color: var(--ink); }
+.page.sx-old-carousel .cr-pl button { border-radius: 0; color: var(--label); } .page.sx-old-carousel .cr-pl button:hover { color: var(--ink); }
+.page.sx-old-carousel .cr-pl button[aria-current="true"] { background: var(--inv); color: var(--invc); }
+.page.sx-old-carousel .cr-n { color: var(--label); }
+
 </style>
 </head>
 <body>
@@ -8686,38 +8743,52 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     bar.addEventListener("click", (e) => { const p = e.target.closest("[data-sxp]"); if (p) return sxSet(cur, sxGet(cur) + +p.dataset.sxp); if (e.target.closest("[data-sxsheet]")) sxSheet(); }); }
 
   /* ---------- inner pages: everything, choose a topic, one topic ---------- */
-  const SXV = [["grid", "Grid", "Every photo and film at its own shape"], ["reels", "Reels", "One at a time at full height, snapping as you scroll"], ["squares", "Squares", "An even grid of squares, edge to edge"],
-    ["bleed", "Full bleed", "One photo per screen, the caption over it"], ["strip", "Film strip", "One at a time, large, with a strip to choose from"], ["rows", "Rows", "Tight rows of even height, edge to edge"]];
-  const SXV_T = [...SXV, ["notes", "Wall with notes", "The topic's notes on the left, its photos on the right"]];
-  const SXC = [["cards", "Tall cards", "Every topic as a tall card, side by side"], ["rooms", "Rooms", "Every topic fills the screen"], ["cards3d", "Tilting cards", "Cards that tilt toward the pointer"],
-    ["full", "Full screen", "One topic at a time; large tabs along the bottom"], ["editorial", "Editorial", "Wide margins, one topic per row"], ["wall", "Wall", "Explainer on the left, photos on the right"],
-    ["morph", "Morph", "The photos rearrange as you choose a topic"], ["atlas", "Atlas", "Every photo on one plane; zoom and pan"], ["carousel", "Carousel", "A curved carousel; the colour follows the photo in front"], ["library", "Library", "Every photo in a masonry index"]];
+  const SXV = [["grid", "Grid", "Columns at each photo's own shape that glide, trail and tilt a little as you scroll"], ["reels", "Reels", "One at a time at full height, snapping as you scroll"],
+    ["squares", "Squares", "An even grid of squares, edge to edge"], ["bleed", "Full bleed", "One photo per screen, the caption over it"],
+    ["uneven", "Uneven, with margins", "Each photo at its own shape, wide margins and gaps, captions underneath"], ["even", "Even, with margins", "One shape for every photo, wide margins, captions underneath"],
+    ["edge", "Uneven, edge to edge", "Each photo at its own shape, filling the screen with a hairline gap"], ["frames", "Uneven frames", "Frames of three heights packed into columns, as in the product listing"]];
+  const SXV_T = SXV;
+  const SXC = [["cards", "Tall cards", "Every topic as a tall card, side by side"], ["rooms", "Rooms", "Every topic fills the screen"], ["wall", "Wall", "The topic on the left, its photos on the right"],
+    ["atlas", "Atlas", "A mood board of every topic; zoom and pan"], ["carousel", "Carousel", "A curved carousel on the page, no frame"],
+    ["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["editorial", "Editorial", "Wide margins, one topic per row"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
   const sxPV = (k, L) => { const v = (S.L.sxp || {})[k]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
   const sxPS = (k) => (v) => { S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save(); route(); };
 
   const sxSquares = (L) => `<div class="sx-sq">${L.map(({ m, d }, j) => `<button type="button" class="mx-t sx-sq-i" data-j="${j}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}<span class="mx-cap"><i>${esc(d.label)}</i><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`;
-  const sxRows = (L) => `<div class="sx-rw">${L.map(({ m, d }, j) => `<button type="button" class="mx-t sx-rw-i" data-j="${j}" style="--w:${(m.w / m.h).toFixed(3)}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}<span class="mx-cap"><i>${esc(d.label)}</i><b>${esc(m.caption)}</b></span></button>`).join("")}<i class="sx-rw-end"></i></div>`;
   const sxBleed = (L) => `<div class="sx-bl">${L.map(({ m, d }, j) => `<section class="sx-bl-s">${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>` : img(m, { lazy: j > 1 })}
       <div class="sx-bl-t"><small>${pad2(j + 1)} / ${pad2(L.length)} · ${esc(d.label)}</small><b>${esc(m.caption)}</b><button type="button" class="mx-ro" data-j="${j}">${m.type === "video" ? "Watch larger" : "View larger"} ${ico("arrow")}</button></div></section>`).join("")}</div>`;
-  const sxStrip = (L) => `<div class="sx-fs"><div class="sx-fs-st"></div><div class="sx-fs-c"><small></small><b></b></div><div class="sx-fs-s">${L.map(({ m }, j) => `<button type="button" data-fj="${j}">${img(m, { small: true })}${m.type === "video" ? `<i>${ico("play")}</i>` : ""}</button>`).join("")}</div></div>`;
-  function sxStripWire(pg, L) { const st = $(".sx-fs", pg); if (!st) return; let k = 0;
-    const show = (j) => { k = (j + L.length) % L.length; const { m, d } = L[k];
-      $(".sx-fs-st", pg).innerHTML = m.type === "video" ? `<video controls autoplay muted loop playsinline poster="${m.poster}" src="${m.src}"></video>` : `<img src="${m.src}" alt="${esc(m.caption)}">`;
-      $(".sx-fs-c small", pg).textContent = `${pad2(k + 1)} / ${pad2(L.length)} · ${d.label}`; $(".sx-fs-c b", pg).textContent = m.caption;
-      $$("[data-fj]", pg).forEach((b) => b.setAttribute("aria-current", String(+b.dataset.fj === k))); $(`[data-fj="${k}"]`, pg)?.scrollIntoView({ block: "nearest", inline: "center", behavior: RM ? "auto" : "smooth" }); };
-    $$("[data-fj]", pg).forEach((b) => b.addEventListener("click", () => show(+b.dataset.fj)));
-    $(".sx-fs-st", pg).addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); if (e.target.tagName === "IMG") show(k + (e.clientX - r.left > r.width / 2 ? 1 : -1)); });
-    pg._keys = (e) => { if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1); }; show(0); }
+  /* ---------- flowing grids: columns built to the screen, a gentle rise as tiles arrive, silky scrolling ---------- */
+  const SXFL = { grid: { c: [5, 4, 3, 2], cap: "over", fx: 1 }, uneven: { c: [3, 3, 2, 2], cap: "under" }, even: { c: [4, 4, 3, 2], ar: [[4, 5]], cap: "under" },
+    edge: { c: [5, 4, 3, 2], cap: "over" }, frames: { c: [4, 4, 3, 2], ar: [[4, 5], [1, 1], [3, 4], [4, 5], [3, 4], [1, 1]], cap: "under" } };
+  function sxFlow(pg, L, v, showTopic) { const C = SXFL[v], box = $(".sxf", pg); let n = 0;
+    const colsFor = (W) => C.c[W >= 1500 ? 0 : W >= 1100 ? 1 : W >= 700 ? 2 : 3];
+    const draw = () => { const W = box.clientWidth || pg.clientWidth; n = colsFor(W); const cols = Array.from({ length: n }, () => []), hs = new Array(n).fill(0);
+      L.forEach(({ m, d }, j) => { const ar = C.ar ? C.ar[j % C.ar.length] : [m.w, m.h], i = C.ar && C.ar.length === 1 ? j % n : hs.indexOf(Math.min(...hs)); hs[i] += ar[1] / ar[0];
+        cols[i].push(`<div class="sxf-c"><button type="button" class="mx-t sxf-i" data-j="${j}" style="--ar:${ar[0]}/${ar[1]}">${img(m)}${m.type === "video" ? `<video data-auto muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video><span class="mx-film">${ico("play")}</span>` : ""}
+          ${C.cap === "over" ? `<span class="mx-cap">${showTopic ? `<i>${esc(d.label)}</i>` : ""}<b>${esc(m.caption)}</b></span>` : ""}</button>${C.cap === "under" ? `<p class="sxf-cap">${showTopic ? `<small>${esc(d.label)}</small>` : ""}<span>${esc(m.caption)}</span></p>` : ""}</div>`); });
+      box.style.setProperty("--n", n); box.innerHTML = cols.map((c, i) => `<div class="sxf-col" style="--ci:${i}">${c.join("")}</div>`).join("");
+      watchFilms(box);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: pg, rootMargin: "0px 0px -6% 0px" });
+      $$(".sxf-c", box).forEach((c) => io.observe(c)); };
+    requestAnimationFrame(draw);
+    let rw = 0; new ResizeObserver(() => { const W = box.clientWidth; if (W && W !== rw) { const had = rw; rw = W; if (had && colsFor(W) !== n) draw(); } }).observe(box);
+    silk(pg); if (RM) return;
+    /* the columns trail behind fast scrolling and lean back a touch, then settle */
+    let last = pg.scrollTop, vel = 0, raf = 0, lag = [], tilt = 0;
+    const tick = () => { raf = 0; if (!pg.isConnected) return; const y = pg.scrollTop, cols = $$(".sxf-col", box), mid = (cols.length - 1) / 2; vel += (y - last - vel) * .2; last = y;
+      tilt += (clampN(-vel * (C.fx ? .22 : 0), -7, 7) - tilt) * .14; let moving = Math.abs(vel) > .02 || Math.abs(tilt) > .02;
+      cols.forEach((c, i) => { const t = clampN(vel * ((C.fx ? 1.1 : .6) + Math.abs(i - mid) * (C.fx ? .7 : .35)), -40, 40); lag[i] = (lag[i] || 0) + (t - (lag[i] || 0)) * .14; if (Math.abs(lag[i]) > .05) moving = true; else lag[i] = 0;
+        c.style.transform = lag[i] || tilt ? `translate3d(0,${lag[i].toFixed(2)}px,0) rotateX(${tilt.toFixed(2)}deg)` : ""; });
+      if (moving) raf = requestAnimationFrame(tick); };
+    pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); }
 
   function sxContent(sec, L, barHtml, key, d) {
-    const VL = d ? SXV_T : SXV, v = sxPV(key, VL);
-    if (v === "notes" && d) { const h = barHtml; const pg = IN.wall(d, h); pg.classList.add("mx-page", "sx-in"); $$(".mt", pg).forEach((b) => b.addEventListener("click", () => lightbox(media(d), +b.dataset.j, media(d).map(() => d)))); watchFilms(pg); sxBar(pg, [key, d.label, VL, () => v, sxPS(key)]); return pg; }
-    let pg;
-    if (v === "grid" || v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); }
-    else { const body = v === "squares" ? sxSquares(L) : v === "rows" ? sxRows(L) : v === "bleed" ? sxBleed(L) : sxStrip(L);
-      pg = page(barHtml + body, `mx-page sx-in sx-v-${v}${v === "strip" ? " mx-on-reels" : ""}`);
+    const VL = d ? SXV_T : SXV, v = sxPV(key, VL); let pg;
+    if (v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); }
+    else { const flow = !!SXFL[v], body = flow ? `<div class="sxf sxf-${v}"></div>` : v === "squares" ? sxSquares(L) : sxBleed(L);
+      pg = page(barHtml + body, `mx-page sx-in sx-v-${v}${flow ? " sxf-page" : ""}`);
       pg.addEventListener("click", (e) => { const t = e.target.closest(".mx-t, .mx-ro"); if (t) lightbox(L.map((x) => x.m), +t.dataset.j, L.map((x) => x.d)); });
-      watchFilms(pg); if (v === "strip") sxStripWire(pg, L); }
+      if (flow) sxFlow(pg, L, v, key === "all"); else watchFilms(pg); }
     sxBar(pg, [key, key === "all" ? "Explore all" : d.label, VL, () => v, sxPS(key)]); return pg; }
 
   function sxTopics(sec) { const v = sxPV("topics", SXC);
@@ -8725,6 +8796,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const h = mxBar(sec, [["By topic"]], { toggle: false }), fn = v === "cards3d" ? SL.cards : SL[v];
     const pg = fn(sec, h); pg.classList.add("mx-page", "sx-old", "sx-old-" + v);
     $$('[data-go^="#/place/"]', pg).forEach((b) => (b.dataset.go = b.dataset.go.replace("#/place/", `#/${sec}/`)));
+    const wg = $("#wall-go", pg); if (wg) { wg.innerHTML = `Open topic ${ico("arrow")}`; wg.addEventListener("click", () => { if (wg.dataset.go) wg.dataset.go = wg.dataset.go.replace("#/place/", `#/${sec}/`); }, true); }
     sxBar(pg, ["topics", "By topic", SXC, () => v, sxPS("topics")]); return pg; }
 
   /* ---------- the corner sheet ---------- */
@@ -8751,7 +8823,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (a === "all") { const L = mxAll(sec); return sxContent(sec, L, mxBar(sec, [["Explore all"]], { n: L.length, toggle: false }), "all"); }
     const d = T.find((x) => x.id === a); if (!d) return sxHome(sec);
     const L = media(d).map((m) => ({ m, d })), v = sxPV("topic", SXV_T);
-    const intro = v === "grid" ? `<header class="mx-intro"><span class="eyebrow">${pad2(T.indexOf(d) + 1)} / ${pad2(T.length)} · ${mxIn(d)}</span><h1>${esc(d.label)}</h1><div>${notes(d).map((n) => `<p>${esc(n)}</p>`).join("")}</div></header>` : "";
+    const intro = ["grid", "uneven", "even", "frames"].includes(v) ? `<header class="mx-intro"><span class="eyebrow">${pad2(T.indexOf(d) + 1)} / ${pad2(T.length)} · ${mxIn(d)}</span><h1>${esc(d.label)}</h1><div>${notes(d).map((n) => `<p>${esc(n)}</p>`).join("")}</div></header>` : "";
     return sxContent(sec, L, mxBar(sec, [["By topic", `#/${sec}/topics`], [d.label]], { chips: mxTopicChips(sec, d), n: L.length, toggle: false }) + intro, "topic", d); }
   P.production = (r) => sxSection("production", r); P.office = (r) => sxSection("office", r);
   P.place = (r) => { const d = D[r.a] || PLACES[0]; history.replaceState(history.state, "", `#/${d.sec}/${d.id}`); return sxSection(d.sec, { name: d.sec, a: d.id }); };

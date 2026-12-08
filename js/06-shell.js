@@ -16,7 +16,7 @@
     root.classList.remove("nav-open");
     const r = parse(); if (!P[r.name]) r.name = "home";
     /* arriving on People tucks the side menu away, as the product home does; the mark top left brings it back */
-    if (r.name === "people" && route.prev !== "people" && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } route.prev = r.name;
+    { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : n; if ((r.name === "people" || tk(r.name) === "sec") && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
     closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);

@@ -20,26 +20,24 @@
   PE.directory = (L) => `<div class="dir2"><div class="dir-l">${L.map((p, i) => `<button type="button" data-pick="${p.id}" aria-current="${i === 0}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div><div class="dir-r">${L[0] ? profile(L[0], { compact: true }) : ""}</div></div>`;
   P.people = () => {
     S.team = "all"; const v = curLayout("people"), L = peopleNow();
-    /* two headers: the large title, or the slim one the product pages use */
-    const ph = S.L.peHead === "product", hd = ph ? `<header class="ph gph hbh pe-gph"><div class="gph-l"></div><h1><span class="ttl ttl-off">People</span></h1><div class="ph-r"><span class="hbh-n">${L.length} people</span><button class="ib" type="button" data-pset aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>`
-      : head({ crumb: [], title: "People", right: layoutBtn("people") });
-    const pg = page(hd + `<div class="pe pe-${v}${v === "mosaic" && L.length === 10 ? " fit10" : ""}">${PE[v](L)}</div>`, ph ? "gpage pe-gp" : "");
+    /* no header: the corner button holds the layouts */
+    const pg = page(`<h1 class="vh">People</h1><div class="pe pe-nh pe-${v}${v === "mosaicc" ? " pe-mosaic" : ""}${(v === "mosaic" || v === "mosaicc") && L.length === 10 ? " fit10" : ""}${v === "wallf" ? " pe-fzwl" : ""} pe-fx-${peFx()}">${PE[v](L)}</div>`, "pe-page");
     pg.addEventListener("click", (e) => { if (e.target.closest("[data-pset]")) peopleSheet(); });
-    if (ph) { const h0 = $(".gph", pg); pg.addEventListener("scroll", () => h0.classList.toggle("stuck", pg.scrollTop > 6), { passive: true }); }
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
-    if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));
+    if (v.startsWith("fz") || v === "wallf") requestAnimationFrame(() => mvWire(pg));
+    peWire(pg);
     return pg; };
   P.team = P.people;
   /* the corner button on People: layout, header and the menu, as on the product home */
-  function peopleSheet() { const v = curLayout("people"), ph = S.L.peHead === "product";
+  function peopleSheet() { const v = curLayout("people");
     const sw = (on) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-pnav aria-pressed="${on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button>`;
     sheet({ title: "People", body: `<section class="hs-g"><h3>Layout</h3><div class="los">${LAYOUTS.people.map(([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-pl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`).join("")}</div></section>
-        <section class="hs-g"><h3>Header</h3><div class="los">${[["title", "Large title", "The word People, large, with the layout button"], ["product", "Like the product pages", "A slim bar: the title small, the count and the layout button"]].map(([k, nm, d]) => `<button type="button" class="lo${(k === "product") === ph ? " on" : ""}" data-phd="${k}" aria-pressed="${(k === "product") === ph}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>
+        <section class="hs-g"><h3>When you point at a picture</h3><div class="los">${PFX.map(([k, nm, d]) => `<button type="button" class="lo${k === peFx() ? " on" : ""}" data-pfx="${k}" aria-pressed="${k === peFx()}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>
         <section class="hs-g"><h3>Display</h3>${sw(!NAV_OFF.on)}</section>`,
       onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.pfx) { S.L.peFx = b.dataset.pfx; save(); closeSheet(); route(); return; }
         if (b.dataset.pl) { S.L.people = b.dataset.pl; save(); closeSheet(); route(); return; }
-        if (b.dataset.phd) { S.L.peHead = b.dataset.phd; save(); closeSheet(); route(); return; }
         if (b.hasAttribute("data-pnav")) { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); b.classList.toggle("on", !NAV_OFF.on); b.setAttribute("aria-pressed", !NAV_OFF.on); } } }); }
   P.person = (r) => {
     const p = PP[r.a] || PEOPLE[0], k = PEOPLE.indexOf(p), pv = PEOPLE[(k - 1 + PEOPLE.length) % PEOPLE.length], nx = PEOPLE[(k + 1) % PEOPLE.length];

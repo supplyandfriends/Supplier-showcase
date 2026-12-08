@@ -3511,3 +3511,52 @@ html .fp-wl:hover .fp-wl-i:not(:hover) { opacity: 1; }
 html .gpage.pe-gp .pe { padding-top: 8px; }
 html .gpage.pe-gp .pe-mosaic.fit10 .pmos { height: calc(100svh - 110px); }
 html .pe-mosaic.fit10 { padding-bottom: 18px; }
+
+/* ===== People without a header: one even margin all round ===== */
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page.pe-page { --pm: 64px; padding: 0 !important; }
+html .page > .pe.pe-nh { padding: var(--pm); margin: 0; }
+/* mosaic: the same space from every edge of the screen to the pictures */
+html .page > .pe.pe-nh.pe-mosaic.fit10 .pmos { height: calc(100svh - 2 * var(--pm)); min-height: 0; }
+/* faces: centred on the screen */
+html .page > .pe.pe-nh.pe-faces { min-height: 100svh; display: grid; align-content: center; }
+/* casting: pictures and names fill the height between the two margins */
+html .page > .pe.pe-nh.pe-fzcs .fp-cs-i .fp-ph { height: calc(100svh - 2 * var(--pm) - 58px); min-height: 320px; }
+html .page > .pe.pe-nh.pe-fzcs .fp-cs { margin-right: calc(-1 * var(--pm)); padding-right: var(--pm); }
+/* wall: edge to edge, two rows that fill the screen */
+html .page > .pe.pe-nh.pe-fzwl { padding: 0; }
+html .page > .pe.pe-nh .fp-wl { margin: 0; grid-template-rows: repeat(2, calc(50svh - 1px)); }
+
+/* ===== People: four more layouts and the pointer effects ===== */
+.pe button:not([data-go]) { cursor: default; }
+html .pe-mosaicc.fit10 .pmos { grid-template-areas: "b a a c d" "e a a c f" "g h i j f"; }
+/* contact sheet */
+.pe-sh { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; min-height: calc(100svh - 2 * var(--pm)); align-content: center; }
+.pe-sh-i { display: grid; gap: 12px; text-align: left; color: var(--ink); }
+.pe-sh-i .fp-ph { display: block; aspect-ratio: 1; overflow: hidden; } .pe-sh-i .fp-ph img { width: 100%; height: 100%; object-fit: cover; }
+.pe-sh-i .fz-cap, .pe-st-i .fz-cap { display: grid; gap: 3px; margin: 0; } .pe-sh-i .fz-cap b { font: 500 15px/1.25 var(--font); } .pe-sh-i .fz-cap small { font-size: 13px; color: var(--label); }
+/* portrait strip */
+.pe-st { display: flex; gap: 8px; height: calc(100svh - 2 * var(--pm)); }
+.pe-st-i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); }
+.pe-st-i.on { flex-grow: 4.2; }
+.pe-st-i .fp-ph { position: absolute; inset: 0; display: block; } .pe-st-i .fp-ph img { width: 100%; height: 100%; object-fit: cover; }
+.pe-st-i::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.5)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.pe-st-i .fz-cap { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .55s var(--ease); white-space: nowrap; }
+.pe-st-i .fz-cap b { font: 500 19px/1.2 var(--font); color: #fff; } .pe-st-i .fz-cap small { font-size: 13px; color: rgba(255,255,255,.85); }
+.pe-st-i.on::after, .pe-st-i.on .fz-cap { opacity: 1; transform: none; }
+/* wall, framed */
+html .page > .pe.pe-nh.pe-wallf { padding: var(--pm); }
+html .page > .pe.pe-nh.pe-wallf .fp-wl { gap: 8px; grid-template-rows: repeat(2, calc((100svh - 2 * var(--pm) - 8px) / 2)); }
+/* pointer effects */
+.pe[class*="pe-fx-"] button img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.pe-fx-zoom button:hover img { transform: scale(1.07); }
+.pe-fx-lift button { transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s var(--ease); }
+.pe-fx-lift button:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0,0,0,.14); }
+.pe-fx-lift .pe-st-i:hover, .pe-fx-lift.pe-fzwl .fp-wl-i:hover { transform: none; box-shadow: none; }
+.pe-fx-follow button img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.pe-fx-follow button:hover img { transform: translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -18px)) scale(1.09); }
+@media (prefers-reduced-motion: reduce) { .pe[class*="pe-fx-"] button img, .pe-fx-lift button { transition: none; } }
+.pe-sh-i .fz-cap b, .pe-st-i .fz-cap b { text-transform: none; letter-spacing: -.01em; white-space: normal; }
+html .page > .pe.pe-fx-zoom.pe-fx-zoom button:hover img { transform: scale(1.07); }
+html .page > .pe.pe-fx-lift.pe-fx-lift button:hover img { transform: none; }
+html .page > .pe.pe-fx-follow.pe-fx-follow button:hover img { transform: translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -18px)) scale(1.09); }

@@ -5040,6 +5040,55 @@ html .gpage.pe-gp .pe { padding-top: 8px; }
 html .gpage.pe-gp .pe-mosaic.fit10 .pmos { height: calc(100svh - 110px); }
 html .pe-mosaic.fit10 { padding-bottom: 18px; }
 
+/* ===== People without a header: one even margin all round ===== */
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page.pe-page { --pm: 64px; padding: 0 !important; }
+html .page > .pe.pe-nh { padding: var(--pm); margin: 0; }
+/* mosaic: the same space from every edge of the screen to the pictures */
+html .page > .pe.pe-nh.pe-mosaic.fit10 .pmos { height: calc(100svh - 2 * var(--pm)); min-height: 0; }
+/* faces: centred on the screen */
+html .page > .pe.pe-nh.pe-faces { min-height: 100svh; display: grid; align-content: center; }
+/* casting: pictures and names fill the height between the two margins */
+html .page > .pe.pe-nh.pe-fzcs .fp-cs-i .fp-ph { height: calc(100svh - 2 * var(--pm) - 58px); min-height: 320px; }
+html .page > .pe.pe-nh.pe-fzcs .fp-cs { margin-right: calc(-1 * var(--pm)); padding-right: var(--pm); }
+/* wall: edge to edge, two rows that fill the screen */
+html .page > .pe.pe-nh.pe-fzwl { padding: 0; }
+html .page > .pe.pe-nh .fp-wl { margin: 0; grid-template-rows: repeat(2, calc(50svh - 1px)); }
+
+/* ===== People: four more layouts and the pointer effects ===== */
+.pe button:not([data-go]) { cursor: default; }
+html .pe-mosaicc.fit10 .pmos { grid-template-areas: "b a a c d" "e a a c f" "g h i j f"; }
+/* contact sheet */
+.pe-sh { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 16px; min-height: calc(100svh - 2 * var(--pm)); align-content: center; }
+.pe-sh-i { display: grid; gap: 12px; text-align: left; color: var(--ink); }
+.pe-sh-i .fp-ph { display: block; aspect-ratio: 1; overflow: hidden; } .pe-sh-i .fp-ph img { width: 100%; height: 100%; object-fit: cover; }
+.pe-sh-i .fz-cap, .pe-st-i .fz-cap { display: grid; gap: 3px; margin: 0; } .pe-sh-i .fz-cap b { font: 500 15px/1.25 var(--font); } .pe-sh-i .fz-cap small { font-size: 13px; color: var(--label); }
+/* portrait strip */
+.pe-st { display: flex; gap: 8px; height: calc(100svh - 2 * var(--pm)); }
+.pe-st-i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1); }
+.pe-st-i.on { flex-grow: 4.2; }
+.pe-st-i .fp-ph { position: absolute; inset: 0; display: block; } .pe-st-i .fp-ph img { width: 100%; height: 100%; object-fit: cover; }
+.pe-st-i::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.5)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.pe-st-i .fz-cap { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .55s var(--ease); white-space: nowrap; }
+.pe-st-i .fz-cap b { font: 500 19px/1.2 var(--font); color: #fff; } .pe-st-i .fz-cap small { font-size: 13px; color: rgba(255,255,255,.85); }
+.pe-st-i.on::after, .pe-st-i.on .fz-cap { opacity: 1; transform: none; }
+/* wall, framed */
+html .page > .pe.pe-nh.pe-wallf { padding: var(--pm); }
+html .page > .pe.pe-nh.pe-wallf .fp-wl { gap: 8px; grid-template-rows: repeat(2, calc((100svh - 2 * var(--pm) - 8px) / 2)); }
+/* pointer effects */
+.pe[class*="pe-fx-"] button img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.pe-fx-zoom button:hover img { transform: scale(1.07); }
+.pe-fx-lift button { transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s var(--ease); }
+.pe-fx-lift button:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0,0,0,.14); }
+.pe-fx-lift .pe-st-i:hover, .pe-fx-lift.pe-fzwl .fp-wl-i:hover { transform: none; box-shadow: none; }
+.pe-fx-follow button img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.pe-fx-follow button:hover img { transform: translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -18px)) scale(1.09); }
+@media (prefers-reduced-motion: reduce) { .pe[class*="pe-fx-"] button img, .pe-fx-lift button { transition: none; } }
+.pe-sh-i .fz-cap b, .pe-st-i .fz-cap b { text-transform: none; letter-spacing: -.01em; white-space: normal; }
+html .page > .pe.pe-fx-zoom.pe-fx-zoom button:hover img { transform: scale(1.07); }
+html .page > .pe.pe-fx-lift.pe-fx-lift button:hover img { transform: none; }
+html .page > .pe.pe-fx-follow.pe-fx-follow button:hover img { transform: translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -18px)) scale(1.09); }
+
 </style>
 </head>
 <body>
@@ -5597,26 +5646,24 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   PE.directory = (L) => `<div class="dir2"><div class="dir-l">${L.map((p, i) => `<button type="button" data-pick="${p.id}" aria-current="${i === 0}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div><div class="dir-r">${L[0] ? profile(L[0], { compact: true }) : ""}</div></div>`;
   P.people = () => {
     S.team = "all"; const v = curLayout("people"), L = peopleNow();
-    /* two headers: the large title, or the slim one the product pages use */
-    const ph = S.L.peHead === "product", hd = ph ? `<header class="ph gph hbh pe-gph"><div class="gph-l"></div><h1><span class="ttl ttl-off">People</span></h1><div class="ph-r"><span class="hbh-n">${L.length} people</span><button class="ib" type="button" data-pset aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>`
-      : head({ crumb: [], title: "People", right: layoutBtn("people") });
-    const pg = page(hd + `<div class="pe pe-${v}${v === "mosaic" && L.length === 10 ? " fit10" : ""}">${PE[v](L)}</div>`, ph ? "gpage pe-gp" : "");
+    /* no header: the corner button holds the layouts */
+    const pg = page(`<h1 class="vh">People</h1><div class="pe pe-nh pe-${v}${v === "mosaicc" ? " pe-mosaic" : ""}${(v === "mosaic" || v === "mosaicc") && L.length === 10 ? " fit10" : ""}${v === "wallf" ? " pe-fzwl" : ""} pe-fx-${peFx()}">${PE[v](L)}</div>`, "pe-page");
     pg.addEventListener("click", (e) => { if (e.target.closest("[data-pset]")) peopleSheet(); });
-    if (ph) { const h0 = $(".gph", pg); pg.addEventListener("scroll", () => h0.classList.toggle("stuck", pg.scrollTop > 6), { passive: true }); }
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
-    if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));
+    if (v.startsWith("fz") || v === "wallf") requestAnimationFrame(() => mvWire(pg));
+    peWire(pg);
     return pg; };
   P.team = P.people;
   /* the corner button on People: layout, header and the menu, as on the product home */
-  function peopleSheet() { const v = curLayout("people"), ph = S.L.peHead === "product";
+  function peopleSheet() { const v = curLayout("people");
     const sw = (on) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-pnav aria-pressed="${on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button>`;
     sheet({ title: "People", body: `<section class="hs-g"><h3>Layout</h3><div class="los">${LAYOUTS.people.map(([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-pl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`).join("")}</div></section>
-        <section class="hs-g"><h3>Header</h3><div class="los">${[["title", "Large title", "The word People, large, with the layout button"], ["product", "Like the product pages", "A slim bar: the title small, the count and the layout button"]].map(([k, nm, d]) => `<button type="button" class="lo${(k === "product") === ph ? " on" : ""}" data-phd="${k}" aria-pressed="${(k === "product") === ph}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>
+        <section class="hs-g"><h3>When you point at a picture</h3><div class="los">${PFX.map(([k, nm, d]) => `<button type="button" class="lo${k === peFx() ? " on" : ""}" data-pfx="${k}" aria-pressed="${k === peFx()}"><b>${nm}</b><small>${d}</small></button>`).join("")}</div></section>
         <section class="hs-g"><h3>Display</h3>${sw(!NAV_OFF.on)}</section>`,
       onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.pfx) { S.L.peFx = b.dataset.pfx; save(); closeSheet(); route(); return; }
         if (b.dataset.pl) { S.L.people = b.dataset.pl; save(); closeSheet(); route(); return; }
-        if (b.dataset.phd) { S.L.peHead = b.dataset.phd; save(); closeSheet(); route(); return; }
         if (b.hasAttribute("data-pnav")) { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); b.classList.toggle("on", !NAV_OFF.on); b.setAttribute("aria-pressed", !NAV_OFF.on); } } }); }
   P.person = (r) => {
     const p = PP[r.a] || PEOPLE[0], k = PEOPLE.indexOf(p), pv = PEOPLE[(k - 1 + PEOPLE.length) % PEOPLE.length], nx = PEOPLE[(k + 1) % PEOPLE.length];
@@ -7732,6 +7779,30 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const hubK = (f, cls) => (I) => `<div class="hv-cols hx-kw ${cls}">${HVKB[f](I.filter((x) => x.h !== "#/set/all"), 99)}</div>`;
   HL5.kmosaic = hubK("mosaic", "hx-kw-m"); HL5.ksheet = hubK("sheet", "hx-kw-s"); HL5.kcards = hubK("cards", "hx-kw-c");
   HL5.kswatch = hubK("swatch", "hx-kw-g"); HL5.kfeature = hubK("feature", "hx-kw-f"); HL5.kaccordion = hubK("accordion", "hx-kw-a");
+
+  /* =================== People: four more layouts, and how pictures answer the pointer ===================
+     Mosaic, centred: the same board with the owner in the middle. Contact sheet: square portraits in two rows,
+     names below. Portrait strip: everyone in one row of tall slices; the one you point at opens.
+     Wall, framed: the wall with an even margin and fine gaps. None of them open a profile page. */
+  const PEX = [["mosaicc", "Mosaic, centred", "The mosaic with the largest portrait in the middle"],
+    ["sheet", "Contact sheet", "Square portraits in two rows, the name and role below each"],
+    ["strip", "Portrait strip", "Everyone in one row of tall slices; the one you point at opens"],
+    ["wallf", "Wall, framed", "The wall with an even margin all round and fine gaps"]];
+  { const at = LAYOUTS.people.findIndex((x) => x[0] === "mosaic"); LAYOUTS.people.splice(at + 1, 0, PEX[0]); LAYOUTS.people.push(...PEX.slice(1)); }
+  PE.mosaicc = (L) => PE.mosaic(L);
+  PE.sheet = (L) => `<div class="pe-sh">${L.map((p) => `<button type="button" class="pe-sh-i">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.strip = (L) => `<div class="pe-st">${L.map((p, i) => `<button type="button" class="pe-st-i${i ? "" : " on"}">${face(p, "fp-ph")}<span class="fz-cap"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
+  PE.wallf = (L) => PE.fzwl(L);
+  /* three ways for a picture to move when you point at it */
+  const PFX = [["zoom", "Zoom", "The picture draws slowly closer inside its frame"], ["lift", "Lift", "The whole card rises a little"], ["follow", "Follow", "The picture drifts with the pointer, gently"]];
+  const peFx = () => PFX.some((x) => x[0] === S.L.peFx) ? S.L.peFx : "zoom";
+  function peWire(pg) {
+    /* no profile pages from here */
+    $$('[data-go^="#/person/"]', pg).forEach((e) => e.removeAttribute("data-go"));
+    if (peFx() === "follow") $$(".pe button", pg).forEach((b) => { const im = $("img", b); if (!im) return;
+      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3)); b.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", 0); b.style.setProperty("--my", 0); }); });
+    const st = $(".pe-st", pg); if (st) $$(".pe-st-i", st).forEach((b) => b.addEventListener("pointerenter", () => $$(".pe-st-i", st).forEach((x) => x.classList.toggle("on", x === b)))); }
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {

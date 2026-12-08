@@ -19,8 +19,8 @@
       ${compact ? `<button class="btn" type="button" data-go="#/person/${p.id}">Open profile ${ico("arrow")}</button>` : ""}</div></div>`; };
   PE.directory = (L) => `<div class="dir2"><div class="dir-l">${L.map((p, i) => `<button type="button" data-pick="${p.id}" aria-current="${i === 0}">${face(p)}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div><div class="dir-r">${L[0] ? profile(L[0], { compact: true }) : ""}</div></div>`;
   P.people = () => {
-    const v = curLayout("people"), L = peopleNow();
-    const pg = page(head({ crumb: [], title: "People", meta: `${L.length} ${teamOf() ? "in " + teamOf().label.toLowerCase() : "people"}`, right: layoutBtn("people") }) + teamChips() + `<div class="pe pe-${v}">${PE[v](L)}</div>`);
+    S.team = "all"; const v = curLayout("people"), L = peopleNow();
+    const pg = page(head({ crumb: [], title: "People", right: layoutBtn("people") }) + `<div class="pe pe-${v}${v === "mosaic" && L.length === 10 ? " fit10" : ""}">${PE[v](L)}</div>`);
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
     if (v.startsWith("fz")) requestAnimationFrame(() => mvWire(pg));

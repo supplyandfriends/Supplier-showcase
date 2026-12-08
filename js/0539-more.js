@@ -83,7 +83,6 @@
     ["l1fzss", "16 · Slideshow", "Categories and collections one at a time, large, with a strip below", ["diptych", "slides", "slides"]],
     ["l1fzdp", "17 · Diptych", "Every garment beside its close-up", ["diptych", "diptych", "diptych"]],
     ["l1fzcp", "18 · Campaign", "Full screens and pairs all the way down", ["campaign", "campaign", "campaign"]]];
-  MVHOME.forEach(([k, t, d, lay]) => { LAYOUTS.prodHome.push([k, t, d]); L1MODE[k] = k; HXB[k] = fzHome(lay); HXW[k] = (pg) => mvWire(pg); });
 
   /* ---------- People ---------- */
   const fpTo = (p) => `#/person/${p.id}`;
@@ -94,12 +93,12 @@
     ["fzcs", "Casting", "Tall portraits in one row, drag sideways"], ["fzcc", "Comp cards", "A card for each person: portrait, role, where they work"],
     ["fztm", "Teams", "Each team with its own row of portraits"], ["fzix", "Index", "Names on the left; point at one to see the portrait"],
     ["fzwl", "Wall", "Portraits edge to edge; the rest dim while you point at one"], ["fzss", "Slideshow", "One person at a time, with a strip of faces below"]];
-  LAYOUTS.people.push(...MVP);
+  LAYOUTS.people.push(...MVP.filter((x) => ["fzpg", "fzcs", "fztm", "fzwl"].includes(x[0])));
   PE.fzpg = (L) => `<div class="fp-pg">${L.map((p, i) => `<button type="button" class="fp-pg-i fz-r" style="--ri:${i % 4}" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div>`;
   PE.fzcv = (L) => `<div class="fp-cv">${L.map((p, i) => `<button type="button" class="fp-cv-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cv-no">No. ${fzN(i)}</span><span class="fp-cv-t"><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>`;
   PE.fzmh = () => `<div class="fp-mh" data-fzpv><div class="fp-mh-c">${fpTeams().map((t) => `<section><h3>${esc(t.label)}</h3>${t.people.map((p) => `<button type="button" data-go="${fpTo(p)}" data-pv="${p.photo && M[p.photo] ? M[p.photo].src : ""}"><small>${esc(p.role)}</small><b>${esc(p.name)}</b></button>`).join("")}</section>`).join("")}</div><span class="fp-mh-pv" aria-hidden="true"><img alt=""></span></div>`;
   PE.fzlb = (L) => FZ.lookbook(L.map((p, i) => ({ t: p.name, h: fpTo(p), L: [], p, cap: fpCap(p, i) })), (x) => face(x.p, "fp-ph"));
-  PE.fzcs = (L) => `<div class="fp-cs">${L.map((p, i) => `<button type="button" class="fp-cs-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p, i)}</button>`).join("")}</div>`;
+  PE.fzcs = (L) => `<div class="fp-cs">${L.map((p, i) => `<button type="button" class="fp-cs-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div>`;
   PE.fzcc = (L) => `<div class="fp-cc">${L.map((p, i) => `<button type="button" class="fp-cc-i fz-r" style="--ri:${i % 3}" data-go="${fpTo(p)}">${face(p, "fp-ph")}<span class="fp-cc-t"><i>No. ${fzN(i)}</i><b>${esc(p.name)}</b><dl><dt>Role</dt><dd>${esc(p.role)}</dd>${where(p) ? `<dt>Works in</dt><dd>${esc(where(p))}</dd>` : ""}</dl><em>Profile ${ico("arrow")}</em></span></button>`).join("")}</div>`;
   PE.fztm = () => fpTeams().map((t, k) => `<section class="fp-tm fz-r"><header><i>${fzN(k)}</i><h3>${esc(t.label)}</h3><small>${t.people.length} ${t.people.length > 1 ? "people" : "person"}</small></header><div class="fp-tm-g">${t.people.map((p) => `<button type="button" class="fp-pg-i" data-go="${fpTo(p)}">${face(p, "fp-ph")}${fpCap(p)}</button>`).join("")}</div></section>`).join("");
   PE.fzix = (L) => `<div class="fp-ix" data-fzx><ol>${L.map((p, i) => `<li><button type="button" data-go="${fpTo(p)}" data-fzs="${i}" class="${i ? "" : "on"}"><i>${fzN(i)}</i><b>${esc(p.name)}</b><small>${esc(p.role)}</small></button></li>`).join("")}</ol>
@@ -118,6 +117,9 @@
     new MutationObserver((_, mo) => { if (!pg.isConnected) { mo.disconnect(); rio.disconnect(); } }).observe($("#main"), { childList: true });
     /* rails and casting: drag sideways */
     $$(".fz-rl-r, .fp-cs", pg).forEach(shelfDrag);
+    /* casting: the wheel moves it sideways until it reaches an end */
+    $$(".fp-cs", pg).forEach((c) => c.addEventListener("wheel", (e) => { if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const max = c.scrollWidth - c.clientWidth;
+      if ((e.deltaY > 0 && c.scrollLeft < max - 1) || (e.deltaY < 0 && c.scrollLeft > 0)) { e.preventDefault(); c.scrollLeft += e.deltaY; } }, { passive: false }));
     /* lists that show the one you point at */
     $$("[data-fzx]", pg).forEach((x) => { const S0 = $$("[data-fzs]", x), V = $$("[data-fzp]", x);
       const show = (i) => { S0.forEach((b) => b.classList.toggle("on", b.dataset.fzs === i)); V.forEach((v) => v.classList.toggle("on", v.dataset.fzp === i)); };

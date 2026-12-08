@@ -155,9 +155,9 @@
   const PRODUCT_ONLY = true, OPEN = ["collection", "hub", "set", "product", "saved", "people", "person"];
   if (PRODUCT_ONLY) document.documentElement.classList.add("prod-only");
   /* the menu: the two departments, then categories and collections */
-  const NAV = [["hub/men", "Menswear", "coll"], ["hub/women", "Womenswear", "coll"], ["hub/categories", "Categories", "even"], ["hub/collections", "Collections", "layout"], ["people", "People", "team"]];
+  const NAV = [["home", "Home", "home"], ["production", SEC.production.short, "factory"], ["office", OFFICE.short, "office"], ["people", "People", "team"], ["collection", "Product", "coll"], ["explore", "Explore", "compass"]];
   /* which menu entry a page belongs to: a list or a product belongs to the page above it */
-  const navKey = (r) => r.name === "hub" ? "hub/" + r.a : r.name === "set" ? "hub/" + hubOfSet(setOf(r.a)) : r.name === "product" ? "hub/" + hubOfSet(setOf(r.b || "all")) : secOf(r);
+  const navKey = (r) => r.name === "hub" ? "collection" : secOf(r);
   const PROD_SUB = [["women", "Women's"], ["men", "Men's"]];
   const thmL = () => S.theme === "dark" ? "Light mode" : "Dark mode";
   /* hiding the menu lasts until the page is reloaded */
@@ -166,7 +166,7 @@
     const cur = navKey(r), ac = (b) => b ? 'aria-current="page"' : "", badge = (k) => k === "saved" && S.saved.length ? `<span class="badge">${S.saved.length}</span>` : "";
     const sub = (k) => {
       if (SEC[k]) return inSec(k).map((d) => `<button type="button" data-go="#/place/${d.id}" ${ac(r.name === "place" && r.a === d.id)}>${esc(d.label)}</button>`).join("");
-      if (k === "people") return TEAMS.map((t) => `<button type="button" data-team="${t.id}" ${ac(r.name === "people" && S.team === t.id)}>${esc(t.label)}</button>`).join("");
+      if (k === "people") return ""; if (k === "people-teams") return TEAMS.map((t) => `<button type="button" data-team="${t.id}" ${ac(r.name === "people" && S.team === t.id)}>${esc(t.label)}</button>`).join("");
       if (k === "collection") return PROD_SUB.map(([s, l]) => `<button type="button" data-go="#/set/${s}" ${ac((r.name === "set" && r.a === s) || (r.name === "product" && r.b === s))}>${l}</button>`).join("");
       return ""; };
     $("#side").innerHTML = `<div class="s-top"><button class="s-brand" type="button" data-act="entry" title="Welcome screen">${window.CS_MARK}<span class="s-lab">${window.CS_WORD}<small>Istanbul Tekstil</small></span></button>

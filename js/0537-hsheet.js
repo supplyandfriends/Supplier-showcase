@@ -11,9 +11,10 @@
     const lo = ([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-hl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`;
     const grp = (t, L) => L.length ? `<section class="hs-g"><h3>${esc(t)}</h3><div class="los">${L.map(lo).join("")}</div></section>` : "";
     const sw = (k, t, on, d) => `<button type="button" class="hs-sw${on ? " on" : ""}" data-hs="${k}" aria-pressed="${on}"><span><b>${t}</b><small>${d}</small></span><i aria-hidden="true"></i></button>`;
-    sheet({ title: "Home", body: grp("Layout", main) + fams.map((f) => grp(f[0].toUpperCase() + f.slice(1), all.filter((x) => x[3] === f))).join("")
+    sheet({ title: "Home", body: hvSheet() + fams.map((f) => grp(f[0].toUpperCase() + f.slice(1), all.filter((x) => x[3] === f))).join("")
         + `<section class="hs-g"><h3>Display</h3>${sw("nav", "Menu", !NAV_OFF.on, "Off: the cutandsold mark, top left, brings it back")}${sw("shapes", "Shapes", !!S.L.shapes, "Soft shapes behind the page")}</section>`,
       onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.hvo) { const [k, n] = b.dataset.hvo.split("|"); hvSet(k, +n); $$(`[data-hvo^="${k}|"]`, w).forEach((q) => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); return; }
         if (b.dataset.hcv) { const [k, x] = b.dataset.hcv.split("|"); S.L[k] = x; const pg = $("#main .page"), y = pg ? pg.scrollTop : 0; route(); requestAnimationFrame(() => { const p2 = $("#main .page"); if (p2) p2.scrollTop = y; });
           $$(`[data-hcv^="${k}|"]`, w).forEach((q) => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); return; }
         if (b.dataset.hl) { if (S.L.prodHome !== b.dataset.hl) { S.L.prodHome = b.dataset.hl; save(); closeSheet(); route(); } else closeSheet(); return; }

@@ -5,14 +5,7 @@
      flat-lays, close-ups and films mixed like a pin board, its columns drifting at slightly different speeds. */
   /* Layout 01 is the only home now, in four mixes of the same parts */
   LAYOUTS.prodHome.splice(0, LAYOUTS.prodHome.length,
-    ["l1split", "01 · Split", "Menswear and Womenswear side by side; categories; collections move sideways; Featured rises over them"],
-    ["l1type", "02 · Index", "Giant names; categories fall into place; collections one at a time, full screen; a masonry wall to end"],
-    ["l1words", "03 · Words", "Four huge words with pictures inside the letters; then every card, names set below the pictures"],
-    ["l1wordsin", "04 · Words, names inside", "The same, with the names set inside the cards over a soft shade"],
-    ["l1stack", "05 · Stack", "Menswear, Womenswear, Categories and Collections as large cards stacking over each other"],
-    ["l1colm", "06 · Columns", "Menswear and Womenswear as two tall columns of garments drifting past; every category on one screen; the collections board"],
-    ["l1boards", "07 · Boards", "Three full screens of close-up photographs: the two departments, every category, every collection"],
-    ["l1sheet", "08 · Contact sheet", "Every garment on one sheet, no frames; tabs sort it and the garments slide into their new places"]);
+    ["l1split", "01 · Split", "The opening, Menswear and Womenswear, Categories and Collections; each part has ten variants of its own"]);
   if (!LAYOUTS.prodHome.some((x) => x[0] === S.L.prodHome) || !S.L.l1def) { S.L.prodHome = "l1split"; S.L.l1def = 1; save(); }
   const L1MODE = { l1split: "split", l1type: "type", l1words: "words", l1wordsin: "wordsin", l1stack: "stack", l1colm: "colm", l1boards: "boards", l1sheet: "sheet" };
   /* bodies and wiring added by later files (the variants in 0539) */
@@ -106,7 +99,7 @@
 
   const l1ColB = () => { const I = hubItems("collections");
     return `<section class="l1-cb" id="l1-cols" data-sec="cols"><header class="l1-st"><h2><button type="button" data-go="#/hub/collections">Collections</button></h2><p>${I.length} collections of prints, textures, washes and details.</p></header>${bento(I)}</section>`; };
-  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel(), colm: () => hxColm(), boards: () => hxBoards(), sheet: () => hxSheet() }[L1MODE[k]] || HXB[L1MODE[k]] || (() => l1Gen() + l1CatG() + l1ColR() + l1Sel()))()}${end()}</div></div>`;
+  const l1Page = (k) => `<div class="lk-in n2 l1 l1-curtain l1-${L1MODE[k]}">${(() => { const h = L1MODE[k].startsWith("words") ? hxWHero() : L1MODE[k] === "split" ? hvHero() : l1Hero(); return l1HNav() + h; })()}<div class="l1-body">${({ type: () => hxType() + l1Sel(), words: () => hxField("out"), wordsin: () => hxField("in"), stack: () => hxStackL() + l1Sel(), colm: () => hxColm(), boards: () => hxBoards(), sheet: () => hxSheet() }[L1MODE[k]] || HXB[L1MODE[k]] || (() => hvBody() + l1Sel()))()}${end()}</div></div>`;
 
   let l1AC = null;
   function l1Wire(pg, mode) {
@@ -198,5 +191,5 @@
   const l1Prev = P.collection;
   P.collection = (r) => { const k = curHome(); if (!L1MODE[k]) return l1Prev(r);
     const pg = page(l1Page(k), "lk n2p l1p");
-    requestAnimationFrame(() => { l1Wire(pg, L1MODE[k]); looksWire(pg); });
+    requestAnimationFrame(() => { l1Wire(pg, L1MODE[k]); looksWire(pg); if (L1MODE[k] === "split") hvWire(pg); });
     requestAnimationFrame(hswSync); return pg; };

@@ -16,7 +16,8 @@
     root.classList.remove("nav-open");
     const r = parse(); if (!P[r.name]) r.name = "home";
     /* arriving on People tucks the side menu away, as the product home does; the mark top left brings it back */
-    { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : n; if ((r.name === "people" || tk(r.name) === "sec") && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
+    /* moving into People, Production, Offices or Product always starts with the menu tucked away; the mark, top left, brings it back */
+    { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : ["people", "person", "team"].includes(n) ? "people" : ["collection", "hub", "set", "product", "saved"].includes(n) ? "product" : n; if (["sec", "people", "product"].includes(tk(r.name)) && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
     closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
@@ -78,8 +79,8 @@
     if (a === "theme") return setOpt("theme", S.theme === "dark" ? "light" : "dark");
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
     if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
-    /* on the home screen the mark tucks the menu away again; the same mark, top left, brings it back */
-    if (a === "entry" && !NAV_OFF.on && ["collection", "home"].includes(parse().name)) { NAV_OFF.on = true; navMode(); renderNav(parse()); return; }
+    /* with the menu showing, the mark at its top tucks it away again, wherever you are */
+    if (a === "entry" && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(parse()); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);
     if (a === "navoff") { NAV_OFF.on = !NAV_OFF.on; delete S.navOff; save(); navMode(); renderNav(parse()); return; }
     if (a === "burger") { NAV_OFF.on = false; save(); navMode(); renderNav(parse()); return; } /* the menu comes back as it was: the quiet rail that widens when you point at it */

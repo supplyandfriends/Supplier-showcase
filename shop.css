@@ -4219,3 +4219,21 @@ button:hover > .hv-ar, button:focus-visible > .hv-ar { opacity: 1; transform: no
 .hv-kn p, .hv-kn.hov p { color: #fff; }
 .hv-kn-bg img { transition: opacity .6s var(--ease); }
 html .l1 .l1-cr[data-crx] + .l1-sel { margin-top: clamp(110px, 15vh, 170px) !important; box-shadow: none; }
+
+/* ===== Product home defaults: modest titles, room between parts, a gentle rise ===== */
+.hv-mt { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; }
+.hv-mt h2 { margin: 0; font: 500 clamp(20px, 1.7vw, 26px)/1 var(--font); letter-spacing: -.02em; }
+.hv-mt h2 button { font: inherit; letter-spacing: inherit; color: inherit; transition: opacity .3s; } .hv-mt h2 button:hover { opacity: .6; }
+.hv-mt small { font-size: 12.5px; color: var(--label); }
+.hv-fit > .hv-mt { flex: none !important; }
+html .l1 #l1-gen + #l1-cats { margin-top: clamp(56px, 9vh, 110px); }
+html .l1 #l1-cats + #l1-cols.hv-nohd { margin-top: clamp(40px, 6vh, 80px); }
+.hv-plt.fz-r { transform: translateY(34px); } .hv-plt.fz-r.in { transform: none; }
+.hv-cc.fz-r { transform: translateY(34px) scale(.98); } .hv-cc.fz-r.in { transform: none; }
+/* Menswear and Womenswear pages: three on a tint, much quieter */
+.hx-t3-triot .hx-t3c { background: color-mix(in srgb, var(--c) 5%, var(--page)); }
+/* Categories page: Tees and Polos, the tall cards, with the garment large and in the middle */
+.hx-gc.tall .hx-gm { inset: 12% 7% 19%; }
+.hx-gc.tall .hx-gm img { object-position: 50% 50%; }
+.hx-gc.tall::before { display: none; }
+.hx-gc.tall .hx-gl b { font-size: clamp(16px, 1.25vw, 20px); }

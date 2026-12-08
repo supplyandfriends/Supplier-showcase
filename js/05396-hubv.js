@@ -4,8 +4,6 @@
      New for Collections: grids of close-ups, borrowed from the product home. */
   const TRIO = [["trio", "Three together", "Every category edge to edge; three of its garments standing side by side"],
     ["trios", "Three, stepped", "The middle garment in front and larger, one either side"],
-    ["triol", "Lead and two", "One large garment, two small ones stacked beside it"],
-    ["triof", "Fanned", "Three garments fanned out from one point"],
     ["triot", "Three on a tint", "Three garments on a ground tinted with their colour"]];
   const HUBKL = [["kmosaic", "Mosaic", "Close-ups edge to edge, the first one large"], ["ksheet", "Contact sheet", "Small squares in rows, names below"],
     ["kcards", "Sample cards", "A close-up with a label: name, styles and the colours"], ["kswatch", "Swatch and garment", "A close-up with one of its garments standing in front"],

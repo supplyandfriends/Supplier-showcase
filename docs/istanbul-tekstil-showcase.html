@@ -5263,7 +5263,7 @@ html .pe .pm-f .pm-c b { font-size: 15px; }
 html.sxs-on .hset { display: grid; }
 .page.sx-page { padding: 0 !important; }
 .sx-sec { position: relative; height: 100svh; overflow: hidden; }
-.sx-sec.sx-topics4 { height: auto; }
+
 .sx-sec > * { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); }
 .sx-sec.in > *, .sx-sec#sx-hero > * { opacity: 1; transform: none; }
 .sx-eb { display: block; font: 500 11px/1.2 var(--font); letter-spacing: .14em; text-transform: uppercase; }
@@ -5569,6 +5569,76 @@ button:hover > .sx-pc { opacity: 1; transform: none; }
 /* the mark, top left, is back on the product lists too: it shows and hides the menu everywhere */
 html.nav-off.nav-auto:not(.pdp-mode) .burger { display: grid; }
 html.nav-off.nav-auto .gpage .gph, html.nav-off.nav-auto .gpage .gph.stuck { padding-left: 72px !important; }
+
+/* ===== Production / Offices rework: better buttons, tab cards, film split openings, centred names, scroll feature ===== */
+/* the two buttons: same width, a label and a count, the arrow in a circle that slides on hover */
+.sx-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 8px; }
+.sx-cta { grid-template-columns: 1fr 40px; column-gap: 16px; row-gap: 2px; padding: 14px 14px 14px 20px; overflow: hidden; position: relative; }
+.sx-cta b { font-size: 15px; } .sx-cta small { grid-column: 1; }
+.sx-cta svg { grid-row: 1 / 3; grid-column: 2; justify-self: end; box-sizing: content-box; width: 14px; height: 14px; padding: 12px; border-radius: 50%; background: rgba(127,127,127,.16); transition: transform .4s var(--ease), background .3s; }
+.sx-cta.pri svg { background: rgba(127,127,127,.22); }
+.sx-cta:hover { transform: translateY(-2px); } .sx-cta:hover svg { transform: translateX(3px) rotate(-45deg); }
+.sx-ctas.inv .sx-cta.pri svg { background: #111; color: #fff; } .sx-ctas.inv .sx-cta svg { background: rgba(255,255,255,.18); }
+/* Opening 2, Tabs: five cards floating along the bottom, the one you point at grows a little */
+.sx-tb-r { left: 64px; right: 64px; bottom: 40px; gap: 12px; }
+.sx-tb-r button { flex-direction: column; align-items: stretch; gap: 0; padding: 0; background: rgba(20,20,20,.38); overflow: hidden; transform-origin: 50% 100%; transition: transform .45s var(--ease), background .3s, box-shadow .45s; }
+.sx-tb-r button:hover { transform: scale(1.05); box-shadow: 0 18px 40px rgba(0,0,0,.35); z-index: 1; }
+.sx-tb-r button.on { background: rgba(255,255,255,.94); color: #111; }
+.sx-tb-m { position: relative; display: block; height: 96px; overflow: hidden; }
+.sx-tb-r .sx-tb-m img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); } .sx-tb-r button:hover .sx-tb-m img { transform: scale(1.06); }
+.sx-tb-x { display: grid; gap: 4px; padding: 14px 16px 18px; text-align: left; }
+.sx-tb-r i { top: auto; bottom: 0; } .sx-tb-r button.on i { background: rgba(0,0,0,.1); } .sx-tb-r button.on em { background: #111; }
+.sx-tb-c h2 { font-size: clamp(48px, 6vw, 104px); }
+/* Openings 3 to 5, Film split: a line and the owner on the left, the topics on the right */
+.sx-fs2 { position: absolute; inset: 0; color: #fff; --sxp: 0; }
+.sx-fs2 .sx-shade { background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.12) 45%, rgba(0,0,0,.6)), linear-gradient(transparent 55%, rgba(0,0,0,.35)); }
+.sx-fs2-t { position: absolute; z-index: 3; inset: 64px 64px 56px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr) minmax(0, 360px); align-items: end; }
+.sx-fl { grid-column: 1; display: grid; justify-items: start; gap: 18px; }
+.sx-fl .sx-eb { opacity: .8; }
+.sx-fl-p { margin: 0; font-size: clamp(20px, 1.7vw, 28px); line-height: 1.3; letter-spacing: -.01em; text-shadow: 0 2px 18px rgba(0,0,0,.3); }
+.sx-fl-f { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; opacity: .85; }
+.sx-fl-f li { padding-left: 16px; position: relative; } .sx-fl-f li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 1px; background: currentColor; }
+.sx-fl .du-own { padding: 0; animation: none; } .sx-fl .du-own b { color: #fff; } .sx-fl .du-own small { color: rgba(255,255,255,.75); }
+.sx-fr2 { grid-column: 3; align-self: center; display: grid; gap: 16px; justify-items: stretch; }
+.sx-fr2 .sx-eb { opacity: .7; }
+.sx-fr2 ul, .sx-fr2 ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.sx-fr2 li { position: relative; }
+.sx-fr2 li > button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; color: #fff; opacity: .5; transition: opacity .35s, transform .5s var(--ease); }
+.sx-fr2 li.on > button, .sx-fr2 li > button:hover { opacity: 1; transform: translateX(-8px); }
+.sx-fr2 li b { font-size: clamp(30px, 2.9vw, 48px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
+.sx-fr2 li small { font-size: 12px; opacity: .75; white-space: nowrap; }
+.sx-fr2-a { padding-top: 6px; }
+/* 4: three photos rise beside the topic in view */
+.sx-pk3 { position: absolute; right: calc(100% + 28px); top: 50%; display: flex; gap: 8px; pointer-events: none; transform: translateY(-50%); }
+.sx-pk3 span { width: 92px; aspect-ratio: 4 / 5; overflow: hidden; opacity: 0; transform: translateY(18px); transition: opacity .35s, transform .6s var(--ease); transition-delay: calc(var(--i) * 60ms); box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+.sx-pk3 img { width: 100%; height: 100%; object-fit: cover; }
+.sx-fs2.pk li.on .sx-pk3 span { opacity: 1; transform: none; }
+/* 5: numbered rows, each fills while it plays */
+.sx-fs2.nb .sx-fr2 { gap: 26px; }
+.sx-fs2.nb li > button { display: grid; grid-template-columns: 38px 1fr auto; align-items: baseline; padding: 12px 0 14px; transform: none !important; }
+.sx-fs2.nb li > button small { font-size: 11px; letter-spacing: .12em; } .sx-fs2.nb li > button span { font-size: 12px; opacity: .75; }
+.sx-fs2.nb li b { font-size: clamp(24px, 2.2vw, 36px); }
+.sx-fs2.nb li i { position: absolute; left: 38px; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.22); }
+.sx-fs2.nb li.on i em { display: block; height: 100%; background: #fff; transform: scaleX(var(--sxp)); transform-origin: 0 50%; }
+.sx-fs2.nb .sx-ctas { grid-template-columns: 1fr 1fr; }
+/* Topics 2, Names: in the middle, smaller, a film behind from the start */
+.sx-nm { place-items: center; background: #111; }
+.sx-nm-b > video { opacity: 0; transition: opacity .5s; } .sx-nm-b.playing > video { opacity: 1; }
+.sx-nm-b::after { background: rgba(0,0,0,.42); }
+.sx-nm-l { padding: 0; justify-items: center; text-align: center; }
+.sx-nm-l button { grid-template-columns: auto; justify-items: center; gap: 4px; padding: 6px 0; color: #fff; opacity: .6; }
+.sx-nm-l button b { font-size: clamp(40px, 5vw, 80px); line-height: 1; letter-spacing: -.04em; }
+.sx-nm-l button small { font-size: 11px; letter-spacing: .12em; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s var(--ease), opacity .3s; }
+.sx-nm-l button:hover, .sx-nm-l button.on { opacity: 1; } .sx-nm-l button:hover small { max-height: 20px; opacity: .8; }
+.sx-nm.hov .sx-nm-l button { color: #fff; opacity: .4; } .sx-nm.hov .sx-nm-l button.on { opacity: 1; }
+/* Films 1, Feature: the part is several screens tall, the film stays put and changes as you scroll */
+.sx-sec.sx-films1 { height: auto; overflow: visible; }
+.sx-sec.sx-films1 > * { transform: none; }
+.sx-ftw { position: relative; height: calc(var(--n) * 70svh + 30svh); }
+.sx-ftw > .sx-ft { position: sticky; top: 0; inset: auto; height: 100svh; overflow: hidden; }
+.sx-ft::after { content: ""; position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 100%; background: #fff; transform: scaleX(var(--ftp, 0)); transform-origin: 0 50%; opacity: .8; }
+.sx-ft-s button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .sx-tb-r button, .sx-fr2 li > button, .sx-pk3 span { transition: none; } .sx-tb-r button:hover { transform: none; } }
 
 </style>
 </head>
@@ -8454,10 +8524,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* =================== Production and Offices, full screen ===================
      The section home works like the product home: full-screen parts, edge to edge, one after another as you
-     scroll — the opening, the topics, the films, sneak peeks and the way on. Each part has its own variants;
+     scroll — the opening, the topics and the films. Each part has its own variants;
      a bar at the top names the part in view and steps through them, and the corner sheet lists them all.
      The inner pages (everything, choose a topic, one topic) have their own variants, the earlier ones included. */
-  const SXS = [["hero", "Opening"], ["topics", "Topics"], ["films", "Films"], ["peeks", "Sneak peeks"], ["next", "Explore"]];
+  const SXS = [["hero", "Opening"], ["topics", "Topics"], ["films", "Films"]];
   const sxPh = (d) => media(d).filter((m) => m.type !== "video");
   const sxCov = (d) => cover(d) || sxPh(d)[0] || media(d)[0];
   const sxV = (m, auto) => `<video ${auto ? "data-auto " : ""}muted loop playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>`;
@@ -8500,91 +8570,54 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     show(0); requestAnimationFrame(tick); }
 
   /* ---------- the opening ---------- */
+  /* the line and the facts on the left come from the site's own notes */
+  const sxLine = (sec) => (AREAS.offices.notes || [])[sec === "production" ? 2 : 1];
+  const sxFacts = (sec) => (sec === "production" ? AREAS.sewing.notes : AREAS.offices.notes) || [];
+  const sxOwn = () => typeof heroOwn === "function" ? heroOwn() : "";
+  const sxSplitL = (X, facts) => `<div class="sx-fl"><span class="sx-eb">${X.no} / ${X.name}</span><p class="sx-fl-p">${esc(sxLine(X.sec) || X.sub)}</p>
+      ${facts ? `<ul class="sx-fl-f">${sxFacts(X.sec).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}${sxOwn()}</div>`;
   const SXH = [
     ["Story", "The topics told one after another, full screen; the name and the chapters over them", (X) => `<div class="sx-story" data-sxstory>${sxLayers(X)}${sxBars(X)}<div class="sx-shade"></div>
       <div class="sx-st-t">${sxHead(X)}<ol class="sx-st-l">${X.chap.map((c, i) => `<li data-ci="${i}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><i><em></em></i></li>`).join("")}</ol>${sxCtas(X, "inv")}</div>
       <button type="button" class="sx-sp" data-sk="-1" aria-label="Previous"></button><button type="button" class="sx-sp nx" data-sk="1" aria-label="Next"></button></div>`],
-    ["Tabs", "One topic at a time behind; large tabs along the bottom, point to change", (X) => `<div class="sx-tabs" data-sxstory data-sxhover data-fixed="7000">${sxLayers(X, true)}<div class="sx-shade"></div>
+    ["Tabs", "One topic at a time behind; five cards along the bottom, point to change", (X) => `<div class="sx-tabs" data-sxstory data-sxhover data-fixed="7000">${sxLayers(X, true)}<div class="sx-shade"></div>
       <div class="sx-tb-t"><span class="sx-eb">${X.no} / ${X.name}</span>${X.chap.map((c, i) => `<div class="sx-tb-c" data-i="${i}"><h2>${esc(c.d.label)}</h2><p>${esc(notes(c.d)[0] || "")}</p><button type="button" class="sx-link" data-go="${sxGo(X, c.d)}">Open ${esc(c.d.label.toLowerCase())} ${ico("arrow")}</button></div>`).join("")}</div>
-      <div class="sx-tb-r">${X.chap.map((c, i) => `<button type="button" data-ci="${i}">${img(c.c, { small: true })}<span><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b></span><i><em></em></i></button>`).join("")}</div></div>`],
-    ["Rooms", "The name in one room, every topic in the others; point at a room to play its film", (X) => `<div class="sx-rooms n${X.T.length + 1}"><div class="sx-rm sx-rm-t">${sxHead(X)}${sxCtas(X, "inv")}</div>
-      ${X.chap.map((c, i) => `<button type="button" class="sx-rm" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}<span class="sx-rm-c"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><em>${mxIn(c.d)}</em></span><span class="sx-go">${ico("arrow")}</span></button>`).join("")}</div>`],
-    ["Film row", "Every film playing side by side, the name across them", (X) => { const F = X.films.length ? X.films : X.chap.map((c) => ({ m: c.c, d: c.d }));
-      return `<div class="sx-fr">${F.map(({ m, d }) => `<button type="button" class="sx-fr-i" data-go="${sxGo(X, d)}">${sxM(m, true)}<span class="sx-fr-c"><b>${esc(d.label)}</b><small>${esc(m.caption)}</small></span></button>`).join("")}
-      <div class="sx-fr-t"><span class="sx-eb">${X.no} / ${X.name}</span><h1 class="sx-h1">${X.name}</h1><p class="sx-sub">${esc(X.sub)}</p>${sxCtas(X, "inv")}</div></div>`; }],
-    ["Split", "Words and chapters on a light half; the topic you point at plays on the other", (X) => `<div class="sx-split" data-sxstory data-sxhover><div class="sx-sl">${sxHead(X)}
-      <ol class="sx-sl-l">${X.chap.map((c, i) => `<li data-ci="${i}"><button type="button" data-go="${sxGo(X, c.d)}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><span>${mxIn(c.d)}</span></button><p>${esc(notes(c.d)[0] || "")}</p></li>`).join("")}</ol>${sxCtas(X)}</div>
-      <div class="sx-sr">${sxLayers(X)}${sxBars(X)}</div></div>`],
-    ["Big type", "The name in giant type, photos drifting slowly above it", (X) => { const P = sxPick(X.photos, 12);
-      return `<div class="sx-big"><div class="sx-big-m"><div class="sx-mq">${[...P, ...P].map(({ m, d }, i) => `<button type="button" data-go="${sxGo(X, d)}" style="--ar:${m.w}/${m.h}" tabindex="${i < P.length ? 0 : -1}">${img(m)}<span>${esc(d.label)}</span></button>`).join("")}</div></div>
-      <div class="sx-big-t"><h1>${X.name}</h1><div><span class="sx-eb">${X.no} / ${X.name}</span><p class="sx-sub">${esc(X.sub)}</p>${sxCtas(X)}</div></div></div>`; }]];
+      <div class="sx-tb-r">${X.chap.map((c, i) => `<button type="button" data-ci="${i}"><span class="sx-tb-m">${img(c.c, { small: true })}</span><span class="sx-tb-x"><small>${pad2(i + 1)} · ${mxIn(c.d)}</small><b>${esc(c.d.label)}</b></span><i><em></em></i></button>`).join("")}</div></div>`],
+    ["Film, split", "Films behind; a line about the section and the owner on the left, the topics on the right", (X) => `<div class="sx-fs2" data-sxstory data-sxhover data-fixed="8000">${sxLayers(X, true)}<div class="sx-shade"></div>
+      <div class="sx-fs2-t">${sxSplitL(X)}<div class="sx-fr2"><span class="sx-eb">${X.T.length} topics</span><ul>${X.chap.map((c, i) => `<li data-ci="${i}"><button type="button" data-go="${sxGo(X, c.d)}"><b>${esc(c.d.label)}</b><small>${mxIn(c.d)}</small></button></li>`).join("")}</ul>
+        <div class="sx-fr2-a"><button type="button" class="sx-link" data-go="#/${X.sec}/all">Explore all ${ico("arrow")}</button></div></div></div></div>`],
+    ["Film, split, peeks", "As Film, split; three photos rise beside the topic you point at", (X) => `<div class="sx-fs2 pk" data-sxstory data-sxhover data-fixed="8000">${sxLayers(X, true)}<div class="sx-shade"></div>
+      <div class="sx-fs2-t">${sxSplitL(X)}<div class="sx-fr2"><span class="sx-eb">${X.T.length} topics</span><ul>${X.chap.map((c, i) => `<li data-ci="${i}"><button type="button" data-go="${sxGo(X, c.d)}"><b>${esc(c.d.label)}</b><small>${mxIn(c.d)}</small></button>
+        <span class="sx-pk3" aria-hidden="true">${sxPh(c.d).slice(0, 3).map((m, k) => `<span style="--i:${k}">${img(m, { small: true })}</span>`).join("")}</span></li>`).join("")}</ul>
+        <div class="sx-fr2-a"><button type="button" class="sx-link" data-go="#/${X.sec}/all">Explore all ${ico("arrow")}</button></div></div></div></div>`],
+    ["Film, split, facts", "Films behind; the line, three facts and the owner on the left, numbered topics on the right that play in turn", (X) => `<div class="sx-fs2 nb" data-sxstory data-sxhover data-fixed="7000">${sxLayers(X, true)}<div class="sx-shade"></div>
+      <div class="sx-fs2-t">${sxSplitL(X, true)}<div class="sx-fr2"><ol>${X.chap.map((c, i) => `<li data-ci="${i}"><button type="button" data-go="${sxGo(X, c.d)}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><span>${mxIn(c.d)}</span></button><i><em></em></i></li>`).join("")}</ol>
+        ${sxCtas(X, "inv")}</div></div></div>`]];
 
   /* ---------- the topics ---------- */
   const SXT = [
     ["Tall cards", "Every topic as a tall card; its film plays and its note slides in when you point", (X) => `<div class="sx-tc">${X.chap.map((c, i) => `<button type="button" class="sx-tc-i" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}
       <span class="sx-n">${pad2(i + 1)}</span><span class="sx-tc-c"><b>${esc(c.d.label)}</b><small>${mxIn(c.d)}</small><em>${esc(notes(c.d)[0] || "")}</em></span></button>`).join("")}</div>`],
-    ["Accordion", "Tall slices side by side; the one you point at opens", (X) => `<div class="sx-ac">${X.chap.map((c, i) => `<button type="button" class="sx-ac-i${i ? "" : " on"}" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}
-      <span class="sx-ac-v">${esc(c.d.label)}</span><span class="sx-ac-c"><small>${pad2(i + 1)} · ${mxIn(c.d)}</small><b>${esc(c.d.label)}</b><em>${esc(notes(c.d)[0] || "")}</em></span></button>`).join("")}</div>`],
-    ["Names", "The topics in large type; point at one to see it behind", (X) => `<div class="sx-nm">${X.chap.map((c, i) => `<span class="sx-nm-b" data-nb="${i}">${img(c.c)}</span>`).join("")}
-      <div class="sx-nm-l"><span class="sx-eb">Topics · ${X.T.length}</span>${X.chap.map((c, i) => `<button type="button" data-nm="${i}" data-go="${sxGo(X, c.d)}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><span>${mxIn(c.d)}</span></button>`).join("")}</div></div>`],
-    ["Side by side", "Each topic on half the screen, its words on the other half", (X) => `<div class="sx-sb">${X.chap.map((c, i) => `<div class="sx-sb-r${i % 2 ? " flip" : ""}"><button type="button" class="sx-sb-m" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}</button>
-      <div class="sx-sb-t"><span class="sx-eb">${pad2(i + 1)} / ${pad2(X.T.length)} · ${mxIn(c.d)}</span><h2>${esc(c.d.label)}</h2>${notes(c.d).map((n) => `<p>${esc(n)}</p>`).join("")}<button type="button" class="sx-link" data-go="${sxGo(X, c.d)}">Open ${esc(c.d.label.toLowerCase())} ${ico("arrow")}</button></div></div>`).join("")}</div>`],
+    ["Names", "The topics in the middle over a film; point at one to see it behind", (X) => { const first = Math.max(0, X.chap.findIndex((c) => c.f));
+      return `<div class="sx-nm" data-first="${first}">${X.chap.map((c, i) => `<span class="sx-nm-b${i === first ? " on" : ""}" data-nb="${i}">${img(c.c)}${c.f ? sxV(c.f) : ""}</span>`).join("")}
+      <div class="sx-nm-l">${X.chap.map((c, i) => `<button type="button" data-nm="${i}" data-go="${sxGo(X, c.d)}"><b>${esc(c.d.label)}</b><small>${mxIn(c.d)}</small></button>`).join("")}</div></div>`; }],
     ["Bento", "One board that fits the screen: the first topic large, the rest around it", (X) => `<div class="sx-bt n${X.T.length}">${X.chap.map((c, i) => `<button type="button" class="sx-bt-i" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}
       <span class="sx-bt-c"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><em>${mxIn(c.d)}</em></span></button>`).join("")}</div>`],
-    ["Index", "A numbered list; a picture follows the pointer", (X) => `<div class="sx-ix"><div class="sx-ix-h"><span class="sx-eb">${X.name} · Topics</span><button type="button" class="sx-link" data-go="#/${X.sec}/topics">All topics ${ico("arrow")}</button></div>
+    ["Index", "A numbered list; a picture follows the pointer", (X) => `<div class="sx-ix">
       ${X.chap.map((c, i) => `<button type="button" class="sx-ix-r" data-go="${sxGo(X, c.d)}" data-ix="${i}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><em>${esc(notes(c.d)[0] || "")}</em><span>${mxIn(c.d)}</span></button>`).join("")}
       <span class="sx-ix-p">${X.chap.map((c, i) => `<span data-ixp="${i}">${img(c.c)}</span>`).join("")}</span></div>`]];
 
   /* ---------- the films ---------- */
   const sxFilms = (X) => X.films.length ? X.films : X.chap.map((c) => ({ m: c.c, d: c.d }));
   const SXF = [
-    ["Reel strip", "The films in one row at full height; drag sideways", (X) => `<div class="sx-rs" data-drag>${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-rs-i" data-sxlb="f${i}" style="--ar:${m.w}/${m.h}">${sxM(m, true)}
-      <span class="sx-rs-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}<div class="sx-rs-t"><span class="sx-eb">Films · ${sxFilms(X).length}</span><h2>${X.name}<br>on film</h2></div></div>`],
-    ["Feature", "One film full screen; point at the small ones to change it", (X) => { const F = sxFilms(X);
-      return `<div class="sx-ft" data-sxft>${F.map(({ m }, i) => `<div class="sx-ft-b${i ? "" : " on"}" data-fb="${i}">${sxM(m, false, i > 0)}</div>`).join("")}<div class="sx-shade"></div>
+    ["Feature", "One film full screen; it changes as you scroll, or point at the small ones", (X) => { const F = sxFilms(X);
+      return `<div class="sx-ftw" style="--n:${F.length}"><div class="sx-ft" data-sxft>${F.map(({ m }, i) => `<div class="sx-ft-b${i ? "" : " on"}" data-fb="${i}">${sxM(m, false, i > 0)}</div>`).join("")}<div class="sx-shade"></div>
       <div class="sx-ft-c">${F.map(({ m, d }, i) => `<div class="sx-ft-t${i ? "" : " on"}" data-ft="${i}"><span class="sx-eb">${pad2(i + 1)} / ${pad2(F.length)} · ${esc(d.label)}</span><h2>${esc(m.caption)}</h2><button type="button" class="sx-link" data-sxlb="f${i}">Watch larger ${ico("arrow")}</button></div>`).join("")}</div>
-      <div class="sx-ft-s">${F.map(({ m }, i) => `<button type="button" data-fs="${i}" class="${i ? "" : "on"}">${img(m, { small: true })}</button>`).join("")}</div></div>`; }],
-    ["Side by side", "Every film in one row, playing as you scroll to them", (X) => `<div class="sx-fg n${sxFilms(X).length}">${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-fg-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fg-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`],
-    ["Theatre", "A dark room, one film large in the middle; step through them", (X) => { const F = sxFilms(X);
-      return `<div class="sx-th" data-sxth><div class="sx-th-s">${F.map(({ m }, i) => `<div class="sx-th-f${i ? "" : " on"}" data-tf="${i}" style="--ar:${m.w}/${m.h};--r:${(m.h / m.w).toFixed(4)}">${sxM(m, false, i > 0)}</div>`).join("")}</div>
-      <div class="sx-th-c">${F.map(({ m, d }, i) => `<div class="sx-th-t${i ? "" : " on"}" data-tt="${i}"><span class="sx-eb">${pad2(i + 1)} / ${pad2(F.length)}</span><h2>${esc(d.label)}</h2><p>${esc(m.caption)}</p></div>`).join("")}
-      <div class="sx-th-n"><button type="button" data-tn="-1" aria-label="Previous film">${ico("l")}</button><button type="button" data-tn="1" aria-label="Next film">${ico("r")}</button></div></div></div>`; }],
-    ["Deck", "The films fanned out like cards; point at one to bring it forward", (X) => { const F = sxFilms(X), n = F.length;
-      return `<div class="sx-dk"><div class="sx-dk-h"><span class="sx-eb">Films · ${n}</span><h2>${X.name} on film</h2></div><div class="sx-dk-s">${F.map(({ m, d }, i) => { const o = i - (n - 1) / 2;
-        return `<button type="button" class="sx-dk-i" data-sxlb="f${i}" data-hf style="--o:${o.toFixed(2)};--ar:${m.w}/${m.h}">${sxM(m)}<span class="sx-dk-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`; }).join("")}</div></div>`; }]];
-
-  /* ---------- sneak peeks ---------- */
-  const sxPeek = (X, n) => sxPick(X.photos, n).map((x) => ({ ...x, j: X.photos.indexOf(x) }));
-  const sxPk = (x, cls = "", extra = "") => `<button type="button" class="${cls}" data-sxlb="p${x.j}" ${extra}>${img(x.m)}<span class="sx-pc"><small>${esc(x.d.label)}</small><b>${esc(x.m.caption)}</b></span></button>`;
-  const SXP = [
-    ["Mosaic", "Twelve photos in one screen, edge to edge", (X) => `<div class="sx-mo">${sxPeek(X, 12).map((x, i) => sxPk(x, "sx-mo-i m" + i)).join("")}</div>`],
-    ["Moving rows", "Two rows of photos drifting in opposite directions", (X) => { const P = sxPeek(X, 20), a = P.slice(0, 10), b = P.slice(10);
-      return `<div class="sx-mr">${[a, b].map((R, k) => `<div class="sx-mr-r${k ? " rev" : ""}"><div class="sx-mr-t">${[...R, ...R].map((x) => sxPk(x, "sx-mr-i", `style="--ar:${x.m.w}/${x.m.h}"`)).join("")}</div></div>`).join("")}</div>`; }],
-    ["Contact sheet", "Small squares in three rows, the whole section at a glance", (X) => `<div class="sx-cs">${sxPeek(X, 24).map((x) => sxPk(x, "sx-cs-i")).join("")}</div>`],
-    ["Moodboard", "Photos of different sizes pinned up together", (X) => `<div class="sx-mb"><div class="sx-mb-h"><span class="sx-eb">Sneak peeks</span><h2>Inside ${X.name.toLowerCase()}</h2></div>${sxPeek(X, 9).map((x, i) => sxPk(x, "sx-mb-i b" + i)).join("")}</div>`],
-    ["Strip", "Tall photos in one row at full height; drag sideways", (X) => `<div class="sx-ps" data-drag>${sxPeek(X, 14).map((x) => sxPk(x, "sx-ps-i", `style="--ar:${x.m.w}/${x.m.h}"`)).join("")}</div>`],
-    ["Spotlight", "One photo large; point at the small ones to change it", (X) => { const P = sxPeek(X, 12);
-      return `<div class="sx-sp2" data-sxsp>${P.map((x, i) => `<div class="sx-sp2-b${i ? "" : " on"}" data-sb="${i}">${img(x.m, { lazy: i > 0 })}</div>`).join("")}
-      <div class="sx-sp2-r"><span class="sx-eb">Sneak peeks · ${X.photos.length} photos</span>${P.map((x, i) => `<div class="sx-sp2-t${i ? "" : " on"}" data-st="${i}"><h2>${esc(x.d.label)}</h2><p>${esc(x.m.caption)}</p></div>`).join("")}
-        <div class="sx-sp2-g">${P.map((x, i) => `<button type="button" data-ss="${i}" data-sxlb="p${x.j}" class="${i ? "" : "on"}">${img(x.m, { small: true })}</button>`).join("")}</div></div></div>`; }]];
-
-  /* ---------- the way on ---------- */
-  const SXN = [
-    ["Halves", "Explore all on one half, by topic on the other, each on its own pictures", (X) => { const P = sxPeek(X, 4);
-      return `<div class="sx-hv"><button type="button" class="sx-hv-i" data-go="#/${X.sec}/all"><span class="sx-hv-g">${P.map((x) => img(x.m)).join("")}</span><span class="sx-hv-c"><small>${mxCount(X.all)}</small><b>Explore all</b>${ico("arrow")}</span></button>
-      <button type="button" class="sx-hv-i" data-go="#/${X.sec}/topics">${img(X.chap[0].c)}<span class="sx-hv-c"><small>${X.T.length} topics</small><b>By topic</b>${ico("arrow")}</span></button></div>`; }],
-    ["Big words", "Two lines in large type; a picture appears beside the one you point at", (X) => `<div class="sx-bw"><span class="sx-eb">${X.no} / ${X.name}</span>
-      <button type="button" data-go="#/${X.sec}/all"><b>Explore all</b><small>${mxCount(X.all)}</small><span class="sx-bw-p">${img(sxPeek(X, 3)[1].m)}</span></button>
-      <button type="button" data-go="#/${X.sec}/topics"><b>By topic</b><small>${X.T.length} topics</small><span class="sx-bw-p">${img(X.chap[1 % X.chap.length].c)}</span></button></div>`],
-    ["Topic list", "Explore all on the left; every topic as a row on the right", (X) => `<div class="sx-tl"><div class="sx-tl-l">${sxHead(X)}${sxCtas(X)}</div><div class="sx-tl-r">${X.chap.map((c, i) => `<button type="button" data-go="${sxGo(X, c.d)}">${img(c.c, { small: true })}<small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><span>${mxIn(c.d)}</span>${ico("arrow")}</button>`).join("")}</div></div>`],
-    ["Film", "A film full screen behind, the two ways on over it", (X) => { const f = sxFilms(X)[0];
-      return `<div class="sx-nf">${sxM(f.m, true)}<div class="sx-shade"></div><div class="sx-nf-t"><span class="sx-eb">${X.no} / ${X.name}</span><h2>See every photo and film</h2>${sxCtas(X, "inv")}</div></div>`; }],
-    ["Two cards", "Two large cards, four pictures in each", (X) => `<div class="sx-2c">${[["all", "Explore all", mxCount(X.all), sxPeek(X, 4).map((x) => x.m)], ["topics", "By topic", `${X.T.length} topics`, X.chap.slice(0, 4).map((c) => c.c)]].map(([h, t, s, ms]) =>
-      `<button type="button" class="sx-2c-i" data-go="#/${X.sec}/${h}"><span class="sx-2c-g">${ms.map((m) => img(m)).join("")}</span><span class="sx-2c-c"><b>${t}</b><small>${s}</small>${ico("arrow")}</span></button>`).join("")}</div>`]];
-
-  const SXL = { hero: SXH, topics: SXT, films: SXF, peeks: SXP, next: SXN };
-  const sxGet = (k) => { const n = +((S.L.sx || {})[k] || 1); return n >= 1 && n <= SXL[k].length ? n : 1; };
-  const sxSet = (k, n) => { const N = SXL[k].length; S.L.sx = { ...(S.L.sx || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
+      <div class="sx-ft-s">${F.map(({ m }, i) => `<button type="button" data-fs="${i}" class="${i ? "" : "on"}">${img(m, { small: true })}</button>`).join("")}</div></div></div>`; }],
+    ["Side by side", "Every film in one row, playing as you scroll to them", (X) => `<div class="sx-fg n${sxFilms(X).length}">${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-fg-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fg-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`]];
+  const SXL = { hero: SXH, topics: SXT, films: SXF };
+  const sxGet = (k) => { const n = +((S.L.sx2 || {})[k] || 1); return n >= 1 && n <= SXL[k].length ? n : 1; };
+  const sxSet = (k, n) => { const N = SXL[k].length; S.L.sx2 = { ...(S.L.sx2 || {}), [k]: ((n - 1 + N) % N) + 1 }; save(); route();
     requestAnimationFrame(() => requestAnimationFrame(() => { const p2 = $("#main .page"), el = p2 && $("#sx-" + k, p2); if (p2 && el) p2.scrollTop = el.offsetTop; })); };
 
   /* ---------- the section home ---------- */
@@ -8605,18 +8638,27 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     $$("[data-drag]", pg).forEach((r) => { shelfDrag(r); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); });
     /* accordion: the slice you point at opens */
     $$(".sx-ac", pg).forEach((a) => $$(".sx-ac-i", a).forEach((b) => b.addEventListener("pointerenter", () => $$(".sx-ac-i", a).forEach((x) => x.classList.toggle("on", x === b)))));
-    /* names: the topic you point at shows behind */
-    $$(".sx-nm", pg).forEach((w) => { const bg = $$("[data-nb]", w); $$("[data-nm]", w).forEach((b) => { b.addEventListener("pointerenter", () => { w.classList.add("hov"); bg.forEach((x) => x.classList.toggle("on", x.dataset.nb === b.dataset.nm)); $$("[data-nm]", w).forEach((x) => x.classList.toggle("on", x === b)); });
-      b.addEventListener("pointerleave", () => { w.classList.remove("hov"); bg.forEach((x) => x.classList.remove("on")); $$("[data-nm]", w).forEach((x) => x.classList.remove("on")); }); }); });
+    /* names: a film plays behind from the start; the topic you point at takes over, leaving goes back */
+    $$(".sx-nm", pg).forEach((w) => { const bg = $$("[data-nb]", w), nm = $$("[data-nm]", w), first = w.dataset.first;
+      const to = (i, hov) => { w.classList.toggle("hov", hov); bg.forEach((x) => { const on = x.dataset.nb === i, v = $("video", x); x.classList.toggle("on", on); if (v) on ? (v.preload = "auto", v.play().then(() => x.classList.add("playing")).catch(() => {})) : v.pause(); });
+        nm.forEach((x) => x.classList.toggle("on", hov && x.dataset.nm === i)); };
+      nm.forEach((b) => b.addEventListener("pointerenter", () => to(b.dataset.nm, true)));
+      $(".sx-nm-l", w).addEventListener("pointerleave", () => to(first, false));
+      new IntersectionObserver(([e]) => { const v = $("[data-nb].on video", w); if (v) e.isIntersecting ? (v.preload = "auto", v.play().then(() => v.parentNode.classList.add("playing")).catch(() => {})) : v.pause(); }, { threshold: .25 }).observe(w); });
     /* index: a picture follows the pointer */
     $$(".sx-ix", pg).forEach((w) => { const p = $(".sx-ix-p", w), ps = $$("[data-ixp]", w);
       $$("[data-ix]", w).forEach((r) => r.addEventListener("pointerenter", () => { w.classList.add("hov"); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === r.dataset.ix)); }));
       w.addEventListener("pointermove", (e) => { const b = w.getBoundingClientRect(); p.style.transform = `translate(${e.clientX - b.left + 28}px, ${e.clientY - b.top - 120}px)`; });
       w.addEventListener("pointerleave", () => w.classList.remove("hov")); });
-    /* feature film: point at a small one */
-    $$("[data-sxft]", pg).forEach((w) => { const to = (i) => { $$("[data-fb]", w).forEach((b) => { const on = b.dataset.fb === i, v = $("video", b); b.classList.toggle("on", on); if (v) on ? (v.preload = "auto", v.play().catch(() => {})) : v.pause(); });
+    /* feature film: the film in view changes as you scroll through the part; a small one jumps there */
+    $$("[data-sxft]", pg).forEach((w) => { const wr = w.parentNode, N = $$("[data-fb]", w).length; let cur = "0";
+      const to = (i) => { if (i === cur) return; cur = i; $$("[data-fb]", w).forEach((b) => { const on = b.dataset.fb === i, v = $("video", b); b.classList.toggle("on", on); if (v) on ? (v.preload = "auto", v.play().catch(() => {})) : v.pause(); });
         $$("[data-ft]", w).forEach((b) => b.classList.toggle("on", b.dataset.ft === i)); $$("[data-fs]", w).forEach((b) => b.classList.toggle("on", b.dataset.fs === i)); };
-      $$("[data-fs]", w).forEach((b) => b.addEventListener("pointerenter", () => to(b.dataset.fs)));
+      const at = () => { const r = wr.getBoundingClientRect(), span = r.height - pg.clientHeight; if (span <= 0) return; const p = Math.min(.999, Math.max(0, -(r.top - pg.getBoundingClientRect().top) / span));
+        w.style.setProperty("--ftp", p.toFixed(3)); to(String(Math.floor(p * N))); };
+      let raf = 0; pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; at(); }); }, { passive: true });
+      $$("[data-fs]", w).forEach((b) => b.addEventListener("click", () => { const r = wr.getBoundingClientRect(), span = r.height - pg.clientHeight;
+        pg.scrollTo({ top: pg.scrollTop + r.top - pg.getBoundingClientRect().top + span * (+b.dataset.fs + .5) / N, behavior: RM ? "auto" : "smooth" }); }));
       new IntersectionObserver(([e]) => { const v = $(".sx-ft-b.on video", w); if (v) e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .3 }).observe(w); });
     /* theatre: step through */
     $$("[data-sxth]", pg).forEach((w) => { const F = $$("[data-tf]", w); let k = 0;

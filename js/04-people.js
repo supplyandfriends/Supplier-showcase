@@ -26,7 +26,7 @@
     if (v === "directory") $$("[data-pick]", pg).forEach((b) => b.addEventListener("click", () => { $$("[data-pick]", pg).forEach((x) => x.setAttribute("aria-current", String(x === b))); const r = $(".dir-r", pg); r.innerHTML = profile(PP[b.dataset.pick], { compact: true }); }));
     if (v === "shelves") $$(".shelf", pg).forEach(hscroll);
     if (v.startsWith("fz") || v === "wallf") requestAnimationFrame(() => mvWire(pg));
-    peWire(pg);
+    peWire(pg); pmWire(pg);
     return pg; };
   P.team = P.people;
   /* the corner button on People: layout, header and the menu, as on the product home */

@@ -3560,3 +3560,48 @@ html .page > .pe.pe-nh.pe-wallf .fp-wl { gap: 8px; grid-template-rows: repeat(2,
 html .page > .pe.pe-fx-zoom.pe-fx-zoom button:hover img { transform: scale(1.07); }
 html .page > .pe.pe-fx-lift.pe-fx-lift button:hover img { transform: none; }
 html .page > .pe.pe-fx-follow.pe-fx-follow button:hover img { transform: translate(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -18px)) scale(1.09); }
+
+/* =================== People on a map of Turkey =================== */
+html .page > .pe.pe-nh.pe-mapn, html .page > .pe.pe-nh.pe-mapi, html .page > .pe.pe-nh.pe-mapc { height: 100svh; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; }
+.pmap { width: 100%; height: 100%; display: grid; place-items: center; }
+.pm-box { position: relative; width: min(100%, calc((100svh - 2 * var(--pm, 64px)) * 1000 / 438)); aspect-ratio: 1000 / 438; }
+.pm-map, .pm-ln { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pm-map circle { fill: color-mix(in srgb, var(--ink, #111) 13%, transparent); }
+.pm-map.pm-out path { fill: color-mix(in srgb, var(--ink, #111) 4.5%, transparent); stroke: none; }
+.pm-ln path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 9; opacity: 1; transition: opacity .35s, stroke-width .35s; }
+.pmap.hot .pm-ln path { opacity: .6; }
+.pmap.hot .pm-ln path.on { opacity: 1; stroke-width: 5.2; animation: pm-flow 1.6s linear infinite; }
+@keyframes pm-flow { to { stroke-dashoffset: -16; } }
+.pm-pin { position: absolute; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; display: flex; align-items: center; gap: 8px; }
+.pm-pin i { width: 12px; height: 12px; border-radius: 50%; background: var(--ink, #111); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink, #111) 10%, transparent); animation: pm-pulse 2.8s ease-out infinite; }
+@keyframes pm-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink, #111) 22%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+.pm-pin b { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+.pm-chip { position: absolute; transform: translate(-50%, -50%); z-index: 3; background: var(--bg, #fff); padding: 11px 18px; font-size: clamp(13px, 1.15vw, 17px); white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.09), 0 1px 3px rgba(0,0,0,.05); display: flex; gap: 10px; align-items: baseline; transition: transform .35s; }
+.pm-chip small { font-size: .72em; opacity: .5; }
+.pm-chip.on { transform: translate(-50%, -50%) scale(1.06); }
+.pm-note { position: absolute; z-index: 2; display: grid; gap: 4px; max-width: 250px; transform: translate(-10%, 0); }
+.pm-note small { font-size: 12px; line-height: 1.45; opacity: .6; }
+/* the faces */
+html .pe .pm-f { position: absolute; width: clamp(46px, 4.4vw, 66px); aspect-ratio: 1; margin: calc(clamp(46px, 4.4vw, 66px) / -2) 0 0 calc(clamp(46px, 4.4vw, 66px) / -2); padding: 0; background: none; border: 0; z-index: 4; cursor: default; }
+html .pe .pm-f.own { width: clamp(60px, 5.6vw, 84px); margin: calc(clamp(60px, 5.6vw, 84px) / -2) 0 0 calc(clamp(60px, 5.6vw, 84px) / -2); }
+html .pe .pm-f .pm-ph { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+html .pe .pm-f .pm-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+html .pe .pm-f:hover { z-index: 9; }
+html .pe .pm-f:hover .pm-ph { transform: scale(2.1); box-shadow: 0 18px 44px rgba(0,0,0,.2); }
+html .pe .pm-f .pm-c { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 0); margin-top: 6px; background: var(--bg, #fff); padding: 10px 14px; display: grid; gap: 2px; text-align: center; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.1); opacity: 0; pointer-events: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.7,.2,1); }
+html .pe .pm-f:hover .pm-c { opacity: 1; transform: translate(-50%, calc(clamp(46px, 4.4vw, 66px) * .58)); }
+html .pe .pm-f.own:hover .pm-c { transform: translate(-50%, calc(clamp(60px, 5.6vw, 84px) * .58)); }
+html .pe .pm-f .pm-c b { font-size: 14px; font-weight: 600; }
+html .pe .pm-f .pm-c small { font-size: 12px; opacity: .65; }
+html .pe .pm-f .pm-c i { font-style: normal; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .45; margin-top: 3px; }
+/* the shared pointer effects would fight the map's own enlargement */
+html .page > .pe.pe-mapn button.pm-f, html .page > .pe.pe-mapi button.pm-f, html .page > .pe.pe-mapc button.pm-f { transform: none; box-shadow: none; }
+html .page > .pe.pe-mapn button.pm-f img, html .page > .pe.pe-mapi button.pm-f img, html .page > .pe.pe-mapc button.pm-f img { transform: none !important; }
+/* constellation: a slow drift */
+.pm-c3 .pm-f.d0 { animation: pm-drift 9s ease-in-out infinite; }
+.pm-c3 .pm-f.d1 { animation: pm-drift 11s ease-in-out -3s infinite reverse; }
+.pm-c3 .pm-f.d2 { animation: pm-drift 10s ease-in-out -6s infinite; }
+.pm-c3 .pm-f.d3 { animation: pm-drift 12s ease-in-out -2s infinite reverse; }
+.pm-c3 .pm-f:hover { animation-play-state: paused; }
+@keyframes pm-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .pm-c3 .pm-f, .pm-pin i, .pmap.hot .pm-ln path.on { animation: none; } }

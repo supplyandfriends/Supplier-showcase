@@ -6251,6 +6251,32 @@ html .page.mh-page { padding: 0; background: #0b0b0b; color: #fff; --ink: #fff; 
 .gr-iris .vw-gr-k, .gr-slit .vw-gr-k, .gr-tilt .vw-gr-k, .gr-blinds .vw-gr-k { display: none; }
 @media (max-width: 900px) { .vw-fe { grid-template-columns: 1fr; padding: 0 14px; } .vw-fe-n { position: static; height: auto; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding-top: 20px; } .vw-fe-n > small { width: 100%; margin: 0; } .vw-fe-r { display: none; } .vwb-wall .vw-wall { grid-template-columns: repeat(2, 1fr); } }
 
+/* =================== Explore: Grow, three more =================== */
+:is(.vw-gs-f, .vw-gw-b, .vw-gw-i, .vw-gt-f) { position: absolute; inset: 0; overflow: hidden; background: #0a0a0a; cursor: zoom-in; }
+:is(.vw-gs-f, .vw-gw-b, .vw-gw-i, .vw-gt-f) > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:is(.vw-gs-f, .vw-gw-b, .vw-gw-i, .vw-gt-f) > video { opacity: 0; transition: opacity .6s; } :is(.vw-gs-f, .vw-gw-b, .vw-gw-i, .vw-gt-f).on > video { opacity: 1; }
+:is(.vw-gs, .vw-gw, .vw-gt) { position: relative; --ink: #f2f2f2; --label: #8a8a8a; }
+:is(.vw-gs-s, .vw-gw-0, .vw-gw-st, .vw-gt-st)::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 22%, transparent 55%, rgba(0,0,0,.6)); pointer-events: none; }
+/* stack */
+.vw-gs-s { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; box-shadow: 0 -40px 90px rgba(0,0,0,.7); }
+.vw-gs-f { transform-origin: 50% 0; transform: scale(calc(1 - var(--g, 0) * .16)) translateY(calc(var(--g, 0) * 4%)); filter: brightness(calc(1 - var(--g, 0) * .8)); }
+.vw-gs-s .vw-gr-c { opacity: calc(1 - var(--g, 0) * 2.5); transform: none; }
+/* window */
+.vw-gw-0 { position: relative; height: 100svh; overflow: hidden; } .vw-gw-0 .vw-gr-c { opacity: 1; transform: none; }
+.vw-gw-s { height: 200svh; }
+.vw-gw-st { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
+.vw-gw-b { transform: scale(calc(1 + var(--g, 0) * .45)); filter: blur(calc(var(--g, 0) * 10px)) brightness(calc(1 - var(--g, 0) * .65)); }
+.vw-gw-w { position: absolute; inset: 0; z-index: 1; overflow: hidden; transform: scale(calc(.05 + var(--g, 0) * .95)); opacity: clamp(0, calc(var(--g, 0) * 12), 1); box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+.vw-gw-i > :is(img, video) { transform: scale(calc(1.5 - var(--g, 0) * .5)); }
+.vw-gw-st > .vw-gr-c { z-index: 3; }
+/* type */
+.vw-gt-s { height: 220svh; }
+.vw-gt-st { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
+.vw-gt-o { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: #000; color: #fff; mix-blend-mode: multiply; opacity: calc(1 - clamp(0, (var(--g, 0) - .62) * 4, 1)); pointer-events: none; }
+.vw-gt-o span { font: 700 min(24vw, calc(150vw / var(--n, 6)))/1 var(--font); letter-spacing: -.055em; white-space: nowrap; transform: scale(calc(1 + var(--g, 0) * var(--g, 0) * var(--g, 0) * 16)); }
+.vw-gt-st > .vw-gr-c, .vw-gs-s > .vw-gr-c { z-index: 3; }
+:is(.vw-gs-s, .vw-gw-st, .vw-gt-st) > .vw-gr-h { z-index: 3; }
+
 </style>
 </head>
 <body>
@@ -6527,7 +6553,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3" }, saved: [], team: "all", fill: "fill", names: "show" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "strip" }, saved: [], team: "all", fill: "fill", names: "show" };
   /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
@@ -10097,16 +10123,14 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
           s.style.setProperty("--g", e.toFixed(3)); });
         bar.style.transform = `scaleY(${Math.min(1, pg.scrollTop / Math.max(1, pg.scrollHeight - pg.clientHeight))})`; };
       addEventListener("scroll", upd, { capture: true, passive: true }); upd(); }]);
-  /* Theatre in white, and four more ways for Grow to open each film, all dark: through a widening circle,
-     a slit that opens top and bottom, a tilted card that lies flat as it grows, and blinds that widen */
+  /* Theatre in white */
   let VWGM = "";
   { const th = VWL.find((x) => x[0] === "theatre"), gr = VWL.find((x) => x[0] === "grow");
     VWL.push(["theatrel", "Theatre, light", "The theatre on a white stage", th[3], th[4]]);
-    [["iris", "Grow · Iris", "Each film opens from a small circle until it fills the screen"], ["slit", "Grow · Slit", "Each film opens from a thin line across the screen, top and bottom"],
-     ["tilt", "Grow · Tilt", "Each film lies back as a small tilted card, then rises flat to fill the screen"], ["blinds", "Grow · Blinds", "Each film comes through blinds that widen until they close up"]]
+    []
       .forEach(([m, n, d]) => VWL.push(["grow" + m, n, d, (L) => { VWGM = "gr-" + m; const h = gr[3](L); VWGM = ""; return h; }, gr[4]])); }
   /* the layouts kept, in this order */
-  { const keep = ["wall", "columns", "feed", "theatre", "theatrel", "strip", "grow", "growiris", "growslit", "growtilt", "growblinds"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+  { const keep = ["wall", "columns", "feed", "theatre", "theatrel", "strip", "grow"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
   /* =================== One app: the product's detail view everywhere, and the main home ===================
      Photos, films and people open in the same floating window as a garment (the product's Centre takeover):
@@ -10287,6 +10311,38 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         mhH(pg, root, (p, ex) => { W.style.transform = `translate3d(${(-p * ex * .35).toFixed(1)}px,0,0)`; x.style.transform = `scaleX(${p})`;
           N.forEach((n) => { const r = n.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; n.style.transform = `translate3d(${(c * -80).toFixed(1)}px,0,0)`; n.style.opacity = Math.max(.15, 1 - Math.abs(c) * 1.4).toFixed(2); }); }); }]);
   { const keep = ["film", "stories", "mosaic", "journey", "garment", "timeline"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+
+  /* =================== Explore: more ways for Grow, all dark and full screen ===================
+     Stack: each film slides up over the last, which sinks back and dims.
+     Window: inside each film a window shows the next one; scrolling opens the window until it is the screen.
+     Type: the film shows only through one large word of its title; the word grows until the film fills the screen. */
+  const vwCap = (x) => `<div class="vw-gr-c"><small class="vw-k">${esc(x.sub)}</small><b>${esc(x.t)}</b><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></div>`;
+  const vwMedia = (x) => `<img src="${x.poster}" alt="" loading="lazy">${vwV(x)}`;
+  /* the progress of each section, 0 to 1, as --g; f(s, rect, vh) gives it */
+  function vwProg(pg, sel, f) { const S2 = $$(sel, pg), bar = $(".vw-gr-p i", pg);
+    const upd = () => { if (!pg.isConnected) return removeEventListener("scroll", upd, true); const vh = innerHeight;
+      S2.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return; s.style.setProperty("--g", f(s, r, vh, i, S2).toFixed(3)); });
+      if (bar) bar.style.transform = `scaleY(${Math.min(1, pg.scrollTop / Math.max(1, pg.scrollHeight - pg.clientHeight))})`; };
+    addEventListener("scroll", upd, { capture: true, passive: true }); upd(); }
+  const vwCl = (v) => Math.max(0, Math.min(1, v));
+  /* the film is a link on to its full-screen view */
+  const vwFr = (x, i, cls) => `<div class="${cls}" data-vwo="${i}">${vwMedia(x)}</div>`;
+
+  VWL.push(
+    ["growstack", "Grow · Stack", "Each film slides up over the last, which sinks back into the dark", (L) => `<div class="vw-gs"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gs-s">${vwFr(x, i, "vw-gs-f")}
+        <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>${vwCap(x)}</section>`).join("")}</div>`,
+      (pg) => vwProg(pg, ".vw-gs-s", (s, r, vh, i, A) => { const n = A[i + 1]; return n ? vwCl(1 - n.getBoundingClientRect().top / vh) : 0; })],
+    ["growwindow", "Grow · Window", "Inside each film a window shows the next; scroll and the window opens until it is the screen", (L) => `<div class="vw-gw"><div class="vw-gr-p" aria-hidden="true"><i></i></div>
+      <section class="vw-gw-0">${vwFr(L[0], 0, "vw-gw-b")}${vwCap(L[0])}</section>
+      ${L.slice(0, -1).map((x, i) => { const y = L[i + 1]; return `<section class="vw-gw-s"><div class="vw-gw-st">${vwFr(x, i, "vw-gw-b")}<div class="vw-gw-w">${vwFr(y, i + 1, "vw-gw-i")}</div>
+        <div class="vw-gr-h"><span>${vwKind[y.k]}</span><span>${pad2(i + 2)} / ${pad2(L.length)}</span></div>${vwCap(y)}</div></section>`; }).join("")}</div>`,
+      (pg) => vwProg(pg, ".vw-gw-s", (s, r) => { const st = s.firstElementChild.offsetHeight; return 1 - Math.pow(1 - vwCl(-r.top / Math.max(1, (r.height - st) * .8)), 3); })],
+    ["growtype", "Grow · Type", "The film shows through one large word of its title; the word grows until the film fills the screen", (L) => `<div class="vw-gt"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => { const w = (x.t.split(/\s+/).filter((v) => v.length <= 10).sort((a, b) => b.length - a.length)[0] || x.t).slice(0, 10);
+        return `<section class="vw-gt-s"><div class="vw-gt-st">${vwFr(x, i, "vw-gt-f")}<div class="vw-gt-o" aria-hidden="true"><span style="--n:${Math.max(4, w.length)}">${esc(w)}</span></div>
+        <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>${vwCap(x)}</div></section>`; }).join("")}</div>`,
+      (pg) => vwProg(pg, ".vw-gt-s", (s, r) => { const st = s.firstElementChild.offsetHeight; return vwCl(-r.top / Math.max(1, (r.height - st) * .8)); })]);
+  /* the order: Film strip first, as it is where Explore opens */
+  { const keep = ["strip", "wall", "columns", "feed", "theatre", "theatrel", "grow", "growstack", "growwindow", "growtype"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
   /* =================== routing =================== */
   let cur = null;

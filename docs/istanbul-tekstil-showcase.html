@@ -5977,7 +5977,7 @@ html.vws-on .hset { display: grid; }
 .vw-ff button { display: flex; align-items: baseline; gap: 7px; height: 36px; padding: 0 16px; border-radius: 999px; font: 500 13.5px/36px var(--font); color: var(--body); transition: background .25s, color .25s; }
 .vw-ff button small { font-size: 11px; color: var(--label); } .vw-ff button:not([aria-pressed="true"]):hover { color: var(--ink); }
 .vw-ff button[aria-pressed="true"] { background: var(--ink); color: var(--page); } .vw-ff button[aria-pressed="true"] small { color: color-mix(in srgb, var(--page) 65%, transparent); }
-.vwp-theatre .vw-ff, .vwp-grow .vw-ff { --ink: #f2f2f2; --page: #121212; --label: #8c8c8c; --body: #cfcfcf; background: rgba(24,24,24,.6); }
+.vwp-theatre .vw-ff, [class*="vwp-grow"] .vw-ff { --ink: #f2f2f2; --page: #121212; --label: #8c8c8c; --body: #cfcfcf; background: rgba(24,24,24,.6); }
 .vw-pg { height: 2px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; } .vw-pg i { display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s linear; }
 .vw-fs { position: relative; height: 100svh; overflow: hidden; }
 /* wall: edge to edge, nothing else on the screen */
@@ -5988,7 +5988,7 @@ html.vws-on .hset { display: grid; }
 .vw-sr-n { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; color: #fff; pointer-events: none; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
 .vw-sr-n .vw-k { color: #fff; font-variant-numeric: tabular-nums; }
 /* grow: full screen, dark and quiet */
-.vwp-grow { background: #050505 !important; color: #f2f2f2; }
+[class*="vwp-grow"] { background: #050505 !important; color: #f2f2f2; }
 .vw-gr { position: relative; --ink: #f2f2f2; --label: #8a8a8a; }
 .vw-gr-p { position: fixed; z-index: 6; right: 22px; top: 50%; width: 1px; height: 32vh; transform: translateY(-50%); background: rgba(255,255,255,.14); }
 .vw-gr-p i { display: block; height: 100%; background: #fff; transform: scaleY(0); transform-origin: top; }
@@ -6005,7 +6005,7 @@ html.vws-on .hset { display: grid; }
 .vw-gr-k { position: absolute; inset: calc((1 - var(--g, 0)) * 24% - 14px) calc((1 - var(--g, 0)) * 39% - 14px); opacity: calc(1 - var(--g, 0) * 2.2); pointer-events: none; --c: rgba(255,255,255,.75);
   background: linear-gradient(var(--c), var(--c)) 0 0 / 18px 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px 18px, linear-gradient(var(--c), var(--c)) 100% 0 / 18px 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px 18px,
     linear-gradient(var(--c), var(--c)) 0 100% / 18px 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px 18px, linear-gradient(var(--c), var(--c)) 100% 100% / 18px 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px 18px; background-repeat: no-repeat; }
-.vw-gr-h { position: absolute; z-index: 3; left: 40px; right: 56px; top: 30px; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; pointer-events: none; }
+.vw-gr-h { position: absolute; z-index: 3; left: 76px; right: 56px; top: 30px; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; pointer-events: none; }
 .vw-gr-c { position: absolute; z-index: 3; left: 40px; bottom: 44px; display: grid; gap: 10px; justify-items: start; max-width: min(620px, 60vw); color: #fff;
   opacity: clamp(0, calc((var(--g, 0) - .72) * 4), 1); transform: translateY(calc((1 - var(--g, 0)) * 40px)); }
 .vw-gr-c .vw-k { color: rgba(255,255,255,.7); letter-spacing: .22em; }
@@ -6132,6 +6132,124 @@ html .page.mh-page { padding: 0; background: #0b0b0b; color: #fff; --ink: #fff; 
 @media (max-width: 760px) { .mh-fn { grid-template-columns: repeat(3, 1fr); } .mh-doors { flex-direction: column; } .mh-ix { grid-template-columns: 1fr; } .mh-mz { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(6, 1fr); } .mh-nme nav { grid-template-columns: 1fr 1fr; } }
 /* square corners on the topic cards, as everywhere else */
 .mx-page .mx-tc, .mx-page .mx-tc :is(img, video), .mx-page .c3, .mx-page .c3-m { border-radius: 0 !important; }
+
+/* ---------- main home v2: stories, symmetric mosaic, horizontal tellings ---------- */
+.mh-ar { position: absolute; z-index: 4; right: 18px; bottom: 18px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; transition: transform .45s cubic-bezier(.2,.7,.2,1), background .3s; }
+.mh-ar svg { width: 18px; height: 18px; transition: transform .45s cubic-bezier(.2,.7,.2,1); } .mh-ar:hover { transform: scale(1.08); } .mh-ar:hover svg { transform: translateX(3px); }
+.mh-go2 { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 20px; margin-top: 6px; border-radius: 999px; background: #fff; color: #111; font: 500 13.5px/1 var(--font); transition: transform .3s var(--ease); justify-self: start; }
+.mh-go2:hover { transform: translateX(4px); } .mh-go2 svg { width: 15px; height: 15px; }
+/* stories */
+.mh-st { height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px; padding: 30px clamp(24px, 4vw, 64px) 28px; background: #0b0b0b; }
+.mh-st-h { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; } .mh-st-h h1 { margin: 0; font: 300 clamp(30px, 3vw, 46px)/1 var(--font); letter-spacing: -.035em; } .mh-st-h p { margin: 0 0 0 auto; font-size: 13.5px; color: rgba(255,255,255,.65); max-width: 420px; }
+.mh-st-r { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+.mh-sc { position: relative; overflow: hidden; background: #151515; animation: mhUp 1.1s cubic-bezier(.2,.7,.2,1) both calc(var(--i) * 110ms); }
+@keyframes mhUp { from { opacity: 0; transform: translateY(40px); } }
+.mh-sc-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .9s var(--ease), transform 4.5s linear; } .mh-sc-m img.on { opacity: 1; transform: scale(1); }
+.mh-sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 22%, transparent 50%, rgba(0,0,0,.78)); pointer-events: none; z-index: 1; }
+.mh-sc-b { position: absolute; z-index: 3; left: 12px; right: 12px; top: 12px; display: flex; gap: 4px; } .mh-sc-b i { flex: 1; height: 2px; background: rgba(255,255,255,.3); overflow: hidden; } .mh-sc-b b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.mh-sc-z { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 40%; cursor: w-resize; } .mh-sc-z.nx { left: auto; right: 0; width: 60%; cursor: e-resize; }
+.mh-sc-c { position: absolute; z-index: 3; left: 20px; right: 84px; bottom: 22px; display: grid; gap: 8px; pointer-events: none; }
+.mh-sc-c small { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); } .mh-sc-c b { font: 400 clamp(24px, 2.2vw, 34px)/1 var(--font); letter-spacing: -.03em; } .mh-sc-c p { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.82); }
+/* mosaic, symmetric: 5 x 4; the name in the middle three columns, the five ways in along the bottom */
+.mh-mz2 { height: 100svh; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; background: #0b0b0b; }
+.mh-mz2 .mh-mt { position: relative; overflow: hidden; }
+.mh-mz2-c { grid-area: 2 / 2 / 4 / 5; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; background: #f4f3f0; color: #111; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both .3s; }
+.mh-mz2-c .mh-eb { color: #8a8a8a; } .mh-mz2-c h1 { margin: 0; font: 300 clamp(40px, 5vw, 80px)/1 var(--font); letter-spacing: -.045em; } .mh-mz2-c p { margin: 0; font-size: 14px; color: #555; max-width: 420px; }
+.mh-mz2-e { grid-row: 4; position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; padding: 18px 20px; text-align: left; color: #fff; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both var(--d); }
+.mh-mz2-e img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); transform: scale(1.04); transition: filter .5s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.mh-mz2-e:hover img { filter: brightness(.75); transform: scale(1.1); }
+.mh-mz2-e > :not(img) { position: relative; } .mh-mz2-e small { font-size: 10.5px; letter-spacing: .16em; color: rgba(255,255,255,.75); } .mh-mz2-e b { font: 400 clamp(20px, 1.8vw, 28px)/1.05 var(--font); letter-spacing: -.02em; } .mh-mz2-e em { font-style: normal; font-size: 12px; color: rgba(255,255,255,.75); }
+.mh-mz2-e i { position: absolute !important; right: 16px; top: 16px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; transition: transform .45s cubic-bezier(.2,.7,.2,1); } .mh-mz2-e i svg { width: 15px; height: 15px; } .mh-mz2-e:hover i { transform: rotate(-45deg) scale(1.06); }
+/* the horizontal engine */
+.mh-hs { position: relative; } .mh-hst { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0b0b0b; }
+.mh-htr { position: absolute; top: 0; left: 0; height: 100%; display: flex; align-items: center; will-change: transform; }
+.mh-hbar { position: absolute; z-index: 5; left: clamp(24px, 4vw, 64px); right: clamp(24px, 4vw, 64px); bottom: 26px; display: grid; gap: 10px; }
+.mh-hbl { height: 2px; background: rgba(255,255,255,.18); overflow: hidden; } .mh-hbl b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.mh-hbar ol { display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0; } .mh-hbar li { font-size: 11px; letter-spacing: .08em; color: rgba(255,255,255,.4); transition: color .4s; } .mh-hbar li.on { color: #fff; }
+.mh-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; height: 100%; }
+.mh-card { position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; padding: 20px; text-align: left; color: #fff; }
+.mh-card-m { position: absolute; inset: 0; } .mh-card-m img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); transition: filter .5s, transform 1.2s cubic-bezier(.2,.7,.2,1); } .mh-card:hover .mh-card-m img { filter: brightness(.8); transform: scale(1.06); }
+.mh-card > :not(.mh-card-m) { position: relative; } .mh-card small { font-size: 10.5px; letter-spacing: .16em; color: rgba(255,255,255,.75); } .mh-card b { font: 400 26px/1.05 var(--font); letter-spacing: -.02em; } .mh-card em { font-style: normal; font-size: 12px; color: rgba(255,255,255,.75); }
+.mh-card i { position: absolute !important; right: 16px; top: 16px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; transition: transform .45s cubic-bezier(.2,.7,.2,1); } .mh-card i svg { width: 15px; height: 15px; } .mh-card:hover i { transform: rotate(-45deg); }
+/* journey: words pinned left, pictures slide past */
+.mh-jy-t { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; width: 40vw; display: grid; align-items: center; padding: 0 4vw 60px clamp(24px, 4vw, 64px); background: linear-gradient(90deg, #0b0b0b 72%, rgba(11,11,11,0)); }
+.mh-jy-c { grid-area: 1 / 1; display: grid; gap: 12px; max-width: 420px; opacity: 0; transform: translateY(16px); transition: opacity .55s var(--ease), transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.mh-jy-c.on { opacity: 1; transform: none; pointer-events: auto; transition-delay: .08s; }
+.mh-jy-c small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); } .mh-jy-c h2 { margin: 0 0 4px; font: 300 clamp(40px, 4.6vw, 74px)/1 var(--font); letter-spacing: -.045em; } .mh-jy-c p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.85); }
+.mh-jy-tr { padding: 0 6vw 0 42vw; gap: 5vw; }
+.mh-jy-p { flex: none; margin: 0; height: 70svh; width: 56vw; display: grid; gap: 8px; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; }
+.mh-jy-p img { width: 100%; height: 100%; object-fit: cover; min-height: 0; } .mh-jy-p img:first-child { grid-row: span 2; }
+.mh-jy-p.n1 { grid-template-columns: 1fr; } .mh-jy-p.n2 { grid-template-rows: 1fr; }
+.mh-jy-end { flex: none; width: 78vw; height: 62svh; }
+/* from yarn to export: every step a screen, the steps pinned on top */
+.mh-gm .mh-hbar { top: 24px; bottom: auto; } .mh-gm .mh-hbar ol { order: -1; }
+.mh-gm-tr { align-items: stretch; }
+.mh-gm-i { flex: none; width: 48vw; display: grid; align-content: center; gap: 16px; padding: 0 5vw 0 clamp(24px, 4vw, 64px); }
+.mh-gm-i h1 { margin: 0; font: 300 clamp(56px, 7vw, 120px)/.92 var(--font); letter-spacing: -.05em; } .mh-gm-i p { margin: 0; font-size: 15px; color: rgba(255,255,255,.75); max-width: 380px; } .mh-gm-i small { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,.6); } .mh-gm-i small svg { width: 14px; height: 14px; }
+.mh-gm-p { position: relative; flex: none; width: 82vw; height: 100%; overflow: hidden; margin-left: 2px; }
+.mh-gm-m { position: absolute; inset: 0; overflow: hidden; } .mh-gm-m img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.62); will-change: transform; }
+.mh-gm-p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), transparent 55%); pointer-events: none; }
+.mh-gm-s { position: absolute; z-index: 2; right: 4vw; bottom: 12svh; width: 20vw; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+.mh-gm-c { position: absolute; z-index: 3; left: clamp(24px, 4vw, 64px); bottom: 12svh; display: grid; gap: 10px; max-width: 460px; }
+.mh-gm-c small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); } .mh-gm-c h2 { margin: 0; font: 300 clamp(48px, 6vw, 100px)/.95 var(--font); letter-spacing: -.05em; } .mh-gm-c p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.88); }
+.mh-gm-f { background: #f4f3f0; color: #111; } .mh-gm-f::after { display: none; } .mh-gm-f .mh-gm-c small { color: #777; } .mh-gm-f .mh-gm-c p { color: #444; } .mh-gm-f .mh-go2 { background: #111; color: #fff; }
+.mh-gm-g { position: absolute; right: 3vw; top: 12svh; bottom: 12svh; width: 46vw; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 10px; } .mh-gm-g img { width: 100%; height: 100%; object-fit: contain; }
+/* timeline: figures and pictures over a slow band of words */
+.mh-tl-w { position: absolute; z-index: 0; top: 50%; left: 0; display: flex; gap: 6vw; white-space: nowrap; transform-origin: left; translate: 0 -50%; will-change: transform; }
+.mh-tl-w span { font: 300 17vw/1 var(--font); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.14); }
+.mh-tl-tr { z-index: 1; padding: 0 8vw 0 clamp(24px, 4vw, 64px); gap: 7vw; }
+.mh-tl-i { flex: none; width: 40vw; display: grid; gap: 16px; } .mh-tl-i h1 { margin: 0; font: 300 clamp(56px, 7.5vw, 128px)/.92 var(--font); letter-spacing: -.05em; } .mh-tl-i p { margin: 0; font-size: 15px; color: rgba(255,255,255,.75); max-width: 380px; }
+.mh-tl-f { position: relative; flex: none; width: 40vw; height: 76svh; display: grid; }
+.mh-tl-f:nth-child(even) { align-self: flex-start; margin-top: 6svh; height: 60svh; } .mh-tl-f:nth-child(odd) { align-self: flex-end; margin-bottom: 8svh; height: 64svh; }
+.mh-tl-f figure { margin: 0; overflow: hidden; } .mh-tl-f img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.75); }
+.mh-tl-n { position: absolute; left: -3vw; bottom: -2svh; display: grid; gap: 4px; will-change: transform; } .mh-tl-n b { font: 200 clamp(90px, 11vw, 190px)/.85 var(--font); letter-spacing: -.06em; } .mh-tl-n span { font-size: 15px; color: rgba(255,255,255,.88); padding-left: .4vw; }
+.mh-tl-e { flex: none; width: 84vw; height: 62svh; }
+.mh-tl-x { position: absolute; z-index: 5; left: clamp(24px, 4vw, 64px); right: clamp(24px, 4vw, 64px); bottom: 26px; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; } .mh-tl-x b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+@media (max-width: 760px) { .mh-st-r { grid-template-columns: repeat(2, 1fr); } .mh-cards { grid-template-columns: repeat(2, 1fr); } .mh-jy-t { width: 100vw; background: linear-gradient(180deg, #0b0b0b 55%, transparent); align-items: start; padding-top: 80px; } .mh-jy-tr { padding-left: 6vw; } }
+
+/* =================== Explore, round three =================== */
+/* wall: three across, two down, each film half the screen high */
+.vwb-wall .vw-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 50svh; gap: 0; }
+.vwb-wall .vw-wall .vw-t { aspect-ratio: auto; height: 100%; }
+/* gliding columns: more room between the films */
+.vwb-columns .vw-cols { gap: 32px; padding: 88px 40px 40px; } .vwb-columns .vw-col { gap: 32px; }
+/* feed: kinds as text down the left, posts in the middle, where you are on the right */
+.vwp-feed .vw-ffw { display: none; }
+.vw-fe { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 520px) minmax(180px, 1fr); gap: 56px; padding: 0 48px; }
+.vw-fe-n, .vw-fe-r { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.vw-fe-n { align-items: flex-start; gap: 2px; } .vw-fe-n > small { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--label); margin-bottom: 14px; }
+.vw-fe-n button { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font: 400 clamp(22px, 2vw, 30px)/1.15 var(--font); letter-spacing: -.02em; color: var(--label); transition: color .3s, transform .4s var(--ease); }
+.vw-fe-n button small { font-size: 11px; letter-spacing: 0; color: var(--label); }
+.vw-fe-n button:hover { color: var(--body); transform: translateX(4px); } .vw-fe-n button[aria-pressed="true"] { color: var(--ink); }
+.vw-fe-l { display: grid; gap: 64px; padding: 64px 0 120px; }
+.vw-fe-p { display: grid; gap: 14px; }
+.vw-fe-p header { display: flex; align-items: center; gap: 12px; } .vw-fe-p header > span:nth-child(2) { display: grid; flex: 1; min-width: 0; }
+.vw-fe-p header b { font: 500 14px/1.3 var(--font); } .vw-fe-p header small { font-size: 12.5px; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vw-fe-p header em { font-style: normal; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+.vw-fe-a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--page); font: 600 12px/1 var(--font); letter-spacing: .04em; flex: none; }
+.vw-fe-m .vw-t { aspect-ratio: 4 / 5; }
+.vw-fe-p footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .vw-fe-p footer b { font: 500 17px/1.3 var(--font); letter-spacing: -.01em; }
+.vw-fe-r { gap: 14px; align-items: flex-start; } .vw-fe-r .vw-pg { width: 100%; max-width: 220px; } .vw-fe-r b { font: 400 20px/1.25 var(--font); letter-spacing: -.015em; max-width: 240px; }
+/* theatre: the filter stays put, with room between it, the film and the caption below */
+.vw-th-t { position: absolute; left: 0; right: 0; top: 92px; bottom: 156px; }
+.vw-th-t .vw-t { top: 50%; height: 100%; }
+.vw-th-a { top: calc(92px + (100svh - 248px) / 2); }
+.vw-th-c { bottom: 36px; }
+/* theatre, light: the same stage in white */
+.vwp-theatrel { background: #f3f3f1 !important; }
+.vwp-theatrel .vw-th { color: var(--ink); } .vwp-theatrel .vw-th-c { --ink: inherit; } .vwp-theatrel .vw-th-c small { color: var(--label); }
+.vwp-theatrel .vw-th-t .vw-t { box-shadow: 0 24px 60px rgba(0,0,0,.14); background: #e6e6e3; }
+.vwp-theatrel .vw-th-a { background: rgba(0,0,0,.06); color: var(--ink); } .vwp-theatrel .vw-th-a:hover { background: rgba(0,0,0,.12); }
+/* grow: deeper black, no numbers; four more ways to open */
+[class*="vwp-grow"] { background: #000 !important; } [class*="vwp-grow"] .vw-gr-st { background-color: #000; }
+.vw-gr:not(.gr-plain) .vw-gr-n { display: none; }
+.gr-iris .vw-gr-f { clip-path: circle(calc(5% + var(--g, 0) * 68%) at 50% 50%); }
+.gr-slit .vw-gr-f { clip-path: inset(calc((1 - var(--g, 0)) * 49.4%) 0); }
+.gr-tilt .vw-gr-st { perspective: 1600px; }
+.gr-tilt .vw-gr-f { clip-path: none; transform-origin: 50% 70%; transform: translateY(calc((1 - var(--g, 0)) * 2%)) rotateX(calc((1 - var(--g, 0)) * 32deg)) scale(calc(.38 + var(--g, 0) * .62)); box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+.gr-blinds .vw-gr-f { clip-path: none; -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(.6% + var(--g, 0) * 7.8%), transparent calc(.6% + var(--g, 0) * 7.8%) 8.33%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(.6% + var(--g, 0) * 7.8%), transparent calc(.6% + var(--g, 0) * 7.8%) 8.33%); }
+.gr-iris .vw-gr-k, .gr-slit .vw-gr-k, .gr-tilt .vw-gr-k, .gr-blinds .vw-gr-k { display: none; }
+@media (max-width: 900px) { .vw-fe { grid-template-columns: 1fr; padding: 0 14px; } .vw-fe-n { position: static; height: auto; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; padding-top: 20px; } .vw-fe-n > small { width: 100%; margin: 0; } .vw-fe-r { display: none; } .vwb-wall .vw-wall { grid-template-columns: repeat(2, 1fr); } }
 
 </style>
 </head>
@@ -9849,19 +9967,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
      Filter by All, Product, Offices & showroom or Production; ten ways to lay them out. Every film opens full
      screen, with a way on to its product or its topic. Films load only when they are about to play. */
   OPEN.push("explore");
-  const VWK = [["all", "All"], ["product", "Product"], ["office", "Offices & showroom"], ["production", "Production"]];
+  const VWK = [["all", "All"], ["product", "Product"], ["office", "Office"], ["showroom", "Showroom"], ["production", "Production"]];
   let VWA = null; const vwAll = () => VWA || (VWA = (() => { const P0 = [], O = [], Pr = [];
     PRODUCTS.forEach((p) => (p.shots || []).forEach((s, j) => { if (s.type !== "video" || !s.src) return; const g = p.group === "Mens" ? "men" : "women";
       P0.push({ id: `${p.id}-${j}`, k: "product", src: s.src, poster: s.poster || p.src, w: s.w || 720, h: s.h || 1280, t: p.name, sub: `${gname(p)} · ${p.cat}`, grp: p.cat, go: `#/product/${p.id}/${g}`, gol: "Open the product" }); }));
     MEDIA.filter((m) => m.type === "video").forEach((m) => { const d = placeOfM[m.id]; if (!d) return;
-      const o = { id: m.id, k: d.sec === "office" ? "office" : "production", src: m.src, poster: m.poster, w: m.w, h: m.h, t: m.caption, sub: d.label, grp: d.label, go: `#/${d.sec}/${d.id}`, gol: `Open ${d.label.toLowerCase()}` };
-      (o.k === "office" ? O : Pr).push(o); });
+      const o = { id: m.id, k: d.id === "showroom" ? "showroom" : d.sec === "office" ? "office" : "production", src: m.src, poster: m.poster, w: m.w, h: m.h, t: m.caption, sub: d.label, grp: d.label, go: `#/${d.sec}/${d.id}`, gol: `Open ${d.label.toLowerCase()}` };
+      (o.k === "production" ? Pr : O).push(o); });
     /* All: the garment films, with a film from the factory or the offices every few */
     const site = []; for (let i = 0; i < Math.max(O.length, Pr.length); i++) { if (Pr[i]) site.push(Pr[i]); if (O[i]) site.push(O[i]); }
     const all = [], every = Math.max(2, Math.floor(P0.length / Math.max(1, site.length))); let s = 0;
     P0.forEach((x, i) => { all.push(x); if ((i + 1) % every === 0 && site[s]) all.push(site[s++]); }); while (s < site.length) all.push(site[s++]);
-    return { all, product: P0, office: O, production: Pr }; })());
-  const vwKind = { product: "Product", office: "Offices & showroom", production: "Production" };
+    return { all, product: P0, office: O.filter((x) => x.k === "office"), showroom: O.filter((x) => x.k === "showroom"), production: Pr }; })());
+  const vwKind = { product: "Product", office: "Office", showroom: "Showroom", production: "Production" };
 
   /* a film tile: the poster shows at once; the film itself is fetched only when it plays */
   const vwV = (x, auto = true) => `<video muted loop playsinline preload="none" poster="${x.poster}" data-src="${x.src}"${auto ? " data-vwa" : ""}></video>`;
@@ -9885,8 +10003,16 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         L.forEach((x, i) => { const ar = AR[(i * 7) % AR.length], [a, b] = ar.split("/").map(Number), c = hs.indexOf(Math.min(...hs)); hs[c] += b / a; cols[c].push(vwT(x, i, { style: `aspect-ratio:${ar}` })); });
         box.innerHTML = cols.map((c) => `<div class="vw-col">${c.join("")}</div>`).join(""); };
       draw(); silk(pg); trail(pg, () => $$(".vw-col", box)); }],
-    ["feed", "Feed", "One film at a time, large, scrolling smoothly like a feed", (L) => `<div class="vw-feed">${L.map((x, i) => `<section class="vw-fd"><div class="vw-fd-m">${vwT(x, i, { cap: false })}</div>
-      <div class="vw-fd-c"><span class="vw-k">${vwKind[x.k]} · ${pad2(i + 1)} / ${pad2(L.length)}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></div></section>`).join("")}</div>`, (pg) => silk(pg)],
+    /* Feed: a real feed. The kinds of film as a text list down the left; posts one under another in the middle,
+       each with who posted it, the film and its caption; where you are in the feed on the right. */
+    ["feed", "Feed", "Posts one under another, like a feed; the kinds of film listed down the left", (L) => { const f = VWK.some((x) => x[0] === S.L.vwf) ? S.L.vwf : "all";
+      return `<div class="vw-fe"><nav class="vw-fe-n" aria-label="Show films from"><small>Explore films</small>${VWK.filter(([k]) => k === "all" || vwAll()[k].length).map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav>
+      <div class="vw-fe-l">${L.map((x, i) => `<article class="vw-fe-p" data-fi="${i}"><header><span class="vw-fe-a" aria-hidden="true">IT</span><span><b>Istanbul Tekstil</b><small>${esc(x.sub)}</small></span><em>${vwKind[x.k]}</em></header>
+        <div class="vw-fe-m">${vwT(x, i, { cap: false })}</div><footer><b>${esc(x.t)}</b><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></footer></article>`).join("")}</div>
+      <aside class="vw-fe-r"><span class="vw-k" data-fen>01 / ${pad2(L.length)}</span><div class="vw-pg"><i data-fep></i></div><b data-fet>${esc(L[0] ? L[0].t : "")}</b></aside></div>`; }, (pg, L) => {
+      const n = $("[data-fen]", pg), t = $("[data-fet]", pg), bar = $("[data-fep]", pg);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const i = +e.target.dataset.fi; n.textContent = `${pad2(i + 1)} / ${pad2(L.length)}`; t.textContent = L[i].t; bar.style.transform = `scaleX(${(i + 1) / L.length})`; }), { rootMargin: "-45% 0px -45% 0px" });
+      $$(".vw-fe-p", pg).forEach((a) => io.observe(a)); }],
     ["spotlight", "Spotlight", "One film large on the left; every other film beside it, point to preview, click to bring it over", (L) => `<div class="vw-sp"><div class="vw-sp-l"><div class="vw-sp-m"></div><div class="vw-sp-c"></div></div>
       <div class="vw-sp-r">${L.map((x, i) => vwT(x, i, { auto: false, cap: false, cls: "vw-sm" })).join("")}</div></div>`, (pg, L) => {
       const m = $(".vw-sp-m", pg), c = $(".vw-sp-c", pg); let cur = -1;
@@ -9934,7 +10060,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* ---------- the page ---------- */
   P.explore = () => { const f = VWK.some((x) => x[0] === S.L.vwf) ? S.L.vwf : "all", vi = Math.max(0, VWL.findIndex((x) => x[0] === S.L.vw)), V = VWL[vi], L = vwAll()[f];
-    const pg = page(`<div class="vw-ffw"><nav class="vw-ff" aria-label="Show films from">${VWK.map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav></div>
+    const pg = page(`<div class="vw-ffw"><nav class="vw-ff" aria-label="Show films from">${VWK.filter(([k]) => k === "all" || vwAll()[k].length).map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav></div>
       <div class="vw-b vwb-${V[0]}">${L.length ? V[3](L) : `<p class="vw-none">No films here yet.</p>`}</div>`, "vw-page vwp-" + V[0]);
     pg.addEventListener("click", (e) => {
       const fb = e.target.closest("[data-vwf]"); if (fb) { if (S.L.vwf !== fb.dataset.vwf) { S.L.vwf = fb.dataset.vwf; save(); route(); } return; }
@@ -9942,8 +10068,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       const t = e.target.closest(".vw-t"); if (t && !e.target.closest("[data-go]")) { if (performance.now() - (pg._drag || 0) < 200) return; if (pg._vwPick && pg._vwPick(+t.dataset.i)) return; vwOpen(L, +t.dataset.i); } });
     pg._keys = (e) => { if (pg._keys2) pg._keys2(e); };
     /* the filter tab slips away while you scroll and comes back once you stop */
-    const ff = $(".vw-ff", pg); let tm = 0;
+    const ff = $(".vw-ff", pg), fixed = /^theatre/.test(V[0]), t0 = performance.now(); let tm = 0;
     const moving = () => { if (!pg.isConnected) { removeEventListener("scroll", moving, true); removeEventListener("wheel", moving, true); return; }
+      if (fixed || performance.now() - t0 < 900) return;
       ff.classList.add("away"); clearTimeout(tm); tm = setTimeout(() => ff.classList.remove("away"), 700); };
     addEventListener("scroll", moving, { capture: true, passive: true }); addEventListener("wheel", moving, { capture: true, passive: true });
     requestAnimationFrame(() => { if (V[4]) V[4](pg, L); vwAuto(pg); });
@@ -9959,8 +10086,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       pg._keys2 = (e) => { const w = $(".vw-t", r)?.offsetWidth || 300; if (e.key === "ArrowRight") r.scrollBy({ left: w, behavior: "smooth" }); if (e.key === "ArrowLeft") r.scrollBy({ left: -w, behavior: "smooth" }); }; }],
     /* Grow: a dark, quiet stage. Each film waits as a small framed window over a faint grid, its number large behind it;
        scrolling opens the window until the film fills the whole screen, then its title comes up. */
-    ["grow", "Grow", "Full screen: scroll and each film opens from a small window until it fills the screen", (L) => `<div class="vw-gr"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st">
-        <span class="vw-gr-n" aria-hidden="true">${pad2(i + 1)}</span>
+    ["grow", "Grow", "Full screen: scroll and each film opens from a small window until it fills the screen", (L) => `<div class="vw-gr ${VWGM}"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st">
         <div class="vw-gr-f" data-vwo="${i}"><img src="${x.poster}" alt="" loading="lazy">${vwV(x)}</div>
         <span class="vw-gr-k" aria-hidden="true"></span>
         <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>
@@ -9971,8 +10097,16 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
           s.style.setProperty("--g", e.toFixed(3)); });
         bar.style.transform = `scaleY(${Math.min(1, pg.scrollTop / Math.max(1, pg.scrollHeight - pg.clientHeight))})`; };
       addEventListener("scroll", upd, { capture: true, passive: true }); upd(); }]);
-  /* the six layouts kept, in this order */
-  { const keep = ["wall", "columns", "feed", "theatre", "strip", "grow"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+  /* Theatre in white, and four more ways for Grow to open each film, all dark: through a widening circle,
+     a slit that opens top and bottom, a tilted card that lies flat as it grows, and blinds that widen */
+  let VWGM = "";
+  { const th = VWL.find((x) => x[0] === "theatre"), gr = VWL.find((x) => x[0] === "grow");
+    VWL.push(["theatrel", "Theatre, light", "The theatre on a white stage", th[3], th[4]]);
+    [["iris", "Grow · Iris", "Each film opens from a small circle until it fills the screen"], ["slit", "Grow · Slit", "Each film opens from a thin line across the screen, top and bottom"],
+     ["tilt", "Grow · Tilt", "Each film lies back as a small tilted card, then rises flat to fill the screen"], ["blinds", "Grow · Blinds", "Each film comes through blinds that widen until they close up"]]
+      .forEach(([m, n, d]) => VWL.push(["grow" + m, n, d, (L) => { VWGM = "gr-" + m; const h = gr[3](L); VWGM = ""; return h; }, gr[4]])); }
+  /* the layouts kept, in this order */
+  { const keep = ["wall", "columns", "feed", "theatre", "theatrel", "strip", "grow", "growiris", "growslit", "growtilt", "growblinds"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
   /* =================== One app: the product's detail view everywhere, and the main home ===================
      Photos, films and people open in the same floating window as a garment (the product's Centre takeover):
@@ -10054,34 +10188,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         const to = (n) => { k = (n + L.length) % L.length; t0 = performance.now(); L.forEach((l, i) => { l.classList.toggle("on", i === k); mhPlay(l, i === k); }); B.forEach((b, i) => { b.classList.toggle("on", i === k); $("b", b).style.transform = "scaleX(0)"; }); };
         B.forEach((b, i) => { b.addEventListener("pointerenter", () => { hold = true; to(i); }); b.addEventListener("pointerleave", () => { hold = false; t0 = performance.now(); }); });
         const tick = (t) => { if (!pg.isConnected) return; if (!hold && !document.hidden) { const p = (t - t0) / DUR; $("b", B[k]).style.transform = `scaleX(${Math.min(1, p)})`; if (p >= 1) to(k + 1); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }],
-    ["doors", "Doors", "Five tall doors side by side; point at one and it opens wider and its film plays", () => `<section class="mh-doors">${MHS.map((x, i) => `<button type="button" class="mh-dr" data-go="#/${x.k}" style="--i:${i}">${mhBg(x, false)}${x.faces ? mhFaces(9) : ""}
-        <span class="mh-dr-n">${pad2(i + 1)}</span><span class="mh-dr-c"><b>${x.l}</b><small>${x.d}</small><em>${x.n} ${ico("arrow")}</em></span></button>`).join("")}</section>`,
-      (pg) => $$(".mh-dr", pg).forEach((d) => { d.addEventListener("pointerenter", () => mhPlay(d, true)); d.addEventListener("pointerleave", () => mhPlay(d, false)); })],
-    ["index", "Index", "The five parts in large type; point at a name and the whole screen changes to it", () => `<section class="mh-ix">${MHS.map((x, i) => `<div class="mh-ixb${i ? "" : " on"}" data-i="${i}">${mhBg(x, false)}</div>`).join("")}
-        <div class="mh-ix-t mh-in"><span class="mh-eb">Istanbul Tekstil</span><ol>${MHS.map((x, i) => `<li><button type="button" data-go="#/${x.k}" data-mi="${i}" class="${i ? "" : "on"}"><small>${pad2(i + 1)}</small><b>${x.l}</b></button></li>`).join("")}</ol></div>
-        <div class="mh-ix-d mh-in">${MHS.map((x, i) => `<div class="mh-ixd${i ? "" : " on"}" data-i="${i}"><p>${x.d}</p><small>${x.n}</small></div>`).join("")}</div></section>`,
-      (pg) => { const B = $$(".mh-ixb", pg), Dd = $$(".mh-ixd", pg), N = $$("[data-mi]", pg);
-        const to = (k) => { B.forEach((b, i) => { b.classList.toggle("on", i === k); mhPlay(b, i === k); }); Dd.forEach((d, i) => d.classList.toggle("on", i === k)); N.forEach((n, i) => n.classList.toggle("on", i === k)); };
-        N.forEach((n, i) => { n.addEventListener("pointerenter", () => to(i)); n.addEventListener("focus", () => to(i)); }); to(0); }],
-    ["mosaic", "Mosaic", "The whole screen in pictures from every part, slowly changing; the name and the five ways in at the centre", () => { const T = mhTiles(18);
-        return `<section class="mh-mz">${T.map((m, i) => `<div class="mh-mt" style="--d:${(i % 6) * 70 + Math.floor(i / 6) * 90}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
-        <div class="mh-mc mh-in"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p><nav>${MHS.map((x) => `<button type="button" data-go="#/${x.k}">${x.l} ${ico("arrow")}</button>`).join("")}</nav></div></section>`; },
-      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 18;
-        const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
-          im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 1800); }],
-    ["numbers", "Numbers", "The facts one screen at a time, each over a full picture; scroll down through them", () => { const F = window.FACTS, P2 = [cover(D.sewing), cover(D.office), media(D.sewing)[1] || cover(D.sewing), media(D.sewing)[2] || cover(D.cutting), cover(D.finishing), cover(D.packing)];
-        return `<section class="mh-nm">${F.map((f, i) => `<article class="mh-nmc"><div class="mh-nmb"><img src="${(P2[i] || cover(D.cutting)).src}" alt="" loading="lazy" decoding="async"></div><div class="mh-nmt"><small>${pad2(i + 1)} / ${pad2(F.length)}</small><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div></article>`).join("")}
-          <article class="mh-nmc mh-nme"><div class="mh-nme-in"><span class="mh-eb">Istanbul Tekstil</span><h2>Go in</h2><nav>${MHS.map((x, i) => `<button type="button" data-go="#/${x.k}"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em></button>`).join("")}</nav></div></article>
-          <div class="mh-nmd" aria-hidden="true">${F.map(() => "<i></i>").join("")}<i></i></div></section>`; },
-      (pg) => { const C = $$(".mh-nmc", pg), Dt = $$(".mh-nmd i", pg);
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const k = C.indexOf(e.target); C.forEach((c, i) => c.classList.toggle("on", i === k)); Dt.forEach((d, i) => d.classList.toggle("on", i === k)); } }), { threshold: .55 });
-        C.forEach((c) => io.observe(c)); C[0].classList.add("on"); }],
-    ["chapters", "Chapters", "A full screen for each part with its film, one after another as you scroll", () => `<section class="mh-ch">${MHS.map((x, i) => `<article class="mh-chc" data-i="${i}"><div class="mh-chb">${mhBg(x, false)}${x.faces ? mhFaces(12) : ""}</div>
-        <div class="mh-cht"><small>${pad2(i + 1)} / ${pad2(MHS.length)}</small><h2>${x.l}</h2><p>${x.d}</p><span>${x.n}</span><button type="button" class="mh-go" data-go="#/${x.k}">Enter ${ico("arrow")}</button></div></article>`).join("")}
-        <nav class="mh-chd">${MHS.map((x, i) => `<button type="button" data-mj="${i}" aria-label="${x.l}"><i></i><span>${x.l}</span></button>`).join("")}</nav></section>`,
-      (pg) => { const C = $$(".mh-chc", pg), Dd = $$("[data-mj]", pg);
-        const io = new IntersectionObserver((es) => es.forEach((e) => { const i = C.indexOf(e.target); e.target.classList.toggle("on", e.isIntersecting); mhPlay(e.target, e.isIntersecting); if (e.isIntersecting) Dd.forEach((d, j) => d.classList.toggle("on", j === i)); }), { threshold: .6 });
-        C.forEach((c) => io.observe(c)); Dd.forEach((d) => d.addEventListener("click", () => C[+d.dataset.mj].scrollIntoView({ behavior: "smooth" }))); }]];
+  ];
   function mhFaces(n) { return `<span class="mh-faces">${PEOPLE.filter((p) => p.photo).slice(0, n).map((p) => `<img src="${M[p.photo].src}" alt="" loading="lazy">`).join("")}</span>`; }
   function mhTiles(n) { const A = [...secMedia("production"), ...secMedia("office")].filter((x) => x.m.type !== "video").map((x) => x.m), Pp = PEOPLE.filter((p) => p.photo).map((p) => M[p.photo]), V = pFilms.map((x) => ({ src: x.poster }));
     const out = []; for (let i = 0; out.length < n && i < 400; i++) { const src = [A, V, A, Pp, A, V][i % 6]; const m = src[(i * 7 + Math.floor(i / 6)) % src.length]; if (m && !out.includes(m)) out.push(m); } return out; }
@@ -10098,6 +10205,88 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   addEventListener("hashchange", () => requestAnimationFrame(mhsOn)); requestAnimationFrame(mhsOn);
   /* the layout button in a Production or Offices sub-page header opens the same sheet as the corner button */
   document.addEventListener("click", (e) => { if (e.target.closest("[data-sxlay]")) sxSheet(); });
+
+  /* =================== Main home: stories, the mosaic, and three horizontal tellings of the supplier ===================
+     Every line of text here comes from the supplier's own notes (notes(d)) or counts from the data. */
+  const mhPh = (d, n = 6) => media(d).filter((m) => m.type !== "video").slice(0, n);
+  const mhNote = (id, i = 0) => (notes(D[id]) || [])[i] || "";
+  /* the supplier's story, in the order a buyer needs it */
+  const ST = [
+    { t: "Istanbul Tekstil", eb: "Who they are", lines: notes(D.office), pics: [cover(D.office), ...mhPh(D.office, 3).slice(1)], go: "#/office/office", gol: "The office" },
+    { t: "What they make", eb: "Range", lines: notes(D.showroom), pics: [cover(D.showroom), ...pFilms.slice(0, 2).map((x) => ({ src: x.poster }))], go: "#/collection", gol: "See the product" },
+    { t: "Materials", eb: "Sourcing", lines: notes(D.materials).slice(0, 3), pics: mhPh(D.materials, 3), go: "#/office/materials", gol: "Materials" },
+    { t: "Sampling", eb: "Before bulk", lines: notes(D.sampling), pics: mhPh(D.sampling, 3), go: "#/production/sampling", gol: "Sampling" },
+    { t: "Cutting", eb: "In-house", lines: notes(D.cutting), pics: mhPh(D.cutting, 3), go: "#/production/cutting", gol: "Cutting" },
+    { t: "Sewing", eb: "The lines", lines: notes(D.sewing), pics: mhPh(D.sewing, 3), go: "#/production/sewing", gol: "Sewing" },
+    { t: "Quality", eb: "Finishing", lines: notes(D.finishing), pics: mhPh(D.finishing, 3), go: "#/production/finishing", gol: "Finishing" },
+    { t: "Packing & export", eb: "Out the door", lines: [...notes(D.packing), ...notes(D.prints)], pics: mhPh(D.packing, 3), go: "#/production/packing", gol: "Packing" },
+    { t: "People", eb: `${PEOPLE.length} people`, lines: ["The team behind day-to-day production.", PEOPLE.slice(0, 5).map((p) => p.name.split(" ").pop()).join(", ") + " and more."], pics: PEOPLE.filter((p) => p.photo).slice(0, 3).map((p) => M[p.photo]), go: "#/people", gol: "Meet the people" }];
+  const mhArrow = (h, l = "") => `<button type="button" class="mh-ar" data-go="${h}" aria-label="${esc(l || "Open")}">${ico("arrow")}</button>`;
+  const mhCards = () => `<nav class="mh-cards">${MHS.map((x, i) => `<button type="button" class="mh-card" data-go="#/${x.k}"><span class="mh-card-m"><img src="${x.im.src}" alt="" loading="lazy"></span><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em><i>${ico("arrow")}</i></button>`).join("")}</nav>`;
+
+  /* one engine for the horizontal tellings: the page scrolls down, the story moves sideways under a sticky frame */
+  function mhH(pg, root, onP) { const st = $(".mh-hst", root), tr = $(".mh-htr", root); let ex = 0, cur = 0, goal = 0;
+    const size = () => { ex = Math.max(0, tr.scrollWidth - st.clientWidth); root.style.height = `${ex + st.clientHeight}px`; };
+    size(); addEventListener("resize", size);
+    const read = () => { const r = root.getBoundingClientRect(), top = pg.getBoundingClientRect().top; goal = Math.max(0, Math.min(1, (top - r.top) / Math.max(1, ex))); };
+    pg.addEventListener("scroll", read, { passive: true }); read();
+    const loop = () => { if (!pg.isConnected) return removeEventListener("resize", size); cur += (goal - cur) * .12; if (Math.abs(goal - cur) < .0004) cur = goal;
+      tr.style.transform = `translate3d(${(-cur * ex).toFixed(1)}px,0,0)`; onP && onP(cur, ex, tr); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  const mhBar = (L) => `<div class="mh-hbar"><div class="mh-hbl"><b></b></div><ol>${L.map((c, i) => `<li data-i="${i}">${esc(c)}</li>`).join("")}</ol></div>`;
+  const mhActive = (root, k) => $$("[data-i]", root).forEach((e) => e.classList.toggle("on", +e.dataset.i === k));
+
+  MHL.push(
+    ["stories", "Stories", "Four stories side by side, each playing through its pictures; the arrow takes you in", () => {
+      const SS = [
+        { k: "production", t: "Production", line: mhNote("sewing", 0), pics: [...mhPh(D.cutting, 2), ...mhPh(D.sewing, 3), ...mhPh(D.finishing, 1)] },
+        { k: "people", t: "People", line: "The team behind day-to-day production.", pics: PEOPLE.filter((p) => p.photo).slice(0, 6).map((p) => M[p.photo]) },
+        { k: "collection", t: "Product", line: mhNote("showroom", 0), pics: pFilms.slice(0, 6).map((x) => ({ src: x.poster })) },
+        { k: "office", t: "Office & showroom", line: mhNote("office", 1), pics: [...mhPh(D.office, 2), ...mhPh(D.showroom, 2), ...mhPh(D.materials, 2)] }];
+      return `<section class="mh-st"><header class="mh-st-h mh-in"><span class="mh-eb">Istanbul Tekstil</span><h1>Four stories</h1><p>${mhLine}</p></header>
+        <div class="mh-st-r">${SS.map((s, i) => `<article class="mh-sc" style="--i:${i}"><div class="mh-sc-b">${s.pics.map((m) => "<i><b></b></i>").join("")}</div>
+          <div class="mh-sc-m">${s.pics.map((m, j) => `<img src="${m.src}" alt="" loading="lazy" class="${j ? "" : "on"}">`).join("")}</div>
+          <button type="button" class="mh-sc-z" data-sd="-1" aria-label="Previous picture"></button><button type="button" class="mh-sc-z nx" data-sd="1" aria-label="Next picture"></button>
+          <div class="mh-sc-c"><small>Story ${pad2(i + 1)}</small><b>${s.t}</b><p>${esc(s.line)}</p></div>${mhArrow("#/" + s.k, s.t)}</article>`).join("")}</div></section>`; },
+      (pg) => $$(".mh-sc", pg).forEach((c, ci) => { const I = $$(".mh-sc-m img", c), B = $$(".mh-sc-b b", c); let k = 0, t0 = performance.now() - ci * 900; const DUR = 3600;
+        const to = (n) => { B[k].style.transform = n > k ? "scaleX(1)" : "scaleX(0)"; k = (n + I.length) % I.length; if (!k) B.forEach((b) => (b.style.transform = "scaleX(0)")); I.forEach((im, j) => im.classList.toggle("on", j === k)); B.forEach((b, j) => { if (j < k) b.style.transform = "scaleX(1)"; }); t0 = performance.now(); };
+        c.addEventListener("click", (e) => { const z = e.target.closest("[data-sd]"); if (z) to(k + +z.dataset.sd); });
+        const tick = (t) => { if (!pg.isConnected) return; if (!document.hidden) { const p = (t - t0) / DUR; if (p >= 1) to(k + 1); else B[k].style.transform = `scaleX(${Math.max(0, p)})`; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })],
+    ["mosaic", "Mosaic", "A symmetric wall of pictures from every part; the name sits in the middle of the grid and the five ways in are cards along the bottom", () => { const T = mhTiles(9);
+      return `<section class="mh-mz2">${T.map((m, i) => `<div class="mh-mt" style="--d:${i * 60}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
+        <div class="mh-mz2-c"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p></div>
+        ${MHS.map((x, i) => `<button type="button" class="mh-mz2-e" data-go="#/${x.k}" style="--d:${400 + i * 70}ms"><img src="${x.im.src}" alt="" loading="lazy"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em><i>${ico("arrow")}</i></button>`).join("")}</section>`; },
+      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 9;
+        const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
+          im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 2000); }],
+    ["journey", "Journey", "The supplier's story told sideways: the words stay put on the left while the pictures of each part slide past", () => `<section class="mh-hs mh-jy"><div class="mh-hst">
+        <div class="mh-jy-t">${ST.map((c, i) => `<div class="mh-jy-c${i ? "" : " on"}" data-i="${i}"><small>${pad2(i + 1)} / ${pad2(ST.length)} · ${esc(c.eb)}</small><h2>${esc(c.t)}</h2>${c.lines.map((l) => `<p>${esc(l)}</p>`).join("")}<button type="button" class="mh-go2" data-go="${c.go}">${esc(c.gol)} ${ico("arrow")}</button></div>`).join("")}</div>
+        <div class="mh-htr mh-jy-tr">${ST.map((c, i) => `<figure class="mh-jy-p n${c.pics.length}" data-p="${i}">${c.pics.map((m) => `<img src="${m.src}" alt="" loading="lazy" decoding="async">`).join("")}</figure>`).join("")}<div class="mh-jy-end">${mhCards()}</div></div>
+        ${mhBar(ST.map((c) => c.t))}</div></section>`,
+      (pg) => { const root = $(".mh-jy", pg), Pn = $$("[data-p]", root), bar = $(".mh-hbl b", root); let last = -1;
+        mhH(pg, root, (p, ex, tr) => { bar.style.transform = `scaleX(${p})`; const x = p * ex + innerWidth * .62; let k = 0; Pn.forEach((e, i) => { if (e.offsetLeft <= x) k = i; }); if (k !== last) { last = k; mhActive(root, k); } }); }],
+    ["garment", "From yarn to export", "One garment's way through the building, sideways: each step fills the screen, the steps stay pinned along the top", () => {
+      const G = ST.slice(2, 8), last = { t: "Ready", eb: "Shipped", lines: [mhNote("packing", 0)] };
+      return `<section class="mh-hs mh-gm"><div class="mh-hst">${mhBar([...G.map((c) => c.t), "Product"])}
+        <div class="mh-htr mh-gm-tr"><article class="mh-gm-i"><span class="mh-eb">Istanbul Tekstil</span><h1>From yarn<br>to export.</h1><p>${esc(mhNote("office", 2))}</p><small>Scroll ${ico("arrow")}</small></article>
+          ${G.map((c, i) => `<article class="mh-gm-p" data-p="${i}"><div class="mh-gm-m"><img src="${(c.pics[0] || {}).src}" alt="" loading="lazy" decoding="async"></div>${c.pics[1] ? `<img class="mh-gm-s" src="${c.pics[1].src}" alt="" loading="lazy">` : ""}
+            <div class="mh-gm-c"><small>${pad2(i + 1)} · ${esc(c.eb)}</small><h2>${esc(c.t)}</h2>${c.lines.slice(0, 2).map((l) => `<p>${esc(l)}</p>`).join("")}<button type="button" class="mh-go2" data-go="${c.go}">${esc(c.gol)} ${ico("arrow")}</button></div></article>`).join("")}
+          <article class="mh-gm-p mh-gm-f" data-p="${G.length}"><div class="mh-gm-g">${PRODUCTS.slice(0, 12).map((p) => `<img src="${p.thumb || p.src}" alt="" loading="lazy">`).join("")}</div><div class="mh-gm-c"><small>${pad2(G.length + 1)} · ${last.eb}</small><h2>The product</h2><p>${esc(last.lines[0])}</p><p>${PRODUCTS.length} styles · ${CATS.length} categories</p><button type="button" class="mh-go2" data-go="#/collection">See the product ${ico("arrow")}</button></div></article></div></div></section>`; },
+      (pg) => { const root = $(".mh-gm", pg), Pn = $$("[data-p]", root), bar = $(".mh-hbl b", root); let last = -1;
+        mhH(pg, root, (p, ex) => { bar.style.transform = `scaleX(${p})`; const vw = innerWidth; let k = 0;
+          Pn.forEach((e, i) => { const x = e.offsetLeft - p * ex, m = $(".mh-gm-m img", e); if (x <= vw * .5) k = i; if (m) m.style.transform = `translate3d(${((x / vw) * -9).toFixed(2)}%,0,0) scale(1.18)`; });
+          if (k !== last) { last = k; mhActive(root, k); } }); }],
+    ["timeline", "Timeline", "1985 to today, sideways: large figures and pictures slide at different speeds over a slow band of words", () => {
+      const F = window.FACTS, pics = [cover(D.sewing), cover(D.office), ...mhPh(D.sewing, 3).slice(1), cover(D.finishing), cover(D.packing), cover(D.cutting)];
+      const words = ["Bağcılar", "Istanbul", "Cut & sew", "Knitwear", "Since 1985", "UK · Europe · US"];
+      return `<section class="mh-hs mh-tl"><div class="mh-hst"><div class="mh-tl-w" aria-hidden="true">${[...words, ...words].map((w) => `<span>${esc(w)}</span>`).join("")}</div>
+        <div class="mh-htr mh-tl-tr"><article class="mh-tl-i"><span class="mh-eb">Istanbul Tekstil</span><h1>1985<br>to today.</h1><p>${mhLine}</p></article>
+          ${F.map((f, i) => `<article class="mh-tl-f" data-p="${i}"><figure><img src="${(pics[i] || pics[0]).src}" alt="" loading="lazy" decoding="async"></figure><div class="mh-tl-n"><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div></article>`).join("")}
+          <article class="mh-tl-e">${mhCards()}</article></div>
+        <div class="mh-tl-x" aria-hidden="true"><b></b></div></div></section>`; },
+      (pg) => { const root = $(".mh-tl", pg), W = $(".mh-tl-w", root), N = $$(".mh-tl-n", root), x = $(".mh-tl-x b", root);
+        mhH(pg, root, (p, ex) => { W.style.transform = `translate3d(${(-p * ex * .35).toFixed(1)}px,0,0)`; x.style.transform = `scaleX(${p})`;
+          N.forEach((n) => { const r = n.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; n.style.transform = `translate3d(${(c * -80).toFixed(1)}px,0,0)`; n.style.opacity = Math.max(.15, 1 - Math.abs(c) * 1.4).toFixed(2); }); }); }]);
+  { const keep = ["film", "stories", "mosaic", "journey", "garment", "timeline"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
 
   /* =================== routing =================== */
   let cur = null;

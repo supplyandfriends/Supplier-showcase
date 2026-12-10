@@ -8,8 +8,7 @@
       pg._keys2 = (e) => { const w = $(".vw-t", r)?.offsetWidth || 300; if (e.key === "ArrowRight") r.scrollBy({ left: w, behavior: "smooth" }); if (e.key === "ArrowLeft") r.scrollBy({ left: -w, behavior: "smooth" }); }; }],
     /* Grow: a dark, quiet stage. Each film waits as a small framed window over a faint grid, its number large behind it;
        scrolling opens the window until the film fills the whole screen, then its title comes up. */
-    ["grow", "Grow", "Full screen: scroll and each film opens from a small window until it fills the screen", (L) => `<div class="vw-gr"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st">
-        <span class="vw-gr-n" aria-hidden="true">${pad2(i + 1)}</span>
+    ["grow", "Grow", "Full screen: scroll and each film opens from a small window until it fills the screen", (L) => `<div class="vw-gr ${VWGM}"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st">
         <div class="vw-gr-f" data-vwo="${i}"><img src="${x.poster}" alt="" loading="lazy">${vwV(x)}</div>
         <span class="vw-gr-k" aria-hidden="true"></span>
         <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>
@@ -20,5 +19,13 @@
           s.style.setProperty("--g", e.toFixed(3)); });
         bar.style.transform = `scaleY(${Math.min(1, pg.scrollTop / Math.max(1, pg.scrollHeight - pg.clientHeight))})`; };
       addEventListener("scroll", upd, { capture: true, passive: true }); upd(); }]);
-  /* the six layouts kept, in this order */
-  { const keep = ["wall", "columns", "feed", "theatre", "strip", "grow"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+  /* Theatre in white, and four more ways for Grow to open each film, all dark: through a widening circle,
+     a slit that opens top and bottom, a tilted card that lies flat as it grows, and blinds that widen */
+  let VWGM = "";
+  { const th = VWL.find((x) => x[0] === "theatre"), gr = VWL.find((x) => x[0] === "grow");
+    VWL.push(["theatrel", "Theatre, light", "The theatre on a white stage", th[3], th[4]]);
+    [["iris", "Grow · Iris", "Each film opens from a small circle until it fills the screen"], ["slit", "Grow · Slit", "Each film opens from a thin line across the screen, top and bottom"],
+     ["tilt", "Grow · Tilt", "Each film lies back as a small tilted card, then rises flat to fill the screen"], ["blinds", "Grow · Blinds", "Each film comes through blinds that widen until they close up"]]
+      .forEach(([m, n, d]) => VWL.push(["grow" + m, n, d, (L) => { VWGM = "gr-" + m; const h = gr[3](L); VWGM = ""; return h; }, gr[4]])); }
+  /* the layouts kept, in this order */
+  { const keep = ["wall", "columns", "feed", "theatre", "theatrel", "strip", "grow", "growiris", "growslit", "growtilt", "growblinds"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }

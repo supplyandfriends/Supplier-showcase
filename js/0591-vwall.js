@@ -3,19 +3,19 @@
      Filter by All, Product, Offices & showroom or Production; ten ways to lay them out. Every film opens full
      screen, with a way on to its product or its topic. Films load only when they are about to play. */
   OPEN.push("explore");
-  const VWK = [["all", "All"], ["product", "Product"], ["office", "Offices & showroom"], ["production", "Production"]];
+  const VWK = [["all", "All"], ["product", "Product"], ["office", "Office"], ["showroom", "Showroom"], ["production", "Production"]];
   let VWA = null; const vwAll = () => VWA || (VWA = (() => { const P0 = [], O = [], Pr = [];
     PRODUCTS.forEach((p) => (p.shots || []).forEach((s, j) => { if (s.type !== "video" || !s.src) return; const g = p.group === "Mens" ? "men" : "women";
       P0.push({ id: `${p.id}-${j}`, k: "product", src: s.src, poster: s.poster || p.src, w: s.w || 720, h: s.h || 1280, t: p.name, sub: `${gname(p)} · ${p.cat}`, grp: p.cat, go: `#/product/${p.id}/${g}`, gol: "Open the product" }); }));
     MEDIA.filter((m) => m.type === "video").forEach((m) => { const d = placeOfM[m.id]; if (!d) return;
-      const o = { id: m.id, k: d.sec === "office" ? "office" : "production", src: m.src, poster: m.poster, w: m.w, h: m.h, t: m.caption, sub: d.label, grp: d.label, go: `#/${d.sec}/${d.id}`, gol: `Open ${d.label.toLowerCase()}` };
-      (o.k === "office" ? O : Pr).push(o); });
+      const o = { id: m.id, k: d.id === "showroom" ? "showroom" : d.sec === "office" ? "office" : "production", src: m.src, poster: m.poster, w: m.w, h: m.h, t: m.caption, sub: d.label, grp: d.label, go: `#/${d.sec}/${d.id}`, gol: `Open ${d.label.toLowerCase()}` };
+      (o.k === "production" ? Pr : O).push(o); });
     /* All: the garment films, with a film from the factory or the offices every few */
     const site = []; for (let i = 0; i < Math.max(O.length, Pr.length); i++) { if (Pr[i]) site.push(Pr[i]); if (O[i]) site.push(O[i]); }
     const all = [], every = Math.max(2, Math.floor(P0.length / Math.max(1, site.length))); let s = 0;
     P0.forEach((x, i) => { all.push(x); if ((i + 1) % every === 0 && site[s]) all.push(site[s++]); }); while (s < site.length) all.push(site[s++]);
-    return { all, product: P0, office: O, production: Pr }; })());
-  const vwKind = { product: "Product", office: "Offices & showroom", production: "Production" };
+    return { all, product: P0, office: O.filter((x) => x.k === "office"), showroom: O.filter((x) => x.k === "showroom"), production: Pr }; })());
+  const vwKind = { product: "Product", office: "Office", showroom: "Showroom", production: "Production" };
 
   /* a film tile: the poster shows at once; the film itself is fetched only when it plays */
   const vwV = (x, auto = true) => `<video muted loop playsinline preload="none" poster="${x.poster}" data-src="${x.src}"${auto ? " data-vwa" : ""}></video>`;
@@ -39,8 +39,16 @@
         L.forEach((x, i) => { const ar = AR[(i * 7) % AR.length], [a, b] = ar.split("/").map(Number), c = hs.indexOf(Math.min(...hs)); hs[c] += b / a; cols[c].push(vwT(x, i, { style: `aspect-ratio:${ar}` })); });
         box.innerHTML = cols.map((c) => `<div class="vw-col">${c.join("")}</div>`).join(""); };
       draw(); silk(pg); trail(pg, () => $$(".vw-col", box)); }],
-    ["feed", "Feed", "One film at a time, large, scrolling smoothly like a feed", (L) => `<div class="vw-feed">${L.map((x, i) => `<section class="vw-fd"><div class="vw-fd-m">${vwT(x, i, { cap: false })}</div>
-      <div class="vw-fd-c"><span class="vw-k">${vwKind[x.k]} · ${pad2(i + 1)} / ${pad2(L.length)}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></div></section>`).join("")}</div>`, (pg) => silk(pg)],
+    /* Feed: a real feed. The kinds of film as a text list down the left; posts one under another in the middle,
+       each with who posted it, the film and its caption; where you are in the feed on the right. */
+    ["feed", "Feed", "Posts one under another, like a feed; the kinds of film listed down the left", (L) => { const f = VWK.some((x) => x[0] === S.L.vwf) ? S.L.vwf : "all";
+      return `<div class="vw-fe"><nav class="vw-fe-n" aria-label="Show films from"><small>Explore films</small>${VWK.filter(([k]) => k === "all" || vwAll()[k].length).map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav>
+      <div class="vw-fe-l">${L.map((x, i) => `<article class="vw-fe-p" data-fi="${i}"><header><span class="vw-fe-a" aria-hidden="true">IT</span><span><b>Istanbul Tekstil</b><small>${esc(x.sub)}</small></span><em>${vwKind[x.k]}</em></header>
+        <div class="vw-fe-m">${vwT(x, i, { cap: false })}</div><footer><b>${esc(x.t)}</b><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></footer></article>`).join("")}</div>
+      <aside class="vw-fe-r"><span class="vw-k" data-fen>01 / ${pad2(L.length)}</span><div class="vw-pg"><i data-fep></i></div><b data-fet>${esc(L[0] ? L[0].t : "")}</b></aside></div>`; }, (pg, L) => {
+      const n = $("[data-fen]", pg), t = $("[data-fet]", pg), bar = $("[data-fep]", pg);
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const i = +e.target.dataset.fi; n.textContent = `${pad2(i + 1)} / ${pad2(L.length)}`; t.textContent = L[i].t; bar.style.transform = `scaleX(${(i + 1) / L.length})`; }), { rootMargin: "-45% 0px -45% 0px" });
+      $$(".vw-fe-p", pg).forEach((a) => io.observe(a)); }],
     ["spotlight", "Spotlight", "One film large on the left; every other film beside it, point to preview, click to bring it over", (L) => `<div class="vw-sp"><div class="vw-sp-l"><div class="vw-sp-m"></div><div class="vw-sp-c"></div></div>
       <div class="vw-sp-r">${L.map((x, i) => vwT(x, i, { auto: false, cap: false, cls: "vw-sm" })).join("")}</div></div>`, (pg, L) => {
       const m = $(".vw-sp-m", pg), c = $(".vw-sp-c", pg); let cur = -1;
@@ -88,7 +96,7 @@
 
   /* ---------- the page ---------- */
   P.explore = () => { const f = VWK.some((x) => x[0] === S.L.vwf) ? S.L.vwf : "all", vi = Math.max(0, VWL.findIndex((x) => x[0] === S.L.vw)), V = VWL[vi], L = vwAll()[f];
-    const pg = page(`<div class="vw-ffw"><nav class="vw-ff" aria-label="Show films from">${VWK.map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav></div>
+    const pg = page(`<div class="vw-ffw"><nav class="vw-ff" aria-label="Show films from">${VWK.filter(([k]) => k === "all" || vwAll()[k].length).map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav></div>
       <div class="vw-b vwb-${V[0]}">${L.length ? V[3](L) : `<p class="vw-none">No films here yet.</p>`}</div>`, "vw-page vwp-" + V[0]);
     pg.addEventListener("click", (e) => {
       const fb = e.target.closest("[data-vwf]"); if (fb) { if (S.L.vwf !== fb.dataset.vwf) { S.L.vwf = fb.dataset.vwf; save(); route(); } return; }
@@ -96,8 +104,9 @@
       const t = e.target.closest(".vw-t"); if (t && !e.target.closest("[data-go]")) { if (performance.now() - (pg._drag || 0) < 200) return; if (pg._vwPick && pg._vwPick(+t.dataset.i)) return; vwOpen(L, +t.dataset.i); } });
     pg._keys = (e) => { if (pg._keys2) pg._keys2(e); };
     /* the filter tab slips away while you scroll and comes back once you stop */
-    const ff = $(".vw-ff", pg); let tm = 0;
+    const ff = $(".vw-ff", pg), fixed = /^theatre/.test(V[0]), t0 = performance.now(); let tm = 0;
     const moving = () => { if (!pg.isConnected) { removeEventListener("scroll", moving, true); removeEventListener("wheel", moving, true); return; }
+      if (fixed || performance.now() - t0 < 900) return;
       ff.classList.add("away"); clearTimeout(tm); tm = setTimeout(() => ff.classList.remove("away"), 700); };
     addEventListener("scroll", moving, { capture: true, passive: true }); addEventListener("wheel", moving, { capture: true, passive: true });
     requestAnimationFrame(() => { if (V[4]) V[4](pg, L); vwAuto(pg); });

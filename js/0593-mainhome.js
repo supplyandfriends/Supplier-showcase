@@ -78,34 +78,7 @@
         const to = (n) => { k = (n + L.length) % L.length; t0 = performance.now(); L.forEach((l, i) => { l.classList.toggle("on", i === k); mhPlay(l, i === k); }); B.forEach((b, i) => { b.classList.toggle("on", i === k); $("b", b).style.transform = "scaleX(0)"; }); };
         B.forEach((b, i) => { b.addEventListener("pointerenter", () => { hold = true; to(i); }); b.addEventListener("pointerleave", () => { hold = false; t0 = performance.now(); }); });
         const tick = (t) => { if (!pg.isConnected) return; if (!hold && !document.hidden) { const p = (t - t0) / DUR; $("b", B[k]).style.transform = `scaleX(${Math.min(1, p)})`; if (p >= 1) to(k + 1); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }],
-    ["doors", "Doors", "Five tall doors side by side; point at one and it opens wider and its film plays", () => `<section class="mh-doors">${MHS.map((x, i) => `<button type="button" class="mh-dr" data-go="#/${x.k}" style="--i:${i}">${mhBg(x, false)}${x.faces ? mhFaces(9) : ""}
-        <span class="mh-dr-n">${pad2(i + 1)}</span><span class="mh-dr-c"><b>${x.l}</b><small>${x.d}</small><em>${x.n} ${ico("arrow")}</em></span></button>`).join("")}</section>`,
-      (pg) => $$(".mh-dr", pg).forEach((d) => { d.addEventListener("pointerenter", () => mhPlay(d, true)); d.addEventListener("pointerleave", () => mhPlay(d, false)); })],
-    ["index", "Index", "The five parts in large type; point at a name and the whole screen changes to it", () => `<section class="mh-ix">${MHS.map((x, i) => `<div class="mh-ixb${i ? "" : " on"}" data-i="${i}">${mhBg(x, false)}</div>`).join("")}
-        <div class="mh-ix-t mh-in"><span class="mh-eb">Istanbul Tekstil</span><ol>${MHS.map((x, i) => `<li><button type="button" data-go="#/${x.k}" data-mi="${i}" class="${i ? "" : "on"}"><small>${pad2(i + 1)}</small><b>${x.l}</b></button></li>`).join("")}</ol></div>
-        <div class="mh-ix-d mh-in">${MHS.map((x, i) => `<div class="mh-ixd${i ? "" : " on"}" data-i="${i}"><p>${x.d}</p><small>${x.n}</small></div>`).join("")}</div></section>`,
-      (pg) => { const B = $$(".mh-ixb", pg), Dd = $$(".mh-ixd", pg), N = $$("[data-mi]", pg);
-        const to = (k) => { B.forEach((b, i) => { b.classList.toggle("on", i === k); mhPlay(b, i === k); }); Dd.forEach((d, i) => d.classList.toggle("on", i === k)); N.forEach((n, i) => n.classList.toggle("on", i === k)); };
-        N.forEach((n, i) => { n.addEventListener("pointerenter", () => to(i)); n.addEventListener("focus", () => to(i)); }); to(0); }],
-    ["mosaic", "Mosaic", "The whole screen in pictures from every part, slowly changing; the name and the five ways in at the centre", () => { const T = mhTiles(18);
-        return `<section class="mh-mz">${T.map((m, i) => `<div class="mh-mt" style="--d:${(i % 6) * 70 + Math.floor(i / 6) * 90}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
-        <div class="mh-mc mh-in"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p><nav>${MHS.map((x) => `<button type="button" data-go="#/${x.k}">${x.l} ${ico("arrow")}</button>`).join("")}</nav></div></section>`; },
-      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 18;
-        const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
-          im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 1800); }],
-    ["numbers", "Numbers", "The facts one screen at a time, each over a full picture; scroll down through them", () => { const F = window.FACTS, P2 = [cover(D.sewing), cover(D.office), media(D.sewing)[1] || cover(D.sewing), media(D.sewing)[2] || cover(D.cutting), cover(D.finishing), cover(D.packing)];
-        return `<section class="mh-nm">${F.map((f, i) => `<article class="mh-nmc"><div class="mh-nmb"><img src="${(P2[i] || cover(D.cutting)).src}" alt="" loading="lazy" decoding="async"></div><div class="mh-nmt"><small>${pad2(i + 1)} / ${pad2(F.length)}</small><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div></article>`).join("")}
-          <article class="mh-nmc mh-nme"><div class="mh-nme-in"><span class="mh-eb">Istanbul Tekstil</span><h2>Go in</h2><nav>${MHS.map((x, i) => `<button type="button" data-go="#/${x.k}"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em></button>`).join("")}</nav></div></article>
-          <div class="mh-nmd" aria-hidden="true">${F.map(() => "<i></i>").join("")}<i></i></div></section>`; },
-      (pg) => { const C = $$(".mh-nmc", pg), Dt = $$(".mh-nmd i", pg);
-        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const k = C.indexOf(e.target); C.forEach((c, i) => c.classList.toggle("on", i === k)); Dt.forEach((d, i) => d.classList.toggle("on", i === k)); } }), { threshold: .55 });
-        C.forEach((c) => io.observe(c)); C[0].classList.add("on"); }],
-    ["chapters", "Chapters", "A full screen for each part with its film, one after another as you scroll", () => `<section class="mh-ch">${MHS.map((x, i) => `<article class="mh-chc" data-i="${i}"><div class="mh-chb">${mhBg(x, false)}${x.faces ? mhFaces(12) : ""}</div>
-        <div class="mh-cht"><small>${pad2(i + 1)} / ${pad2(MHS.length)}</small><h2>${x.l}</h2><p>${x.d}</p><span>${x.n}</span><button type="button" class="mh-go" data-go="#/${x.k}">Enter ${ico("arrow")}</button></div></article>`).join("")}
-        <nav class="mh-chd">${MHS.map((x, i) => `<button type="button" data-mj="${i}" aria-label="${x.l}"><i></i><span>${x.l}</span></button>`).join("")}</nav></section>`,
-      (pg) => { const C = $$(".mh-chc", pg), Dd = $$("[data-mj]", pg);
-        const io = new IntersectionObserver((es) => es.forEach((e) => { const i = C.indexOf(e.target); e.target.classList.toggle("on", e.isIntersecting); mhPlay(e.target, e.isIntersecting); if (e.isIntersecting) Dd.forEach((d, j) => d.classList.toggle("on", j === i)); }), { threshold: .6 });
-        C.forEach((c) => io.observe(c)); Dd.forEach((d) => d.addEventListener("click", () => C[+d.dataset.mj].scrollIntoView({ behavior: "smooth" }))); }]];
+  ];
   function mhFaces(n) { return `<span class="mh-faces">${PEOPLE.filter((p) => p.photo).slice(0, n).map((p) => `<img src="${M[p.photo].src}" alt="" loading="lazy">`).join("")}</span>`; }
   function mhTiles(n) { const A = [...secMedia("production"), ...secMedia("office")].filter((x) => x.m.type !== "video").map((x) => x.m), Pp = PEOPLE.filter((p) => p.photo).map((p) => M[p.photo]), V = pFilms.map((x) => ({ src: x.poster }));
     const out = []; for (let i = 0; out.length < n && i < 400; i++) { const src = [A, V, A, Pp, A, V][i % 6]; const m = src[(i * 7 + Math.floor(i / 6)) % src.length]; if (m && !out.includes(m)) out.push(m); } return out; }

@@ -6379,6 +6379,74 @@ html .pe-fztm .fp-tm h3 { font: 400 clamp(22px, 1.9vw, 30px)/1.1 var(--font); le
 html .pe-fztm .fp-tm-g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
 html .pe-fztm .fp-tm-g .fp-ph { width: 100%; }
 
+/* =================== Main home: the owner, and the landing pages =================== */
+.mh-own { position: fixed; z-index: 40; top: 14px; right: 18px; display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 999px; background: rgba(255,255,255,.82); color: #111; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 6px 24px rgba(0,0,0,.12); text-align: left; animation: duUp .7s .2s var(--ease) both; transition: transform .4s var(--ease); }
+.mh-own:hover { transform: translateY(-1px); }
+.mh-own-f { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; } .mh-own-f img { width: 100%; height: 100%; object-fit: cover; }
+.mh-own span { display: grid; line-height: 1.2; } .mh-own b { font: 500 13.5px/1.2 var(--font); display: flex; align-items: center; gap: 6px; } .mh-own .flag { width: 16px; height: 11px; } .mh-own small { font-size: 11.5px; color: #777; }
+html .page.mh-page:is(.mhp-landing, .mhp-magazine, .mhp-showcase, .mhp-gallery) { background: #fff; color: #111; --ink: #111; --page: #fff; --body: #444; --label: #8a8a8a; }
+.lp { --pad: clamp(20px, 4vw, 64px); }
+.lp :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* openings */
+.lp-hero { position: relative; height: 100svh; overflow: hidden; display: grid; }
+.lp-hbg { position: absolute; inset: 0; } .lp-hbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,.08) 55%, rgba(0,0,0,.25)); }
+.lp-hbg > span { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease), transform 6s linear; } .lp-hbg > span.on { opacity: 1; transform: none; }
+.lp-ht { position: relative; z-index: 2; align-self: end; display: grid; gap: 20px; justify-items: start; max-width: 1000px; padding: 0 var(--pad) clamp(40px, 9svh, 96px); color: #fff; --ink: #fff; --body: rgba(255,255,255,.85); --label: rgba(255,255,255,.7); }
+.lp-ht h1 { margin: 0; font: 300 clamp(46px, 6.6vw, 112px)/.98 var(--font); letter-spacing: -.05em; } .lp-ht p { margin: 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--body); max-width: 560px; }
+.lp-ht.lp-c { align-self: center; justify-self: center; justify-items: center; text-align: center; padding-bottom: 0; }
+.lp-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .lp-ctas .gd-cta { margin: 0; background: #fff; color: #111; } .lp-ctas .gd-cta i { background: #111; color: #fff; }
+.lp-ghost { height: 52px; padding: 0 22px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font: 500 14.5px/1 var(--font); backdrop-filter: blur(10px); transition: background .3s; } .lp-ghost:hover { background: rgba(255,255,255,.28); }
+.lp-hs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: #fff; }
+.lp-hs .lp-ht { color: #111; --ink: #111; --body: #444; --label: #8a8a8a; align-self: center; padding-bottom: 0; }
+.lp-hs .lp-ctas .gd-cta { background: #111; color: #fff; } .lp-hs .lp-ctas .gd-cta i { background: #fff; color: #111; } .lp-hs .lp-ghost { background: #f1f1ef; color: #111; }
+.lp-hs-g { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; padding: 4px; } .lp-hs-g span { overflow: hidden; animation: mhTile 1.1s cubic-bezier(.2,.7,.2,1) both var(--d); }
+.lp-hw { background: #000; } .lp-hw-g { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); } .lp-hw-g .vw-t { height: 100%; aspect-ratio: auto; }
+.lp-hw::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.45); pointer-events: none; }
+/* sections */
+.lp-sec { padding: clamp(72px, 10svh, 128px) var(--pad) 0; }
+.lp-h { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; } .lp-h > div { display: grid; gap: 10px; }
+.lp-h h2 { margin: 0; font: 300 clamp(34px, 3.8vw, 60px)/1.02 var(--font); letter-spacing: -.04em; }
+.lp-va { display: inline-flex; align-items: center; gap: 8px; font: 500 13.5px/1 var(--font); color: var(--ink); white-space: nowrap; } .lp-va svg { width: 14px; height: 14px; transition: transform .4s var(--ease); } .lp-va:hover svg { transform: translateX(4px); }
+/* bento */
+.lp-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, clamp(200px, 26svh, 280px)); gap: 12px;
+  grid-template-areas: "a a b c" "a a e c" "f0 d d f1"; }
+.b-a { grid-area: a; } .b-b { grid-area: b; } .b-c { grid-area: c; } .b-d { grid-area: d; } .b-e { grid-area: e; } .b-f0 { grid-area: f0; } .b-f1 { grid-area: f1; }
+.lp-bt { position: relative; overflow: hidden; display: block; background: #eee; color: #fff; text-align: left; }
+.lp-bt > :is(img, video) { position: absolute; inset: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .5s; filter: brightness(.72); } .lp-bt:hover > :is(img, video) { transform: scale(1.04); filter: brightness(.85); }
+.lp-bt-c { position: absolute; left: 20px; right: 20px; bottom: 18px; display: grid; gap: 4px; } .lp-bt-c small { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; } .lp-bt-c b { font: 400 clamp(22px, 2vw, 34px)/1.05 var(--font); letter-spacing: -.025em; } .lp-bt-c em { font-style: normal; font-size: 12.5px; opacity: .8; }
+.lp-ar { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #111; transition: transform .45s cubic-bezier(.2,.7,.2,1); } .lp-ar svg { width: 15px; height: 15px; } .lp-bt:hover .lp-ar { transform: rotate(-45deg); }
+.lp-faces, .lp-gar { background: #f3f3f1; color: #111; } .lp-faces .lp-ar, .lp-gar .lp-ar { background: #111; color: #fff; }
+.lp-fg { position: absolute; inset: 18px 18px 96px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; } .lp-fc { overflow: hidden; } .lp-fc img { transition: transform 1s cubic-bezier(.2,.7,.2,1); } .lp-faces:hover .lp-fc img { transform: scale(1.05); }
+.lp-gg { position: absolute; inset: 16px 30% 16px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .lp-gg img { object-fit: contain; filter: var(--gsh); transition: transform .9s cubic-bezier(.2,.7,.2,1); } .lp-gar:hover .lp-gg img { transform: translateY(-6px); }
+.lp-gar .lp-bt-c { left: auto; right: 20px; text-align: right; justify-items: end; max-width: 30%; }
+.lp-fact { display: grid; align-content: end; gap: 6px; padding: 20px; background: #111; color: #fff; } .lp-fact b { font: 200 clamp(44px, 4.6vw, 80px)/1 var(--font); letter-spacing: -.05em; } .lp-fact small { font-size: 13px; color: rgba(255,255,255,.7); }
+.b-f1 { background: #f3f3f1; color: #111; } .b-f1 small { color: #777; }
+/* wall of films */
+.lp-wallsec.dk { background: #0b0b0b; color: #fff; --ink: #fff; --label: rgba(255,255,255,.6); margin-top: clamp(72px, 10svh, 128px); padding-bottom: clamp(72px, 10svh, 128px); }
+.lp-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .lp-wall .vw-t { aspect-ratio: 9 / 14; }
+.lp-wallsec.dk + .lp-sec { padding-top: clamp(72px, 10svh, 128px); }
+/* sample to export */
+.lp-proc { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.lp-proc button { display: grid; gap: 8px; text-align: left; color: var(--ink); width: 100%; } .lp-pm { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #eee; } .lp-pm img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); } .lp-proc button:hover .lp-pm img { transform: scale(1.05); }
+.lp-proc small { margin-top: 6px; font-size: 11px; color: var(--label); } .lp-proc b { font: 400 22px/1.1 var(--font); letter-spacing: -.02em; } .lp-proc p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--body); }
+/* people */
+.lp-pp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 12px; }
+.lp-pi { display: grid; gap: 4px; text-align: left; color: var(--ink); } .lp-pf { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #eee; margin-bottom: 8px; } .lp-pf img { transition: transform 1s cubic-bezier(.2,.7,.2,1); } .lp-pi:hover .lp-pf img { transform: scale(1.04); }
+.lp-pi b { font: 500 15px/1.2 var(--font); } .lp-pi small { font-size: 12.5px; color: var(--label); }
+/* product shelf */
+.lp-shelf { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; cursor: grab; margin-right: calc(var(--pad) * -1); padding-right: var(--pad); } .lp-shelf::-webkit-scrollbar { display: none; }
+.lp-shelf button { flex: none; width: clamp(220px, 19vw, 300px); display: grid; gap: 4px; text-align: left; color: var(--ink); }
+.lp-shelf button span { display: grid; place-items: center; aspect-ratio: 3 / 4; margin-bottom: 8px; background: color-mix(in srgb, var(--c) 14%, #f4f4f2); } .lp-shelf button span img { width: 80%; height: 86%; object-fit: contain; filter: var(--gsh); transition: transform .9s cubic-bezier(.2,.7,.2,1); } .lp-shelf button:hover span img { transform: scale(1.05); }
+.lp-shelf b { font: 500 14.5px/1.25 var(--font); } .lp-shelf small { font-size: 12.5px; color: var(--label); }
+/* figures */
+.lp-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } .lp-facts > div { display: grid; gap: 8px; padding: 28px 24px; background: #f3f3f1; } .lp-facts b { font: 200 clamp(48px, 5vw, 88px)/1 var(--font); letter-spacing: -.05em; } .lp-facts small { font-size: 13.5px; color: var(--label); }
+/* office */
+.lp-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: center; } .lp-split-m { height: min(76svh, 720px); overflow: hidden; background: #eee; }
+.lp-split-t { display: grid; gap: 14px; justify-items: start; } .lp-split-t h2 { margin: 0 0 4px; font: 300 clamp(34px, 3.8vw, 60px)/1.02 var(--font); letter-spacing: -.04em; } .lp-split-t p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--body); }
+/* end */
+.lp-end { padding-bottom: clamp(72px, 10svh, 128px); } .lp-end .mh-cards { height: clamp(260px, 34svh, 360px); }
+@media (max-width: 900px) { .lp-bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; grid-template-areas: "a a" "b c" "e d" "f0 f1"; } .lp-wall { grid-template-columns: repeat(3, 1fr); } .lp-proc, .lp-pp { grid-template-columns: repeat(2, 1fr); } .lp-facts { grid-template-columns: 1fr 1fr; } .lp-hs, .lp-split { grid-template-columns: 1fr; } .lp-hs-g { display: none; } .lp-end .mh-cards { grid-template-columns: 1fr 1fr; height: auto; } .mh-own small { display: none; } }
+
 </style>
 </head>
 <body>
@@ -10539,6 +10607,65 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const k = +e.target.dataset.i; T.forEach((t, i) => t.classList.toggle("on", i === k)); N.forEach((t, i) => t.classList.toggle("on", i === k)); }), { rootMargin: "-50% 0px -50% 0px" });
         $$(".gd-sp-g", pg).forEach((g) => io.observe(g)); gdFilms(pg, ".gd-sp-f"); }]);
   { const keep = ["film", "story", "scenes", "zoom", "split", "mosaic"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+
+  /* =================== Main home: the owner, top right; and four landing pages ===================
+     Each landing page opens full screen, then runs as a page you browse: a bento of every part, a wall of films,
+     the way a garment goes through the building, the people, the product. Text and figures come from the
+     supplier's notes and the data. */
+  const LPW = () => vwAll().all.slice(0, 12);
+  const lpOwner = () => { const p = PP.mike; if (!p) return ""; return `<button type="button" class="mh-own" data-dtp="mike" aria-label="Mike Ariti, Owner and General Manager">${face(p, "mh-own-f")}<span><b>Mike Ariti ${FLAG_TR}</b><small>Owner &amp; General Manager</small></span></button>`; };
+  const lpH = (eb, h, go, gol) => `<header class="lp-h mh-rv"><div><span class="gd-eb">${eb}</span><h2>${h}</h2></div>${go ? `<button type="button" class="lp-va" data-go="${go}">${gol} ${ico("arrow")}</button>` : ""}</header>`;
+  const lpTile = (cls, go, media, eb, t, s) => `<button type="button" class="lp-bt ${cls} mh-rv" data-go="${go}">${media}<span class="lp-bt-c"><small>${eb}</small><b>${t}</b>${s ? `<em>${s}</em>` : ""}</span><i class="lp-ar">${ico("arrow")}</i></button>`;
+  const lpImg = (src) => src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : "";
+  const lpVid = (f, poster) => f ? `<video muted loop playsinline preload="none" poster="${f.poster || poster}" data-src="${f.src}" data-lpv></video>` : lpImg(poster);
+
+  /* the sections */
+  const lpBento = () => { const m = (k) => MHS.find((x) => x.k === k), F = window.FACTS || [];
+    return `<section class="lp-sec">${lpH("Everything in one place", "Find your way around.")}<div class="lp-bento">
+      ${lpTile("b-a", "#/production", lpVid(m("production").f, m("production").im.src), "01 · Production", "Production", m("production").n)}
+      ${lpTile("b-b", "#/office", lpImg(m("office").im.src), "02 · Office & showroom", OFFICE.short, m("office").n)}
+      ${lpTile("b-c lp-faces", "#/people", `<span class="lp-fg">${PEOPLE.filter((p) => p.photo).slice(0, 6).map((p) => face(p, "lp-fc")).join("")}</span>`, "03 · People", "People", m("people").n)}
+      ${lpTile("b-d lp-gar", "#/collection", `<span class="lp-gg">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join("")}</span>`, "04 · Product", "Product", m("collection").n)}
+      ${lpTile("b-e", "#/explore", lpVid(m("explore").f, m("explore").im.src), "05 · Explore", "Explore", m("explore").n)}
+      ${F.slice(0, 2).map((f, i) => `<div class="lp-fact b-f${i} mh-rv"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</div></section>`; };
+  const lpWall = (dark = true) => `<section class="lp-sec lp-wallsec${dark ? " dk" : ""}">${lpH("Films", "Watch it being made.", "#/explore", `All ${vwAll().all.length} films`)}<div class="lp-wall">${LPW().map((x, i) => vwT(x, i)).join("")}</div></section>`;
+  const lpProc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"];
+    return `<section class="lp-sec">${lpH("Under one roof", "From sample to export.", "#/production", "Go to production")}<ol class="lp-proc">${ids.map((id, i) => `<li class="mh-rv" style="--rd:${i * 80}ms"><button type="button" data-go="#/production/${id}"><span class="lp-pm">${lpImg((cover(D[id]) || {}).src)}</span><small>${pad2(i + 1)}</small><b>${esc(D[id].label)}</b><p>${esc(mhNote(id, 0))}</p></button></li>`).join("")}</ol></section>`; };
+  const lpPeople = () => `<section class="lp-sec">${lpH("The team", "Meet the people.", "#/people", `All ${PEOPLE.length} people`)}<div class="lp-pp">${PEOPLE.filter((p) => p.photo).slice(0, 10).map((p, i) => `<button type="button" class="lp-pi mh-rv" data-dtp="${p.id}" style="--rd:${(i % 5) * 60}ms">${face(p, "lp-pf")}<b>${esc(p.name.split(" ")[0])}</b><small>${esc(p.role)}</small></button>`).join("")}</div></section>`;
+  const lpProduct = () => { const L = PRODUCTS.filter((p) => p.src).slice(0, 14);
+    return `<section class="lp-sec">${lpH("The range", "See the product.", "#/collection", `All ${PRODUCTS.length} styles`)}<div class="lp-shelf" data-noscroll-x>${L.map((p) => `<button type="button" data-go="#/product/${p.id}/${p.group === "Mens" ? "men" : "women"}" style="--c:${p.color || "#eee"}"><span><img src="${p.src}" alt="" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></button>`).join("")}</div></section>`; };
+  const lpFacts = () => { const F = window.FACTS || []; return `<section class="lp-sec lp-facts">${F.slice(0, 4).map((f, i) => `<div class="mh-rv" style="--rd:${i * 80}ms"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</section>`; };
+  const lpOffice = () => `<section class="lp-sec lp-split"><div class="lp-split-m mh-rv">${lpImg((cover(D.showroom) || {}).src)}</div><div class="lp-split-t mh-rv"><span class="gd-eb">Office & showroom</span><h2>Visit the office and the showroom.</h2>${[mhNote("office", 0), mhNote("office", 1), mhNote("showroom", 0)].filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")}<button type="button" class="gd-cta" data-go="#/office">Go to the office & showroom <i>${ico("arrow")}</i></button></div></section>`;
+  const lpEnd = () => `<section class="lp-sec lp-end">${lpH("Where to next", "Start browsing.")}${mhCards()}</section>`;
+
+  /* the openings */
+  const lpCTA = () => `<div class="lp-ctas"><button type="button" class="gd-cta" data-go="#/collection">See the product <i>${ico("arrow")}</i></button><button type="button" class="lp-ghost" data-go="#/production">Go to production</button></div>`;
+  const LPHERO = {
+    film: () => `<section class="lp-hero lp-hf"><div class="lp-hbg">${mhBg(MHS[0])}</div><div class="lp-ht mh-in"><span class="gd-eb">Istanbul Tekstil · since 1985</span><h1>Garments made under one roof, in Istanbul.</h1><p>${mhLine}</p>${lpCTA()}</div></section>`,
+    split: () => `<section class="lp-hero lp-hs"><div class="lp-ht mh-in"><span class="gd-eb">Istanbul Tekstil · since 1985</span><h1>Cut &amp; sew knitwear, from yarn to export.</h1><p>${mhLine}</p>${lpCTA()}</div>
+      <div class="lp-hs-g">${mhTiles(4).map((m, i) => `<span style="--d:${i * 90}ms">${lpImg(m.src)}</span>`).join("")}</div></section>`,
+    slides: () => `<section class="lp-hero lp-hl" data-lpsl><div class="lp-hbg">${mhTiles(5).map((m, i) => `<span class="${i ? "" : "on"}">${lpImg(m.src)}</span>`).join("")}</div><div class="lp-ht lp-c mh-in"><span class="gd-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p>${lpCTA()}</div></section>`,
+    wall: () => `<section class="lp-hero lp-hw"><div class="lp-hw-g">${LPW().slice(0, 8).map((x, i) => vwT(x, i, { cap: false })).join("")}</div><div class="lp-ht lp-c mh-in"><span class="gd-eb">Istanbul Tekstil · since 1985</span><h1>See it made.</h1><p>${mhLine}</p>${lpCTA()}</div></section>` };
+
+  const lpPage = (hero, secs) => () => `<div class="lp">${LPHERO[hero]()}${secs.map((f) => f()).join("")}${lpEnd()}</div>`;
+  function lpWire(pg) {
+    /* films play while in view */
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.closest(".vw-t")?.classList.add("on")).catch(() => {}); } else if (v.src) v.pause(); }), { threshold: .3 });
+    $$("video[data-lpv], video[data-vwa]", pg).forEach((v) => io.observe(v));
+    /* a film tile opens full screen */
+    pg.addEventListener("click", (e) => { const t = e.target.closest(".lp .vw-t"); if (t) vwOpen(LPW(), +t.dataset.i); });
+    $$(".lp-shelf", pg).forEach((r) => { shelfDrag(r); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); });
+    $$("[data-lpsl]", pg).forEach((h) => { const L = $$(".lp-hbg > span", h); let k = 0; const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); L[k].classList.remove("on"); k = (k + 1) % L.length; L[k].classList.add("on"); }, 4500); }); }
+
+  MHL.push(
+    ["landing", "Landing", "Full-screen film, then a bento of every part, a wall of films, sample to export, the people and the product", lpPage("film", [lpBento, lpWall, lpProc, lpPeople, lpProduct]), lpWire],
+    ["magazine", "Magazine", "Words and four pictures side by side, then the figures, the bento, the product, the films and the office", lpPage("split", [lpFacts, lpBento, lpProduct, lpWall, lpOffice]), lpWire],
+    ["showcase", "Showcase", "Full-screen pictures taking turns, then the films first, sample to export, the bento and the people", lpPage("slides", [lpWall, lpProc, lpBento, lpPeople]), lpWire],
+    ["gallery", "Gallery", "Opens on a full wall of films, then the bento, the product, the people and the office", lpPage("wall", [lpBento, lpProduct, lpPeople, lpOffice, lpFacts]), lpWire]);
+  { const keep = ["film", "scenes", "mosaic", "landing", "magazine", "showcase", "gallery"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+
+  /* the owner sits top right on every main home */
+  { const ph = P.home; P.home = () => { const pg = ph(); pg.insertAdjacentHTML("beforeend", lpOwner()); return pg; }; }
 
   /* =================== routing =================== */
   let cur = null;

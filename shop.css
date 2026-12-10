@@ -4918,3 +4918,33 @@ html .page.mh-page:is(.mhp-landing, .mhp-magazine, .mhp-showcase, .mhp-gallery) 
 /* end */
 .lp-end { padding-bottom: clamp(72px, 10svh, 128px); } .lp-end .mh-cards { height: clamp(260px, 34svh, 360px); }
 @media (max-width: 900px) { .lp-bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; grid-template-areas: "a a" "b c" "e d" "f0 f1"; } .lp-wall { grid-template-columns: repeat(3, 1fr); } .lp-proc, .lp-pp { grid-template-columns: repeat(2, 1fr); } .lp-facts { grid-template-columns: 1fr 1fr; } .lp-hs, .lp-split { grid-template-columns: 1fr; } .lp-hs-g { display: none; } .lp-end .mh-cards { grid-template-columns: 1fr 1fr; height: auto; } .mh-own small { display: none; } }
+
+/* =================== Main home, round four =================== */
+/* the owner: no background, a soft shadow, a little in from the corner; it stays with the opening */
+.mh-own { position: absolute; top: 30px; right: 56px; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; color: #fff; gap: 12px; }
+.mh-own-f { width: 42px; height: 42px; box-shadow: 0 4px 18px rgba(0,0,0,.35), 0 0 0 2px rgba(255,255,255,.9); }
+.mh-own b { font-size: 14.5px; text-shadow: 0 1px 12px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4); } .mh-own small { color: rgba(255,255,255,.88); font-size: 12px; text-shadow: 0 1px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4); }
+.mh-own .flag { filter: drop-shadow(0 1px 4px rgba(0,0,0,.4)); }
+/* mosaic: the name on black */
+.mh-mz2-c { background: #0b0b0b; color: #fff; } .mh-mz2-c .mh-eb { color: rgba(255,255,255,.55); } .mh-mz2-c p { color: rgba(255,255,255,.7); }
+/* scenes: each part settles into place */
+html .page.mh-page.mhp-scenes { scroll-snap-type: y mandatory; }
+.gd-sc2 .gd-sc-l { transition: none; opacity: 0; will-change: opacity, transform; }
+.sc2-s { position: relative; z-index: 1; height: 100svh; display: grid; align-items: center; padding: 0 clamp(24px, 6vw, 110px); scroll-snap-align: start; }
+.sc2-s:first-of-type { align-items: end; padding-bottom: clamp(40px, 10svh, 110px); }
+.sc2-t { will-change: opacity, transform; } .sc2-s .gd-hero-t h1 { margin: 0; font: 300 clamp(48px, 7.4vw, 124px)/.98 var(--font); letter-spacing: -.05em; }
+.sc2-s .gd-hero-t { display: grid; gap: 22px; max-width: 1100px; } .sc2-s .gd-hero-t p { margin: 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--body); max-width: 560px; }
+.sc2-s .gd-t h2 { font-size: clamp(44px, 5.4vw, 92px); }
+.sc2-s .gd-cta { background: #fff; color: #111; } .sc2-s .gd-cta i { background: #111; color: #fff; }
+.sc2-o { position: relative; z-index: 1; scroll-snap-align: start; background: #0b0b0b; }
+.sc2-dots { position: sticky; z-index: 5; top: 0; height: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0; }
+.sc2-dots { position: fixed; top: 50%; right: 26px; height: auto; transform: translateY(-50%); gap: 14px; }
+.sc2-dots button { display: flex; align-items: center; gap: 10px; color: #fff; flex-direction: row-reverse; }
+.sc2-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); transition: transform .4s var(--ease), background .4s; }
+.sc2-dots span { font-size: 11px; letter-spacing: .08em; opacity: 0; transform: translateX(6px); transition: opacity .35s, transform .45s var(--ease); white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.sc2-dots button.on i { background: #fff; transform: scale(1.5); } .sc2-dots button.on span, .sc2-dots button:hover span { opacity: 1; transform: none; }
+/* landing: the owner */
+.lp-ow .lp-split-m { height: min(80svh, 760px); max-width: 620px; } .lp-ow-f { display: block; width: 100%; height: 100%; } .lp-ow-f img { width: 100%; height: 100%; object-fit: cover; }
+.lp-ow h2 { display: flex; align-items: center; gap: 14px; } .lp-ow h2 .flag { width: 34px; height: 23px; }
+.lp-ghost-l { background: #f1f1ef; color: #111; } .lp-ghost-l:hover { background: #e6e6e3; }
+.lp-ow .lp-ctas { margin-top: 10px; } .lp-ow .gd-cta { background: #111; color: #fff; margin: 0; } .lp-ow .gd-cta i { background: #fff; color: #111; }

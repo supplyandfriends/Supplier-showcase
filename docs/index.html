@@ -6447,6 +6447,36 @@ html .page.mh-page:is(.mhp-landing, .mhp-magazine, .mhp-showcase, .mhp-gallery) 
 .lp-end { padding-bottom: clamp(72px, 10svh, 128px); } .lp-end .mh-cards { height: clamp(260px, 34svh, 360px); }
 @media (max-width: 900px) { .lp-bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; grid-template-areas: "a a" "b c" "e d" "f0 f1"; } .lp-wall { grid-template-columns: repeat(3, 1fr); } .lp-proc, .lp-pp { grid-template-columns: repeat(2, 1fr); } .lp-facts { grid-template-columns: 1fr 1fr; } .lp-hs, .lp-split { grid-template-columns: 1fr; } .lp-hs-g { display: none; } .lp-end .mh-cards { grid-template-columns: 1fr 1fr; height: auto; } .mh-own small { display: none; } }
 
+/* =================== Main home, round four =================== */
+/* the owner: no background, a soft shadow, a little in from the corner; it stays with the opening */
+.mh-own { position: absolute; top: 30px; right: 56px; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; color: #fff; gap: 12px; }
+.mh-own-f { width: 42px; height: 42px; box-shadow: 0 4px 18px rgba(0,0,0,.35), 0 0 0 2px rgba(255,255,255,.9); }
+.mh-own b { font-size: 14.5px; text-shadow: 0 1px 12px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4); } .mh-own small { color: rgba(255,255,255,.88); font-size: 12px; text-shadow: 0 1px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.4); }
+.mh-own .flag { filter: drop-shadow(0 1px 4px rgba(0,0,0,.4)); }
+/* mosaic: the name on black */
+.mh-mz2-c { background: #0b0b0b; color: #fff; } .mh-mz2-c .mh-eb { color: rgba(255,255,255,.55); } .mh-mz2-c p { color: rgba(255,255,255,.7); }
+/* scenes: each part settles into place */
+html .page.mh-page.mhp-scenes { scroll-snap-type: y mandatory; }
+.gd-sc2 .gd-sc-l { transition: none; opacity: 0; will-change: opacity, transform; }
+.sc2-s { position: relative; z-index: 1; height: 100svh; display: grid; align-items: center; padding: 0 clamp(24px, 6vw, 110px); scroll-snap-align: start; }
+.sc2-s:first-of-type { align-items: end; padding-bottom: clamp(40px, 10svh, 110px); }
+.sc2-t { will-change: opacity, transform; } .sc2-s .gd-hero-t h1 { margin: 0; font: 300 clamp(48px, 7.4vw, 124px)/.98 var(--font); letter-spacing: -.05em; }
+.sc2-s .gd-hero-t { display: grid; gap: 22px; max-width: 1100px; } .sc2-s .gd-hero-t p { margin: 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--body); max-width: 560px; }
+.sc2-s .gd-t h2 { font-size: clamp(44px, 5.4vw, 92px); }
+.sc2-s .gd-cta { background: #fff; color: #111; } .sc2-s .gd-cta i { background: #111; color: #fff; }
+.sc2-o { position: relative; z-index: 1; scroll-snap-align: start; background: #0b0b0b; }
+.sc2-dots { position: sticky; z-index: 5; top: 0; height: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0; }
+.sc2-dots { position: fixed; top: 50%; right: 26px; height: auto; transform: translateY(-50%); gap: 14px; }
+.sc2-dots button { display: flex; align-items: center; gap: 10px; color: #fff; flex-direction: row-reverse; }
+.sc2-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); transition: transform .4s var(--ease), background .4s; }
+.sc2-dots span { font-size: 11px; letter-spacing: .08em; opacity: 0; transform: translateX(6px); transition: opacity .35s, transform .45s var(--ease); white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.sc2-dots button.on i { background: #fff; transform: scale(1.5); } .sc2-dots button.on span, .sc2-dots button:hover span { opacity: 1; transform: none; }
+/* landing: the owner */
+.lp-ow .lp-split-m { height: min(80svh, 760px); max-width: 620px; } .lp-ow-f { display: block; width: 100%; height: 100%; } .lp-ow-f img { width: 100%; height: 100%; object-fit: cover; }
+.lp-ow h2 { display: flex; align-items: center; gap: 14px; } .lp-ow h2 .flag { width: 34px; height: 23px; }
+.lp-ghost-l { background: #f1f1ef; color: #111; } .lp-ghost-l:hover { background: #e6e6e3; }
+.lp-ow .lp-ctas { margin-top: 10px; } .lp-ow .gd-cta { background: #111; color: #fff; margin: 0; } .lp-ow .gd-cta i { background: #fff; color: #111; }
+
 </style>
 </head>
 <body>
@@ -10624,7 +10654,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     return `<section class="lp-sec">${lpH("Everything in one place", "Find your way around.")}<div class="lp-bento">
       ${lpTile("b-a", "#/production", lpVid(m("production").f, m("production").im.src), "01 · Production", "Production", m("production").n)}
       ${lpTile("b-b", "#/office", lpImg(m("office").im.src), "02 · Office & showroom", OFFICE.short, m("office").n)}
-      ${lpTile("b-c lp-faces", "#/people", `<span class="lp-fg">${PEOPLE.filter((p) => p.photo).slice(0, 6).map((p) => face(p, "lp-fc")).join("")}</span>`, "03 · People", "People", m("people").n)}
+      ${lpTile("b-c", "#/people", lpImg(PP.mike && PP.mike.photo ? M[PP.mike.photo].src : m("people").im.src), "03 · People", "People", m("people").n)}
       ${lpTile("b-d lp-gar", "#/collection", `<span class="lp-gg">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="" loading="lazy">`).join("")}</span>`, "04 · Product", "Product", m("collection").n)}
       ${lpTile("b-e", "#/explore", lpVid(m("explore").f, m("explore").im.src), "05 · Explore", "Explore", m("explore").n)}
       ${F.slice(0, 2).map((f, i) => `<div class="lp-fact b-f${i} mh-rv"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</div></section>`; };
@@ -10632,6 +10662,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const lpProc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"];
     return `<section class="lp-sec">${lpH("Under one roof", "From sample to export.", "#/production", "Go to production")}<ol class="lp-proc">${ids.map((id, i) => `<li class="mh-rv" style="--rd:${i * 80}ms"><button type="button" data-go="#/production/${id}"><span class="lp-pm">${lpImg((cover(D[id]) || {}).src)}</span><small>${pad2(i + 1)}</small><b>${esc(D[id].label)}</b><p>${esc(mhNote(id, 0))}</p></button></li>`).join("")}</ol></section>`; };
   const lpPeople = () => `<section class="lp-sec">${lpH("The team", "Meet the people.", "#/people", `All ${PEOPLE.length} people`)}<div class="lp-pp">${PEOPLE.filter((p) => p.photo).slice(0, 10).map((p, i) => `<button type="button" class="lp-pi mh-rv" data-dtp="${p.id}" style="--rd:${(i % 5) * 60}ms">${face(p, "lp-pf")}<b>${esc(p.name.split(" ")[0])}</b><small>${esc(p.role)}</small></button>`).join("")}</div></section>`;
+  /* the people: just the owner */
+  const lpOwnerSec = () => { const p = PP.mike; if (!p) return ""; return `<section class="lp-sec lp-split lp-ow"><div class="lp-split-m mh-rv">${face(p, "lp-ow-f")}</div><div class="lp-split-t mh-rv"><span class="gd-eb">The owner</span><h2>Mike Ariti ${FLAG_TR}</h2><p>Owner &amp; General Manager, Istanbul Tekstil.</p><p>${esc(mhLine.replace(/&amp;/g, "&"))}</p>
+      <div class="lp-ctas"><button type="button" class="gd-cta" data-dtp="mike">Open his profile <i>${ico("arrow")}</i></button><button type="button" class="lp-ghost lp-ghost-l" data-go="#/people">Meet the team</button></div></div></section>`; };
   const lpProduct = () => { const L = PRODUCTS.filter((p) => p.src).slice(0, 14);
     return `<section class="lp-sec">${lpH("The range", "See the product.", "#/collection", `All ${PRODUCTS.length} styles`)}<div class="lp-shelf" data-noscroll-x>${L.map((p) => `<button type="button" data-go="#/product/${p.id}/${p.group === "Mens" ? "men" : "women"}" style="--c:${p.color || "#eee"}"><span><img src="${p.src}" alt="" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></button>`).join("")}</div></section>`; };
   const lpFacts = () => { const F = window.FACTS || []; return `<section class="lp-sec lp-facts">${F.slice(0, 4).map((f, i) => `<div class="mh-rv" style="--rd:${i * 80}ms"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</section>`; };
@@ -10658,7 +10691,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     $$("[data-lpsl]", pg).forEach((h) => { const L = $$(".lp-hbg > span", h); let k = 0; const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); L[k].classList.remove("on"); k = (k + 1) % L.length; L[k].classList.add("on"); }, 4500); }); }
 
   MHL.push(
-    ["landing", "Landing", "Full-screen film, then a bento of every part, a wall of films, sample to export, the people and the product", lpPage("film", [lpBento, lpWall, lpProc, lpPeople, lpProduct]), lpWire],
+    ["landing", "Landing", "Full-screen film, then a bento of every part, a wall of films, sample to export, the people and the product", lpPage("film", [lpBento, lpWall, lpProc, lpOwnerSec, lpProduct]), lpWire],
     ["magazine", "Magazine", "Words and four pictures side by side, then the figures, the bento, the product, the films and the office", lpPage("split", [lpFacts, lpBento, lpProduct, lpWall, lpOffice]), lpWire],
     ["showcase", "Showcase", "Full-screen pictures taking turns, then the films first, sample to export, the bento and the people", lpPage("slides", [lpWall, lpProc, lpBento, lpPeople]), lpWire],
     ["gallery", "Gallery", "Opens on a full wall of films, then the bento, the product, the people and the office", lpPage("wall", [lpBento, lpProduct, lpPeople, lpOffice, lpFacts]), lpWire]);
@@ -10666,6 +10699,25 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* the owner sits top right on every main home */
   { const ph = P.home; P.home = () => { const pg = ph(); pg.insertAdjacentHTML("beforeend", lpOwner()); return pg; }; }
+
+  /* =================== Main home: Scenes, smoother ===================
+     Each part fills the screen and settles into place as you scroll. The picture behind cross-fades with the
+     scroll itself, not after it, and eases back from a slight zoom; the words drift a little slower than the page;
+     dots on the right say where you are and take you to any part. */
+  { const at = MHL.findIndex((x) => x[0] === "scenes"), LY = [{ s: MHS[0], eb: "Istanbul Tekstil" }, ...GD];
+    const html = () => `<div class="gd gd-sc gd-sc2"><div class="gd-sc-bg">${LY.map((c, i) => `<div class="gd-sc-l" data-i="${i}">${gdMedia(c, false)}</div>`).join("")}</div>
+      <nav class="sc2-dots" aria-label="Parts">${LY.map((c, i) => `<button type="button" data-sci="${i}" aria-label="${esc(c.eb)}"><i></i><span>${esc(i ? c.eb : "Start")}</span></button>`).join("")}</nav>
+      <section class="sc2-s">${gdHero("dark").replace(/^<section class="gd-hero dark">|<\/section>$/g, "").replace('class="gd-hero-t mh-in"', 'class="gd-hero-t sc2-t"')}</section>
+      ${GD.map((c, i) => `<section class="sc2-s">${gdTxt(c, i, "sc2-t")}</section>`).join("")}<div class="sc2-o">${gdOut()}</div></div>`;
+    const wire = (pg) => { const L = $$(".gd-sc-l", pg), T = $$(".sc2-t", pg), D = $$(".sc2-dots button", pg), S2 = $$(".sc2-s", pg); let cur = -1, raf = 0;
+      const upd = () => { raf = 0; const vh = pg.clientHeight || innerHeight, p = pg.scrollTop / vh;
+        L.forEach((l, i) => { const d = Math.abs(p - i), o = Math.max(0, Math.min(1, 1 - d)); l.style.opacity = o.toFixed(3); l.style.transform = `scale(${(1 + Math.min(1, d) * .08).toFixed(4)})`; });
+        T.forEach((t, i) => { const d = p - i; t.style.opacity = Math.max(0, 1 - Math.abs(d) * 1.7).toFixed(3); t.style.transform = `translate3d(0, ${(d * vh * .35).toFixed(1)}px, 0)`; });
+        const k = Math.max(0, Math.min(L.length - 1, Math.round(p))); if (k !== cur) { cur = k; L.forEach((l, i) => mhPlay(l, i === k)); D.forEach((b, i) => b.classList.toggle("on", i === k)); } };
+      pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+      D.forEach((b) => b.addEventListener("click", () => { const s = S2[+b.dataset.sci]; if (s) pg.scrollTo({ top: s.offsetTop, behavior: "smooth" }); })); };
+    MHL[at] = ["scenes", "Scenes", "Full screen: each part settles into place; the picture behind changes as you scroll and the words drift over it", html, wire]; }
+  { const keep = ["film", "scenes", "mosaic", "landing"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
 
   /* =================== routing =================== */
   let cur = null;

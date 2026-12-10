@@ -106,7 +106,15 @@
     return `<div class="hx-bn hx-bn-fit" style="--bc:${c};--br:${r}">${I.map((it, i) => `<button type="button" class="hx-bt" data-go="${it.h}"${i < x ? ' style="grid-row: span 2"' : ""} aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-bm" data-cy>${bFrames(it).map((f, k) => `<img class="${f.z ? "bz" : "bd"}${k ? "" : " on"}" ${k ? "data-src" : "src"}="${f.src}" alt="" decoding="async">`).join("")}</span><span class="hx-bl"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}</div>`; };
   const isCols = (I) => I.some((x) => x.h.startsWith("#/set/edit-"));
   HL5.bentof = (I) => isCols(I) ? bento(I) : hubBoard(I); HL5.bentom = HL5.bentof;
-  HL5.gridf = hubGrid; HL5.gridm = hubGrid;
+  const isLong = (it) => /Dress|Pant|Jumpsuit/.test(it.t);
+  const hubGrid2 = (I) => { const t = I.filter(isLong).length, n = I.length + t;
+    let best = null; [5, 4, 6].forEach((c) => { const h = (c - n % c) % c; if (!best || h < best.h) best = { c, h }; });
+    const g = (I[0] || {}).h || "", gg = g.match(/^#\/set\/(men|women)~/);
+    const allH = gg ? "#/set/" + gg[1] : "#/set/all", allN = gg ? (groups().find((x) => x.g === gg[1]) || {}).n : PRODUCTS.length;
+    const T = I.filter(isLong), colOf = (it) => Math.max(1, Math.min(best.c, Math.round((T.indexOf(it) + 1) * (best.c + 1) / (T.length + 1))));
+    return `<div class="hx-g2" style="--gc:${best.c}">${I.map((it) => `<button type="button" class="hx-g2c${isLong(it) ? " tall" : ""}" data-go="${it.h}"${isLong(it) ? ` style="grid-area: 1 / ${colOf(it)} / span 2 / span 1"` : ""} aria-label="${esc(it.t)}, ${it.L.length} styles"><span class="hx-gm" data-cy>${facesOf(it, 4).map((p, k) => `<img class="${k ? "" : "on"}" ${k ? "data-src" : "src"}="${p.src}" alt="" decoding="async">`).join("")}</span><span class="hx-g2l"><b>${esc(it.t)}</b><small>${it.L.length} styles</small></span></button>`).join("")}
+      ${best.h ? `<button type="button" class="hx-g2c hx-g2all" data-go="${allH}" style="grid-column: span ${best.h}"><span class="hx-g2l"><b>All ${allN} styles</b>${ico("arrow")}</span></button>` : ""}</div>`; };
+  HL5.gridf = hubGrid2; HL5.gridm = hubGrid2;
   function hubWire(pg, v, I) {
     if (v === "bentof" || v === "bentom" || v === "gridf" || v === "gridm") { const hv = new Set(), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hv.add(e.target); $$("img[data-src]", e.target).forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); } else hv.delete(e.target); }));
       $$("[data-cy]", pg).forEach((m) => io.observe(m)); let rr = 0;

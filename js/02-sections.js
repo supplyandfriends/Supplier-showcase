@@ -72,13 +72,15 @@
     const layout = () => { const W = stage.clientWidth, H = stage.clientHeight, g = 6; if (!W) return;
       if (step < 0) { const n = all.length, cols = Math.max(4, Math.round(Math.sqrt(n * W / H))), rows = Math.ceil(n / cols), tw = (W - g * (cols - 1)) / cols, th = Math.min((H - g * (rows - 1)) / rows, tw * .8);
         const y0 = (H - (rows * th + (rows - 1) * g)) / 2; tiles.forEach((t, i) => { t.classList.remove("big"); place(t, (i % cols) * (tw + g), y0 + Math.floor(i / cols) * (th + g), tw, th); }); $(".mo-cap", pg).innerHTML = ""; return; }
-      const on = tiles.filter((t) => +t.dataset.p === step), off = tiles.filter((t) => +t.dataset.p !== step);
-      const sh = Math.min(64, H * .1), sw = sh * 1.3, mainH = H - sh - 24, capW = W > 900 ? 300 : 0, AW = W - capW - (capW ? 24 : 0);
-      const n = on.length, cols = n <= 2 ? n : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols), tw = (AW - g * (cols - 1)) / cols, th = (mainH - g * (rows - 1)) / rows;
+      /* the chosen topic fills the stage (twelve at most, at an easy shape); the others step out of the way, no strip below */
+      const mine = tiles.filter((t) => +t.dataset.p === step), on = mine.slice(0, 12), off = tiles.filter((t) => !on.includes(t));
+      const capW = W > 900 ? 300 : 0, AW = W - capW - (capW ? 24 : 0), n = on.length;
+      let cols = 1, bestD = 1e9; for (let c = 1; c <= Math.min(6, n); c++) { const r = Math.ceil(n / c), tw = (AW - g * (c - 1)) / c, th = (H - g * (r - 1)) / r, d = Math.abs(Math.log((tw / th) / 1.25)); if (d < bestD) { bestD = d; cols = c; } }
+      const rows = Math.ceil(n / cols), tw = (AW - g * (cols - 1)) / cols, th = (H - g * (rows - 1)) / rows;
       on.forEach((t, i) => { t.classList.add("big"); place(t, capW + (capW ? 24 : 0) + (i % cols) * (tw + g), Math.floor(i / cols) * (th + g), tw, th); });
-      const per = Math.max(1, Math.floor((W + g) / (sw + g))), x0 = Math.max(0, (W - Math.min(off.length, per) * (sw + g) + g) / 2);
-      off.forEach((t, i) => { t.classList.remove("big"); place(t, x0 + (i % per) * (sw + g), H - sh, sw, sh, i < per ? .55 : 0); });
-      const d = L[step]; $(".mo-cap", pg).innerHTML = `<span class="eyebrow">Step ${pad2(step + 1)} of ${pad2(L.length)}</span><h2>${esc(d.label)}</h2><p>${esc(notes(d)[0])}</p><button class="link" type="button" data-go="#/place/${d.id}">Open place ${ico("arrow")}</button>`;
+      off.forEach((t) => { t.classList.remove("big"); const x = parseFloat((t.style.transform.match(/translate\(([-\d.]+)px/) || [0, W / 2])[1]); place(t, x, H + 40, tw * .4, th * .4, 0); });
+      pg.dataset.more = mine.length > on.length ? mine.length - on.length : "";
+      const d = L[step]; $(".mo-cap", pg).innerHTML = `<span class="eyebrow">Step ${pad2(step + 1)} of ${pad2(L.length)}</span><h2>${esc(d.label)}</h2><p>${esc(notes(d)[0])}</p>${pg.dataset.more ? `<p class="mo-more">${on.length} of ${mine.length} shown</p>` : ""}<button class="link" type="button" data-go="#/place/${d.id}">Open ${esc(d.label.toLowerCase())} ${ico("arrow")}</button>`;
       $(".mo-cap", pg).style.width = capW ? capW + "px" : ""; };
     const setStep = (s) => { step = s; $$(".mo-steps button", pg).forEach((b) => b.setAttribute("aria-current", String(+b.dataset.s === s))); layout(); };
     const stop = () => { clearInterval(timer); timer = 0; $(".mo-play", pg).innerHTML = ico("play"); };

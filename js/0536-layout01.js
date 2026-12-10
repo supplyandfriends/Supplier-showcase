@@ -83,8 +83,7 @@
       const top = CATS.map((c) => [c, x.L.filter((p) => p.cat === c).length]).filter((c) => c[1]).sort((a, b) => b[1] - a[1]).slice(0, 3).map((c) => c[0]);
       return `<div class="gn-s${i ? "" : " on"}" data-gns="${x.g}" data-go="#/hub/${x.g}" role="link" aria-label="${x.t}" style="--sc:${L[0] ? L[0].color : "#c9c1bb"}"><div class="gn-bg" aria-hidden="true"><i class="gn-w"></i><i class="gn-l"></i></div>
         <div class="gn-ims">${L.map((p, k) => `<figure class="gn-im${k ? "" : " on"}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
-        <div class="gn-t"><small>${String(i + 1).padStart(2, "0")} — ${x.n} styles</small><h2>${x.t}</h2><p class="gn-n">${top.join(", ")} and more</p>
-          <button type="button" class="gn-b" data-go="#/hub/${x.g}">View ${x.t.toLowerCase()} ${ico("arrow")}</button></div></div>`; };
+        <div class="gn-t"><h2>${x.t}</h2><button type="button" class="gn-b" data-go="#/hub/${x.g}">${x.n} styles ${ico("arrow")}</button></div></div>`; };
     return `<section class="l1-gn" id="l1-gen" data-gn><div class="gn-pin">${G.map(lay).join("")}
       <div class="gn-dots" aria-hidden="true">${G.map((x, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></section>`; };
   /* ---------- every category, at most two rows, edge to edge; the last tile leads to the whole list ---------- */

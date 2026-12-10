@@ -2,9 +2,16 @@ html, body { background: transparent !important; }
 .a1 { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; }
 .a1-c { position: absolute; left: 0; top: 46%; cursor: zoom-in; will-change: transform, opacity; transform-origin: 50% 50%; }
 .a1-c img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 28px var(--shadow-g)); pointer-events: none; }
-.a1-cap { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; }
+.a1-cap { position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; }
 .a1-cap small { font: 500 10px/1 var(--body); color: var(--c2); letter-spacing: .15em; text-transform: uppercase; }
 .a1-cap b { font: 500 20px/1.15 var(--display); letter-spacing: -.015em; }
-.a1-hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 11px; color: var(--c3); transition: opacity .4s; pointer-events: none; }
+.a1-hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 11px; color: var(--c3); transition: opacity .4s; pointer-events: none; }
 .a1-hint.off { opacity: 0; }
 .g-nobg body { background: var(--bg1); } .g-notext .a1-cap { display: none; }
+.a1-hint.off { opacity: .7; }
+.a1-g { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 8px 18px 8px 8px; background: var(--bg2); }
+.a1-pp { min-width: 64px; height: 30px; padding: 0 14px; background: var(--c1); color: var(--bg1); font: 500 12px/1 var(--body); }
+.a1-num { min-width: 82px; font: 500 13px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--c1); }
+.a1-pr { display: block; width: clamp(120px, 16vw, 240px); height: 2px; background: var(--b1); }
+.a1-pr b { display: block; height: 100%; background: var(--c1); transform-origin: 0 50%; transform: scaleX(0); transition: transform .4s; }
+.a1 { bottom: 96px; }

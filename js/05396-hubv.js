@@ -9,9 +9,8 @@
     ["kcards", "Sample cards", "A close-up with a label: name, styles and the colours"], ["kswatch", "Swatch and garment", "A close-up with one of its garments standing in front"],
     ["kfeature", "Feature", "One large close-up; point at the small ones to change it"], ["kaccordion", "Accordion", "Tall slices side by side; the one you point at opens"]];
   const hubList = (k) => { const all = [...LAYOUTS.hub, ...BENTO, ...TRIO, ...HUBKL], pick = (ks) => ks.map((x) => all.find((y) => y[0] === x)).filter(Boolean);
-    if (k === "collections") return pick(["bentof", "bentom", "index", ...HUBKL.map((x) => x[0])]);
-    if (k === "categories") return pick(["gridf", "plates", "shelves", "index"]);
-    return pick(["gridf", "bentof", "bentom", "plates", "shelves", "index", ...TRIO.map((x) => x[0])]); };
+    if (k === "collections") return pick(["bentof", "bentom", "index", "kmosaic", "kcards"]);
+    return pick(["gridf", "plates", "shelves", "index"]); };
   const hubTrio = (kind) => (I) => `<div class="hx-t3 hx-t3-${kind}">${I.map((x, i) => { const F = facesOf(x, 3).filter((p) => p && p.src);
     return `<button type="button" class="hx-t3c" data-go="${x.h}" style="--c:${(F[0] || {}).color || "#ddd"}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="hx-t3m n${F.length}">${F.map((p, k) => `<span style="--k:${k}"><img src="${p.src}" alt="" loading="${i < 8 ? "eager" : "lazy"}" decoding="async"></span>`).join("")}</span>
       <span class="hx-t3l"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span></button>`; }).join("")}</div>`;

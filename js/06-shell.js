@@ -78,7 +78,7 @@
     const a = ds.act;
     if (a === "theme") return setOpt("theme", S.theme === "dark" ? "light" : "dark");
     if (a === "settings") return openPop(t, settingsHtml(), t.closest("#topnav") ? { align: "right" } : { align: t.closest("#dock") ? "right" : "left", up: true });
-    if (a === "explore") { const w = window.open(location.href.split("#")[0] + "#/explore", "_blank"); if (!w) go("#/explore"); return; }
+    if (a === "explore") return go("#/explore");
     /* with the menu showing, the mark at its top tucks it away again, wherever you are */
     if (a === "entry" && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(parse()); return; }
     if (a === "entry") return PRODUCT_ONLY ? go("#/collection") : showEntry(S.entry === "none" ? "doors" : S.entry);

@@ -12,9 +12,7 @@
 
   LAYOUTS.prodList = [
     ["funi", "Framed grid", "Each garment on a frame, all one size"],
-    ["fmas", "Masonry grid", "Frames of different heights packed into columns"],
     ["mosaic", "Mosaic", "One column: each garment large, three close-ups beside it"],
-    ["c/v04", "Rail", "Big images, two to a screen, scroll sideways"],
     ["c/v10", "Atelier", "One per screen on grey, with a fabric magnifier"],
     ["c/v01", "Stage", "A lit stage that slides sideways as you scroll"],
     ["c/a1", "Runway", "Walks past by itself; scroll to move along"]];

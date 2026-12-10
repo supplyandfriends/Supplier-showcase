@@ -7,7 +7,10 @@
   const stage = h("main", { class: "s1", "aria-label": "Product stage. Scroll or drag sideways." });
   const track = h("div", { class: "s1-t" }); stage.append(track);
   const bar = h("i", { class: "s1-bar" });
-  document.body.append(glow, stage, h("div", { class: "s1-prog", "aria-hidden": "true" }, bar));
+  /* light guidance: the stage moves sideways; arrows, where you are, and how to move it */
+  const prev = h("button", { class: "s1-a", type: "button", "aria-label": "Move back" }, "←"), next = h("button", { class: "s1-a", type: "button", "aria-label": "Move along" }, "→"), num = h("span", { class: "s1-num" });
+  const gd = h("div", { class: "s1-g" }, prev, num, h("i", { class: "s1-pr", "aria-hidden": "true" }, bar), next, h("small", { class: "s1-hint" }, "The stage moves sideways: scroll, drag or use the arrows"));
+  document.body.append(glow, stage, gd);
   let dragT = 0;
   const cards = LIST.map((p, k) => { const im = img(p, false); im.loading = "lazy";
     const b = h("button", { class: "s1-c", type: "button", "aria-label": `Open ${p.name}` }, h("span", { class: "s1-in" }, im), h("span", { class: "s1-n" }, p.name));
@@ -24,7 +27,8 @@
       const e = RM.matches ? 0 : Math.max(0, aq - .55), s = Math.sign(q);
       c.style.transform = `perspective(1100px) translateX(${(s * e * 40).toFixed(1)}px) rotateY(${(-s * e * 26).toFixed(2)}deg) scale(${(1 - e * .14).toFixed(4)})`;
       c.style.opacity = (1 - Math.min(1, e * .9)).toFixed(3); });
-    if (best !== tint && LIST[best]) { tint = best; glow.style.setProperty("--c", LIST[best].color); }
+    if (best !== tint && LIST[best]) { tint = best; glow.style.setProperty("--c", LIST[best].color); num.textContent = `${String(best + 1).padStart(String(LIST.length).length, "0")} / ${LIST.length}`; }
+    prev.disabled = x <= 1; next.disabled = x >= max - 1;
     bar.style.transform = `scaleX(${max ? (x / max).toFixed(4) : 1})`;
     if (x !== tx) raf = requestAnimationFrame(loop); }
   addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); tx = clamp(tx + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 1.6, 0, max); kick(); }, { passive: false });
@@ -33,6 +37,8 @@
   addEventListener("pointerup", () => { if (!dn) return; if (dn.moved) { dragT = performance.now(); const a = dn.h[0], b = dn.h[dn.h.length - 1]; tx = clamp(tx - ((b[1] - a[1]) / Math.max(16, b[0] - a[0])) * 320, 0, max); kick(); } dn = null; });
   document.addEventListener("keydown", (e) => { if (Inspector.isOpen()) return; const st = cards[0] ? cards[0].offsetWidth + 20 : 300;
     if (e.key === "ArrowRight") { tx = clamp(tx + st, 0, max); kick(); } if (e.key === "ArrowLeft") { tx = clamp(tx - st, 0, max); kick(); } });
+  const stepBy = (d) => { const st = cards[0] ? (cards[0].offsetWidth + 20) * Math.max(1, Math.floor(W / (cards[0].offsetWidth + 20)) - 1) : W * .7; tx = clamp(tx + d * st, 0, max); kick(); };
+  prev.addEventListener("click", () => stepBy(-1)); next.addEventListener("click", () => stepBy(1));
   addEventListener("resize", size); addEventListener("load", size); requestAnimationFrame(size);
   ready();
 })();

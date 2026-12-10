@@ -4,8 +4,13 @@
   const { LIST, h, img, Inspector, brand, ready, clamp, RM, SM } = P; const N = LIST.length, md = (k) => ((k % N) + N) % N;
   brand("Runway");
   const stage = h("main", { class: "a1", "aria-label": "Runway. Scroll or drag to move along." });
-  const cap = h("div", { class: "a1-cap", "aria-live": "polite" }); const hint = h("p", { class: "a1-hint" }, "Scroll or drag to move along");
-  document.body.append(stage, cap, hint);
+  const cap = h("div", { class: "a1-cap", "aria-live": "polite" }); const hint = h("p", { class: "a1-hint" }, "It walks by itself. Scroll, drag or use the arrow keys to move along");
+  /* where you are in the whole line-up, and a clear way to stop the walk */
+  const pp = h("button", { class: "a1-pp", type: "button", "aria-pressed": "false" }), num = h("span", { class: "a1-num" }), pr = h("b", {});
+  const gd = h("div", { class: "a1-g" }, pp, num, h("i", { class: "a1-pr", "aria-hidden": "true" }, pr));
+  let paused = false; const setPP = () => { pp.textContent = paused ? "Play" : "Pause"; pp.setAttribute("aria-pressed", String(paused)); pp.setAttribute("aria-label", paused ? "Walk by itself again" : "Stop walking"); }; setPP();
+  pp.addEventListener("click", () => { paused = !paused; setPP(); });
+  document.body.append(stage, cap, hint, gd);
   let W = 300, G = 30, x = 0, v = 0, pool = [], cur = -1, held = 0, hov = false, last = performance.now();
   function build() { const H = innerHeight - 170; W = Math.min(H * 0.8, innerWidth * (SM.matches ? 0.72 : 0.36)); G = W * 0.14;
     stage.textContent = ""; const n = Math.ceil(innerWidth / (W + G)) + 3;
@@ -19,9 +24,10 @@
       if (s.k !== k) { s.k = k; s.b.dataset.i = i; s.b.setAttribute("aria-label", `Open ${LIST[i].name}`); if (s.im.dataset.i !== String(i)) { s.im.src = LIST[i].src; s.im.dataset.i = i; } }
       s.b.style.transform = `translate3d(${left.toFixed(1)}px,-50%,0) scale(${(0.86 + e * 0.14).toFixed(4)})`; s.b.style.opacity = (0.42 + e * 0.58).toFixed(3);
       if (Math.abs(c) < best) { best = Math.abs(c); bk = i; } });
-    if (bk !== cur) { cur = bk; const p = LIST[bk]; cap.textContent = ""; cap.append(h("small", {}, p.note.replace("Womens", "Women").replace("Mens", "Men")), h("b", {}, p.name)); } }
+    if (bk !== cur) { cur = bk; const p = LIST[bk]; cap.textContent = ""; cap.append(h("small", {}, p.note.replace("Womens", "Women").replace("Mens", "Men")), h("b", {}, p.name));
+      num.textContent = `${String(bk + 1).padStart(String(N).length, "0")} / ${N}`; pr.style.transform = `scaleX(${((bk + 1) / N).toFixed(4)})`; } }
   function tick(now) { const dt = Math.min(64, now - last) / 1000; last = now;
-    const walk = !RM.matches && !hov && !dn && now - held > 1200 && !Inspector.isOpen() && !document.hidden ? W * 0.3 : 0;
+    const walk = !paused && !RM.matches && !hov && !dn && now - held > 1200 && !Inspector.isOpen() && !document.hidden ? W * 0.3 : 0;
     v += (walk - v) * Math.min(1, dt * 4); x += v * dt; draw(); requestAnimationFrame(tick); }
   let dragT = 0; addEventListener("wheel", (e) => { if (Inspector.isOpen()) return; e.preventDefault(); const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode === 1 ? 30 : 1);
     x += clamp(d, -240, 240) * 2; v = 0; held = performance.now(); hint.classList.add("off"); draw(); }, { passive: false });

@@ -4,9 +4,8 @@
      Everything sits on one screen on desktop. Only recorded facts are shown; styles without close-ups
      get crops of their own catalogue photo, labelled as crops. */
   LAYOUTS.pdp = [
-    ["takeover", "Full takeover", "A full sheet over the list: the pictures in a row, facts below"],
     ["studio3", "Centre takeover", "A floating window: close-ups left, garment centre, facts right"],
-    ["sheet", "Side sheet", "Opens beside the list; the list stays put"]];
+    ["takeover", "Full takeover", "A full sheet over the list: the pictures in a row, facts below"]];
   /* the department and category above a product's name lead to their pages */
   const pdpEye = (p) => { const g = p.group === "Mens" ? "men" : "women";
     return `<button type="button" class="eyl" data-go="#/hub/${g}" title="${g === "men" ? "Menswear" : "Womenswear"}">${gname(p)}</button> · <button type="button" class="eyl" data-go="#/set/${g}~cat-${slug(p.cat)}" title="All ${esc(p.cat.toLowerCase())}">${esc(p.cat)}</button>`; };

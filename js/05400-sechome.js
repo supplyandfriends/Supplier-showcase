@@ -77,11 +77,10 @@
     ["Names", "The topics in the middle over a film; point at one to see it behind", (X) => { const first = Math.max(0, X.chap.findIndex((c) => c.f));
       return `<div class="sx-nm" data-first="${first}">${X.chap.map((c, i) => `<span class="sx-nm-b${i === first ? " on" : ""}" data-nb="${i}">${img(c.c)}${c.f ? sxV(c.f) : ""}</span>`).join("")}
       <div class="sx-nm-l">${X.chap.map((c, i) => `<button type="button" data-nm="${i}" data-go="${sxGo(X, c.d)}"><b>${esc(c.d.label)}</b><small>${mxIn(c.d)}</small></button>`).join("")}</div></div>`; }],
-    ["Bento", "One board that fits the screen: the first topic large, the rest around it", (X) => `<div class="sx-bt n${X.T.length}">${X.chap.map((c, i) => `<button type="button" class="sx-bt-i" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}
+    ["Bento", "One board that fits the screen; every topic about the same size", (X) => `<div class="sx-bt bal n${X.T.length}">${X.chap.map((c, i) => `<button type="button" class="sx-bt-i" data-go="${sxGo(X, c.d)}" data-hf>${img(c.c)}${c.f ? sxV(c.f) : ""}
       <span class="sx-bt-c"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><em>${mxIn(c.d)}</em></span></button>`).join("")}</div>`],
-    ["Index", "A numbered list; a picture follows the pointer", (X) => `<div class="sx-ix">
-      ${X.chap.map((c, i) => `<button type="button" class="sx-ix-r" data-go="${sxGo(X, c.d)}" data-ix="${i}"><small>${pad2(i + 1)}</small><b>${esc(c.d.label)}</b><em>${esc(notes(c.d)[0] || "")}</em><span>${mxIn(c.d)}</span></button>`).join("")}
-      <span class="sx-ix-p">${X.chap.map((c, i) => `<span data-ixp="${i}">${img(c.c)}</span>`).join("")}</span></div>`]];
+    ["Index", "A numbered list; each topic shows three of its pictures in its row", (X) => `<div class="sx-ix sx-ix2">
+      ${X.chap.map((c, i) => `<button type="button" class="sx-ix-r" data-go="${sxGo(X, c.d)}"><small>${pad2(i + 1)}</small><span class="sx-ix-n"><b>${esc(c.d.label)}</b><em>${esc(notes(c.d)[0] || "")}</em></span><span class="sx-ix-th">${sxPick(media(c.d), 3).map((m) => `<span>${img(m, { small: true })}</span>`).join("")}</span><span>${mxIn(c.d)}</span></button>`).join("")}</div>`]];
 
   /* ---------- the films ---------- */
   const sxFilms = (X) => X.films.length ? X.films : X.chap.map((c) => ({ m: c.c, d: c.d }));
@@ -91,9 +90,14 @@
       <div class="sx-ft-c">${F.map(({ m, d }, i) => `<div class="sx-ft-t${i ? "" : " on"}" data-ft="${i}"><span class="sx-eb">${pad2(i + 1)} / ${pad2(F.length)} · ${esc(d.label)}</span><h2>${esc(m.caption)}</h2><button type="button" class="sx-link" data-sxlb="f${i}">Watch larger ${ico("arrow")}</button></div>`).join("")}</div>
       <div class="sx-ft-s">${F.map(({ m }, i) => `<button type="button" data-fs="${i}" class="${i ? "" : "on"}">${img(m, { small: true })}</button>`).join("")}</div></div></div>`; }],
     ["Side by side", "Every film in one row, playing as you scroll to them", (X) => `<div class="sx-fg n${sxFilms(X).length}">${sxFilms(X).map(({ m, d }, i) => `<button type="button" class="sx-fg-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fg-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span></button>`).join("")}</div>`]];
+  SXF.push(["Wall", "Every film in an even wall, each frame wide enough to read, playing as it comes into view", (X) => { const F = sxFilms(X);
+    return `<div class="sx-fw n${F.length}">${F.map(({ m, d }, i) => `<button type="button" class="sx-fw-i" data-sxlb="f${i}">${sxM(m, true)}<span class="sx-fw-c"><small>${esc(d.label)}</small><b>${esc(m.caption)}</b></span><span class="sx-fw-p">${ico("play")}</span></button>`).join("")}</div>`; }]);
+  /* what stays after Balu's notes; the numbers in the class names stay the original ones */
+  const SXO = { hero: [3, 4], topics: [3, 4], films: [3, 1] };
+  [["hero", SXH], ["topics", SXT], ["films", SXF]].forEach(([k, B]) => { const nb = SXO[k].map((i) => B[i - 1]); B.length = 0; B.push(...nb); });
   const SXL = { hero: SXH, topics: SXT, films: SXF };
   /* each section opens on its own variants: Production on Film, split, Bento and Feature; Offices on Film, split, peeks, Index and Feature */
-  const SXDEF = { production: { hero: 3, topics: 3, films: 1 }, office: { hero: 4, topics: 4, films: 1 } };
+  const SXDEF = { production: { hero: 1, topics: 1, films: 1 }, office: { hero: 2, topics: 2, films: 1 } };
   let sxCur = "production";
   const sxGet = (k) => { const d = (SXDEF[sxCur] || SXDEF.production)[k] || 1, n = +(((S.L.sx3 || {})[sxCur] || {})[k] || d); return n >= 1 && n <= SXL[k].length ? n : d; };
   const sxSet = (k, n) => { const N = SXL[k].length, all = S.L.sx3 || {}; S.L.sx3 = { ...all, [sxCur]: { ...(all[sxCur] || {}), [k]: ((n - 1 + N) % N) + 1 } }; save(); route();
@@ -102,7 +106,7 @@
   /* ---------- the section home ---------- */
   function sxHome(sec) {
     sxCur = sec; const X = sxCtx(sec);
-    const pg = page(SXS.map(([k]) => { const n = sxGet(k); return `<section class="sx-sec sx-${k} sx-${k}${n}" id="sx-${k}" data-sx="${k}">${SXL[k][n - 1][2](X)}</section>`; }).join(""), "sx-page");
+    const pg = page(SXS.map(([k]) => { const n = sxGet(k); return `<section class="sx-sec sx-${k} sx-${k}${SXO[k][n - 1]}" id="sx-${k}" data-sx="${k}">${SXL[k][n - 1][2](X)}</section>`; }).join(""), "sx-page");
     const items = { f: sxFilms(X), p: X.photos };
     pg.addEventListener("click", (e) => { const b = e.target.closest("[data-sxlb]"); if (!b) return;
       const t = b.dataset.sxlb[0], j = +b.dataset.sxlb.slice(1), L = items[t]; e.stopPropagation(); lightbox(L.map((x) => x.m), j, L.map((x) => x.d)); });
@@ -125,7 +129,7 @@
       $(".sx-nm-l", w).addEventListener("pointerleave", () => to(first, false));
       new IntersectionObserver(([e]) => { const v = $("[data-nb].on video", w); if (v) e.isIntersecting ? (v.preload = "auto", v.play().then(() => v.parentNode.classList.add("playing")).catch(() => {})) : v.pause(); }, { threshold: .25 }).observe(w); });
     /* index: a picture follows the pointer */
-    $$(".sx-ix", pg).forEach((w) => { const p = $(".sx-ix-p", w), ps = $$("[data-ixp]", w);
+    $$(".sx-ix:not(.sx-ix2)", pg).forEach((w) => { const p = $(".sx-ix-p", w), ps = $$("[data-ixp]", w);
       $$("[data-ix]", w).forEach((r) => r.addEventListener("pointerenter", () => { w.classList.add("hov"); ps.forEach((x) => x.classList.toggle("on", x.dataset.ixp === r.dataset.ix)); }));
       w.addEventListener("pointermove", (e) => { const b = w.getBoundingClientRect(); p.style.transform = `translate(${e.clientX - b.left + 28}px, ${e.clientY - b.top - 120}px)`; });
       w.addEventListener("pointerleave", () => w.classList.remove("hov")); });
@@ -169,10 +173,11 @@
     ["squares", "Squares", "An even grid of squares, edge to edge"], ["bleed", "Full bleed", "One photo per screen, the caption over it"],
     ["uneven", "Uneven, with margins", "Each photo at its own shape, wide margins and gaps, captions underneath"], ["even", "Even, with margins", "One shape for every photo, wide margins, captions underneath"],
     ["edge", "Uneven, edge to edge", "Each photo at its own shape, filling the screen with a hairline gap"], ["frames", "Uneven frames", "Frames of three heights packed into columns, as in the product listing"]];
-  const SXV_T = SXV;
-  const SXC = [["cards", "Tall cards", "Every topic as a tall card, side by side"], ["rooms", "Rooms", "Every topic fills the screen"], ["wall", "Wall", "The topic on the left, its photos on the right"],
-    ["atlas", "Atlas", "A mood board of every topic; zoom and pan"], ["carousel", "Carousel", "A curved carousel on the page, no frame"],
-    ["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["editorial", "Editorial", "Wide margins, one topic per row"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
+  const SXV_T = ["grid", "reels", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k));
+  SXV_T[1] = ["reels", "Reels", "A feed: one after another at full height, scrolling smoothly without stops"];
+  SXV.splice(0, SXV.length, ...["grid", "squares", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k)));
+  const SXC = [["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["rooms", "Rooms", "Every topic fills the screen"],
+    ["carousel", "Carousel", "A curved carousel on the page, no frame"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
   const sxPV = (k, L) => { const v = (S.L.sxp || {})[k]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
   const sxPS = (k) => (v) => { S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save(); route(); };
 
@@ -206,7 +211,7 @@
 
   function sxContent(sec, L, barHtml, key, d) {
     const VL = d ? SXV_T : SXV, v = sxPV(key, VL); let pg;
-    if (v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); }
+    if (v === "reels") { S.L.mxv = v; pg = mxContent(sec, L, barHtml, key === "all" ? "mx-all" : "mx-topic"); pg.classList.add("sx-feed"); const rb = $(".mx-reels", pg); if (rb) silk(rb); }
     else { const flow = !!SXFL[v], body = flow ? `<div class="sxf sxf-${v}"></div>` : v === "squares" ? sxSquares(L) : sxBleed(L);
       pg = page(barHtml + body, `mx-page sx-in sx-v-${v}${flow ? " sxf-page" : ""}`);
       pg.addEventListener("click", (e) => { const t = e.target.closest(".mx-t, .mx-ro"); if (t) lightbox(L.map((x) => x.m), +t.dataset.j, L.map((x) => x.d)); });

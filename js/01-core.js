@@ -106,7 +106,7 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "takeover" }, saved: [], team: "all", fill: "fill", names: "show" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3" }, saved: [], team: "all", fill: "fill", names: "show" };
   /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
@@ -182,7 +182,7 @@
       `<button class="d-i d-set" type="button" data-act="theme" aria-label="${thmL()}" data-tip="${thmL()}">${ico(S.theme === "dark" ? "sun" : "moon")}</button>`;
     /* product-only: every section stays in view, only Product and Saved can be opened */
     if (PRODUCT_ONLY) $$('#side [data-go], #topnav [data-go], #dock [data-go], [data-act="explore"]').forEach((b) => { const k = (b.dataset.go || "").replace("#/", "").split("/")[0];
-      if (b.dataset.act === "explore" || (k && !OPEN.includes(k))) { b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Coming soon"; } });
+      if ((b.dataset.act === "explore" && !OPEN.includes("explore")) || (k && !OPEN.includes(k))) { b.classList.add("lock"); b.setAttribute("aria-disabled", "true"); b.title = "Coming soon"; } });
   }
 
   /* ---------- page header: breadcrumb + title on the left, the page's own controls on the right ---------- */

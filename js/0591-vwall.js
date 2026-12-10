@@ -93,8 +93,8 @@
     pg.addEventListener("click", (e) => {
       const fb = e.target.closest("[data-vwf]"); if (fb) { S.L.vwf = fb.dataset.vwf; save(); route(); return; }
       const p = e.target.closest("[data-vwp]"); if (p) return setV(vi + +p.dataset.vwp);
-      if (e.target.closest("[data-vwsheet]")) return sheet({ title: "Explore layouts", body: `<section class="hs-g"><h3>Films</h3><div class="los">${VWL.map(([k, nm, d], i) => `<button type="button" class="lo${i === vi ? " on" : ""}" data-vwl="${i}" aria-pressed="${i === vi}"><b>${pad2(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div></section>`,
-        onClick: (ev) => { const b = ev.target.closest("[data-vwl]"); if (b) setV(+b.dataset.vwl); } });
+      if (e.target.closest("[data-vwsheet]")) return sheet({ title: "Explore layouts", body: [["Walls", 0, 10], ["Film and full screen", 10, VWL.length]].map(([h, a, z]) => `<section class="hs-g vw-sheet2"><h3>${h}</h3><div class="los">${VWL.slice(a, z).map(([k, nm, d], j) => { const i = a + j; return `<button type="button" class="lo${i === vi ? " on" : ""}" data-vwl="${i}" aria-pressed="${i === vi}"><b>${pad2(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`; }).join("")}</div></section>`).join(""),
+        onClick: (ev) => { const b = ev.target.closest("[data-vwl]"); if (b) { closeSheet(); setV(+b.dataset.vwl); } } });
       const o = e.target.closest("[data-vwo]"); if (o) return vwOpen(L, +o.dataset.vwo);
       const t = e.target.closest(".vw-t"); if (t && !e.target.closest("[data-go]")) { if (performance.now() - (pg._drag || 0) < 200) return; if (pg._vwPick && pg._vwPick(+t.dataset.i)) return; vwOpen(L, +t.dataset.i); } });
     pg._keys = (e) => { if (pg._keys2) pg._keys2(e); };

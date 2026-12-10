@@ -6013,6 +6013,126 @@ html.vws-on .hset { display: grid; }
 .vw-gr-c .vw-go { color: #fff; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .vw-ff { transition: none; } }
 
+/* =================== One app: detail window, sub-page headers, motion, main home =================== */
+/* the detail window: the product's Centre takeover, for photos, films and people */
+.dt-wrap .ov-scrim { position: fixed; inset: 0; animation: dtFade .3s var(--ease) both; }
+.dt-wrap.out { opacity: 0; transition: opacity .26s var(--ease); }
+@keyframes dtFade { from { opacity: 0; } }
+.dt-ph { display: flex; align-items: center; gap: 12px; }
+.dt-ph .dt-n { font-size: 12px; color: var(--label); font-variant-numeric: tabular-nums; }
+.dt-ph .ph-r { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.dt-stage { display: grid; place-items: center; overflow: hidden; }
+.dt-stage > img, .dt-stage > video { max-width: 100%; max-height: 100%; object-fit: contain; animation: dtIn .5s var(--ease) both; }
+@keyframes dtIn { from { opacity: 0; transform: scale(.985); } }
+.dt-b .t3-l:empty { visibility: hidden; }
+.dt-b .t3-r { animation: dtR .55s var(--ease) both .05s; } @keyframes dtR { from { opacity: 0; transform: translateY(10px); } }
+.dt-b .fx { display: grid; gap: 12px; margin: 0; } .dt-b .fx div { display: grid; gap: 2px; } .dt-b .fx dt { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--label); } .dt-b .fx dd { margin: 0; font-size: 13px; color: var(--ink); }
+.dt-crew { display: grid; gap: 8px; } .dt-crew button { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 10px; text-align: left; padding: 2px 0; transition: opacity .2s; } .dt-crew button:hover { opacity: .7; }
+.dt-crew .av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; } .dt-crew .av img { width: 100%; height: 100%; object-fit: cover; } .dt-crew span { display: grid; } .dt-crew b { font: 500 12.5px/1.25 var(--font); } .dt-crew small { font-size: 11px; color: var(--label); }
+.dt-go { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font: 500 13px/1 var(--font); color: var(--ink); } .dt-go svg { width: 15px; height: 15px; transition: transform .3s var(--ease); } .dt-go:hover svg { transform: translateX(4px); }
+
+/* Production and Offices sub-pages: the same header as the product sub-pages */
+html .page .mx-bar.mx-bar2 { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 20px; height: auto; padding: 20px var(--pad, 32px) 16px; background: linear-gradient(var(--page) 70%, color-mix(in srgb, var(--page) 0%, transparent)); margin: 0; color: var(--ink); }
+.mx-bar2 .gph-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mx-bar2 .mx-cr { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--label); white-space: nowrap; overflow: hidden; } .mx-bar2 .mx-cr button { color: var(--label); } .mx-bar2 .mx-cr button:hover { color: var(--ink); } .mx-bar2 .mx-cr i { font-style: normal; opacity: .5; }
+.mx-bar2 h1 { margin: 0; font: 500 17px/1.2 var(--font); letter-spacing: -.02em; color: var(--ink); text-align: center; white-space: nowrap; }
+.mx-bar2 .ph-r { justify-self: end; display: flex; align-items: center; gap: 10px; margin: 0; }
+.mx-bar2 .hbh-n { font-size: 12px; color: var(--label); }
+.mx-bar2 .ib { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); } .mx-bar2 .ib:hover { background: color-mix(in srgb, var(--ink) 13%, transparent); } .mx-bar2 .ib svg { width: 16px; height: 16px; }
+.mx-bar2 .gnav-back { width: 34px; height: 34px; display: grid; place-items: center; color: var(--ink); opacity: .8; } .mx-bar2 .gnav-back:hover { opacity: 1; }
+.page.sx-old.fs .mx-bar.mx-bar2 { background: transparent; color: #fff; --ink: #fff; --label: rgba(255,255,255,.7); }
+.mx-chips2 { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; padding: 0 var(--pad, 32px) 18px; }
+.mx-chips2 button { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; color: var(--body); background: color-mix(in srgb, var(--ink) 5%, transparent); transition: background .2s, color .2s; }
+.mx-chips2 button:hover { color: var(--ink); } .mx-chips2 button[aria-current="true"] { background: var(--ink); color: var(--page); }
+
+/* motion: things rise in as they come into view */
+.rv { opacity: 0; translate: 0 22px; }
+.rv.in { opacity: 1; translate: 0 0; transition: opacity .7s var(--ease) var(--rd, 0ms), translate .9s cubic-bezier(.2,.7,.2,1) var(--rd, 0ms); }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; translate: none; } }
+
+/* =================== the main home =================== */
+html.mhs-on .hset { display: grid; }
+html .page.mh-page { padding: 0; background: #0b0b0b; color: #fff; --ink: #fff; --label: rgba(255,255,255,.65); }
+.mh-eb { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.mh-in { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease) .15s, transform 1.2s cubic-bezier(.2,.7,.2,1) .15s; } .mh-on .mh-in { opacity: 1; transform: none; }
+.mh-page video, .mh-page img { display: block; }
+.mh-faces { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 2px; } .mh-faces img { width: 100%; height: 100%; object-fit: cover; }
+/* 01 film */
+.mh-film { position: relative; height: 100svh; overflow: hidden; }
+.mh-fbg, .mh-fl { position: absolute; inset: 0; } .mh-fl { opacity: 0; transition: opacity 1.4s var(--ease); } .mh-fl.on { opacity: 1; }
+.mh-fl > :is(video, img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 8s linear; } .mh-fl.on > :is(video, img) { transform: scale(1); }
+.mh-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 30%, transparent 45%, rgba(0,0,0,.72)); pointer-events: none; }
+.mh-ft { position: absolute; z-index: 2; left: clamp(28px, 5vw, 80px); bottom: 190px; display: grid; gap: 16px; max-width: 760px; }
+.mh-ft h1 { margin: 0; font: 300 clamp(48px, 7.2vw, 118px)/.95 var(--font); letter-spacing: -.045em; } .mh-ft p { margin: 0; font-size: clamp(14px, 1.1vw, 17px); color: rgba(255,255,255,.8); max-width: 480px; }
+.mh-fn { position: absolute; z-index: 2; left: clamp(28px, 5vw, 80px); right: clamp(28px, 5vw, 80px); bottom: 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.mh-fn button { display: grid; gap: 6px; text-align: left; color: #fff; opacity: .55; transition: opacity .35s; } .mh-fn button.on, .mh-fn button:hover { opacity: 1; }
+.mh-fn i { height: 2px; background: rgba(255,255,255,.25); overflow: hidden; margin-bottom: 8px; } .mh-fn i b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.mh-fn small { font-size: 10.5px; letter-spacing: .14em; color: rgba(255,255,255,.7); } .mh-fn span { font: 500 clamp(16px, 1.4vw, 22px)/1.1 var(--font); letter-spacing: -.01em; } .mh-fn em { font-style: normal; font-size: 12px; color: rgba(255,255,255,.65); }
+/* 02 doors */
+.mh-doors { position: relative; display: flex; height: 100svh; gap: 2px; background: #0b0b0b; }
+.mh-dr { position: relative; flex: 1; min-width: 0; overflow: hidden; color: #fff; text-align: left; transition: flex 1s cubic-bezier(.2,.7,.2,1); animation: mhUp 1.1s cubic-bezier(.2,.7,.2,1) both calc(var(--i) * 90ms); }
+@keyframes mhUp { from { opacity: 0; transform: translateY(40px); } }
+.mh-doors:hover .mh-dr { flex: .8; } .mh-doors .mh-dr:hover { flex: 2.6; }
+.mh-dr > :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.7) saturate(.85); transform: scale(1.06); transition: filter .8s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.mh-dr:hover > :is(video, img) { filter: none; transform: scale(1); }
+.mh-dr .mh-faces { filter: brightness(.7) saturate(.8); transition: filter .8s; } .mh-dr:hover .mh-faces { filter: none; }
+.mh-dr::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.7)); pointer-events: none; }
+.mh-dr-n { position: absolute; z-index: 2; left: 24px; top: 96px; font-size: 11px; letter-spacing: .18em; color: rgba(255,255,255,.75); }
+.mh-dr-c { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 32px; display: grid; gap: 8px; }
+.mh-dr-c b { font: 400 clamp(22px, 2.2vw, 40px)/1 var(--font); letter-spacing: -.03em; white-space: nowrap; }
+.mh-dr-c small, .mh-dr-c em { font-size: 13px; color: rgba(255,255,255,.8); max-width: 340px; opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.mh-dr-c small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mh-dr-c em { font-style: normal; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; } .mh-dr-c em svg { width: 14px; height: 14px; }
+.mh-dr:hover .mh-dr-c :is(small, em) { opacity: 1; transform: none; transition-delay: .25s; }
+.mh-dr-brand { position: absolute; z-index: 3; left: 50%; top: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: #fff; pointer-events: none; } .mh-on .mh-dr-brand { transform: translateX(-50%); }
+.mh-dr-brand svg { width: 28px; height: 28px; } .mh-dr-brand span { display: grid; } .mh-dr-brand b { font: 500 14px/1.2 var(--font); } .mh-dr-brand small { font-size: 11px; color: rgba(255,255,255,.7); }
+/* 03 index */
+.mh-ix { position: relative; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); align-items: end; padding: 0 clamp(28px, 5vw, 80px) 56px; }
+.mh-ixb { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease); } .mh-ixb.on { opacity: 1; }
+.mh-ixb > :is(video, img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.55); transform: scale(1.1); transition: transform 2.2s cubic-bezier(.2,.7,.2,1); } .mh-ixb.on > :is(video, img) { transform: scale(1); }
+.mh-ix-t { position: relative; z-index: 2; display: grid; gap: 14px; } .mh-ix-t ol { list-style: none; margin: 0; padding: 0; }
+.mh-ix-t button { display: flex; align-items: baseline; gap: 18px; padding: 2px 0; color: #fff; opacity: .38; transition: opacity .35s, transform .6s cubic-bezier(.2,.7,.2,1); } .mh-ix-t button.on { opacity: 1; transform: translateX(14px); }
+.mh-ix-t small { font-size: 12px; letter-spacing: .12em; color: rgba(255,255,255,.7); } .mh-ix-t b { font: 300 clamp(44px, 7vw, 112px)/.98 var(--font); letter-spacing: -.045em; }
+.mh-ix-d { position: relative; z-index: 2; display: grid; padding-bottom: 14px; } .mh-ixd { grid-area: 1 / 1; display: grid; gap: 10px; opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .6s var(--ease); } .mh-ixd.on { opacity: 1; transform: none; }
+.mh-ixd p { margin: 0; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.9); } .mh-ixd small { font-size: 12px; color: rgba(255,255,255,.65); }
+/* 04 mosaic */
+.mh-mz { position: relative; height: 100svh; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2px; background: #0b0b0b; overflow: hidden; }
+.mh-mt { position: relative; overflow: hidden; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both var(--d); } @keyframes mhTile { from { opacity: 0; transform: scale(1.06); } }
+.mh-mt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(.85); }
+.mh-mt img.nx { opacity: 0; transform: scale(1.08); transition: opacity 1.2s var(--ease), transform 2.4s cubic-bezier(.2,.7,.2,1); } .mh-mt img.nx.on { opacity: 1; transform: scale(1); }
+.mh-mc { position: absolute; z-index: 3; left: 50%; top: 50%; width: min(560px, calc(100% - 48px)); padding: 44px 48px 40px; translate: -50% -50%; background: color-mix(in srgb, #fff 92%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #111; display: grid; gap: 14px; text-align: center; justify-items: center; }
+.mh-mc .mh-eb { color: #777; } .mh-mc h1 { margin: 0; font: 300 clamp(38px, 4.4vw, 64px)/1 var(--font); letter-spacing: -.04em; } .mh-mc p { margin: 0; font-size: 14px; color: #555; max-width: 380px; }
+.mh-mc nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; } .mh-mc nav button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(0,0,0,.06); font-size: 13px; color: #111; transition: background .25s, color .25s; }
+.mh-mc nav button:hover { background: #111; color: #fff; } .mh-mc nav svg { width: 13px; height: 13px; }
+/* 05 numbers */
+.mh-page.mhp-numbers { scroll-snap-type: y mandatory; }
+.mh-nmc { position: relative; height: 100svh; overflow: hidden; scroll-snap-align: start; display: grid; align-items: end; padding: 0 clamp(28px, 5vw, 80px) 64px; }
+.mh-nmb { position: absolute; inset: 0; } .mh-nmb img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.8); transform: scale(1.12); transition: transform 2.4s cubic-bezier(.2,.7,.2,1); } .mh-nmc.on .mh-nmb img { transform: scale(1); }
+.mh-nmt { position: relative; z-index: 2; display: grid; gap: 6px; } .mh-nmt small { font-size: 11px; letter-spacing: .16em; color: rgba(255,255,255,.7); }
+.mh-nmt b { font: 200 clamp(110px, 20vw, 320px)/.85 var(--font); letter-spacing: -.06em; opacity: 0; transform: translateY(50px); transition: opacity 1s var(--ease), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.mh-nmt span { font-size: clamp(18px, 1.8vw, 28px); color: rgba(255,255,255,.88); opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease) .15s, transform 1.2s cubic-bezier(.2,.7,.2,1) .15s; }
+.mh-nmc.on .mh-nmt :is(b, span) { opacity: 1; transform: none; }
+.mh-nme { align-items: center; background: #0b0b0b; } .mh-nme-in { display: grid; gap: 22px; width: min(1100px, 100%); margin: 0 auto; } .mh-nme h2 { margin: 0; font: 300 clamp(48px, 6vw, 96px)/1 var(--font); letter-spacing: -.045em; }
+.mh-nme nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; } .mh-nme nav button { display: grid; gap: 8px; text-align: left; padding: 22px 20px 24px; background: rgba(255,255,255,.06); color: #fff; transition: background .3s; } .mh-nme nav button:hover { background: rgba(255,255,255,.14); }
+.mh-nme nav small { font-size: 11px; color: rgba(255,255,255,.6); } .mh-nme nav b { font: 400 22px/1.1 var(--font); } .mh-nme nav em { font-style: normal; font-size: 12px; color: rgba(255,255,255,.6); }
+.mh-nmd { position: fixed; z-index: 5; right: 24px; top: 50%; translate: 0 -50%; display: grid; gap: 10px; } .mh-nmd i { width: 2px; height: 18px; background: rgba(255,255,255,.3); transition: background .3s, height .4s var(--ease); } .mh-nmd i.on { background: #fff; height: 34px; }
+/* 06 chapters */
+.mh-page.mhp-chapters { scroll-snap-type: y mandatory; }
+.mh-chc { position: relative; height: 100svh; overflow: hidden; scroll-snap-align: start; display: grid; align-items: end; padding: 0 clamp(28px, 5vw, 80px) 64px; }
+.mh-chb { position: absolute; inset: 0; } .mh-chb > :is(video, img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); transform: scale(1.1); transition: transform 2s cubic-bezier(.2,.7,.2,1); } .mh-chc.on .mh-chb > :is(video, img) { transform: scale(1); }
+.mh-chb .mh-faces { grid-template-columns: repeat(4, 1fr); filter: brightness(.6); }
+.mh-cht { position: relative; z-index: 2; display: grid; gap: 12px; justify-items: start; max-width: 640px; }
+.mh-cht > * { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform 1.1s cubic-bezier(.2,.7,.2,1); } .mh-chc.on .mh-cht > * { opacity: 1; transform: none; }
+.mh-chc.on .mh-cht > :nth-child(2) { transition-delay: .08s; } .mh-chc.on .mh-cht > :nth-child(3) { transition-delay: .16s; } .mh-chc.on .mh-cht > :nth-child(4) { transition-delay: .22s; } .mh-chc.on .mh-cht > :nth-child(5) { transition-delay: .28s; }
+.mh-cht small { font-size: 11px; letter-spacing: .16em; color: rgba(255,255,255,.7); } .mh-cht h2 { margin: 0; font: 300 clamp(56px, 9vw, 150px)/.9 var(--font); letter-spacing: -.05em; } .mh-cht p { margin: 0; font-size: 17px; color: rgba(255,255,255,.88); } .mh-cht span { font-size: 12.5px; color: rgba(255,255,255,.65); }
+.mh-go { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; margin-top: 8px; border-radius: 999px; background: #fff; color: #111; font: 500 14px/1 var(--font); transition: transform .3s var(--ease); } .mh-go:hover { transform: translateX(4px); } .mh-go svg { width: 15px; height: 15px; }
+.mh-chd { position: fixed; z-index: 5; right: 24px; top: 50%; translate: 0 -50%; display: grid; gap: 12px; justify-items: end; }
+.mh-chd button { display: flex; align-items: center; gap: 10px; flex-direction: row-reverse; color: #fff; } .mh-chd i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background .3s, transform .3s; } .mh-chd button.on i { background: #fff; transform: scale(1.3); }
+.mh-chd span { font-size: 12px; opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s; } .mh-chd button:hover span, .mh-chd button.on span { opacity: .85; transform: none; }
+@media (max-width: 760px) { .mh-fn { grid-template-columns: repeat(3, 1fr); } .mh-doors { flex-direction: column; } .mh-ix { grid-template-columns: 1fr; } .mh-mz { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(6, 1fr); } .mh-nme nav { grid-template-columns: 1fr 1fr; } }
+/* square corners on the topic cards, as everywhere else */
+.mx-page .mx-tc, .mx-page .mx-tc :is(img, video), .mx-page .c3, .mx-page .c3-m { border-radius: 0 !important; }
+
 </style>
 </head>
 <body>
@@ -8172,7 +8292,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   NAV_OFF.on = true;
   { const b = $("#burger"); if (b) { b.innerHTML = window.CS_MARK || ""; b.setAttribute("aria-label", "Show menu"); b.title = "Show menu"; } }
   const hsetBtn = () => { let b = $("#hset"); if (!b) { b = document.createElement("button"); b.id = "hset"; b.type = "button"; b.className = "hset";
-      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => { const n = parse().name; n === "people" ? peopleSheet() : n === "explore" ? vwSheet() : ["production", "office", "place"].includes(n) ? sxSheet() : homeSheet(); }); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
+      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => { const n = parse().name; n === "people" ? peopleSheet() : n === "explore" ? vwSheet() : n === "home" ? mhSheet() : ["production", "office", "place"].includes(n) ? sxSheet() : homeSheet(); }); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
   function homeSheet() {
     const v = curHome(), all = LAYOUTS.prodHome, main = all.filter((x) => !x[3]), fams = [...new Set(all.map((x) => x[3]).filter(Boolean))];
     const lo = ([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-hl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`;
@@ -8750,7 +8870,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const peFx = () => PFX.some((x) => x[0] === S.L.peFx) ? S.L.peFx : "zoom";
   function peWire(pg) {
     /* no profile pages from here */
-    $$('[data-go^="#/person/"]', pg).forEach((e) => e.removeAttribute("data-go"));
+    $$('[data-go^="#/person/"]', pg).forEach((e) => { e.dataset.dtp = e.dataset.go.split("/").pop(); e.removeAttribute("data-go"); });
     if (peFx() === "follow") $$(".pe button", pg).forEach((b) => { const im = $("img", b); if (!im) return;
       b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3)); b.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
       b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", 0); b.style.setProperty("--my", 0); }); });
@@ -8827,10 +8947,11 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const mxIn = (d) => mxCount(media(d).map((m) => ({ m })));
 
   /* the bar along the top of every inner page */
-  const mxBar = (sec, trail, { chips = "", n = 0, toggle = true } = {}) => `<div class="mx-bar">
-      <nav class="mx-cr"><button type="button" data-go="#/${sec}">${MX_NAME[sec]}</button>${trail.map(([t, h]) => `<i>/</i>${h ? `<button type="button" data-go="${h}">${esc(t)}</button>` : `<b>${esc(t)}</b>`}`).join("")}</nav>
-      <div class="mx-chips">${chips}</div>
-      <div class="mx-r">${n ? `<small>${n} item${n === 1 ? "" : "s"}</small>` : ""}${toggle ? `<span class="mx-tg" role="group" aria-label="View"><button type="button" data-mxv="grid" aria-pressed="${mxView() === "grid"}">Grid</button><button type="button" data-mxv="reels" aria-pressed="${mxView() === "reels"}">Reels</button></span>` : ""}</div></div>`;
+  const mxBar = (sec, trail, { chips = "", n = 0, toggle = true } = {}) => `<header class="ph gph hbh mx-bar mx-bar2"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button>
+      <nav class="mx-cr"><button type="button" data-go="#/${sec}">${MX_NAME[sec]}</button>${trail.slice(0, -1).map(([t, h]) => `<i>/</i><button type="button" data-go="${h}">${esc(t)}</button>`).join("")}</nav></div>
+      <h1>${esc(trail[trail.length - 1][0])}</h1>
+      <div class="ph-r">${n ? `<span class="hbh-n">${n} item${n === 1 ? "" : "s"}</span>` : ""}${toggle ? `<span class="mx-tg" role="group" aria-label="View"><button type="button" data-mxv="grid" aria-pressed="${mxView() === "grid"}">Grid</button><button type="button" data-mxv="reels" aria-pressed="${mxView() === "reels"}">Reels</button></span>` : ""}<button class="ib" type="button" data-sxlay aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
+      ${chips ? `<nav class="mx-chips mx-chips2">${chips}</nav>` : ""}<button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`;
   const mxTopicChips = (sec, cur) => inSec(sec).map((d) => `<button type="button" data-go="#/${sec}/${d.id}" aria-current="${d === cur}">${esc(d.label)}</button>`).join("");
 
   /* ---------- grid: every photo and film at its own shape ---------- */
@@ -9181,8 +9302,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   P.place = (r) => { const d = D[r.a] || PLACES[0]; history.replaceState(history.state, "", `#/${d.sec}/${d.id}`); return sxSection(d.sec, { name: d.sec, a: d.id }); };
   /* the corner button and the menu: as on People, the menu starts tucked away here */
   const SX_R = ["production", "office", "place"];
-  addEventListener("hashchange", () => requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name))));
-  requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name)));
+  addEventListener("hashchange", () => requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name) && !parse().a)));
+  requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name) && !parse().a));
 
   /* =================== Home — the landing page; every chapter opens into its section =================== */
   const storyHome = () => {
@@ -9797,16 +9918,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       B.forEach((b) => { b.addEventListener("pointerenter", () => show(+b.dataset.vwi)); b.addEventListener("focus", () => show(+b.dataset.vwi)); b.addEventListener("click", () => vwOpen(L, +b.dataset.vwi)); }); show(0); }]];
 
   /* ---------- the full-screen player ---------- */
-  function vwOpen(L, i) { let k = i; const w = document.createElement("div"); w.className = "vw-pl"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Film");
-    w.innerHTML = `<div class="vw-pl-m"></div><div class="vw-pl-c"></div><button type="button" class="vw-pl-x" aria-label="Close">${ico("x")}</button>
-      <button type="button" class="vw-pl-a" data-pd="-1" aria-label="Previous film">${ico("l")}</button><button type="button" class="vw-pl-a nx" data-pd="1" aria-label="Next film">${ico("r")}</button>`;
-    const show = () => { const x = L[k]; $(".vw-pl-m", w).innerHTML = `<video controls autoplay muted loop playsinline poster="${x.poster}" src="${x.src}"></video>`;
-      $(".vw-pl-c", w).innerHTML = `<span class="vw-k">${vwKind[x.k]} · ${pad2(k + 1)} / ${pad2(L.length)}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button>`; };
-    const close = () => { removeEventListener("keydown", key, true); w.classList.remove("in"); setTimeout(() => w.remove(), 260); };
-    const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } if (e.key === "ArrowRight") { k = (k + 1) % L.length; show(); } if (e.key === "ArrowLeft") { k = (k - 1 + L.length) % L.length; show(); } };
-    w.addEventListener("click", (e) => { const a = e.target.closest("[data-pd]"); if (a) { k = (k + +a.dataset.pd + L.length) % L.length; return show(); }
-      if (e.target.closest(".vw-pl-x") || e.target === w || e.target.classList.contains("vw-pl-m")) return close(); if (e.target.closest("[data-go]")) close(); });
-    addEventListener("keydown", key, true); document.body.append(w); show(); requestAnimationFrame(() => w.classList.add("in")); }
+  function vwOpen(L, i) { dtOpen(L.map((x) => ({ views: [{ video: x.src, poster: x.poster, src: x.poster }], eye: `${vwKind[x.k]} · ${x.sub}`, title: x.t,
+    facts: [["Kind", "Film"], ["From", vwKind[x.k]], [x.k === "product" ? "Category" : "Topic", x.grp]], go: x.go, gol: x.gol })), i); }
 
   /* ---------- the page ---------- */
   /* the layouts sheet, from the round button bottom right, as on the other pages */
@@ -9861,6 +9974,131 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* the six layouts kept, in this order */
   { const keep = ["wall", "columns", "feed", "theatre", "strip", "grow"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
+  /* =================== One app: the product's detail view everywhere, and the main home ===================
+     Photos, films and people open in the same floating window as a garment (the product's Centre takeover):
+     blurred ambient backdrop, back · count · previous / next · close, pictures left, the picture centre, facts right. */
+  OPEN.push("home");
+
+  /* ---------- the detail window ---------- */
+  let DT = null;
+  const dtMv = (m) => m.type === "video" ? { video: m.src, poster: m.poster, src: m.poster } : { src: m.src };
+  function dtClose(now) { if (!DT) return; const w = DT.w; removeEventListener("keydown", DT.key, true); DT = null;
+    if (now) return w.remove(); w.classList.add("out"); setTimeout(() => w.remove(), 280); }
+  function dtOpen(list, i) { dtClose(true); if (!list.length) return;
+    const w = document.createElement("div"); w.className = "ov-wrap ovw-full dt-wrap";
+    w.innerHTML = `<div class="ov-scrim" data-dtx></div><div class="page fit pdx pfull dt" role="dialog" aria-modal="true"><div class="pdx-amb" aria-hidden="true"></div>
+      <header class="ph dt-ph"><button class="ib pf-back" type="button" data-dtx aria-label="Back" title="Back">${ico("back")}</button><span class="dt-n"></span>
+        <div class="ph-r">${list.length > 1 ? `<span class="pn"><button class="ib" type="button" data-dtd="-1" aria-label="Previous">${ico("l")}</button><button class="ib" type="button" data-dtd="1" aria-label="Next">${ico("r")}</button></span>` : ""}<button class="ib pf-x" type="button" data-dtx aria-label="Close" title="Close">${ico("x")}</button></div></header>
+      <div class="pdx-b pdx-studio3 dt-b"></div></div>`;
+    const thumb = (v, attr, on) => `<button class="pt sq sel${on ? " on" : ""}" type="button" ${attr}>${v.video ? `<video muted loop playsinline autoplay preload="metadata" poster="${v.poster || ""}" src="${v.video}"></video>` : `<img src="${v.src}" alt="" loading="lazy" decoding="async">`}</button>`;
+    const view = (j) => { const v = list[DT.k].views[j], st = $(".dt-stage", w);
+      st.innerHTML = v.video ? `<video controls autoplay muted loop playsinline poster="${v.poster || ""}" src="${v.video}"></video>` : `<img src="${v.src}" alt="">`;
+      $$("[data-dtv]", w).forEach((b) => b.classList.toggle("on", +b.dataset.dtv === j)); };
+    const show = (k) => { k = (k + list.length) % list.length; DT.k = k; const x = list[k], v0 = x.views[0];
+      $(".pdx-amb", w).style.backgroundImage = `url('${v0.poster || v0.src}')`; $(".dt-n", w).textContent = list.length > 1 ? `${k + 1} of ${list.length}` : "";
+      /* left: the item's own pictures when it has several (a person), else its neighbours in the list */
+      const near = x.views.length > 1 ? "" : list.map((y, j) => [y, j]).filter(([, j]) => Math.abs(j - k) <= 2 || Math.abs(j - k) >= list.length - 2).slice(0, 5);
+      const left = x.views.length > 1 ? x.views.map((v, j) => thumb(v, `data-dtv="${j}" aria-label="View ${j + 1}"`, !j)).join("") : near.length > 1 ? near.map(([y, j]) => thumb(y.views[0], `data-dtk="${j}" aria-label="${esc(y.title)}"`, j === k)).join("") : "";
+      $(".dt-b", w).innerHTML = `<div class="t3-l">${left}</div><div class="stage tx-stage dt-stage${x.round ? " dt-round" : ""}"></div>
+        <div class="t3-r"><div class="tx-h"><span class="eyebrow">${esc(x.eye)}</span><div class="tx-t"><h2>${esc(x.title)}</h2></div></div>
+          <div class="tx-rec"><dl class="fx">${x.facts.map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${x.note ? `<div class="tx-fab">${esc(x.note)}</div>` : ""}</div>
+          ${x.crew && x.crew.length ? `<div class="dt-crew"><span class="eyebrow">People here</span>${x.crew.map((p) => `<button type="button" data-dtp="${p.id}">${face(p, "av")}<span><b>${esc(p.name)}</b><small>${esc(p.role)}</small></span></button>`).join("")}</div>` : ""}
+          ${x.go ? `<button type="button" class="dt-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button>` : ""}</div>`;
+      view(0); };
+    const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); dtClose(); } else if (e.key === "ArrowRight" && list.length > 1) { e.stopPropagation(); show(DT.k + 1); } else if (e.key === "ArrowLeft" && list.length > 1) { e.stopPropagation(); show(DT.k - 1); } };
+    w.addEventListener("click", (e) => { const t = e.target;
+      if (t.closest("[data-dtx]")) return dtClose(); const d = t.closest("[data-dtd]"); if (d) return show(DT.k + +d.dataset.dtd);
+      const v = t.closest("[data-dtv]"); if (v) return view(+v.dataset.dtv); const k = t.closest("[data-dtk]"); if (k) return show(+k.dataset.dtk);
+      if (t.closest("[data-go]")) dtClose(true); });
+    DT = { w, k: i, key }; addEventListener("keydown", key, true); document.body.append(w); show(i); }
+  addEventListener("hashchange", () => dtClose(true));
+
+  /* photos and films from Production and the offices */
+  const dtFromM = (m, d) => ({ views: [dtMv(m)], eye: d ? `${SEC[d.sec].short} · ${d.label}` : "Istanbul Tekstil", title: m.caption || (d && d.label) || "",
+    facts: [["Topic", d ? d.label : "—"], ["Part of", d ? SEC[d.sec].title : "—"], ["Kind", m.type === "video" ? "Film" : "Photo"], ...(d ? [["In this topic", `${media(d).length} photos and films`]] : [])],
+    crew: d ? crew(d).filter(Boolean) : [], go: d ? `#/${d.sec}/${d.id}` : "", gol: d ? `Open ${d.label.toLowerCase()}` : "" });
+  function dtMedia(items, i, places = []) { dtOpen(items.map((m, j) => dtFromM(m, places[j] || placeOfM[m.id])), i); }
+  /* people: their portrait, then pictures from where they work */
+  const dtFromP = (p) => { const W = placesOf(p), pics = W.flatMap((d) => media(d).filter((m) => m.type !== "video").slice(0, 2)).slice(0, 4);
+    return { views: [...(p.photo ? [{ src: M[p.photo].src }] : []), ...pics.map(dtMv)], round: false, eye: `People · ${W.length ? W.map((d) => d.label).join(", ") : "Istanbul Tekstil"}`, title: p.name,
+      facts: [["Role", p.role], ["Works in", W.length ? W.map((d) => d.label).join(", ") : "Across the company"], ...(W.length ? [["Part of", [...new Set(W.map((d) => SEC[d.sec].short))].join(", ")]] : [])],
+      go: W.length ? `#/${W[0].sec}/${W[0].id}` : "#/people", gol: W.length ? `Open ${W[0].label.toLowerCase()}` : "All people" }; };
+  function dtPerson(id) { const L = PEOPLE, k = Math.max(0, L.findIndex((p) => p.id === id)); dtOpen(L.map(dtFromP), k); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-dtp], .pe-page [data-pid]"); if (!b) return; e.preventDefault(); e.stopPropagation(); dtPerson(b.dataset.dtp || b.dataset.pid); }, true);
+
+  /* ---------- motion: things rise in gently as they come into view, everywhere ---------- */
+  const RV = ".mx-page .mx-t, .mx-page .mx-ro, .sx-page .sx-tile, .pe-page .pe button, .pe-page .fc, .pe-page .pcd, .vw-wall .vw-t, .vw-col .vw-t, .mh-rv";
+  const rvIO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const el = e.target; rvIO.unobserve(el); el.classList.add("in");
+    setTimeout(() => el.classList.remove("rv", "in"), 900 + (+el.style.getPropertyValue("--rd").replace("ms", "") || 0)); }), { threshold: .12 });
+  const rvAll = (pg) => { let n = 0; $$(RV, pg).forEach((el) => { const r = el.getBoundingClientRect(); el.classList.add("rv"); el.style.setProperty("--rd", (r.top < innerHeight ? Math.min(n++, 12) * 45 : (n++ % 4) * 45) + "ms"); rvIO.observe(el); }); };
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.classList.contains("page")) requestAnimationFrame(() => rvAll(n)); }))).observe($("#main"), { childList: true });
+
+  /* ---------- the main home: six full-screen openings ---------- */
+  const mhFilm = (id) => M[id] && M[id].type === "video" ? M[id] : null;
+  const pFilms = vwAll().product;
+  const MHS = [
+    { k: "production", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", n: `${inSec("production").length} topics · ${secMedia("production").length} photos & films`, im: cover(D.sewing), f: mhFilm("sewing-14") || mhFilm("cutting-17") },
+    { k: "office", l: OFFICE.short, d: "Office, showroom, materials, prints and trims.", n: `${inSec("office").length} topics · ${secMedia("office").length} photos & films`, im: cover(D.showroom), f: mhFilm("offices-10") },
+    { k: "people", l: "People", d: "The team behind day-to-day production.", n: `${PEOPLE.length} people`, im: M[(PEOPLE.find((p) => p.id === "mike") || PEOPLE[0]).photo], f: null, faces: true },
+    { k: "collection", l: "Product", d: `${PRODUCTS.length} cut & sew styles for women and men.`, n: `${PRODUCTS.length} styles · ${CATS.length} categories`, im: { src: (pFilms[0] || {}).poster || PRODUCTS[0].src }, f: pFilms[0] ? { src: pFilms[0].src, poster: pFilms[0].poster } : null },
+    { k: "explore", l: "Explore", d: "Every film, from the garments to the factory floor.", n: `${vwAll().all.length} films`, im: { src: (pFilms[3] || pFilms[0] || {}).poster }, f: pFilms[3] ? { src: pFilms[3].src, poster: pFilms[3].poster } : null }];
+  const mhBg = (x, auto = true) => x.f ? `<video muted loop playsinline${auto ? " autoplay" : ""} preload="${auto ? "auto" : "none"}" poster="${x.f.poster || x.im.src}" ${auto ? "src" : "data-src"}="${x.f.src}"></video>` : `<img src="${x.im.src}" alt="" decoding="async">`;
+  const mhLine = `Cut &amp; sew knitwear from Bağcılar, Istanbul — garment production since 1985.`;
+  const mhPlay = (el, on) => { const v = el && $("video", el); if (!v) return; if (on) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
+
+  const MHL = [
+    ["film", "Film", "One film behind everything, moving from part to part; the five parts along the bottom", () => `<section class="mh-film"><div class="mh-fbg">${MHS.map((x, i) => `<div class="mh-fl${i ? "" : " on"}" data-i="${i}">${mhBg(x, !i)}</div>`).join("")}</div>
+        <div class="mh-ft mh-in"><span class="mh-eb">Istanbul Tekstil · since 1985</span><h1>Made under<br>one roof.</h1><p>${mhLine}</p></div>
+        <nav class="mh-fn">${MHS.map((x, i) => `<button type="button" data-go="#/${x.k}" data-mi="${i}" class="${i ? "" : "on"}"><i><b></b></i><small>${pad2(i + 1)}</small><span>${x.l}</span><em>${x.n}</em></button>`).join("")}</nav></section>`,
+      (pg) => { const L = $$(".mh-fl", pg), B = $$("[data-mi]", pg); let k = 0, t0 = performance.now(), hold = false; const DUR = 7000;
+        const to = (n) => { k = (n + L.length) % L.length; t0 = performance.now(); L.forEach((l, i) => { l.classList.toggle("on", i === k); mhPlay(l, i === k); }); B.forEach((b, i) => { b.classList.toggle("on", i === k); $("b", b).style.transform = "scaleX(0)"; }); };
+        B.forEach((b, i) => { b.addEventListener("pointerenter", () => { hold = true; to(i); }); b.addEventListener("pointerleave", () => { hold = false; t0 = performance.now(); }); });
+        const tick = (t) => { if (!pg.isConnected) return; if (!hold && !document.hidden) { const p = (t - t0) / DUR; $("b", B[k]).style.transform = `scaleX(${Math.min(1, p)})`; if (p >= 1) to(k + 1); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }],
+    ["doors", "Doors", "Five tall doors side by side; point at one and it opens wider and its film plays", () => `<section class="mh-doors">${MHS.map((x, i) => `<button type="button" class="mh-dr" data-go="#/${x.k}" style="--i:${i}">${mhBg(x, false)}${x.faces ? mhFaces(9) : ""}
+        <span class="mh-dr-n">${pad2(i + 1)}</span><span class="mh-dr-c"><b>${x.l}</b><small>${x.d}</small><em>${x.n} ${ico("arrow")}</em></span></button>`).join("")}</section>`,
+      (pg) => $$(".mh-dr", pg).forEach((d) => { d.addEventListener("pointerenter", () => mhPlay(d, true)); d.addEventListener("pointerleave", () => mhPlay(d, false)); })],
+    ["index", "Index", "The five parts in large type; point at a name and the whole screen changes to it", () => `<section class="mh-ix">${MHS.map((x, i) => `<div class="mh-ixb${i ? "" : " on"}" data-i="${i}">${mhBg(x, false)}</div>`).join("")}
+        <div class="mh-ix-t mh-in"><span class="mh-eb">Istanbul Tekstil</span><ol>${MHS.map((x, i) => `<li><button type="button" data-go="#/${x.k}" data-mi="${i}" class="${i ? "" : "on"}"><small>${pad2(i + 1)}</small><b>${x.l}</b></button></li>`).join("")}</ol></div>
+        <div class="mh-ix-d mh-in">${MHS.map((x, i) => `<div class="mh-ixd${i ? "" : " on"}" data-i="${i}"><p>${x.d}</p><small>${x.n}</small></div>`).join("")}</div></section>`,
+      (pg) => { const B = $$(".mh-ixb", pg), Dd = $$(".mh-ixd", pg), N = $$("[data-mi]", pg);
+        const to = (k) => { B.forEach((b, i) => { b.classList.toggle("on", i === k); mhPlay(b, i === k); }); Dd.forEach((d, i) => d.classList.toggle("on", i === k)); N.forEach((n, i) => n.classList.toggle("on", i === k)); };
+        N.forEach((n, i) => { n.addEventListener("pointerenter", () => to(i)); n.addEventListener("focus", () => to(i)); }); to(0); }],
+    ["mosaic", "Mosaic", "The whole screen in pictures from every part, slowly changing; the name and the five ways in at the centre", () => { const T = mhTiles(18);
+        return `<section class="mh-mz">${T.map((m, i) => `<div class="mh-mt" style="--d:${(i % 6) * 70 + Math.floor(i / 6) * 90}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
+        <div class="mh-mc mh-in"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p><nav>${MHS.map((x) => `<button type="button" data-go="#/${x.k}">${x.l} ${ico("arrow")}</button>`).join("")}</nav></div></section>`; },
+      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 18;
+        const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
+          im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 1800); }],
+    ["numbers", "Numbers", "The facts one screen at a time, each over a full picture; scroll down through them", () => { const F = window.FACTS, P2 = [cover(D.sewing), cover(D.office), media(D.sewing)[1] || cover(D.sewing), media(D.sewing)[2] || cover(D.cutting), cover(D.finishing), cover(D.packing)];
+        return `<section class="mh-nm">${F.map((f, i) => `<article class="mh-nmc"><div class="mh-nmb"><img src="${(P2[i] || cover(D.cutting)).src}" alt="" loading="lazy" decoding="async"></div><div class="mh-nmt"><small>${pad2(i + 1)} / ${pad2(F.length)}</small><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div></article>`).join("")}
+          <article class="mh-nmc mh-nme"><div class="mh-nme-in"><span class="mh-eb">Istanbul Tekstil</span><h2>Go in</h2><nav>${MHS.map((x, i) => `<button type="button" data-go="#/${x.k}"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em></button>`).join("")}</nav></div></article>
+          <div class="mh-nmd" aria-hidden="true">${F.map(() => "<i></i>").join("")}<i></i></div></section>`; },
+      (pg) => { const C = $$(".mh-nmc", pg), Dt = $$(".mh-nmd i", pg);
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const k = C.indexOf(e.target); C.forEach((c, i) => c.classList.toggle("on", i === k)); Dt.forEach((d, i) => d.classList.toggle("on", i === k)); } }), { threshold: .55 });
+        C.forEach((c) => io.observe(c)); C[0].classList.add("on"); }],
+    ["chapters", "Chapters", "A full screen for each part with its film, one after another as you scroll", () => `<section class="mh-ch">${MHS.map((x, i) => `<article class="mh-chc" data-i="${i}"><div class="mh-chb">${mhBg(x, false)}${x.faces ? mhFaces(12) : ""}</div>
+        <div class="mh-cht"><small>${pad2(i + 1)} / ${pad2(MHS.length)}</small><h2>${x.l}</h2><p>${x.d}</p><span>${x.n}</span><button type="button" class="mh-go" data-go="#/${x.k}">Enter ${ico("arrow")}</button></div></article>`).join("")}
+        <nav class="mh-chd">${MHS.map((x, i) => `<button type="button" data-mj="${i}" aria-label="${x.l}"><i></i><span>${x.l}</span></button>`).join("")}</nav></section>`,
+      (pg) => { const C = $$(".mh-chc", pg), Dd = $$("[data-mj]", pg);
+        const io = new IntersectionObserver((es) => es.forEach((e) => { const i = C.indexOf(e.target); e.target.classList.toggle("on", e.isIntersecting); mhPlay(e.target, e.isIntersecting); if (e.isIntersecting) Dd.forEach((d, j) => d.classList.toggle("on", j === i)); }), { threshold: .6 });
+        C.forEach((c) => io.observe(c)); Dd.forEach((d) => d.addEventListener("click", () => C[+d.dataset.mj].scrollIntoView({ behavior: "smooth" }))); }]];
+  function mhFaces(n) { return `<span class="mh-faces">${PEOPLE.filter((p) => p.photo).slice(0, n).map((p) => `<img src="${M[p.photo].src}" alt="" loading="lazy">`).join("")}</span>`; }
+  function mhTiles(n) { const A = [...secMedia("production"), ...secMedia("office")].filter((x) => x.m.type !== "video").map((x) => x.m), Pp = PEOPLE.filter((p) => p.photo).map((p) => M[p.photo]), V = pFilms.map((x) => ({ src: x.poster }));
+    const out = []; for (let i = 0; out.length < n && i < 400; i++) { const src = [A, V, A, Pp, A, V][i % 6]; const m = src[(i * 7 + Math.floor(i / 6)) % src.length]; if (m && !out.includes(m)) out.push(m); } return out; }
+
+  const mhCur = () => MHL.some((x) => x[0] === S.L.mh) ? S.L.mh : "film";
+  P.home = () => { const v = MHL.find((x) => x[0] === mhCur()); const pg = page(v[3](), "mh-page mhp-" + v[0]); requestAnimationFrame(() => { v[4] && v[4](pg); pg.classList.add("mh-on"); }); return pg; };
+  function mhSheet() { const cur = mhCur();
+    sheet({ title: "Home", body: `<section class="hs-g"><h3>Opening</h3><div class="los">${MHL.map(([k, nm, d], i) => `<button type="button" class="lo${k === cur ? " on" : ""}" data-mhl="${k}" aria-pressed="${k === cur}"><b>${pad2(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div></section>`
+        + `<section class="hs-g"><h3>Display</h3><button type="button" class="hs-sw${!NAV_OFF.on ? " on" : ""}" data-hs="nav" aria-pressed="${!NAV_OFF.on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button></section>`,
+      onClick: (e) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.mhl) { closeSheet(); if (S.L.mh !== b.dataset.mhl) { S.L.mh = b.dataset.mhl; save(); route(); } return; }
+        if (b.dataset.hs === "nav") { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); b.classList.toggle("on", !NAV_OFF.on); b.setAttribute("aria-pressed", !NAV_OFF.on); } } }); }
+  const mhsOn = () => root.classList.toggle("mhs-on", parse().name === "home");
+  addEventListener("hashchange", () => requestAnimationFrame(mhsOn)); requestAnimationFrame(mhsOn);
+  /* the layout button in a Production or Offices sub-page header opens the same sheet as the corner button */
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-sxlay]")) sxSheet(); });
+
   /* =================== routing =================== */
   let cur = null;
   /* the menu can be tucked away completely: a single menu button brings the same navigation back */
@@ -9883,7 +10121,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : ["people", "person", "team"].includes(n) ? "people" : ["collection", "hub", "set", "product", "saved"].includes(n) ? "product" : n; if (["sec", "people", "product"].includes(tk(r.name)) && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.remove("ex-mode"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.remove("ex-mode"); root.classList.toggle("pdp-mode", r.name === "product"); const sub = r.name === "set" || r.name === "hub" || ((r.name === "production" || r.name === "office") && r.a); root.classList.toggle("nav-auto", !!sub); if (!sub) root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, hub: ({ men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" })[r.a], product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   /* how many steps were taken inside the app, so Back never leaves it */
@@ -9962,7 +10200,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
   /* =================== lightbox =================== */
   let LB = { items: [], i: 0, places: [] };
-  function lightbox(items, i, places = []) { LB = { items, i, places }; const lb = $("#lb"); lb.hidden = false; lb.classList.toggle("one", items.length < 2);
+  function lightbox(items, i, places = []) { return dtMedia(items, i, places); }
+  function lightbox0(items, i, places = []) { LB = { items, i, places }; const lb = $("#lb"); lb.hidden = false; lb.classList.toggle("one", items.length < 2);
     $("#lb-th").innerHTML = items.length < 2 ? "" : items.map((m, j) => `<button type="button" data-j="${j}" aria-label="${esc(m.caption)}">${img(m, { small: true })}${m.type === "video" ? `<i>${ico("play")}</i>` : ""}</button>`).join("");
     lbShow(); }
   function lbShow() { const m = LB.items[LB.i], d = LB.places[LB.i];

@@ -18,7 +18,7 @@
   const peFx = () => PFX.some((x) => x[0] === S.L.peFx) ? S.L.peFx : "zoom";
   function peWire(pg) {
     /* no profile pages from here */
-    $$('[data-go^="#/person/"]', pg).forEach((e) => e.removeAttribute("data-go"));
+    $$('[data-go^="#/person/"]', pg).forEach((e) => { e.dataset.dtp = e.dataset.go.split("/").pop(); e.removeAttribute("data-go"); });
     if (peFx() === "follow") $$(".pe button", pg).forEach((b) => { const im = $("img", b); if (!im) return;
       b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3)); b.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
       b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", 0); b.style.setProperty("--my", 0); }); });

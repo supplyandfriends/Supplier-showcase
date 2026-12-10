@@ -256,5 +256,5 @@
   P.place = (r) => { const d = D[r.a] || PLACES[0]; history.replaceState(history.state, "", `#/${d.sec}/${d.id}`); return sxSection(d.sec, { name: d.sec, a: d.id }); };
   /* the corner button and the menu: as on People, the menu starts tucked away here */
   const SX_R = ["production", "office", "place"];
-  addEventListener("hashchange", () => requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name))));
-  requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name)));
+  addEventListener("hashchange", () => requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name) && !parse().a)));
+  requestAnimationFrame(() => root.classList.toggle("sxs-on", SX_R.includes(parse().name) && !parse().a));

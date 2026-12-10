@@ -72,16 +72,8 @@
       B.forEach((b) => { b.addEventListener("pointerenter", () => show(+b.dataset.vwi)); b.addEventListener("focus", () => show(+b.dataset.vwi)); b.addEventListener("click", () => vwOpen(L, +b.dataset.vwi)); }); show(0); }]];
 
   /* ---------- the full-screen player ---------- */
-  function vwOpen(L, i) { let k = i; const w = document.createElement("div"); w.className = "vw-pl"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Film");
-    w.innerHTML = `<div class="vw-pl-m"></div><div class="vw-pl-c"></div><button type="button" class="vw-pl-x" aria-label="Close">${ico("x")}</button>
-      <button type="button" class="vw-pl-a" data-pd="-1" aria-label="Previous film">${ico("l")}</button><button type="button" class="vw-pl-a nx" data-pd="1" aria-label="Next film">${ico("r")}</button>`;
-    const show = () => { const x = L[k]; $(".vw-pl-m", w).innerHTML = `<video controls autoplay muted loop playsinline poster="${x.poster}" src="${x.src}"></video>`;
-      $(".vw-pl-c", w).innerHTML = `<span class="vw-k">${vwKind[x.k]} · ${pad2(k + 1)} / ${pad2(L.length)}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button>`; };
-    const close = () => { removeEventListener("keydown", key, true); w.classList.remove("in"); setTimeout(() => w.remove(), 260); };
-    const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } if (e.key === "ArrowRight") { k = (k + 1) % L.length; show(); } if (e.key === "ArrowLeft") { k = (k - 1 + L.length) % L.length; show(); } };
-    w.addEventListener("click", (e) => { const a = e.target.closest("[data-pd]"); if (a) { k = (k + +a.dataset.pd + L.length) % L.length; return show(); }
-      if (e.target.closest(".vw-pl-x") || e.target === w || e.target.classList.contains("vw-pl-m")) return close(); if (e.target.closest("[data-go]")) close(); });
-    addEventListener("keydown", key, true); document.body.append(w); show(); requestAnimationFrame(() => w.classList.add("in")); }
+  function vwOpen(L, i) { dtOpen(L.map((x) => ({ views: [{ video: x.src, poster: x.poster, src: x.poster }], eye: `${vwKind[x.k]} · ${x.sub}`, title: x.t,
+    facts: [["Kind", "Film"], ["From", vwKind[x.k]], [x.k === "product" ? "Category" : "Topic", x.grp]], go: x.go, gol: x.gol })), i); }
 
   /* ---------- the page ---------- */
   /* the layouts sheet, from the round button bottom right, as on the other pages */

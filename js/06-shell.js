@@ -20,7 +20,7 @@
     { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : ["people", "person", "team"].includes(n) ? "people" : ["collection", "hub", "set", "product", "saved"].includes(n) ? "product" : n; if (["sec", "people", "product"].includes(tk(r.name)) && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.remove("ex-mode"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.remove("ex-mode"); root.classList.toggle("pdp-mode", r.name === "product"); const sub = r.name === "set" || r.name === "hub" || ((r.name === "production" || r.name === "office") && r.a); root.classList.toggle("nav-auto", !!sub); if (!sub) root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, hub: ({ men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" })[r.a], product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   /* how many steps were taken inside the app, so Back never leaves it */
@@ -99,7 +99,8 @@
 
   /* =================== lightbox =================== */
   let LB = { items: [], i: 0, places: [] };
-  function lightbox(items, i, places = []) { LB = { items, i, places }; const lb = $("#lb"); lb.hidden = false; lb.classList.toggle("one", items.length < 2);
+  function lightbox(items, i, places = []) { return dtMedia(items, i, places); }
+  function lightbox0(items, i, places = []) { LB = { items, i, places }; const lb = $("#lb"); lb.hidden = false; lb.classList.toggle("one", items.length < 2);
     $("#lb-th").innerHTML = items.length < 2 ? "" : items.map((m, j) => `<button type="button" data-j="${j}" aria-label="${esc(m.caption)}">${img(m, { small: true })}${m.type === "video" ? `<i>${ico("play")}</i>` : ""}</button>`).join("");
     lbShow(); }
   function lbShow() { const m = LB.items[LB.i], d = LB.places[LB.i];

@@ -13,10 +13,11 @@
   const mxIn = (d) => mxCount(media(d).map((m) => ({ m })));
 
   /* the bar along the top of every inner page */
-  const mxBar = (sec, trail, { chips = "", n = 0, toggle = true } = {}) => `<div class="mx-bar">
-      <nav class="mx-cr"><button type="button" data-go="#/${sec}">${MX_NAME[sec]}</button>${trail.map(([t, h]) => `<i>/</i>${h ? `<button type="button" data-go="${h}">${esc(t)}</button>` : `<b>${esc(t)}</b>`}`).join("")}</nav>
-      <div class="mx-chips">${chips}</div>
-      <div class="mx-r">${n ? `<small>${n} item${n === 1 ? "" : "s"}</small>` : ""}${toggle ? `<span class="mx-tg" role="group" aria-label="View"><button type="button" data-mxv="grid" aria-pressed="${mxView() === "grid"}">Grid</button><button type="button" data-mxv="reels" aria-pressed="${mxView() === "reels"}">Reels</button></span>` : ""}</div></div>`;
+  const mxBar = (sec, trail, { chips = "", n = 0, toggle = true } = {}) => `<header class="ph gph hbh mx-bar mx-bar2"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button>
+      <nav class="mx-cr"><button type="button" data-go="#/${sec}">${MX_NAME[sec]}</button>${trail.slice(0, -1).map(([t, h]) => `<i>/</i><button type="button" data-go="${h}">${esc(t)}</button>`).join("")}</nav></div>
+      <h1>${esc(trail[trail.length - 1][0])}</h1>
+      <div class="ph-r">${n ? `<span class="hbh-n">${n} item${n === 1 ? "" : "s"}</span>` : ""}${toggle ? `<span class="mx-tg" role="group" aria-label="View"><button type="button" data-mxv="grid" aria-pressed="${mxView() === "grid"}">Grid</button><button type="button" data-mxv="reels" aria-pressed="${mxView() === "reels"}">Reels</button></span>` : ""}<button class="ib" type="button" data-sxlay aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
+      ${chips ? `<nav class="mx-chips mx-chips2">${chips}</nav>` : ""}<button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`;
   const mxTopicChips = (sec, cur) => inSec(sec).map((d) => `<button type="button" data-go="#/${sec}/${d.id}" aria-current="${d === cur}">${esc(d.label)}</button>`).join("");
 
   /* ---------- grid: every photo and film at its own shape ---------- */

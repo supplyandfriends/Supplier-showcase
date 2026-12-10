@@ -6151,11 +6151,11 @@ html .page.mh-page { padding: 0; background: #0b0b0b; color: #fff; --ink: #fff; 
 .mh-sc-c { position: absolute; z-index: 3; left: 20px; right: 84px; bottom: 22px; display: grid; gap: 8px; pointer-events: none; }
 .mh-sc-c small { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.7); } .mh-sc-c b { font: 400 clamp(24px, 2.2vw, 34px)/1 var(--font); letter-spacing: -.03em; } .mh-sc-c p { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.82); }
 /* mosaic, symmetric: 5 x 4; the name in the middle three columns, the five ways in along the bottom */
-.mh-mz2 { height: 100svh; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 2px; background: #0b0b0b; }
+.mh-mz2 { height: 100svh; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2px; background: #0b0b0b; }
 .mh-mz2 .mh-mt { position: relative; overflow: hidden; }
-.mh-mz2-c { grid-area: 2 / 2 / 4 / 5; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; background: #f4f3f0; color: #111; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both .3s; }
+.mh-mz2-c { grid-area: 2 / 2 / 3 / 5; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; background: #f4f3f0; color: #111; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both .3s; }
 .mh-mz2-c .mh-eb { color: #8a8a8a; } .mh-mz2-c h1 { margin: 0; font: 300 clamp(40px, 5vw, 80px)/1 var(--font); letter-spacing: -.045em; } .mh-mz2-c p { margin: 0; font-size: 14px; color: #555; max-width: 420px; }
-.mh-mz2-e { grid-row: 4; position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; padding: 18px 20px; text-align: left; color: #fff; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both var(--d); }
+.mh-mz2-e { grid-row: 3; position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; padding: 18px 20px; text-align: left; color: #fff; animation: mhTile 1s cubic-bezier(.2,.7,.2,1) both var(--d); }
 .mh-mz2-e img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); transform: scale(1.04); transition: filter .5s, transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .mh-mz2-e:hover img { filter: brightness(.75); transform: scale(1.1); }
 .mh-mz2-e > :not(img) { position: relative; } .mh-mz2-e small { font-size: 10.5px; letter-spacing: .16em; color: rgba(255,255,255,.75); } .mh-mz2-e b { font: 400 clamp(20px, 1.8vw, 28px)/1.05 var(--font); letter-spacing: -.02em; } .mh-mz2-e em { font-style: normal; font-size: 12px; color: rgba(255,255,255,.75); }
@@ -6276,6 +6276,69 @@ html .page.mh-page { padding: 0; background: #0b0b0b; color: #fff; --ink: #fff; 
 .vw-gt-o span { font: 700 min(24vw, calc(150vw / var(--n, 6)))/1 var(--font); letter-spacing: -.055em; white-space: nowrap; transform: scale(calc(1 + var(--g, 0) * var(--g, 0) * var(--g, 0) * 16)); }
 .vw-gt-st > .vw-gr-c, .vw-gs-s > .vw-gr-c { z-index: 3; }
 :is(.vw-gs-s, .vw-gw-st, .vw-gt-st) > .vw-gr-h { z-index: 3; }
+
+/* =================== Main home: guided, vertical tellings =================== */
+.gd { position: relative; background: var(--page); color: var(--ink); }
+.gd-eb { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--label); }
+.gd :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gd-hero { min-height: 100svh; display: grid; align-items: end; padding: 0 clamp(24px, 5vw, 80px) clamp(40px, 9svh, 96px); }
+.gd-hero-t { display: grid; gap: 22px; max-width: 1100px; }
+.gd-hero h1 { margin: 0; font: 300 clamp(48px, 7.4vw, 124px)/.98 var(--font); letter-spacing: -.05em; }
+.gd-hero p { margin: 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--body); max-width: 560px; }
+.gd-scroll { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; color: var(--label); }
+.gd-scroll i { width: 1px; height: 44px; background: currentColor; transform-origin: top; animation: gdLine 2.2s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes gdLine { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.gd-t { display: grid; gap: 14px; justify-items: start; max-width: 520px; }
+.gd-t h2 { margin: 0 0 4px; font: 300 clamp(36px, 4.4vw, 72px)/1.02 var(--font); letter-spacing: -.04em; }
+.gd-t p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--body); }
+.gd-cta { margin-top: 14px; display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 8px 0 24px; border-radius: 999px; background: var(--ink); color: var(--page); font: 500 14.5px/1 var(--font); transition: transform .4s var(--ease); }
+.gd-cta i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--page); color: var(--ink); transition: transform .45s cubic-bezier(.2,.7,.2,1); } .gd-cta i svg { width: 15px; height: 15px; }
+.gd-cta:hover i { transform: rotate(-45deg); }
+.gd-out { display: grid; gap: 18px; padding: 120px clamp(24px, 5vw, 80px) 80px; }
+/* story */
+.gd-ch { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: clamp(32px, 6vw, 110px); padding: 80px clamp(24px, 5vw, 80px); }
+.gd-ch.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .gd-ch.flip .gd-t { order: 2; }
+.gd-m { height: min(78svh, 760px); overflow: hidden; background: #e8e8e5; }
+.gd-story .gd-m.rv.in :is(img, video) { animation: gdIn 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes gdIn { from { transform: scale(1.12); } to { transform: none; } }
+/* scenes */
+.gd-sc { background: #0b0b0b; color: #fff; --ink: #fff; --page: #0b0b0b; --body: rgba(255,255,255,.82); --label: rgba(255,255,255,.62); }
+.gd-sc-bg { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; }
+.gd-sc-l { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1.1s var(--ease), transform 2.4s cubic-bezier(.2,.7,.2,1); }
+.gd-sc-l.on { opacity: 1; transform: none; }
+.gd-sc-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.25) 60%, rgba(0,0,0,.1)), linear-gradient(0deg, rgba(0,0,0,.5), transparent 40%); }
+.gd-sc > section { position: relative; z-index: 1; }
+.gd-sc-s { min-height: 120svh; display: grid; align-items: center; padding: 0 clamp(24px, 5vw, 80px); }
+.gd-sc .gd-out .mh-card { color: #fff; }
+/* zoom */
+.gd-zm-s { height: 260svh; }
+.gd-zm-st { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.gd-zm-h { position: absolute; top: 50%; left: 0; right: 0; margin: 0; text-align: center; font: 300 clamp(60px, 11vw, 190px)/1 var(--font); letter-spacing: -.055em; transform: translateY(calc(-50% - 30svh + var(--g, 0) * -10svh)); opacity: calc(1 - var(--g, 0) * 2.2); white-space: nowrap; }
+.gd-zm-m { position: absolute; inset: 0; overflow: hidden; clip-path: inset(calc((1 - min(1, var(--g, 0) * 1.6)) * 30%) calc((1 - min(1, var(--g, 0) * 1.6)) * 36%) calc((1 - min(1, var(--g, 0) * 1.6)) * 14%)); }
+.gd-zm-m :is(img, video) { transform: scale(calc(1.25 - min(1, var(--g, 0) * 1.6) * .25)); }
+.gd-zm-m::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.66), rgba(0,0,0,.15) 65%); opacity: clamp(0, calc((var(--g, 0) - .55) * 4), 1); }
+.gd-zm-t { position: absolute; left: clamp(24px, 5vw, 80px); bottom: 0; top: 0; align-content: center; color: #fff; --ink: #fff; --page: #111; --body: rgba(255,255,255,.85); --label: rgba(255,255,255,.65);
+  opacity: clamp(0, calc((var(--g, 0) - .62) * 4), 1); transform: translateY(calc((1 - clamp(0, calc((var(--g, 0) - .62) * 3), 1)) * 50px)); pointer-events: none; }
+.gd-zm-s.lit .gd-zm-t { pointer-events: auto; }
+/* split */
+.gd-sp-w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 90px); padding: 0 clamp(24px, 5vw, 80px); }
+.gd-sp-l { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; }
+.gd-sp-n { position: absolute; top: 40px; left: 0; display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--label); }
+.gd-sp-n li { position: relative; padding-bottom: 6px; transition: color .4s; } .gd-sp-n li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.gd-sp-n li.on { color: var(--ink); } .gd-sp-n li.on::after { transform: none; }
+.gd-sp-t { grid-area: 1 / 1; opacity: 0; transform: translateY(30px); pointer-events: none; transition: opacity .6s var(--ease), transform .8s cubic-bezier(.2,.7,.2,1); }
+.gd-sp-t.on { opacity: 1; transform: none; pointer-events: auto; }
+.gd-sp-r { display: grid; gap: 24px; padding: 24px 0 40svh; }
+.gd-sp-g { display: grid; gap: 24px; padding-bottom: 20svh; }
+.gd-sp-f { height: 82svh; overflow: hidden; background: #e8e8e5; } .gd-sp-f + .gd-sp-f { height: 56svh; }
+@media (max-width: 900px) { .gd-ch, .gd-ch.flip, .gd-sp-w { grid-template-columns: 1fr; } .gd-ch.flip .gd-t { order: 0; } .gd-m { height: 60svh; } .gd-sp-l { height: auto; position: static; } .gd-sp-t { opacity: 1; transform: none; grid-area: auto; } }
+html .page.mh-page:is(.mhp-story, .mhp-zoom, .mhp-split) { background: #fff; color: #111; --ink: #111; --page: #fff; --body: #444; --label: #8a8a8a; }
+.gd:not(.gd-sc) { --ink: #111; --page: #fff; --body: #444; --label: #8a8a8a; color: var(--ink); background: #fff; }
+.gd:not(.gd-sc) .gd-out .mh-card { color: #fff; }
+.gd-zm-h { top: 17svh; z-index: 2; transform: translateY(calc(-50% - var(--g, 0) * 8svh)); }
+.gd-zm-m { clip-path: inset(calc((1 - min(1, var(--g, 0) * 1.6)) * 34%) calc((1 - min(1, var(--g, 0) * 1.6)) * 34%) calc((1 - min(1, var(--g, 0) * 1.6)) * 8%)); }
+.gd-zm-t { z-index: 3; }
+.gd-sp-n { top: 64px; }
 
 </style>
 </head>
@@ -10275,11 +10338,11 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         const to = (n) => { B[k].style.transform = n > k ? "scaleX(1)" : "scaleX(0)"; k = (n + I.length) % I.length; if (!k) B.forEach((b) => (b.style.transform = "scaleX(0)")); I.forEach((im, j) => im.classList.toggle("on", j === k)); B.forEach((b, j) => { if (j < k) b.style.transform = "scaleX(1)"; }); t0 = performance.now(); };
         c.addEventListener("click", (e) => { const z = e.target.closest("[data-sd]"); if (z) to(k + +z.dataset.sd); });
         const tick = (t) => { if (!pg.isConnected) return; if (!document.hidden) { const p = (t - t0) / DUR; if (p >= 1) to(k + 1); else B[k].style.transform = `scaleX(${Math.max(0, p)})`; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })],
-    ["mosaic", "Mosaic", "A symmetric wall of pictures from every part; the name sits in the middle of the grid and the five ways in are cards along the bottom", () => { const T = mhTiles(9);
+    ["mosaic", "Mosaic", "A symmetric wall of pictures from every part; the name sits in the middle of the grid and the five ways in are cards along the bottom", () => { const T = mhTiles(7);
       return `<section class="mh-mz2">${T.map((m, i) => `<div class="mh-mt" style="--d:${i * 60}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
         <div class="mh-mz2-c"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p></div>
         ${MHS.map((x, i) => `<button type="button" class="mh-mz2-e" data-go="#/${x.k}" style="--d:${400 + i * 70}ms"><img src="${x.im.src}" alt="" loading="lazy"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em><i>${ico("arrow")}</i></button>`).join("")}</section>`; },
-      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 9;
+      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 7;
         const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
           im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 2000); }],
     ["journey", "Journey", "The supplier's story told sideways: the words stay put on the left while the pictures of each part slide past", () => `<section class="mh-hs mh-jy"><div class="mh-hst">
@@ -10310,7 +10373,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       (pg) => { const root = $(".mh-tl", pg), W = $(".mh-tl-w", root), N = $$(".mh-tl-n", root), x = $(".mh-tl-x b", root);
         mhH(pg, root, (p, ex) => { W.style.transform = `translate3d(${(-p * ex * .35).toFixed(1)}px,0,0)`; x.style.transform = `scaleX(${p})`;
           N.forEach((n) => { const r = n.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; n.style.transform = `translate3d(${(c * -80).toFixed(1)}px,0,0)`; n.style.opacity = Math.max(.15, 1 - Math.abs(c) * 1.4).toFixed(2); }); }); }]);
-  { const keep = ["film", "stories", "mosaic", "journey", "garment", "timeline"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+  { const keep = ["film", "mosaic"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
 
   /* =================== Explore: more ways for Grow, all dark and full screen ===================
      Stack: each film slides up over the last, which sinks back and dims.
@@ -10343,6 +10406,56 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       (pg) => vwProg(pg, ".vw-gt-s", (s, r) => { const st = s.firstElementChild.offsetHeight; return vwCl(-r.top / Math.max(1, (r.height - st) * .8)); })]);
   /* the order: Film strip first, as it is where Explore opens */
   { const keep = ["strip", "wall", "columns", "feed", "theatre", "theatrel", "grow", "growstack", "growwindow", "growtype"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+
+  /* =================== Main home: guided, vertical tellings ===================
+     A full-screen opening, then one part at a time, always in this order: Production, Office & showroom, People,
+     Product, Explore. Each part says what is there and gives one clear way in. Every line comes from the supplier's
+     notes or from counts in the data. */
+  const GD = (() => { const m = (k) => MHS.find((x) => x.k === k);
+    const ph = (...ids) => ids.flatMap((id) => mhPh(D[id], 2));
+    const faces = PEOPLE.filter((p) => p.photo).map((p) => M[p.photo]);
+    return [
+      { s: m("production"), eb: "Production", h: "See how it is made.", p: [mhNote("sewing", 0), mhNote("finishing", 0)], cta: "Go to production", pics: ph("cutting", "sewing", "finishing") },
+      { s: m("office"), eb: "Office & showroom", h: "Visit the office and the showroom.", p: [mhNote("office", 0), mhNote("showroom", 0)], cta: "Go to the office & showroom", pics: ph("office", "showroom", "materials") },
+      { s: m("people"), eb: "People", h: "Meet the people.", p: ["The team behind day-to-day production.", `${PEOPLE.length} people, from the office to the factory floor.`], cta: "Meet the people", pics: faces.slice(0, 6) },
+      { s: m("collection"), eb: "Product", h: "See the product.", p: [mhNote("showroom", 1) || m("collection").d, m("collection").n], cta: "See the product", pics: pFilms.slice(0, 6).map((x) => ({ src: x.poster })) },
+      { s: m("explore"), eb: "Explore", h: "Watch every film.", p: [m("explore").d, m("explore").n], cta: "Explore the films", pics: pFilms.slice(6, 12).map((x) => ({ src: x.poster })) }].map((c) => ({ ...c, pics: c.pics.filter(Boolean) })); })();
+  const gdBtn = (c, cls = "") => `<button type="button" class="gd-cta ${cls}" data-go="#/${c.s.k}">${esc(c.cta)} <i>${ico("arrow")}</i></button>`;
+  const gdTxt = (c, i, cls = "") => `<div class="gd-t ${cls}"><span class="gd-eb">${pad2(i + 1)} · ${esc(c.eb)}</span><h2>${esc(c.h)}</h2>${c.p.filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("")}${gdBtn(c)}</div>`;
+  const gdHero = (cls = "") => `<section class="gd-hero ${cls}"><div class="gd-hero-t mh-in"><span class="gd-eb">Istanbul Tekstil · since 1985</span>
+      <h1>Garments made under one roof, in Istanbul.</h1><p>${mhLine}</p><span class="gd-scroll">Scroll to find your way around <i></i></span></div></section>`;
+  const gdOut = () => `<section class="gd-out"><span class="gd-eb">Where to next</span>${mhCards()}</section>`;
+  const gdMedia = (c, auto) => c.s.f ? mhBg(c.s, auto) : `<img src="${c.s.im.src}" alt="" decoding="async">`;
+  /* the progress of a section through the screen, as --g, 0 to 1 */
+  function gdProg(pg, sel, f) { const S2 = $$(sel, pg); const upd = () => { const vh = innerHeight;
+      S2.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return; const g = Math.max(0, Math.min(1, f(r, vh, s, i))); s.style.setProperty("--g", g.toFixed(3)); s.classList.toggle("lit", g > .65); }); };
+    pg.addEventListener("scroll", upd, { passive: true }); upd(); return upd; }
+  /* play a part's film only while it is on screen */
+  function gdFilms(pg, sel) { const io = new IntersectionObserver((es) => es.forEach((e) => mhPlay(e.target, e.isIntersecting)), { threshold: .25 }); $$(sel, pg).forEach((x) => io.observe(x)); }
+
+  MHL.push(
+    /* Story: words first. A full-screen opening, then each part as its own screen of text with one large picture */
+    ["story", "Story", "Words first: a full opening, then one screen for each part in turn, each with a clear way in", () => `<div class="gd gd-story">${gdHero()}
+      ${GD.map((c, i) => `<section class="gd-ch${i % 2 ? " flip" : ""}">${gdTxt(c, i, "mh-rv")}<div class="gd-m mh-rv">${gdMedia(c, false)}</div></section>`).join("")}${gdOut()}</div>`,
+      (pg) => gdFilms(pg, ".gd-story .gd-m")],
+    /* Scenes: one full-screen picture behind, changing with each part; the words scroll over it */
+    ["scenes", "Scenes", "Full screen: the picture behind changes with each part while the words scroll over it", () => `<div class="gd gd-sc"><div class="gd-sc-bg">${[{ s: MHS[0] }, ...GD].map((c, i) => `<div class="gd-sc-l${i ? "" : " on"}" data-i="${i}">${gdMedia(c, false)}</div>`).join("")}</div>
+      ${gdHero("dark")}${GD.map((c, i) => `<section class="gd-sc-s" data-i="${i + 1}">${gdTxt(c, i, "mh-rv")}</section>`).join("")}${gdOut()}</div>`,
+      (pg) => { const L = $$(".gd-sc-l", pg); let k = -1; const to = (n) => { if (n === k) return; k = n; L.forEach((l, i) => { l.classList.toggle("on", i === n); mhPlay(l, i === n); }); };
+        const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && to(+e.target.dataset.i)), { rootMargin: "-50% 0px -50% 0px" });
+        $$(".gd-hero, .gd-sc-s", pg).forEach((s, i) => { s.dataset.i = i; io.observe(s); }); to(0); }],
+    /* Zoom: each part starts as a small picture under its name and grows to fill the screen as you scroll; then the words come up */
+    ["zoom", "Zoom", "Each part starts as a small picture under its name and grows to fill the screen; then its words and way in come up", () => `<div class="gd gd-zm">${gdHero()}
+      ${GD.map((c, i) => `<section class="gd-zm-s"><div class="gd-zm-st"><h2 class="gd-zm-h" aria-hidden="true">${esc(c.eb)}</h2><div class="gd-zm-m">${gdMedia(c, false)}</div>${gdTxt(c, i, "gd-zm-t")}</div></section>`).join("")}${gdOut()}</div>`,
+      (pg) => { gdProg(pg, ".gd-zm-s", (r, vh) => -r.top / Math.max(1, r.height - vh) * 1.1); gdFilms(pg, ".gd-zm-m"); }],
+    /* Split: the words stay on the left and change part by part; the pictures of that part scroll by on the right */
+    ["split", "Split", "The words stay on the left and change with each part; that part's pictures scroll by on the right", () => `<div class="gd gd-sp">${gdHero()}
+      <div class="gd-sp-w"><div class="gd-sp-l"><ol class="gd-sp-n">${GD.map((c, i) => `<li data-i="${i}">${esc(c.eb)}</li>`).join("")}</ol>${GD.map((c, i) => gdTxt(c, i, `gd-sp-t${i ? "" : " on"}" data-i="${i}`)).join("")}</div>
+      <div class="gd-sp-r">${GD.map((c, i) => `<div class="gd-sp-g" data-i="${i}"><div class="gd-sp-f">${gdMedia(c, false)}</div>${c.pics.slice(0, 2).map((m) => `<div class="gd-sp-f"><img src="${m.src}" alt="" loading="lazy"></div>`).join("")}</div>`).join("")}</div></div>${gdOut()}</div>`,
+      (pg) => { const T = $$(".gd-sp-t", pg), N = $$(".gd-sp-n li", pg);
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const k = +e.target.dataset.i; T.forEach((t, i) => t.classList.toggle("on", i === k)); N.forEach((t, i) => t.classList.toggle("on", i === k)); }), { rootMargin: "-50% 0px -50% 0px" });
+        $$(".gd-sp-g", pg).forEach((g) => io.observe(g)); gdFilms(pg, ".gd-sp-f"); }]);
+  { const keep = ["film", "story", "scenes", "zoom", "split", "mosaic"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
 
   /* =================== routing =================== */
   let cur = null;

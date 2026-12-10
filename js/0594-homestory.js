@@ -43,11 +43,11 @@
         const to = (n) => { B[k].style.transform = n > k ? "scaleX(1)" : "scaleX(0)"; k = (n + I.length) % I.length; if (!k) B.forEach((b) => (b.style.transform = "scaleX(0)")); I.forEach((im, j) => im.classList.toggle("on", j === k)); B.forEach((b, j) => { if (j < k) b.style.transform = "scaleX(1)"; }); t0 = performance.now(); };
         c.addEventListener("click", (e) => { const z = e.target.closest("[data-sd]"); if (z) to(k + +z.dataset.sd); });
         const tick = (t) => { if (!pg.isConnected) return; if (!document.hidden) { const p = (t - t0) / DUR; if (p >= 1) to(k + 1); else B[k].style.transform = `scaleX(${Math.max(0, p)})`; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); })],
-    ["mosaic", "Mosaic", "A symmetric wall of pictures from every part; the name sits in the middle of the grid and the five ways in are cards along the bottom", () => { const T = mhTiles(9);
+    ["mosaic", "Mosaic", "A symmetric wall of pictures from every part; the name sits in the middle of the grid and the five ways in are cards along the bottom", () => { const T = mhTiles(7);
       return `<section class="mh-mz2">${T.map((m, i) => `<div class="mh-mt" style="--d:${i * 60}ms"><img src="${m.src}" alt="" loading="lazy" decoding="async"></div>`).join("")}
         <div class="mh-mz2-c"><span class="mh-eb">Supplier showcase</span><h1>Istanbul Tekstil</h1><p>${mhLine}</p></div>
         ${MHS.map((x, i) => `<button type="button" class="mh-mz2-e" data-go="#/${x.k}" style="--d:${400 + i * 70}ms"><img src="${x.im.src}" alt="" loading="lazy"><small>${pad2(i + 1)}</small><b>${x.l}</b><em>${x.n}</em><i>${ico("arrow")}</i></button>`).join("")}</section>`; },
-      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 9;
+      (pg) => { const T = $$(".mh-mt", pg), pool = mhTiles(60); let q = 7;
         const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (document.hidden) return; const el = T[Math.floor(Math.random() * T.length)], m = pool[q++ % pool.length], im = document.createElement("img");
           im.src = m.src; im.alt = ""; im.className = "nx"; el.append(im); requestAnimationFrame(() => requestAnimationFrame(() => im.classList.add("on"))); setTimeout(() => { [...el.children].slice(0, -1).forEach((c) => c.remove()); im.classList.remove("nx", "on"); }, 1300); }, 2000); }],
     ["journey", "Journey", "The supplier's story told sideways: the words stay put on the left while the pictures of each part slide past", () => `<section class="mh-hs mh-jy"><div class="mh-hst">
@@ -78,4 +78,4 @@
       (pg) => { const root = $(".mh-tl", pg), W = $(".mh-tl-w", root), N = $$(".mh-tl-n", root), x = $(".mh-tl-x b", root);
         mhH(pg, root, (p, ex) => { W.style.transform = `translate3d(${(-p * ex * .35).toFixed(1)}px,0,0)`; x.style.transform = `scaleX(${p})`;
           N.forEach((n) => { const r = n.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; n.style.transform = `translate3d(${(c * -80).toFixed(1)}px,0,0)`; n.style.opacity = Math.max(.15, 1 - Math.abs(c) * 1.4).toFixed(2); }); }); }]);
-  { const keep = ["film", "stories", "mosaic", "journey", "garment", "timeline"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+  { const keep = ["film", "mosaic"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }

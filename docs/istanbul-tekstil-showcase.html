@@ -6340,6 +6340,45 @@ html .page.mh-page:is(.mhp-story, .mhp-zoom, .mhp-split) { background: #fff; col
 .gd-zm-t { z-index: 3; }
 .gd-sp-n { top: 64px; }
 
+/* =================== Product home: more Categories =================== */
+.cx-ix, .cx-co, .cx-sh { min-height: 0; }
+/* index */
+.cx-ix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); }
+.cx-ix-l { margin: 0; padding: 0; list-style: none; display: grid; align-content: center; }
+.cx-ix-l button { position: relative; width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 6px 56px 6px 0; text-align: left; color: var(--label); transition: color .3s, padding .5s var(--ease); }
+.cx-ix-l small { font-size: 11px; font-variant-numeric: tabular-nums; } .cx-ix-l b { font: 400 clamp(24px, 2.6vw, 40px)/1.1 var(--font); letter-spacing: -.03em; } .cx-ix-l em { font-style: normal; font-size: 12px; }
+.cx-ix-l button.on { color: var(--ink); padding-left: 10px; } .cx-ix-l .hv-ar { top: 50%; margin-top: -18px; }
+.cx-ix-r { position: relative; min-height: 0; overflow: hidden; }
+.cx-ix-p { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 4%; padding: 8% 6% 6%; background: color-mix(in srgb, var(--c) 18%, var(--page)); opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
+.cx-ix-p.on { opacity: 1; pointer-events: auto; }
+.cx-ix-p > span { height: 82%; transform: translateY(24px); opacity: 0; transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .6s; transition-delay: calc(var(--k) * 80ms); } .cx-ix-p > span:nth-child(2) { height: 100%; }
+.cx-ix-p.on > span { transform: none; opacity: 1; }
+/* columns */
+.cx-co { display: flex; gap: 2px; }
+.cx-co-c { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: color-mix(in srgb, var(--c) 16%, var(--page)); color: var(--ink); text-align: left; transition: flex-grow .8s cubic-bezier(.2,.7,.2,1), background .5s; }
+.cx-co-c.on { flex-grow: 4.2; background: color-mix(in srgb, var(--c) 26%, var(--page)); }
+.cx-co-m { position: absolute; inset: 10% 6% 22%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 4%; }
+.cx-co-m > span { height: 84%; min-width: 0; opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--k) * 70ms); } .cx-co-m > span:nth-child(2) { height: 100%; }
+.cx-co-c:not(.on) .cx-co-m > span:nth-child(2) { opacity: 1; transform: none; grid-column: 1 / -1; grid-row: 1; height: 70%; }
+.cx-co-c.on .cx-co-m > span { opacity: 1; transform: none; }
+.cx-co-t { position: absolute; left: 18px; right: 18px; bottom: 18px; display: grid; gap: 4px; }
+.cx-co-t small { font-size: 11px; color: var(--label); font-variant-numeric: tabular-nums; } .cx-co-t b { font: 400 clamp(16px, 1.4vw, 26px)/1.1 var(--font); letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cx-co-t em { font-style: normal; font-size: 12px; color: var(--label); }
+.cx-co-c.on .cx-co-t b { font-size: clamp(24px, 2.4vw, 40px); }
+/* shelf */
+.cx-sh { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; } .cx-sh::-webkit-scrollbar { display: none; }
+.cx-sh-c { position: relative; flex: none; height: 100%; aspect-ratio: 3 / 4.4; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 18px 18px 14px; background: color-mix(in srgb, var(--c) 15%, var(--page)); color: var(--ink); text-align: left; }
+.cx-sh-m { display: grid; place-items: center; min-height: 0; } .cx-sh-m img { width: 84%; height: 92%; transition: transform .9s cubic-bezier(.2,.7,.2,1); } .cx-sh-c:hover .cx-sh-m img { transform: scale(1.05); }
+
+/* =================== People: Teams as cards =================== */
+html .pe.pe-fztm { padding: 72px clamp(20px, 3vw, 40px) 40px !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: stretch; }
+html .pe-fztm .fp-tm { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; gap: 22px; margin: 0; padding: 24px 24px 26px; background: #f3f3f1; box-shadow: none !important; transition: background .4s var(--ease); }
+html .pe-fztm .fp-tm:hover { background: #ecece9; }
+html .pe-fztm .fp-tm header { position: static; display: flex; align-items: baseline; gap: 12px; }
+html .pe-fztm .fp-tm header i { display: inline; order: 3; margin-left: auto; font-size: 11px; font-variant-numeric: tabular-nums; }
+html .pe-fztm .fp-tm h3 { font: 400 clamp(22px, 1.9vw, 30px)/1.1 var(--font); letter-spacing: -.025em; }
+html .pe-fztm .fp-tm-g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+html .pe-fztm .fp-tm-g .fp-ph { width: 100%; }
+
 </style>
 </head>
 <body>
@@ -9036,6 +9075,44 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       addEventListener("resize", () => { x = clampN(x, 0, max()); tr.style.transform = `translate3d(${-x}px,0,0)`; upd(); }); upd(); });
     $$(".hv-kt", pg).forEach((r) => { shelfDrag(r); r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); }); }
 
+  /* =================== Product home: Menswear & Womenswear without the moodboards; more for Categories ===================
+     The moodboard variant for the two departments is gone. Categories gets six more: three card ideas
+     (Fan, Close-up, Turn) and three new ways to lay the whole set out (Index, Columns, Shelf). */
+  { const i = HVL.gen.findIndex((x) => /moodboard/i.test(x[0])); if (i >= 0) { HVL.gen.splice(i, 1); HVG.splice(i, 1); } }
+
+  const cxHead = () => { const all = hxCats(); return hvMT("#/hub/categories", "Categories", `${all.length} categories`); };
+  const cxMore = () => `<div class="hv-more">${hvVA("#/hub/categories", `All ${hxCats().length} categories`)}</div>`;
+  const cxSec = (body, kind) => hvNH("cats", cxHead() + body + cxMore(), `hv-fit hv-cats hv-cats-${kind}`);
+  const cxTint = (x) => ((fzGs(x, 1)[0] || {}).color || "#ddd");
+
+  HVC.push(hvCatsK("fan"), hvCatsK("close"), hvCatsK("turn"),
+    /* index: the names large down the left; the garments of the one you point at stand on its colour, right */
+    () => { const I = hvCI(10);
+      return cxSec(`<div class="cx-ix" data-cxw><ol class="cx-ix-l">${I.map((x, i) => `<li><button type="button" data-go="${x.h}" data-cxi="${i}" class="${i ? "" : "on"}"><small>${pad2(i + 1)}</small><b>${esc(x.t)}</b><em>${x.L.length} styles</em>${hvAr}</button></li>`).join("")}</ol>
+        <div class="cx-ix-r">${I.map((x, i) => `<button type="button" class="cx-ix-p${i ? "" : " on"}" data-go="${x.h}" data-cxp="${i}" style="--c:${cxTint(x)}" tabindex="-1" aria-hidden="true">${fzGs(x, 3).map((p, k) => `<span style="--k:${k}">${fzG(p)}</span>`).join("")}</button>`).join("")}</div></div>`, "index"); },
+    /* columns: every category as a tall tinted column across the screen; the one you point at opens wide */
+    () => { const I = hvCI(8);
+      return cxSec(`<div class="cx-co" data-cxw>${I.map((x, i) => `<button type="button" class="cx-co-c${i ? "" : " on"}" data-go="${x.h}" data-cxi="${i}" style="--c:${cxTint(x)}" aria-label="${esc(x.t)}, ${x.L.length} styles">
+        <span class="cx-co-m">${fzGs(x, 3).map((p, k) => `<span style="--k:${k}">${fzG(p)}</span>`).join("")}</span><span class="cx-co-t"><small>${pad2(i + 1)}</small><b>${esc(x.t)}</b><em>${x.L.length} styles</em></span>${hvAr}</button>`).join("")}</div>`, "columns"); },
+    /* shelf: one row of tall cards, every category, dragged or scrolled sideways */
+    () => { const I = hxCats();
+      return cxSec(`<div class="cx-sh" data-noscroll-x>${I.map((x, i) => `<button type="button" class="cx-sh-c" data-go="${x.h}" style="--c:${cxTint(x)};--ri:${i % 5}" aria-label="${esc(x.t)}, ${x.L.length} styles"><span class="cx-sh-m">${fzG(fzGs(x, 1)[0])}</span><span class="hv-cc-t"><b>${esc(x.t)}</b><small>${x.L.length} styles</small></span>${hvAr}</button>`).join("")}</div>`, "shelf"); });
+  HVL.cats.push(["Fan", "Eight categories; three garments fanned out on each card, opening wider as you point"],
+    ["Close-up", "Eight categories; a close-up of the fabric with one garment standing in front"],
+    ["Turn", "Eight categories; point at a card and it turns through three of its garments"],
+    ["Index", "The names large down the left; point at one to see its garments on its own colour"],
+    ["Columns", "Eight tall tinted columns across the screen; the one you point at opens wide"],
+    ["Shelf", "Every category as a tall card in one row; drag or scroll sideways"]);
+
+  /* pointing at a name or a column brings it forward */
+  document.addEventListener("pointerover", (e) => { const b = e.target.closest && e.target.closest("[data-cxw] [data-cxi]"); if (!b) return; const w = b.closest("[data-cxw]"), i = b.dataset.cxi;
+    $$("[data-cxi]", w).forEach((x) => x.classList.toggle("on", x.dataset.cxi === i)); $$("[data-cxp]", w).forEach((x) => x.classList.toggle("on", x.dataset.cxp === i)); });
+  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("[data-cxw] [data-cxi]"); if (b) b.dispatchEvent(new PointerEvent("pointerover", { bubbles: true })); });
+  /* the shelf scrolls sideways with the wheel and can be dragged */
+  new MutationObserver(() => $$(".cx-sh:not([data-w])").forEach((r) => { r.dataset.w = 1; shelfDrag(r);
+    r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.ctrlKey) { const a = r.scrollLeft; r.scrollBy({ left: e.deltaY }); if (r.scrollLeft !== a) e.preventDefault(); } }, { passive: false }); }))
+    .observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
+
   /* =================== Sub-home pages: which layouts each page offers ===================
      Menswear and Womenswear share one list, Categories has its own, Collections its own.
      New for Menswear and Womenswear: grids where each category shows three garments standing together.
@@ -9138,6 +9215,12 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       b.addEventListener("pointerenter", () => { box.classList.add("hot");
         $$(".pm-ln path, .pm-chip", box).forEach((e) => { const k = e.dataset.k || ""; e.classList.toggle("on", k === id || ts.includes(k) || k.split(" ").includes(id)); }); });
       b.addEventListener("pointerleave", () => { box.classList.remove("hot"); $$(".pm-ln path.on, .pm-chip.on", box).forEach((e) => e.classList.remove("on")); }); }); }
+
+  /* =================== People: the layouts kept for v1 ===================
+     Casting and Editorial need large, high-quality portraits; the two maps need the team's relationships mapped out;
+     Wall, framed gives way to Wall. What stays: */
+  { const keep = ["faces", "mosaic", "mosaicc", "fzwl", "fztm", "sheet"]; const K = keep.map((k) => LAYOUTS.people.find((x) => x[0] === k)).filter(Boolean); LAYOUTS.people.length = 0; LAYOUTS.people.push(...K);
+    if (!keep.includes(S.L.people)) S.L.people = "faces"; }
 
   /* =================== Production and Offices: story home, all content, by topic ===================
      #/production            the section home: a story told in films and photos, chapter by chapter, with sneak peeks
@@ -10405,7 +10488,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>${vwCap(x)}</div></section>`; }).join("")}</div>`,
       (pg) => vwProg(pg, ".vw-gt-s", (s, r) => { const st = s.firstElementChild.offsetHeight; return vwCl(-r.top / Math.max(1, (r.height - st) * .8)); })]);
   /* the order: Film strip first, as it is where Explore opens */
-  { const keep = ["strip", "wall", "columns", "feed", "theatre", "theatrel", "grow", "growstack", "growwindow", "growtype"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+  { const keep = ["strip", "wall", "columns", "feed", "theatre"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
   /* =================== Main home: guided, vertical tellings ===================
      A full-screen opening, then one part at a time, always in this order: Production, Office & showroom, People,

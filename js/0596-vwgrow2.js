@@ -28,4 +28,4 @@
         <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>${vwCap(x)}</div></section>`; }).join("")}</div>`,
       (pg) => vwProg(pg, ".vw-gt-s", (s, r) => { const st = s.firstElementChild.offsetHeight; return vwCl(-r.top / Math.max(1, (r.height - st) * .8)); })]);
   /* the order: Film strip first, as it is where Explore opens */
-  { const keep = ["strip", "wall", "columns", "feed", "theatre", "theatrel", "grow", "growstack", "growwindow", "growtype"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
+  { const keep = ["strip", "wall", "columns", "feed", "theatre"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }

@@ -5913,7 +5913,7 @@ html .page.vw-page { padding: 0; background: var(--page); }
 .vw-col { flex: 1; display: grid; gap: 10px; min-width: 0; will-change: transform; }
 /* 03 feed */
 .vw-feed { display: grid; }
-.vw-fd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 48px; height: calc(100svh - 64px); padding: 12px 40px 28px; }
+.vw-fd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 48px; height: 100svh; padding: 12px 40px 28px; }
 .vw-fd-m { grid-column: 2; height: 100%; aspect-ratio: 9 / 16; } .vw-fd-m .vw-t { height: 100%; }
 .vw-fd-c { display: grid; gap: 10px; justify-items: start; max-width: 300px; } .vw-fd-c b { font: 500 clamp(22px, 2vw, 30px)/1.15 var(--font); letter-spacing: -.02em; } .vw-fd-c small { font-size: 13.5px; color: var(--label); } .vw-fd-c .vw-go { margin-top: 8px; }
 /* 04 spotlight */
@@ -5926,7 +5926,7 @@ html .page.vw-page { padding: 0; background: var(--page); }
 .vw-sp-r .vw-t { aspect-ratio: 9 / 16; } .vw-sp-r .vw-t.cur { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* 05 theatre */
 .vwp-theatre { background: #0b0b0b !important; } .vwp-theatre .vw-h { background: rgba(11,11,11,.8); color: #f2f2f2; --ink: #f2f2f2; --page: #0b0b0b; --label: #8c8c8c; --body: #cfcfcf; }
-.vw-th { position: relative; height: calc(100svh - 64px); overflow: hidden; outline: none; color: #f2f2f2; }
+.vw-th { position: relative; height: 100svh; overflow: hidden; outline: none; color: #f2f2f2; }
 .vw-th-t .vw-t { position: absolute; left: 50%; top: 46%; height: 74%; width: auto; aspect-ratio: 9 / 16; transform: translate(-50%, -50%); transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s; }
 .vw-th-c { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; text-align: center; --ink: #f2f2f2; --label: #8c8c8c; }
 .vw-th-c b { font: 500 20px/1.2 var(--font); } .vw-th-c small { font-size: 13px; color: #9a9a9a; }
@@ -5968,54 +5968,50 @@ html .page.vw-page { padding: 0; background: var(--page); }
 .vw-pl-x:hover, .vw-pl-a:hover { background: rgba(255,255,255,.2); } .vw-pl svg { width: 18px; height: 18px; }
 @media (max-width: 760px) { .vw-h { grid-template-columns: 1fr auto; height: auto; padding: 10px 12px; row-gap: 8px; } .vw-f { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; } .vw-fd { grid-template-columns: 1fr; padding: 10px; } .vw-fd-m { grid-column: 1; height: 72%; justify-self: center; } .vw-sp, .vw-ix { grid-template-columns: 1fr; } .vw-sp-l, .vw-ix-r { position: static; height: 70svh; } }
 
-/* ---------- Explore: film and full-screen layouts ---------- */
-.vw-fs { position: relative; height: calc(100svh - 64px); overflow: hidden; }
+/* ---------- Explore inside the prototype: floating filter tab, corner button, full-screen layouts ---------- */
+html.vws-on .hset { display: grid; }
+.vw-ffw { position: sticky; top: 18px; z-index: 30; height: 0; display: flex; align-items: flex-start; justify-content: center; pointer-events: none; }
+.vw-ff { pointer-events: auto; display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--page) 78%, transparent); backdrop-filter: var(--blur, blur(18px)); -webkit-backdrop-filter: var(--blur, blur(18px)); box-shadow: 0 6px 24px rgba(0,0,0,.16);
+  transition: opacity .35s var(--ease), transform .45s var(--ease); }
+.vw-ff.away { opacity: 0; transform: translateY(-14px) scale(.97); pointer-events: none; }
+.vw-ff button { display: flex; align-items: baseline; gap: 7px; height: 36px; padding: 0 16px; border-radius: 999px; font: 500 13.5px/36px var(--font); color: var(--body); transition: background .25s, color .25s; }
+.vw-ff button small { font-size: 11px; color: var(--label); } .vw-ff button:not([aria-pressed="true"]):hover { color: var(--ink); }
+.vw-ff button[aria-pressed="true"] { background: var(--ink); color: var(--page); } .vw-ff button[aria-pressed="true"] small { color: color-mix(in srgb, var(--page) 65%, transparent); }
+.vwp-theatre .vw-ff, .vwp-grow .vw-ff { --ink: #f2f2f2; --page: #121212; --label: #8c8c8c; --body: #cfcfcf; background: rgba(24,24,24,.6); }
 .vw-pg { height: 2px; background: color-mix(in srgb, currentColor 18%, transparent); overflow: hidden; } .vw-pg i { display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s linear; }
-.vw-fa { position: absolute; z-index: 5; top: 50%; left: 20px; width: 48px; height: 48px; display: grid; place-items: center; transform: translateY(-50%); background: rgba(0,0,0,.35); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .25s; } .vw-fa.nx { left: auto; right: 20px; } .vw-fa:hover { background: rgba(0,0,0,.6); } .vw-fa svg { width: 18px; height: 18px; }
-.vw-sf { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); cursor: pointer; background: #111; color: #fff; } .vw-sf.in { opacity: 1; }
-.vw-sf video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.vw-sf::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.6)); opacity: 0; transition: opacity .35s; pointer-events: none; }
-.vw-sf:hover .vw-c { opacity: 1; transform: none; } .vw-sf:hover::after { opacity: 1; }
-.vw-sf video, .vw-cn-m video, .vw-st-m video { animation: vwIn .7s var(--ease) both; } @keyframes vwIn { from { opacity: 0; } }
-/* 11 cinema */
-.vwp-cinema, .vwp-stories { background: #0b0b0b !important; } .vwp-cinema .vw-h, .vwp-stories .vw-h { background: rgba(11,11,11,.8); color: #f2f2f2; --ink: #f2f2f2; --page: #0b0b0b; --label: #8c8c8c; --body: #cfcfcf; }
-.vw-cn { background: #000; color: #f2f2f2; --ink: #f2f2f2; --label: #9a9a9a; }
-.vw-cn-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(40px) brightness(.45) saturate(1.2); transition: opacity .6s; }
-.vw-cn-m { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 9 / 16; cursor: zoom-in; } .vw-cn-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vw-cn-c { position: absolute; z-index: 4; left: 40px; bottom: 44px; display: grid; gap: 8px; justify-items: start; max-width: min(320px, calc(50% - 40px - 26svh)); } .vw-cn-c b { font: 500 clamp(22px, 2vw, 30px)/1.15 var(--font); letter-spacing: -.02em; } .vw-cn-c small { font-size: 13.5px; color: #a8a8a8; }
-.vw-cn > .vw-pg { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; }
-/* 12 stories */
-.vw-st { display: grid; grid-template-columns: 260px auto minmax(0, 1fr); gap: 32px; padding: 12px 24px 20px; color: #f2f2f2; --ink: #f2f2f2; --label: #8c8c8c; }
-.vw-st-g { display: grid; align-content: start; gap: 4px; overflow-y: auto; scrollbar-width: none; } .vw-st-g::-webkit-scrollbar { display: none; }
-.vw-st-g button { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px; text-align: left; opacity: .55; transition: opacity .25s, background .25s; } .vw-st-g button:hover { opacity: .85; } .vw-st-g button.on { opacity: 1; background: rgba(255,255,255,.08); }
-.vw-st-g img { width: 44px; height: 56px; object-fit: cover; } .vw-st-g span { display: grid; gap: 3px; } .vw-st-g b { font: 500 14px/1.2 var(--font); } .vw-st-g small { font-size: 11.5px; color: #8c8c8c; }
-.vw-st-s { position: relative; height: 100%; aspect-ratio: 9 / 16; background: #111; overflow: hidden; }
-.vw-st-m, .vw-st-m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vw-st-b { position: absolute; z-index: 3; left: 10px; right: 10px; top: 10px; display: flex; gap: 4px; } .vw-st-b i { flex: 1; height: 2px; background: rgba(255,255,255,.3); overflow: hidden; } .vw-st-b b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .25s linear; } .vw-st-b i.done b { transform: none; }
-.vw-st-z { position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 35%; cursor: w-resize; } .vw-st-z.nx { left: auto; right: 0; width: 65%; cursor: e-resize; }
-.vw-st-o { position: absolute; z-index: 3; right: 10px; top: 22px; width: 36px; height: 36px; display: grid; place-items: center; background: rgba(0,0,0,.35); color: #fff; } .vw-st-o svg { width: 15px; height: 15px; }
-.vw-st-c { align-self: end; display: grid; gap: 8px; justify-items: start; max-width: 320px; padding-bottom: 8px; } .vw-st-c b { font: 500 clamp(22px, 2vw, 30px)/1.15 var(--font); letter-spacing: -.02em; } .vw-st-c small { font-size: 13.5px; color: #a8a8a8; }
-/* 13 triptych */
-.vw-tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--page); }
-.vw-tr-p { position: relative; overflow: hidden; background: #111; }
-/* 14 film strip */
-.vw-sr { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.vw-sr-r { display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; } .vw-sr-r::-webkit-scrollbar { display: none; }
+.vw-fs { position: relative; height: 100svh; overflow: hidden; }
+/* wall: edge to edge, nothing else on the screen */
+.vwb-wall .vw-wall { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
+/* film strip: the strip fills the screen, the count floats over it */
+.vw-sr-r { display: flex; gap: 2px; height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; } .vw-sr-r::-webkit-scrollbar { display: none; }
 .vw-sr-r .vw-t { flex: none; width: auto; height: 100%; aspect-ratio: 9 / 16; }
-.vw-sr-n { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; height: 44px; padding: 0 20px; color: var(--ink); } .vw-sr-n .vw-k { font-variant-numeric: tabular-nums; }
-/* 15 screen wall */
-.vw-sw { display: grid; gap: 2px; background: var(--page); } .vw-sw-c { position: relative; overflow: hidden; background: #111; }
-.vw-sw .vw-c { left: 10px; right: 10px; bottom: 8px; } .vw-sw .vw-c b { font-size: 12.5px; }
-/* 16 grow */
-.vw-gr-s { height: 190svh; }
-.vw-gr-st { position: sticky; top: 64px; height: calc(100svh - 64px); overflow: hidden; }
-.vw-gr-f { position: absolute; inset: 0; background: #111; cursor: zoom-in; clip-path: inset(calc((1 - var(--g, 0)) * 16%) calc((1 - var(--g, 0)) * 41%)); will-change: clip-path; }
-.vw-gr-f > img, .vw-gr-f > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .vw-gr-f > video { opacity: 0; transition: opacity .5s; } .vw-gr-f.on > video { opacity: 1; }
-.vw-gr-f > :is(img, video) { transform: scale(calc(1.25 - var(--g, 0) * .25)); }
-.vw-gr-c { position: absolute; z-index: 2; left: 40px; bottom: 40px; display: grid; gap: 8px; justify-items: start; max-width: 340px; color: #fff; --ink: #fff; --label: rgba(255,255,255,.75); opacity: calc((var(--g, 0) - .7) * 3.4); text-shadow: 0 1px 20px rgba(0,0,0,.35); }
-.vw-gr-c b { font: 500 clamp(24px, 2.4vw, 36px)/1.1 var(--font); letter-spacing: -.02em; } .vw-gr-c small { font-size: 14px; color: rgba(255,255,255,.85); }
-/* the layouts sheet in two parts */
-.vw-sheet2 h3 { margin-top: 20px; }
+.vw-sr-n { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; color: #fff; pointer-events: none; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+.vw-sr-n .vw-k { color: #fff; font-variant-numeric: tabular-nums; }
+/* grow: full screen, dark and quiet */
+.vwp-grow { background: #050505 !important; color: #f2f2f2; }
+.vw-gr { position: relative; --ink: #f2f2f2; --label: #8a8a8a; }
+.vw-gr-p { position: fixed; z-index: 6; right: 22px; top: 50%; width: 1px; height: 32vh; transform: translateY(-50%); background: rgba(255,255,255,.14); }
+.vw-gr-p i { display: block; height: 100%; background: #fff; transform: scaleY(0); transform-origin: top; }
+.vw-gr-s { height: 210svh; }
+.vw-gr-st { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #050505;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 72px 72px; background-position: center; }
+.vw-gr-n { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(calc(1 + var(--g, 0) * .25)); font: 200 min(42vw, 62svh)/1 var(--font); letter-spacing: -.06em; color: rgba(255,255,255,.07); opacity: calc(1 - var(--g, 0) * 1.4); font-variant-numeric: tabular-nums; pointer-events: none; }
+.vw-gr-f { position: absolute; inset: 0; background: #0c0c0c; cursor: zoom-in; will-change: clip-path;
+  clip-path: inset(calc((1 - var(--g, 0)) * 24%) calc((1 - var(--g, 0)) * 39%)); }
+.vw-gr-f > img, .vw-gr-f > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.35 - var(--g, 0) * .35)); filter: brightness(calc(.55 + var(--g, 0) * .45)) saturate(calc(.4 + var(--g, 0) * .6)); }
+.vw-gr-f > video { opacity: 0; transition: opacity .6s; } .vw-gr-f.on > video { opacity: 1; }
+.vw-gr-f::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 22%, transparent 55%, rgba(0,0,0,.6)); opacity: var(--g, 0); pointer-events: none; }
+/* four thin corner marks hold the small window and fade as it opens */
+.vw-gr-k { position: absolute; inset: calc((1 - var(--g, 0)) * 24% - 14px) calc((1 - var(--g, 0)) * 39% - 14px); opacity: calc(1 - var(--g, 0) * 2.2); pointer-events: none; --c: rgba(255,255,255,.75);
+  background: linear-gradient(var(--c), var(--c)) 0 0 / 18px 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px 18px, linear-gradient(var(--c), var(--c)) 100% 0 / 18px 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px 18px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 18px 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px 18px, linear-gradient(var(--c), var(--c)) 100% 100% / 18px 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px 18px; background-repeat: no-repeat; }
+.vw-gr-h { position: absolute; z-index: 3; left: 40px; right: 56px; top: 30px; display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; pointer-events: none; }
+.vw-gr-c { position: absolute; z-index: 3; left: 40px; bottom: 44px; display: grid; gap: 10px; justify-items: start; max-width: min(620px, 60vw); color: #fff;
+  opacity: clamp(0, calc((var(--g, 0) - .72) * 4), 1); transform: translateY(calc((1 - var(--g, 0)) * 40px)); }
+.vw-gr-c .vw-k { color: rgba(255,255,255,.7); letter-spacing: .22em; }
+.vw-gr-c b { font: 300 clamp(34px, 4.6vw, 72px)/1 var(--font); letter-spacing: -.035em; }
+.vw-gr-c .vw-go { color: #fff; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .vw-ff { transition: none; } }
 
 </style>
 </head>
@@ -8176,7 +8172,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   NAV_OFF.on = true;
   { const b = $("#burger"); if (b) { b.innerHTML = window.CS_MARK || ""; b.setAttribute("aria-label", "Show menu"); b.title = "Show menu"; } }
   const hsetBtn = () => { let b = $("#hset"); if (!b) { b = document.createElement("button"); b.id = "hset"; b.type = "button"; b.className = "hset";
-      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => { const n = parse().name; n === "people" ? peopleSheet() : ["production", "office", "place"].includes(n) ? sxSheet() : homeSheet(); }); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
+      b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => { const n = parse().name; n === "people" ? peopleSheet() : n === "explore" ? vwSheet() : ["production", "office", "place"].includes(n) ? sxSheet() : homeSheet(); }); } root.classList.toggle("pset-on", parse().name === "people"); return b; };
   function homeSheet() {
     const v = curHome(), all = LAYOUTS.prodHome, main = all.filter((x) => !x[3]), fams = [...new Set(all.map((x) => x[3]).filter(Boolean))];
     const lo = ([k, nm, d]) => `<button type="button" class="lo${k === v ? " on" : ""}" data-hl="${k}" aria-pressed="${k === v}"><b>${esc(nm)}</b><small>${esc(d || "")}</small></button>`;
@@ -9813,77 +9809,57 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     addEventListener("keydown", key, true); document.body.append(w); show(); requestAnimationFrame(() => w.classList.add("in")); }
 
   /* ---------- the page ---------- */
+  /* the layouts sheet, from the round button bottom right, as on the other pages */
+  function vwSheet() { const vi = Math.max(0, VWL.findIndex((x) => x[0] === S.L.vw));
+    sheet({ title: "Explore", body: `<section class="hs-g"><h3>Layout</h3><div class="los">${VWL.map(([k, nm, d], i) => `<button type="button" class="lo${i === vi ? " on" : ""}" data-vwl="${i}" aria-pressed="${i === vi}"><b>${pad2(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`).join("")}</div></section>`
+        + `<section class="hs-g"><h3>Display</h3><button type="button" class="hs-sw${!NAV_OFF.on ? " on" : ""}" data-hs="nav" aria-pressed="${!NAV_OFF.on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button></section>`,
+      onClick: (e) => { const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.vwl) { const k = VWL[+b.dataset.vwl][0]; closeSheet(); if (S.L.vw !== k) { S.L.vw = k; save(); route(); } return; }
+        if (b.dataset.hs === "nav") { NAV_OFF.on = !NAV_OFF.on; navMode(); renderNav(parse()); b.classList.toggle("on", !NAV_OFF.on); b.setAttribute("aria-pressed", !NAV_OFF.on); } } }); }
+  const vwsOn = () => root.classList.toggle("vws-on", parse().name === "explore");
+  addEventListener("hashchange", () => requestAnimationFrame(vwsOn)); requestAnimationFrame(vwsOn);
+
+  /* ---------- the page ---------- */
   P.explore = () => { const f = VWK.some((x) => x[0] === S.L.vwf) ? S.L.vwf : "all", vi = Math.max(0, VWL.findIndex((x) => x[0] === S.L.vw)), V = VWL[vi], L = vwAll()[f];
-    const pg = page(`<header class="vw-h"><div class="vw-h-l"><button type="button" class="vw-home" data-go="#/collection" aria-label="Product" title="Product">${window.CS_MARK}</button><b>Explore</b><small>Films</small></div>
-        <nav class="vw-f" aria-label="Show films from">${VWK.map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav>
-        <div class="vw-v"><button type="button" class="vw-va" data-vwp="-1" aria-label="Previous layout">${ico("l")}</button><button type="button" class="vw-vn" data-vwsheet title="All layouts"><small>Layout ${pad2(vi + 1)} / ${pad2(VWL.length)}</small><b>${V[1]}</b></button><button type="button" class="vw-va" data-vwp="1" aria-label="Next layout">${ico("r")}</button></div></header>
+    const pg = page(`<div class="vw-ffw"><nav class="vw-ff" aria-label="Show films from">${VWK.map(([k, l]) => `<button type="button" data-vwf="${k}" aria-pressed="${k === f}">${l}<small>${vwAll()[k].length}</small></button>`).join("")}</nav></div>
       <div class="vw-b vwb-${V[0]}">${L.length ? V[3](L) : `<p class="vw-none">No films here yet.</p>`}</div>`, "vw-page vwp-" + V[0]);
-    const setV = (n) => { S.L.vw = VWL[(n + VWL.length) % VWL.length][0]; save(); route(); };
     pg.addEventListener("click", (e) => {
-      const fb = e.target.closest("[data-vwf]"); if (fb) { S.L.vwf = fb.dataset.vwf; save(); route(); return; }
-      const p = e.target.closest("[data-vwp]"); if (p) return setV(vi + +p.dataset.vwp);
-      if (e.target.closest("[data-vwsheet]")) return sheet({ title: "Explore layouts", body: [["Walls", 0, 10], ["Film and full screen", 10, VWL.length]].map(([h, a, z]) => `<section class="hs-g vw-sheet2"><h3>${h}</h3><div class="los">${VWL.slice(a, z).map(([k, nm, d], j) => { const i = a + j; return `<button type="button" class="lo${i === vi ? " on" : ""}" data-vwl="${i}" aria-pressed="${i === vi}"><b>${pad2(i + 1)} · ${esc(nm)}</b><small>${esc(d)}</small></button>`; }).join("")}</div></section>`).join(""),
-        onClick: (ev) => { const b = ev.target.closest("[data-vwl]"); if (b) { closeSheet(); setV(+b.dataset.vwl); } } });
+      const fb = e.target.closest("[data-vwf]"); if (fb) { if (S.L.vwf !== fb.dataset.vwf) { S.L.vwf = fb.dataset.vwf; save(); route(); } return; }
       const o = e.target.closest("[data-vwo]"); if (o) return vwOpen(L, +o.dataset.vwo);
       const t = e.target.closest(".vw-t"); if (t && !e.target.closest("[data-go]")) { if (performance.now() - (pg._drag || 0) < 200) return; if (pg._vwPick && pg._vwPick(+t.dataset.i)) return; vwOpen(L, +t.dataset.i); } });
     pg._keys = (e) => { if (pg._keys2) pg._keys2(e); };
+    /* the filter tab slips away while you scroll and comes back once you stop */
+    const ff = $(".vw-ff", pg); let tm = 0;
+    const moving = () => { if (!pg.isConnected) { removeEventListener("scroll", moving, true); removeEventListener("wheel", moving, true); return; }
+      ff.classList.add("away"); clearTimeout(tm); tm = setTimeout(() => ff.classList.remove("away"), 700); };
+    addEventListener("scroll", moving, { capture: true, passive: true }); addEventListener("wheel", moving, { capture: true, passive: true });
     requestAnimationFrame(() => { if (V[4]) V[4](pg, L); vwAuto(pg); });
     return pg; };
 
-  /* =================== Explore: six film and full-screen layouts ===================
-     Each fills the screen under the bar; films play with sound off, one after another or all together. */
-  const vwCap = (x, i, L) => `<span class="vw-k">${vwKind[x.k]} · ${pad2(i + 1)} / ${pad2(L.length)}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button>`;
-  const vwFilm = (x, loop = true) => `<video muted playsinline autoplay${loop ? " loop" : ""} preload="auto" poster="${x.poster}" src="${x.src}"></video>`;
-  const vwTick = (pg, fn, ms) => { const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (!document.hidden) fn(); }, ms); };
-  const vwArrows = () => `<button type="button" class="vw-fa" data-fd="-1" aria-label="Previous">${ico("l")}</button><button type="button" class="vw-fa nx" data-fd="1" aria-label="Next">${ico("r")}</button>`;
-  const vwOnArrows = (box, f) => box.addEventListener("click", (e) => { const a = e.target.closest("[data-fd]"); if (a) { e.stopPropagation(); f(+a.dataset.fd); } });
-  const vwGroups = (L) => { const G = []; L.forEach((x, i) => { let g = G.find((y) => y.t === x.grp); if (!g) G.push(g = { t: x.grp, k: x.k, L: [] }); g.L.push([x, i]); }); return G; };
-  /* a panel that cross-fades from the film it shows to the next */
-  const vwSwap = (p, L, i) => { const j = ((i % L.length) + L.length) % L.length, x = L[j], el = document.createElement("div"); el.className = "vw-sf"; el.dataset.vwo = j;
-    el.innerHTML = vwFilm(x) + `<span class="vw-c"><small>${esc(x.sub)}</small><b>${esc(x.t)}</b></span>`; p.append(el);
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in"))); const old = [...p.children].filter((c) => c !== el); setTimeout(() => old.forEach((o) => o.remove()), 1000); };
-
+  /* =================== Explore: Film strip and Grow, and the six layouts kept =================== */
   VWL.push(
-    ["cinema", "Cinema", "One film at a time, filling the screen; each plays through, then the next begins", () => `<div class="vw-fs vw-cn"><img class="vw-cn-bg" alt=""><div class="vw-cn-m" data-vwo="0"></div><div class="vw-cn-c"></div><div class="vw-pg"><i></i></div>${vwArrows()}</div>`, (pg, L) => {
-      const box = $(".vw-cn", pg), bg = $(".vw-cn-bg", pg), m = $(".vw-cn-m", pg), c = $(".vw-cn-c", pg), bar = $(".vw-pg i", box); let k = 0;
-      const show = (n) => { k = (n + L.length) % L.length; const x = L[k]; bg.src = x.poster; m.dataset.vwo = k; m.innerHTML = vwFilm(x, L.length < 2); c.innerHTML = vwCap(x, k, L); bar.style.transform = "scaleX(0)";
-        const v = $("video", m); v.addEventListener("ended", () => show(k + 1)); v.addEventListener("timeupdate", () => { bar.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); };
-      vwOnArrows(box, (d) => show(k + d)); pg._keys2 = (e) => { if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1); }; show(0); }],
-    ["stories", "Stories", "The films told as stories, one for each category or topic; each film plays through, tap either side to step", (L) => { const G = vwGroups(L);
-      return `<div class="vw-fs vw-st"><nav class="vw-st-g" aria-label="Stories">${G.map((g, j) => `<button type="button" data-stg="${j}"><img src="${g.L[0][0].poster}" alt="" loading="lazy"><span><b>${esc(g.t)}</b><small>${g.L.length} film${g.L.length === 1 ? "" : "s"}</small></span></button>`).join("")}</nav>
-        <div class="vw-st-s"><div class="vw-st-b"></div><div class="vw-st-m"></div><button type="button" class="vw-st-z" data-fd="-1" aria-label="Previous film"></button><button type="button" class="vw-st-z nx" data-fd="1" aria-label="Next film"></button><button type="button" class="vw-st-o" data-vwo="0" aria-label="Full screen">${ico("fit")}</button></div><div class="vw-st-c"></div></div>`; }, (pg, L) => {
-      const G = vwGroups(L), box = $(".vw-st", pg), bars = $(".vw-st-b", pg), m = $(".vw-st-m", pg), c = $(".vw-st-c", pg), o = $(".vw-st-o", pg), GB = $$("[data-stg]", pg); let g = 0, f = 0;
-      const show = (gi, fi) => { g = (gi + G.length) % G.length; const S = G[g].L; f = Math.max(0, Math.min(S.length - 1, fi)); const [x, i] = S[f];
-        bars.innerHTML = S.map((_, j) => `<i class="${j < f ? "done" : ""}"><b></b></i>`).join(""); o.dataset.vwo = i;
-        m.innerHTML = vwFilm(x, false); c.innerHTML = `<span class="vw-k">${esc(G[g].t)} · ${f + 1} of ${S.length}</span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button>`;
-        GB.forEach((b, j) => b.classList.toggle("on", j === g)); GB[g].scrollIntoView({ block: "nearest" });
-        const v = $("video", m), cur = $$("b", bars)[f]; v.addEventListener("ended", () => step(1)); v.addEventListener("timeupdate", () => { cur.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; }); };
-      const step = (d) => { const S = G[g].L; if (f + d >= S.length) show(g + 1, 0); else if (f + d < 0) show(g - 1, G[(g - 1 + G.length) % G.length].L.length - 1); else show(g, f + d); };
-      vwOnArrows(box, step); GB.forEach((b, j) => b.addEventListener("click", () => show(j, 0)));
-      pg._keys2 = (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowDown") show(g + 1, 0); if (e.key === "ArrowUp") show(g - 1, 0); }; show(0, 0); }],
-    ["triptych", "Triptych", "Three films side by side, filling the screen; every few seconds one panel gives way to the next film", () => `<div class="vw-fs vw-tr"><div class="vw-tr-p"></div><div class="vw-tr-p"></div><div class="vw-tr-p"></div>${vwArrows()}</div>`, (pg, L) => {
-      const box = $(".vw-tr", pg), Pn = $$(".vw-tr-p", pg); let next = 0, turn = 0;
-      const fill = (s) => { next = s; Pn.forEach((p) => vwSwap(p, L, next++)); };
-      vwOnArrows(box, (d) => fill(next - 3 + d * 3)); fill(0);
-      vwTick(pg, () => { if (box.matches(":hover")) return; vwSwap(Pn[turn++ % 3], L, next++); }, 5000);
-      pg._keys2 = (e) => { if (e.key === "ArrowRight") fill(next); if (e.key === "ArrowLeft") fill(next - 6); }; }],
     ["strip", "Film strip", "Every film at full height in one long strip; scroll or drag sideways, the films in view play", (L) => `<div class="vw-fs vw-sr"><div class="vw-sr-r">${L.map((x, i) => vwT(x, i)).join("")}</div><div class="vw-sr-n"><span class="vw-k"></span><div class="vw-pg"><i></i></div></div></div>`, (pg, L) => {
       const r = $(".vw-sr-r", pg), n = $(".vw-sr-n .vw-k", pg), bar = $(".vw-sr-n .vw-pg i", pg); shelfDrag(r);
       r.addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); r.scrollLeft += e.deltaY; } }, { passive: false });
       const upd = () => { bar.style.transform = `scaleX(${r.scrollLeft / Math.max(1, r.scrollWidth - r.clientWidth)})`; const w = $(".vw-t", r)?.offsetWidth || 1; n.textContent = `${pad2(Math.min(L.length, Math.round(r.scrollLeft / w) + 1))} / ${pad2(L.length)}`; };
       r.addEventListener("scroll", upd, { passive: true }); upd();
       pg._keys2 = (e) => { const w = $(".vw-t", r)?.offsetWidth || 300; if (e.key === "ArrowRight") r.scrollBy({ left: w, behavior: "smooth" }); if (e.key === "ArrowLeft") r.scrollBy({ left: -w, behavior: "smooth" }); }; }],
-    ["screen", "Screen wall", "The whole screen filled with films all playing at once; every few seconds one of them changes", () => `<div class="vw-fs vw-sw"></div>`, (pg, L) => {
-      const box = $(".vw-sw", pg), H = box.clientHeight || innerHeight - 64, W = box.clientWidth || innerWidth, rows = H > 1000 ? 3 : 2, cols = Math.max(2, Math.round(W / (H / rows * 9 / 16))), n = Math.min(L.length, rows * cols);
-      box.style.gridTemplateColumns = `repeat(${Math.ceil(n / rows)}, minmax(0, 1fr))`; box.style.gridTemplateRows = `repeat(${Math.min(rows, n)}, minmax(0, 1fr))`;
-      box.innerHTML = Array.from({ length: n }, () => `<div class="vw-sw-c"></div>`).join(""); const C = $$(".vw-sw-c", box); let q = 0; C.forEach((c) => vwSwap(c, L, q++));
-      if (L.length > n) vwTick(pg, () => { const c = C[Math.floor(Math.random() * C.length)]; if (!c.matches(":hover")) vwSwap(c, L, q++); }, 3200); }],
-    ["grow", "Grow", "Scroll down: each film starts as a small frame and grows until it fills the screen", (L) => `<div class="vw-gr">${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st"><div class="vw-gr-f" data-vwo="${i}"><img src="${x.poster}" alt="" loading="lazy">${vwV(x)}</div><div class="vw-gr-c">${vwCap(x, i, L)}</div></div></section>`).join("")}</div>`, (pg) => {
-      const S = $$(".vw-gr-s", pg);
+    /* Grow: a dark, quiet stage. Each film waits as a small framed window over a faint grid, its number large behind it;
+       scrolling opens the window until the film fills the whole screen, then its title comes up. */
+    ["grow", "Grow", "Full screen: scroll and each film opens from a small window until it fills the screen", (L) => `<div class="vw-gr"><div class="vw-gr-p" aria-hidden="true"><i></i></div>${L.map((x, i) => `<section class="vw-gr-s"><div class="vw-gr-st">
+        <span class="vw-gr-n" aria-hidden="true">${pad2(i + 1)}</span>
+        <div class="vw-gr-f" data-vwo="${i}"><img src="${x.poster}" alt="" loading="lazy">${vwV(x)}</div>
+        <span class="vw-gr-k" aria-hidden="true"></span>
+        <div class="vw-gr-h"><span>${vwKind[x.k]}</span><span>${pad2(i + 1)} / ${pad2(L.length)}</span></div>
+        <div class="vw-gr-c"><small class="vw-k">${esc(x.sub)}</small><b>${esc(x.t)}</b><button type="button" class="vw-go" data-go="${x.go}">${esc(x.gol)} ${ico("arrow")}</button></div></div></section>`).join("")}</div>`, (pg, L) => {
+      const S = $$(".vw-gr-s", pg), bar = $(".vw-gr-p i", pg);
       const upd = () => { if (!pg.isConnected) return removeEventListener("scroll", upd, true); const vh = innerHeight;
-        S.forEach((s) => { const r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const st = s.firstElementChild.offsetHeight, p = Math.max(0, Math.min(1, (64 - r.top) / Math.max(1, (r.height - st) * .8))), e = 1 - Math.pow(1 - p, 3);
-          s.style.setProperty("--g", e.toFixed(3)); }); };
+        S.forEach((s) => { const r = s.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return; const st = s.firstElementChild.offsetHeight, p = Math.max(0, Math.min(1, -r.top / Math.max(1, (r.height - st) * .75))), e = 1 - Math.pow(1 - p, 3);
+          s.style.setProperty("--g", e.toFixed(3)); });
+        bar.style.transform = `scaleY(${Math.min(1, pg.scrollTop / Math.max(1, pg.scrollHeight - pg.clientHeight))})`; };
       addEventListener("scroll", upd, { capture: true, passive: true }); upd(); }]);
+  /* the six layouts kept, in this order */
+  { const keep = ["wall", "columns", "feed", "theatre", "strip", "grow"]; const K = keep.map((k) => VWL.find((x) => x[0] === k)); VWL.length = 0; VWL.push(...K); }
 
   /* =================== routing =================== */
   let cur = null;
@@ -9907,7 +9883,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     { const tk = (n) => ["production", "office", "place"].includes(n) ? "sec" : ["people", "person", "team"].includes(n) ? "people" : ["collection", "hub", "set", "product", "saved"].includes(n) ? "product" : n; if (["sec", "people", "product"].includes(tk(r.name)) && tk(route.prev) !== tk(r.name) && !NAV_OFF.on) { NAV_OFF.on = true; navMode(); renderNav(r); } } route.prev = r.name;
     if (PRODUCT_ONLY && !OPEN.includes(r.name)) { history.replaceState(null, "", "#/collection"); r.name = "collection"; r.a = r.b = undefined; }
     if (r.name === "place" && D[r.a]) { S.seen = [r.a, ...(S.seen || []).filter((x) => x !== r.a)].slice(0, 10); save(); }
-    closePop(); root.classList.toggle("ex-mode", r.name === "explore"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
+    closePop(); root.classList.remove("ex-mode"); root.classList.toggle("pdp-mode", r.name === "product"); root.classList.toggle("nav-auto", r.name === "set" || r.name === "hub"); if (r.name !== "set" && r.name !== "hub") root.classList.remove("nav-peek"); const el = P[r.name](r), main = $("#main"); { const ph = $(".ph", el), ch = ph && ph.nextElementSibling; if (ch && ch.classList.contains("chips")) { ch.classList.add("ph-chips"); $(".ph-r", ph).prepend(ch); } } main.textContent = ""; main.append(el); cur = el; renderNav(r);
     document.title = `${({ home: "Home", production: "Production", office: OFFICE.title, place: D[r.a]?.label, people: "People", person: PP[r.a]?.name, collection: "Product", set: setOf(r.a).title, hub: ({ men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" })[r.a], product: PR[r.a]?.name, saved: "Saved", explore: "Explore" })[r.name] || ""} · Istanbul Tekstil`;
   }
   /* how many steps were taken inside the app, so Back never leaves it */

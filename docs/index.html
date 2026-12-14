@@ -6753,7 +6753,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "3", gsp: "4", ghd: "invert", pdp: "studio3", vw: "strip" }, saved: [], team: "all", fill: "fill", names: "show" };
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "strip" }, saved: [], team: "all", fill: "fill", names: "show" };
   /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
@@ -7140,7 +7140,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   if (!S.L.gbg2) { S.L.gbg = "off"; S.L.gbg2 = 1; }
   /* layouts that take a column count (2–8, set from the header) */
   const COLV = ["funi", "fmas"];
-  const GC = () => Math.min(3, Math.max(2, +S.L.gcols || 3));
+  const GC = () => Math.min(8, Math.max(2, +S.L.gcols || 5));
   const mzN = (n) => Math.max(1, Math.round(n / 2));
   const gcVars = (n, m = 4, k = 2) => `--gc:${n};--gcm:${Math.min(n, m)};--gcs:${Math.min(n, k)}`;
   /* earlier choices carry over: the old fixed-count layouts become a layout plus a column count */
@@ -7323,7 +7323,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     if (f.cat && !s.list.some((p) => p.cat === f.cat)) f.cat = null;
     let v = curLayout("prodList", s);
     const isF = (k) => k.startsWith("c/");
-    const right = `<div class="gcol"><button class="ib ib-col" type="button" data-gcol aria-haspopup="true" aria-expanded="false" aria-label="Columns" title="Columns">${ico("cols")}</button><div class="gcol-pop" hidden><span class="gcol-h">Columns<em>${GC()}</em></span><small class="gcol-x" hidden></small><input type="range" min="2" max="3" step="1" value="${GC()}" aria-label="Columns"><span class="gcol-t">${[2, 3].map((x) => `<i>${x}</i>`).join("")}</span></div></div><button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
+    const right = `<div class="gcol"><button class="ib ib-col" type="button" data-gcol aria-haspopup="true" aria-expanded="false" aria-label="Columns" title="Columns">${ico("cols")}</button><div class="gcol-pop" hidden><span class="gcol-h">Columns<em>${GC()}</em></span><small class="gcol-x" hidden></small><input type="range" min="2" max="8" step="1" value="${GC()}" aria-label="Columns"><span class="gcol-t">${[2, 3, 4, 5, 6, 7, 8].map((x) => `<i>${x}</i>`).join("")}</span></div></div><button class="ib ib-lay" type="button" data-sheet="layout" aria-label="Layout" title="Layout">${ico("layout")}</button><button class="ib ib-flt" type="button" data-sheet="filter" aria-label="Filter" title="Filter">${ico("sliders")}<i class="ib-n" hidden></i></button>`;
     const pg = page(`<header class="ph gph"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${ttlBtn(s.title, hubOfSet(s), "#/set/" + s.id)}</h1><div class="ph-r">${right}</div></header><div class="gtop"><div class="gact"></div></div><div class="gbody"></div><button type="button" class="gnav gnav-menu gnav-fab" data-gmenu aria-label="Menu" title="Menu"><i></i><i></i></button>`, "gpage" + (isF(v) ? " fp" : "") + (S.L.ghd === "invert" ? " gh-inv" : "") + (S.L.gsp ? " gsp gsp-" + S.L.gsp : "") + (S.L.gbg === "off" ? " gbg-off" : ""));
     pg._setId = s.id;
     const body = $(".gbody", pg), hd = $(".gph", pg);
@@ -7361,7 +7361,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const cw = $(".gcol", pg), cb = $(".ib-col", pg), cp = $(".gcol-pop", pg), cr = $("input", cp);
     pg.append(cp);
     const colOpen = (on) => { if (on) { const r = cb.getBoundingClientRect(); cp.style.top = (r.bottom + 10) + "px"; cp.style.right = Math.max(8, innerWidth - r.right) + "px"; } cp.hidden = !on; cb.setAttribute("aria-expanded", on); cw.classList.toggle("on", on); if (on) cr.focus({ preventScroll: true }); };
-    const setCols = (n) => { S.L.gcols = String(n); cb.title = `Columns: ${n}`; $(".gcol-h em", cp).textContent = n; cr.style.setProperty("--p", ((n - 2) / 1 * 100) + "%");
+    const setCols = (n) => { S.L.gcols = String(n); cb.title = `Columns: ${n}`; $(".gcol-h em", cp).textContent = n; cr.style.setProperty("--p", ((n - 2) / 6 * 100) + "%");
       $$(".gcol-t i", cp).forEach((x) => x.classList.toggle("on", +x.textContent === n));
       const g = $(".gx", body); if (!g) return;
       if (v === "mas" || v === "fmas") { g.dataset.gc = n; delete g.dataset.n; pinLay(body); }

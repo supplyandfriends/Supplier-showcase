@@ -219,7 +219,7 @@ Only kept variants are listed. **Default** is the one a visit opens with.
 | Collections | Bento, full screen (default) · Bento, framed · Index · Mosaic · Sample cards |
 
 ### Product listing (5)
-Framed grid (default, 3 columns max, 4px) · Mosaic · Atelier · Stage · Runway.
+Framed grid (default, 5 columns, 4px) · Mosaic · Atelier · Stage · Runway.
 Framed grid for browsing and comparing; Mosaic to show close-ups; Atelier, Stage and Runway for a
 short, chosen set only.
 
@@ -255,4 +255,3 @@ Film strip (default) · Wall (3 × 2) · Gliding columns · Feed · Theatre.
 - [ ] Films 9 : 16, portraits 4 : 5, places landscape.
 - [ ] Shadow only on things that float.
 - [ ] The variant is in §9's kept list.
-- [ ] Product grids: 3 columns max (2 or 3).

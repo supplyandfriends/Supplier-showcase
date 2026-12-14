@@ -39,7 +39,7 @@ USE = {
  "pe-fztm": ("Showing who works in which team, as cards.", "One-team suppliers."),
  "pe-sheet": ("Many people, small photos: a contact sheet.", ""),
  # listing
- "pl-funi": ("Default. Browsing and comparing: every garment on a frame, one size, 5 across, 4px apart.", ""),
+ "pl-funi": ("Default. Browsing and comparing: every garment on a frame, one size, 3 across at most, 4px apart.", ""),
  "pl-mosaic": ("Showing make and finish: each garment large with three close-ups.", "Styles without close-ups (crops only)."),
  "pl-c_v10": ("A short, chosen set, one per screen with a fabric magnifier.", "The whole catalogue."),
  "pl-c_v01": ("A chosen set presented on a lit stage that slides sideways.", "The whole catalogue."),

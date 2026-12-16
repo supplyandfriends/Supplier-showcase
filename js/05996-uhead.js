@@ -26,8 +26,10 @@
     const meta = [...hd.querySelectorAll("h1 small")].map((x) => x.textContent.trim()).filter(Boolean).join(" ");
     const keep = [...(hd.querySelector(".ph-r") || document.createElement("div")).childNodes].filter((x) => !(x.matches && x.matches(".pf-back")));
     hd.dataset.uh = 1; hd.classList.add("uh"); hd.innerHTML = `<button type="button" class="uh-b" data-gback aria-label="Back" title="Back">${ico("back")}</button>
-      <div class="uh-t">${info.k ? `<small>${esc(info.k)}</small>` : ""}<h1>${esc(info.t)}</h1></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
-    const R = $(".uh-r", hd); keep.forEach((x) => R.append(x)); uhEdge(hd, pg);
+      <div class="uh-t"><h1>${esc(info.t)}</h1></div><div class="uh-mid"></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
+    const R = $(".uh-r", hd); keep.forEach((x) => R.append(x));
+    /* the page's tabs (the topics, for instance) sit in the header row, centred */
+    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs); uhEdge(hd, pg);
     /* again once the page has settled its own padding */
     requestAnimationFrame(() => uhEdge(hd, pg)); setTimeout(() => uhEdge(hd, pg), 300); }
   /* every header runs from the left edge of the page area to its right edge, whatever padding the page has,

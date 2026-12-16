@@ -385,3 +385,15 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
 }
 @media (min-width: 761px) { html #main header.ph.uh .uh-t h1 { font-size: 22px !important; line-height: 1.15 !important; height: auto !important; width: auto !important; }
   html #main header.ph.uh .uh-t small { font-size: 11px !important; } }
+/* header, simpler: a plain back arrow, the title alone and smaller, the tabs on the same row, a hairline under it all */
+@media (min-width: 761px) {
+  html #main header.ph.uh { grid-template-columns: 28px auto minmax(0, 1fr) auto !important; gap: 12px !important; height: 64px !important; min-height: 64px !important;
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent) !important; }
+  html #main .ov-wrap header.ph.uh { box-shadow: none !important; }
+  html #main header.ph.uh .uh-b { width: 28px; height: 28px; background: none !important; border-radius: 0; margin-left: -4px; }
+  html #main header.ph.uh .uh-b:hover { opacity: .6; transform: translateX(-2px); }
+  html #main header.ph.uh .uh-t h1 { font-size: 16px !important; font-weight: 500 !important; letter-spacing: -.01em !important; }
+  html #main header.ph.uh .uh-mid { min-width: 0; display: flex; justify-content: center; }
+  html #main header.ph.uh .uh-mid .mx-chips { padding: 0 !important; margin: 0 !important; flex-wrap: nowrap !important; overflow-x: auto; justify-content: center; }
+  html #main header.ph.uh .uh-mid .mx-chips button { padding: 6px 12px; font-size: 12.5px; }
+}

@@ -6902,6 +6902,18 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
 }
 @media (min-width: 761px) { html #main header.ph.uh .uh-t h1 { font-size: 22px !important; line-height: 1.15 !important; height: auto !important; width: auto !important; }
   html #main header.ph.uh .uh-t small { font-size: 11px !important; } }
+/* header, simpler: a plain back arrow, the title alone and smaller, the tabs on the same row, a hairline under it all */
+@media (min-width: 761px) {
+  html #main header.ph.uh { grid-template-columns: 28px auto minmax(0, 1fr) auto !important; gap: 12px !important; height: 64px !important; min-height: 64px !important;
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent) !important; }
+  html #main .ov-wrap header.ph.uh { box-shadow: none !important; }
+  html #main header.ph.uh .uh-b { width: 28px; height: 28px; background: none !important; border-radius: 0; margin-left: -4px; }
+  html #main header.ph.uh .uh-b:hover { opacity: .6; transform: translateX(-2px); }
+  html #main header.ph.uh .uh-t h1 { font-size: 16px !important; font-weight: 500 !important; letter-spacing: -.01em !important; }
+  html #main header.ph.uh .uh-mid { min-width: 0; display: flex; justify-content: center; }
+  html #main header.ph.uh .uh-mid .mx-chips { padding: 0 !important; margin: 0 !important; flex-wrap: nowrap !important; overflow-x: auto; justify-content: center; }
+  html #main header.ph.uh .uh-mid .mx-chips button { padding: 6px 12px; font-size: 12.5px; }
+}
 
 </style>
 </head>
@@ -11306,8 +11318,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const meta = [...hd.querySelectorAll("h1 small")].map((x) => x.textContent.trim()).filter(Boolean).join(" ");
     const keep = [...(hd.querySelector(".ph-r") || document.createElement("div")).childNodes].filter((x) => !(x.matches && x.matches(".pf-back")));
     hd.dataset.uh = 1; hd.classList.add("uh"); hd.innerHTML = `<button type="button" class="uh-b" data-gback aria-label="Back" title="Back">${ico("back")}</button>
-      <div class="uh-t">${info.k ? `<small>${esc(info.k)}</small>` : ""}<h1>${esc(info.t)}</h1></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
-    const R = $(".uh-r", hd); keep.forEach((x) => R.append(x)); uhEdge(hd, pg);
+      <div class="uh-t"><h1>${esc(info.t)}</h1></div><div class="uh-mid"></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
+    const R = $(".uh-r", hd); keep.forEach((x) => R.append(x));
+    /* the page's tabs (the topics, for instance) sit in the header row, centred */
+    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs); uhEdge(hd, pg);
     /* again once the page has settled its own padding */
     requestAnimationFrame(() => uhEdge(hd, pg)); setTimeout(() => uhEdge(hd, pg), 300); }
   /* every header runs from the left edge of the page area to its right edge, whatever padding the page has,

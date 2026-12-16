@@ -9863,7 +9863,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   [["hero", SXH], ["topics", SXT], ["films", SXF]].forEach(([k, B]) => { const nb = SXO[k].map((i) => B[i - 1]); B.length = 0; B.push(...nb); });
   const SXL = { hero: SXH, topics: SXT, films: SXF };
   /* each section opens on its own variants: Production on Film, split, Bento and Feature; Offices on Film, split, peeks, Index and Feature */
-  const SXDEF = { production: { hero: 1, topics: 1, films: 1 }, office: { hero: 2, topics: 2, films: 1 } };
+  const SXDEF = { production: { hero: 1, topics: 1, films: 2 }, office: { hero: 2, topics: 2, films: 1 } };
   let sxCur = "production";
   const sxGet = (k) => { const d = (SXDEF[sxCur] || SXDEF.production)[k] || 1, n = +(((S.L.sx3 || {})[sxCur] || {})[k] || d); return n >= 1 && n <= SXL[k].length ? n : d; };
   const sxSet = (k, n) => { const N = SXL[k].length, all = S.L.sx3 || {}; S.L.sx3 = { ...all, [sxCur]: { ...(all[sxCur] || {}), [k]: ((n - 1 + N) % N) + 1 } }; save(); route();

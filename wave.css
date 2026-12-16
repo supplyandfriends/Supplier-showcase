@@ -1,33 +1,6 @@
 /* =================== Wave: round of improvements (Dec 16) =================== */
 
-/* ---------- Desktop menu: always there as icons, labels when you point at it, no panel behind it ---------- */
-@media (min-width: 761px) {
-  html[data-skin] .side, html[data-skin] .side:hover, html[data-skin="stream"] .side:has(.s-nb:hover) { background: none !important; box-shadow: none !important; }
-  html:not(.pdp-mode) .side { mix-blend-mode: difference; }
-  html[data-skin] .side, html[data-skin] .side .s-i, html[data-skin] .side .s-brand, html[data-skin] .side .theme-t, html[data-skin] .side .s-nb { color: #fff !important; }
-  html[data-skin] .side .s-i { opacity: .78; transition: opacity .25s, transform .3s var(--ease); }
-  html[data-skin] .side .s-i:hover, html[data-skin] .side .s-i[aria-current="page"] { opacity: 1; }
-  html[data-skin] .side .s-i[aria-current="page"]::before { background: #fff !important; }
-  html[data-skin] .side .s-brand, html[data-skin] .side .s-brand small { color: #fff !important; }
-  html[data-skin] .side .s-i svg { stroke-width: 1.9; }
-  html:not(.nav-off) .gnav-menu { display: none !important; }
-}
-@media (min-width: 761px) { html .app { background: var(--page); } }
-/* full-bleed pages run under the menu; the menu floats over them */
-@media (min-width: 761px) {
-  html[data-rt="home"] .main, html[data-rt="explore"] .main, html[data-rt="collection"] .main, html[data-rt="production"] .main, html[data-rt="office"] .main { left: 0 !important; }
-  html[data-rt="home"] .main > .page, html[data-rt="explore"] .main > .page, html[data-rt="collection"] .main > .page, html[data-rt="production"] .main > .page, html[data-rt="office"] .main > .page { margin-left: 0 !important; left: 0 !important; }
-}
-@media (min-width: 761px) { html[data-skin] .side .cs-mark { color: #fff !important; --mark-ink: #000; } html[data-skin] .side .cs-word { color: #fff !important; } }
-@media (min-width: 761px) {
-  html[data-skin] .side .s-brand, html[data-skin] .side .cs-mark { opacity: 1 !important; }
-  html[data-rt="home"]:not(.pdp-mode):not(:has(.mhp-landing)) .side, html[data-rt="explore"]:not(.pdp-mode) .side, html[data-rt="production"]:not(.pdp-mode) .side, html[data-rt="office"]:not(.pdp-mode) .side { mix-blend-mode: normal; filter: drop-shadow(0 1px 8px rgba(0,0,0,.45)); }
-  html[data-rt="home"]:not(:has(.mhp-landing)) .side .cs-mark, html[data-rt="explore"] .side .cs-mark, html[data-rt="production"] .side .cs-mark, html[data-rt="office"] .side .cs-mark { --mark-ink: #111; }
-}
-/* film pages: the footage darkens a little toward the left edge so the menu reads, with no panel and no edge */
-@media (min-width: 761px) {
-  html[data-rt="home"] .main:not(:has(.mhp-landing))::before, html[data-rt="explore"] .main::before, html[data-rt="production"] .main::before, html[data-rt="office"] .main::before { content: ""; position: absolute; z-index: 25; left: 0; top: 0; bottom: 0; width: 240px; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.14) 45%, rgba(0,0,0,0)); }
-}
+/* Desktop menu: the original panel, shown by default (collapsed to icons, expands as before) */
 
 /* ---------- Drift: a fine weave and soft light moving slowly in the corners; barely there ---------- */
 .drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }

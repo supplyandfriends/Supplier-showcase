@@ -26,7 +26,7 @@
 
   /* 3. the films: five, large, in one row; the rest are in Explore. No two share a picture. */
   const l2Five = () => { const A = L2ALL(), seen = new Set(), out = []; A.forEach((x, i) => { const k = x.t || x.poster || i; if (out.length < 5 && !seen.has(k)) { seen.add(k); out.push(i); } }); return out; };
-  const l2Films = () => l2Sec("l2-dark", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`)}<div class="l2-films5">${l2Five().map((i) => vwT(L2ALL()[i], i)).join("")}</div>`, l2Drift("dk"));
+  const l2Films = () => l2Sec("l2-light l2-films-s", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`)}<div class="l2-films5">${l2Five().map((i) => vwT(L2ALL()[i], i)).join("")}</div>`, l2Drift());
 
   /* 4. under one roof: just the name, on a dark band at the foot of each picture */
   const l2Proc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
@@ -59,6 +59,8 @@
     const tick = () => { raf = 0; const vh = sc.clientHeight;
       S2.forEach((s, i) => { const n = S2[i + 1]; let p = 0; if (n) { const t = n.getBoundingClientRect().top - sc.getBoundingClientRect().top; p = Math.max(0, Math.min(1, (vh - t) / vh)); } s.style.setProperty("--cov", p.toFixed(3)); }); };
     sc.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true, signal: sig });
+    /* up-down scrolling always moves the page, wherever the pointer is (the sideways rows and stacked sections never hold it) */
+    pg.addEventListener("wheel", (e) => { if (e.shiftKey || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); sc.scrollTop += e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? sc.clientHeight : 1); }, { passive: false, signal: sig });
     addEventListener("resize", () => { fit(); tick(); }, { signal: sig });
     $$("img", pg).forEach((im) => { if (!im.complete) im.addEventListener("load", fit, { once: true, signal: sig }); });
     /* things rise into place as they come on screen */

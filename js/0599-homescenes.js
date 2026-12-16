@@ -15,4 +15,4 @@
       pg.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
       D.forEach((b) => b.addEventListener("click", () => { const s = S2[+b.dataset.sci]; if (s) pg.scrollTo({ top: s.offsetTop, behavior: "smooth" }); })); };
     MHL[at] = ["scenes", "Scenes", "Full screen: each part settles into place; the picture behind changes as you scroll and the words drift over it", html, wire]; }
-  { const keep = ["film", "scenes", "mosaic", "landing"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }
+  { const keep = ["film", "landing", "scenes"]; const K = keep.map((k) => MHL.find((x) => x[0] === k)).filter(Boolean); MHL.length = 0; MHL.push(...K); }

@@ -2,7 +2,7 @@
      The layouts, the earlier ones, Shapes and the menu all live in one side sheet that opens from a
      round button in the bottom-right corner. The menu starts tucked away; the cutandsold mark top-left
      brings it back, and the sheet can tuck it away again. */
-  NAV_OFF.on = true;
+  NAV_OFF.on = false; /* the menu shows by default: icons only, wider with labels when you point at it */
   { const b = $("#burger"); if (b) { b.innerHTML = window.CS_MARK || ""; b.setAttribute("aria-label", "Show menu"); b.title = "Show menu"; } }
   const hsetBtn = () => { let b = $("#hset"); if (!b) { b = document.createElement("button"); b.id = "hset"; b.type = "button"; b.className = "hset";
       b.setAttribute("aria-label", "Home layout and display"); b.title = "Layout"; b.innerHTML = ico("sliders"); document.body.append(b); b.addEventListener("click", () => { const n = parse().name; n === "people" ? peopleSheet() : n === "explore" ? vwSheet() : n === "home" ? mhSheet() : ["production", "office", "place"].includes(n) ? sxSheet() : homeSheet(); }); } root.classList.toggle("pset-on", parse().name === "people"); return b; };

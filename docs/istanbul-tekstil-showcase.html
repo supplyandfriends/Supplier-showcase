@@ -11317,7 +11317,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
         tk.forEach((t, k) => { t.classList.toggle("on", k === i); t.classList.toggle("done", k < i); }); }, 6000); }
   }
   function enter(sec) {
-    clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : PRODUCT_ONLY ? "#/collection" : "#/home");
+    clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : "#/home") /* a fresh visit opens on the main home */;
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
     $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); route();
   }

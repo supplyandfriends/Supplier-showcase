@@ -297,3 +297,18 @@ html[data-theme="dark"] .l2-fact { background: #1e1e1e; }
   html[data-skin="stream"] .side { width: 64px; padding-left: 10px; background: var(--page); }
   html[data-skin="stream"] .side:hover, html[data-skin="stream"] .side:has(.s-nb:hover) { width: 300px; background: linear-gradient(90deg, var(--rail-fade) 55%, color-mix(in srgb, var(--rail-fade) 0%, transparent)); }
 }
+
+/* ===== Explore Wall (web): three films a screen; the next three rise in column by column ===== */
+.page.vwp-wall { scroll-snap-type: y proximity; }
+.vw-w3 { display: block; }
+.vw-w3s { --p: 1; height: 100svh; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0; scroll-snap-align: start; overflow: hidden; background: var(--page); }
+.vw-w3s:first-child { --p: 0; }
+.vw-w3s .vw-t { aspect-ratio: auto; height: 100%; will-change: transform;
+  transform: translate3d(0, calc(max(var(--p), 0) * var(--d, 16svh)), 0) scale(calc(1 + min(var(--p), 0) * .06));
+  opacity: calc(1 + min(var(--p), 0) * .55); transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .5s ease; }
+.vw-w3s .vw-t:nth-child(1) { --d: 10svh; }
+.vw-w3s .vw-t:nth-child(2) { --d: 26svh; }
+.vw-w3s .vw-t:nth-child(3) { --d: 42svh; }
+.vw-w3s .vw-c { opacity: 0; transform: translateY(10px); transition: opacity .6s ease .25s, transform .6s ease .25s; }
+.vw-w3s.in .vw-c { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .vw-w3s .vw-t { transform: none; opacity: 1; } }

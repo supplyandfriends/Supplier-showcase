@@ -6770,7 +6770,9 @@ html[data-theme="dark"] .l2-fact { background: #1e1e1e; }
   html.mapp .mlogo .m-word .cs-word, html.mapp .mlogo .m-word * { color: #fff; fill: currentColor; }
   html.mapp.m-sub .mlogo { display: none !important; }
   html.mapp.m-sub .mtop { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; position: fixed; z-index: 71; left: 0; right: 0; top: 0; height: calc(48px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0; background: color-mix(in srgb, var(--page) 94%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--ink); }
-  html.mapp.pdp-mode .mtop { display: none !important; }
+  /* a product on a phone keeps the same top bar, back and title, above it */
+  html.mapp.pdp-mode .mtop { z-index: 1000; background: var(--page); }
+  html.mapp.pdp-mode .ov-wrap { top: calc(48px + env(safe-area-inset-top)) !important; }
   .mt-back { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); } .mt-back svg { width: 20px; height: 20px; }
   .mt-t { text-align: center; font: 500 15px/1.2 var(--font); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html.mapp.m-sub .main { top: calc(48px + env(safe-area-inset-top)) !important; }
@@ -6867,6 +6869,39 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
 .hv-lb2 .hv-lb-b { grid-template-columns: clamp(160px, 13vw, 220px) minmax(0, 1fr); padding: 18px clamp(24px, 3vw, 48px); }
 .hv-lb2 .hv-lb-r { width: 100%; max-width: none; gap: clamp(8px, 1vw, 14px); }
 .hv-lb2 .hv-lb-r button { aspect-ratio: 4 / 5; }
+
+/* ===== One header for every sub page (web): back, where you are, title; the page's controls on the right ===== */
+@media (min-width: 761px) {
+  header.ph.uh { position: sticky !important; top: 0 !important; z-index: 40 !important; display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    align-items: center !important; gap: 16px !important; height: 76px !important; min-height: 76px !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 clamp(24px, 3vw, 44px) !important;
+    background: var(--page) !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; text-align: left !important; }
+  header.ph.uh .uh-b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sh2, rgba(127,127,127,.14)); color: var(--ink); transition: background .25s, transform .25s; }
+  header.ph.uh .uh-b:hover { transform: translateX(-2px); }
+  header.ph.uh .uh-b svg { width: 18px; height: 18px; }
+  header.ph.uh .uh-t { display: grid; gap: 3px; min-width: 0; justify-items: start; }
+  header.ph.uh .uh-t small { font: 500 11px/1.1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  header.ph.uh .uh-t h1 { margin: 0 !important; padding: 0 !important; font: 500 22px/1.15 var(--font) !important; letter-spacing: -.02em !important; color: var(--ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: left !important; position: static !important; transform: none !important; }
+  header.ph.uh .uh-r { display: flex !important; align-items: center; gap: 10px; justify-self: end; position: static !important; margin: 0 !important; }
+  header.ph.uh .uh-m, header.ph.uh .hbh-n, header.ph.uh .pd-k { font: 400 12.5px/1 var(--font); color: var(--label); white-space: nowrap; }
+}
+@media (min-width: 761px) { .ov-wrap header.ph.uh { position: relative !important; background: transparent !important; padding: 0 clamp(24px, 3vw, 44px) !important; } }
+@media (min-width: 761px) { #main header.ph.uh { padding: 0 clamp(24px, 3vw, 44px) !important; max-width: none !important; width: auto !important; } #main .ov-wrap header.ph.uh { padding: 0 clamp(24px, 3vw, 44px) !important; } }
+/* the collapsed menu's hidden labels never catch clicks meant for the page under them (the back button sits just right of the rail) */
+@media (min-width: 761px) {
+  html[data-skin="stream"] .side:not(:hover):not(:has(.s-nb:hover)) .s-lab,
+  html[data-skin="stream"] .side:not(:hover):not(:has(.s-nb:hover)) .s-word { pointer-events: none; }
+  #main header.ph.uh { z-index: 39 !important; }
+}
+@media (min-width: 761px) {
+  html #main .page header.ph.uh { mix-blend-mode: normal !important; color: var(--ink) !important; }
+  html[data-skin][data-theme] #main .page header.ph.uh .ib, html #main .page header.ph.uh .gnav { color: var(--ink) !important; }
+  html #main .page header.ph.uh .ib-n { background: var(--ink) !important; color: var(--page) !important; }
+  .gpage.gh-inv:has(> header.uh) > .gtop { padding-top: 0 !important; }
+  #main header.ph.uh .uh-t h1 { display: block !important; visibility: visible !important; opacity: 1 !important; }
+  #main header.ph.uh .uh-t small { display: block !important; visibility: visible !important; opacity: 1 !important; }
+}
+@media (min-width: 761px) { html #main header.ph.uh .uh-t h1 { font-size: 22px !important; line-height: 1.15 !important; height: auto !important; width: auto !important; }
+  html #main header.ph.uh .uh-t small { font-size: 11px !important; } }
 
 </style>
 </head>
@@ -10027,9 +10062,9 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     ["edge", "Uneven, edge to edge", "Each photo at its own shape, filling the screen with a hairline gap"], ["frames", "Uneven frames", "Frames of three heights packed into columns, as in the product listing"]];
   const SXV_T = ["grid", "reels", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k));
   SXV_T[1] = ["reels", "Reels", "A feed: one after another at full height, scrolling smoothly without stops"];
-  SXV.splice(0, SXV.length, ...["grid", "squares", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k)));
+  SXV.splice(0, SXV.length, ...["grid", "squares", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k)));
   const SXC = [["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["rooms", "Rooms", "Every topic fills the screen"],
-    ["carousel", "Carousel", "A curved carousel on the page, no frame"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
+    ["carousel", "Carousel", "A curved carousel on the page, no frame"]];
   const sxPV = (k, L) => { const v = (S.L.sxp || {})[k]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
   const sxPS = (k) => (v) => { S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save(); route(); };
 
@@ -10084,9 +10119,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const grp = (t, inner) => `<section class="hs-g"><h3>${t}</h3><div class="los">${inner}</div></section>`;
     const pgGrp = (t, k, L) => grp(t, L.map(([v, nm, d], i) => lo(sxPV(k, L) === v, `data-sxpv="${k}|${v}"`, nm, d, i + 1)).join(""));
     const body = (home ? SXS.map(([k, t]) => grp(t, SXL[k].map(([nm, d], i) => lo(sxGet(k) === i + 1, `data-sxo="${k}|${i + 1}"`, nm, d, i + 1)).join(""))).join("") : "")
-      + pgGrp("Explore all", "all", SXV) + pgGrp("By topic", "topics", SXC) + pgGrp("A topic", "topic", SXV_T)
+      /* each page lists only its own variants: the home its sections, Explore all, By topic and a topic their own layouts */
+      + (home ? "" : a === "all" ? pgGrp("Layout", "all", SXV) : a === "topics" ? pgGrp("Layout", "topics", SXC) : pgGrp("Layout", "topic", SXV_T))
       + `<section class="hs-g"><h3>Display</h3><button type="button" class="hs-sw${!NAV_OFF.on ? " on" : ""}" data-hs="nav" aria-pressed="${!NAV_OFF.on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button></section>`;
-    sheet({ title: MX_NAME[sec] || "Layout", body, onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+    sheet({ title: home ? (MX_NAME[sec] || "Layout") : a === "all" ? "Explore all" : a === "topics" ? "By topic" : ((inSec(sec).find((x) => x.id === a) || {}).label || "A topic"), body, onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.sxo) { const [k, n] = b.dataset.sxo.split("|"); sxSet(k, +n); $$(`[data-sxo^="${k}|"]`, w).forEach((q) => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); return; }
       if (b.dataset.sxpv) { const [k, v] = b.dataset.sxpv.split("|"); S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save();
         const here = (k === "all" && a === "all") || (k === "topics" && a === "topics") || (k === "topic" && a && a !== "all" && a !== "topics");
@@ -11243,6 +11279,51 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* People: the same slow drift behind the faces — a fine weave and soft light in the corners */
   { const pp = P.people; P.people = (r) => { const pg = pp(r); if (pg && pg.insertAdjacentHTML) { pg.classList.add("has-drift"); pg.insertAdjacentHTML("afterbegin", l2Drift("warm") .replace('class="drift', 'class="drift drift-fx')); } return pg; }; }
 
+  /* =================== One header for every sub page (web) ===================
+     Back on the left, then a small line naming where you are and the page title; the page's own
+     controls (count, view, layout, previous / next) on the right. Same place, same size, on every
+     sub page: Production and Offices pages, people, Menswear, Womenswear, Categories, Collections,
+     each listing, each product, Saved. Back goes to the page you came from, else one level up. */
+  const UH_HUB = { men: "Menswear", women: "Womenswear", categories: "Categories", collections: "Collections" };
+  function uhInfo(r) {
+    const n = r.name;
+    if ((n === "production" || n === "office") && r.a) { const d = D[r.a];
+      return { k: MX_NAME[n], t: r.a === "all" ? "Explore all" : r.a === "topics" ? "By topic" : d ? d.label : MX_NAME[n] }; }
+    if (n === "place") { const d = D[r.a] || PLACES[0]; return { k: MX_NAME[d.sec], t: d.label }; }
+    if (n === "person") { const p = PEOPLE.find((x) => x.id === r.a); return p ? { k: "People", t: p.name } : null; }
+    if (n === "hub") return { k: "Product", t: UH_HUB[r.a] || "Product" };
+    if (n === "set") { let s; try { s = setOf(r.a || "all"); } catch (e) { s = null; } const h = s ? hubOfSet(s) : "";
+      return { k: UH_HUB[h] || "Product", t: s ? s.title : "All styles" }; }
+    if (n === "product") { const p = PRODUCTS.find((x) => x.id === r.a); let s; try { s = setOf(r.b || "all"); } catch (e) { s = null; }
+      return { k: s ? s.title : "Product", t: p ? p.name : "Product" }; }
+    if (n === "saved") return { k: "", t: "Saved" };
+    return null; }
+  function uhFix() {
+    if (root.classList.contains("mapp")) return; /* phones have their own top bar */
+    const r = parse(), info = uhInfo(r); if (!info) return;
+    /* a product opens over its listing: its header is the one in the overlay */
+    const pg = r.name === "product" ? $("#main .ov-wrap .page") : $("#main > .page"); if (!pg) return;
+    const hd = $(".pd-top", pg) || $("header.ph", pg); if (!hd) return; if (hd.dataset.uh) return uhEdge(hd, pg);
+    const meta = [...hd.querySelectorAll("h1 small")].map((x) => x.textContent.trim()).filter(Boolean).join(" ");
+    const keep = [...(hd.querySelector(".ph-r") || document.createElement("div")).childNodes].filter((x) => !(x.matches && x.matches(".pf-back")));
+    hd.dataset.uh = 1; hd.classList.add("uh"); hd.innerHTML = `<button type="button" class="uh-b" data-gback aria-label="Back" title="Back">${ico("back")}</button>
+      <div class="uh-t">${info.k ? `<small>${esc(info.k)}</small>` : ""}<h1>${esc(info.t)}</h1></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
+    const R = $(".uh-r", hd); keep.forEach((x) => R.append(x)); uhEdge(hd, pg);
+    /* again once the page has settled its own padding */
+    requestAnimationFrame(() => uhEdge(hd, pg)); setTimeout(() => uhEdge(hd, pg), 300); }
+  /* every header runs from the left edge of the page area to its right edge, whatever padding the page has,
+     so back and title always sit in the same place; it takes the page's own background */
+  function uhEdge(hd, pg) { if (hd.closest(".ov-wrap")) return; const m = $("#main"); if (!m) return;
+    hd.style.removeProperty("margin-left"); hd.style.removeProperty("margin-right");
+    /* measured against the page itself, so a page still sliding or scaling in is measured right */
+    const P = pg.getBoundingClientRect(), H = hd.getBoundingClientRect(), k = pg.offsetWidth ? P.width / pg.offsetWidth : 1, pr = P.left + pg.clientWidth * k;
+    const cs = getComputedStyle(hd), ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || 0;
+    hd.style.setProperty("margin-left", `${Math.round(ml + (P.left - H.left) / k)}px`, "important"); hd.style.setProperty("margin-right", `${Math.round(mr + (H.right - pr) / k)}px`, "important");
+    const bg = getComputedStyle(pg).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) hd.style.setProperty("background", bg, "important"); }
+  { let q = 0; const kick = () => { if (!q) q = requestAnimationFrame(() => { q = 0; uhFix(); }); };
+    const m = document.getElementById("main"); if (m) new MutationObserver(kick).observe(m, { childList: true, subtree: true });
+    addEventListener("hashchange", kick); addEventListener("resize", () => { const h = $("#main header.uh"); if (h) uhEdge(h, h.closest(".page")); }); }
+
   /* =================== Phones: an app, not the website made small ===================
      The cutandsold mark top left; a tab bar at the bottom. On Home the bar holds the six parts. Inside a part
      it holds that part's own pages (Sampling … Packing; Menswear … All styles; the people; the kinds of film)
@@ -11400,7 +11481,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   addEventListener("hashchange", () => { const st = history.state;
     if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
   /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
-  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a)) : "#/collection";
+  /* one level up from any page, for a back press with nothing behind it */
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a))
+    : (r.name === "production" || r.name === "office") && r.a ? "#/" + r.name : r.name === "place" ? "#/" + ((D[r.a] || PLACES[0]).sec)
+    : r.name === "person" ? "#/people" : r.name === "hub" ? "#/collection" : "#/home";
   const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-gback], [data-pfback]")) { goBack(); return; }

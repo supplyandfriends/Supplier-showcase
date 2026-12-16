@@ -253,7 +253,9 @@ html[data-theme="dark"] .l2-fact { background: #1e1e1e; }
   html.mapp .mlogo .m-word .cs-word, html.mapp .mlogo .m-word * { color: #fff; fill: currentColor; }
   html.mapp.m-sub .mlogo { display: none !important; }
   html.mapp.m-sub .mtop { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; position: fixed; z-index: 71; left: 0; right: 0; top: 0; height: calc(48px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0; background: color-mix(in srgb, var(--page) 94%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: var(--ink); }
-  html.mapp.pdp-mode .mtop { display: none !important; }
+  /* a product on a phone keeps the same top bar, back and title, above it */
+  html.mapp.pdp-mode .mtop { z-index: 1000; background: var(--page); }
+  html.mapp.pdp-mode .ov-wrap { top: calc(48px + env(safe-area-inset-top)) !important; }
   .mt-back { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); } .mt-back svg { width: 20px; height: 20px; }
   .mt-t { text-align: center; font: 500 15px/1.2 var(--font); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   html.mapp.m-sub .main { top: calc(48px + env(safe-area-inset-top)) !important; }
@@ -350,3 +352,36 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
 .hv-lb2 .hv-lb-b { grid-template-columns: clamp(160px, 13vw, 220px) minmax(0, 1fr); padding: 18px clamp(24px, 3vw, 48px); }
 .hv-lb2 .hv-lb-r { width: 100%; max-width: none; gap: clamp(8px, 1vw, 14px); }
 .hv-lb2 .hv-lb-r button { aspect-ratio: 4 / 5; }
+
+/* ===== One header for every sub page (web): back, where you are, title; the page's controls on the right ===== */
+@media (min-width: 761px) {
+  header.ph.uh { position: sticky !important; top: 0 !important; z-index: 40 !important; display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    align-items: center !important; gap: 16px !important; height: 76px !important; min-height: 76px !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 clamp(24px, 3vw, 44px) !important;
+    background: var(--page) !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; text-align: left !important; }
+  header.ph.uh .uh-b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sh2, rgba(127,127,127,.14)); color: var(--ink); transition: background .25s, transform .25s; }
+  header.ph.uh .uh-b:hover { transform: translateX(-2px); }
+  header.ph.uh .uh-b svg { width: 18px; height: 18px; }
+  header.ph.uh .uh-t { display: grid; gap: 3px; min-width: 0; justify-items: start; }
+  header.ph.uh .uh-t small { font: 500 11px/1.1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  header.ph.uh .uh-t h1 { margin: 0 !important; padding: 0 !important; font: 500 22px/1.15 var(--font) !important; letter-spacing: -.02em !important; color: var(--ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: left !important; position: static !important; transform: none !important; }
+  header.ph.uh .uh-r { display: flex !important; align-items: center; gap: 10px; justify-self: end; position: static !important; margin: 0 !important; }
+  header.ph.uh .uh-m, header.ph.uh .hbh-n, header.ph.uh .pd-k { font: 400 12.5px/1 var(--font); color: var(--label); white-space: nowrap; }
+}
+@media (min-width: 761px) { .ov-wrap header.ph.uh { position: relative !important; background: transparent !important; padding: 0 clamp(24px, 3vw, 44px) !important; } }
+@media (min-width: 761px) { #main header.ph.uh { padding: 0 clamp(24px, 3vw, 44px) !important; max-width: none !important; width: auto !important; } #main .ov-wrap header.ph.uh { padding: 0 clamp(24px, 3vw, 44px) !important; } }
+/* the collapsed menu's hidden labels never catch clicks meant for the page under them (the back button sits just right of the rail) */
+@media (min-width: 761px) {
+  html[data-skin="stream"] .side:not(:hover):not(:has(.s-nb:hover)) .s-lab,
+  html[data-skin="stream"] .side:not(:hover):not(:has(.s-nb:hover)) .s-word { pointer-events: none; }
+  #main header.ph.uh { z-index: 39 !important; }
+}
+@media (min-width: 761px) {
+  html #main .page header.ph.uh { mix-blend-mode: normal !important; color: var(--ink) !important; }
+  html[data-skin][data-theme] #main .page header.ph.uh .ib, html #main .page header.ph.uh .gnav { color: var(--ink) !important; }
+  html #main .page header.ph.uh .ib-n { background: var(--ink) !important; color: var(--page) !important; }
+  .gpage.gh-inv:has(> header.uh) > .gtop { padding-top: 0 !important; }
+  #main header.ph.uh .uh-t h1 { display: block !important; visibility: visible !important; opacity: 1 !important; }
+  #main header.ph.uh .uh-t small { display: block !important; visibility: visible !important; opacity: 1 !important; }
+}
+@media (min-width: 761px) { html #main header.ph.uh .uh-t h1 { font-size: 22px !important; line-height: 1.15 !important; height: auto !important; width: auto !important; }
+  html #main header.ph.uh .uh-t small { font-size: 11px !important; } }

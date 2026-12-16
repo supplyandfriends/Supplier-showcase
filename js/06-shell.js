@@ -27,7 +27,10 @@
   addEventListener("hashchange", () => { const st = history.state;
     if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
   /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
-  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a)) : "#/collection";
+  /* one level up from any page, for a back press with nothing behind it */
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a))
+    : (r.name === "production" || r.name === "office") && r.a ? "#/" + r.name : r.name === "place" ? "#/" + ((D[r.a] || PLACES[0]).sec)
+    : r.name === "person" ? "#/people" : r.name === "hub" ? "#/collection" : "#/home";
   const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-gback], [data-pfback]")) { goBack(); return; }

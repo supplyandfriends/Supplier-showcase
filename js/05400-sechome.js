@@ -175,9 +175,9 @@
     ["edge", "Uneven, edge to edge", "Each photo at its own shape, filling the screen with a hairline gap"], ["frames", "Uneven frames", "Frames of three heights packed into columns, as in the product listing"]];
   const SXV_T = ["grid", "reels", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k));
   SXV_T[1] = ["reels", "Reels", "A feed: one after another at full height, scrolling smoothly without stops"];
-  SXV.splice(0, SXV.length, ...["grid", "squares", "bleed", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k)));
+  SXV.splice(0, SXV.length, ...["grid", "squares", "uneven", "even", "edge"].map((k) => SXV.find((x) => x[0] === k)));
   const SXC = [["cards3d", "Tilting cards", "Cards that tilt toward the pointer"], ["rooms", "Rooms", "Every topic fills the screen"],
-    ["carousel", "Carousel", "A curved carousel on the page, no frame"], ["morph", "Morph", "The photos rearrange as you choose a topic"]];
+    ["carousel", "Carousel", "A curved carousel on the page, no frame"]];
   const sxPV = (k, L) => { const v = (S.L.sxp || {})[k]; return L.some((x) => x[0] === v) ? v : L[0][0]; };
   const sxPS = (k) => (v) => { S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save(); route(); };
 
@@ -232,9 +232,10 @@
     const grp = (t, inner) => `<section class="hs-g"><h3>${t}</h3><div class="los">${inner}</div></section>`;
     const pgGrp = (t, k, L) => grp(t, L.map(([v, nm, d], i) => lo(sxPV(k, L) === v, `data-sxpv="${k}|${v}"`, nm, d, i + 1)).join(""));
     const body = (home ? SXS.map(([k, t]) => grp(t, SXL[k].map(([nm, d], i) => lo(sxGet(k) === i + 1, `data-sxo="${k}|${i + 1}"`, nm, d, i + 1)).join(""))).join("") : "")
-      + pgGrp("Explore all", "all", SXV) + pgGrp("By topic", "topics", SXC) + pgGrp("A topic", "topic", SXV_T)
+      /* each page lists only its own variants: the home its sections, Explore all, By topic and a topic their own layouts */
+      + (home ? "" : a === "all" ? pgGrp("Layout", "all", SXV) : a === "topics" ? pgGrp("Layout", "topics", SXC) : pgGrp("Layout", "topic", SXV_T))
       + `<section class="hs-g"><h3>Display</h3><button type="button" class="hs-sw${!NAV_OFF.on ? " on" : ""}" data-hs="nav" aria-pressed="${!NAV_OFF.on}"><span><b>Menu</b><small>Off: the cutandsold mark, top left, brings it back</small></span><i aria-hidden="true"></i></button></section>`;
-    sheet({ title: MX_NAME[sec] || "Layout", body, onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
+    sheet({ title: home ? (MX_NAME[sec] || "Layout") : a === "all" ? "Explore all" : a === "topics" ? "By topic" : ((inSec(sec).find((x) => x.id === a) || {}).label || "A topic"), body, onClick: (e, w) => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.sxo) { const [k, n] = b.dataset.sxo.split("|"); sxSet(k, +n); $$(`[data-sxo^="${k}|"]`, w).forEach((q) => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", on); }); return; }
       if (b.dataset.sxpv) { const [k, v] = b.dataset.sxpv.split("|"); S.L.sxp = { ...(S.L.sxp || {}), [k]: v }; save();
         const here = (k === "all" && a === "all") || (k === "topics" && a === "topics") || (k === "topic" && a && a !== "all" && a !== "topics");

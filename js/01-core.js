@@ -106,8 +106,8 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "strip" }, saved: [], team: "all", fill: "fill", names: "show" };
-  /* every visit opens fresh: light theme, Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "strip" }, saved: [], team: "all", fill: "fill", names: "show" };
+  /* every visit opens fresh: dark theme (light is one click away), Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);

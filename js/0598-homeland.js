@@ -19,7 +19,7 @@
       ${lpTile("b-e", "#/explore", lpVid(m("explore").f, m("explore").im.src), "05 · Explore", "Explore", m("explore").n)}
       ${F.slice(0, 2).map((f, i) => `<div class="lp-fact b-f${i} mh-rv"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</div></section>`; };
   const lpWall = (dark = true) => `<section class="lp-sec lp-wallsec${dark ? " dk" : ""}">${lpH("Films", "Watch it being made.", "#/explore", `All ${vwAll().all.length} films`)}<div class="lp-wall">${LPW().map((x, i) => vwT(x, i)).join("")}</div></section>`;
-  const lpProc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"];
+  const lpProc = () => { const ids = ["sampling", "fabricstore", "cutting", "sewing", "finishing", "packing"];
     return `<section class="lp-sec">${lpH("Under one roof", "From sample to export.", "#/production", "Go to production")}<ol class="lp-proc">${ids.map((id, i) => `<li class="mh-rv" style="--rd:${i * 80}ms"><button type="button" data-go="#/production/${id}"><span class="lp-pm">${lpImg((cover(D[id]) || {}).src)}</span><small>${pad2(i + 1)}</small><b>${esc(D[id].label)}</b><p>${esc(mhNote(id, 0))}</p></button></li>`).join("")}</ol></section>`; };
   const lpPeople = () => `<section class="lp-sec">${lpH("The team", "Meet the people.", "#/people", `All ${PEOPLE.length} people`)}<div class="lp-pp">${PEOPLE.filter((p) => p.photo).slice(0, 10).map((p, i) => `<button type="button" class="lp-pi mh-rv" data-dtp="${p.id}" style="--rd:${(i % 5) * 60}ms">${face(p, "lp-pf")}<b>${esc(p.name.split(" ")[0])}</b><small>${esc(p.role)}</small></button>`).join("")}</div></section>`;
   /* the people: just the owner */

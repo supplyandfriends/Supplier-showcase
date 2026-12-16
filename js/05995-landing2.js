@@ -29,7 +29,7 @@
   const l2Films = () => l2Sec("l2-light l2-films-s", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`)}<div class="l2-films5">${l2Five().map((i) => vwT(L2ALL()[i], i)).join("")}</div>`, l2Drift());
 
   /* 4. under one roof: just the name, on a dark band at the foot of each picture */
-  const l2Proc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
+  const l2Proc = () => { const ids = ["sampling", "fabricstore", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
     return l2Sec("l2-light l2-procs", `${l2H("Under one roof", "From sample to export.", "#/production", "Go to production")}<div class="l2-proc">${ids.map((id, i) => `<button type="button" class="l2-pc mh-rv" style="--rd:${i * 80}ms" data-go="#/production/${id}">${l2Img((cover(D[id]) || {}).src, 1)}<span class="l2-pcc"><b>${esc(D[id].label)}</b></span></button>`).join("")}</div>`, l2Drift("warm"));
   };
 

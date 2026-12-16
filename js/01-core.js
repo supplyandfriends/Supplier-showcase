@@ -28,13 +28,14 @@
   const fab = AREAS.fabrics.notes;
   const PLACES = [
     { id: "sampling", sec: "production", label: "Sampling", area: "design" },
+    { id: "fabricstore", sec: "production", label: "Fabric store", area: "fabricstore", video: "fabrics-53", people: ["halil", "bilal"] },
     { id: "cutting", sec: "production", label: "Cutting", area: "cutting", video: "cutting-17" },
     { id: "sewing", sec: "production", label: "Sewing", area: "sewing", video: "sewing-14" },
     { id: "finishing", sec: "production", label: "Finishing", area: "finishing", video: "finishing-10", people: ["nuran", "selda"] },
     { id: "packing", sec: "production", label: "Packing", area: "packing", people: ["ferhat"] },
     { id: "office", sec: "office", label: "Office", area: "offices", video: "offices-10", people: ["mike"] },
     { id: "showroom", sec: "office", label: "Showroom", area: "showroom" },
-    { id: "materials", sec: "office", label: "Materials", area: "fabrics", video: "fabrics-53", notes: [fab[0], fab[1], fab[2]], people: ["oguzhan", "halil", "bilal"] },
+    { id: "materials", sec: "office", label: "Materials", area: "fabrics", video: "fabrics-57", notes: [fab[0], fab[1], fab[2]], people: ["oguzhan"] },
     { id: "prints", sec: "office", label: "Prints", items: AREAS.prints.order, cover: "showroom-04", video: "prints-01", notes: AREAS.prints.notes },
     { id: "trims", sec: "office", label: "Trims", area: "trims", video: "fabrics-01" },
   ];

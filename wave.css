@@ -436,3 +436,9 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
   html[data-skin="stream"] .side { box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ink) 7%, transparent); }
   html[data-skin="stream"] .side:hover, html[data-skin="stream"] .side:has(.s-nb:hover) { box-shadow: none; }
 }
+
+/* By topic, Tilting cards: six topics (Production now has Fabric store) sit three to a row */
+.cards3d.n6 .c3 { grid-column: span 2; aspect-ratio: 4 / 3; }
+@media (max-width: 760px) { .cards3d.n6 .c3 { grid-column: span 1; aspect-ratio: 1; } }
+.rooms.n6 .room { grid-column: span 2; }
+@media (max-width: 760px) { .rooms.n6 .room { grid-column: auto; } }

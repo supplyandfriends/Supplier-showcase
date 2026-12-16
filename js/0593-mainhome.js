@@ -61,7 +61,7 @@
   const mhFilm = (id) => M[id] && M[id].type === "video" ? M[id] : null;
   const pFilms = vwAll().product;
   const MHS = [
-    { k: "production", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", n: `${inSec("production").length} topics · ${secMedia("production").length} photos & films`, im: cover(D.sewing), f: mhFilm("sewing-14") || mhFilm("cutting-17") },
+    { k: "production", l: "Production", d: "Sampling, fabric store, cutting, sewing, finishing and packing.", n: `${inSec("production").length} topics · ${secMedia("production").length} photos & films`, im: cover(D.sewing), f: mhFilm("sewing-14") || mhFilm("cutting-17") },
     { k: "office", l: OFFICE.short, d: "Office, showroom, materials, prints and trims.", n: `${inSec("office").length} topics · ${secMedia("office").length} photos & films`, im: cover(D.showroom), f: mhFilm("offices-10") },
     { k: "people", l: "People", d: "The team behind day-to-day production.", n: `${PEOPLE.length} people`, im: M[(PEOPLE.find((p) => p.id === "mike") || PEOPLE[0]).photo], f: null, faces: true },
     { k: "collection", l: "Product", d: `${PRODUCTS.length} cut & sew styles for women and men.`, n: `${PRODUCTS.length} styles · ${CATS.length} categories`, im: { src: (pFilms[0] || {}).poster || PRODUCTS[0].src }, f: pFilms[0] ? { src: pFilms[0].src, poster: pFilms[0].poster } : null },

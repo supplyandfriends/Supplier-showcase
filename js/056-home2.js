@@ -33,7 +33,7 @@
     ["split", "Split", "Pinned index on the left, chapters on the right"], ["tabs", "Tabs", "Switch sections in place"], ["directory", "Directory", "Search first — find anything"], ["cinema", "Cinematic", "Full-screen chapters that snap"]];
   const prodP = inSec("production"), offP = inSec("office"), FEAT = PICK.feat.map((i) => PR[i]);
   const totalMedia = (L) => L.reduce((n, d) => n + media(d).length, 0);
-  const SECS = [{ k: "production", n: "01", l: "Production", d: "Sampling, cutting, sewing, finishing and packing.", c: `${prodP.length} places · ${totalMedia(prodP)} photos & films`, m: M["cutting-17"], icon: "factory" },
+  const SECS = [{ k: "production", n: "01", l: "Production", d: "Sampling, fabric store, cutting, sewing, finishing and packing.", c: `${prodP.length} places · ${totalMedia(prodP)} photos & films`, m: M["cutting-17"], icon: "factory" },
     { k: "office", n: "02", l: OFFICE.title, d: "Office, showroom, materials, prints and trims.", c: `${offP.length} places · ${totalMedia(offP)} photos & films`, m: M["showroom-02"], icon: "office" },
     { k: "people", n: "03", l: "People", d: "The team behind day-to-day production.", c: `${PEOPLE.length} people · ${TEAMS.length} teams`, m: M["people-08"], icon: "team" },
     { k: "collection", n: "04", l: "Product", d: `${PRODUCTS.length} cut & sew styles for women and men.`, c: `${PRODUCTS.length} styles · ${CATS.length} categories`, pr: true, icon: "coll" }];

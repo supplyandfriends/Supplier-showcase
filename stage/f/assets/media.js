@@ -1554,7 +1554,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-45",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1200,
 "h": 1800,
@@ -1566,7 +1566,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-46",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1200,
 "h": 1800,
@@ -1578,7 +1578,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-47",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1590,7 +1590,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-48",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1602,7 +1602,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-49",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1614,7 +1614,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-50",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1626,7 +1626,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-51",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1638,7 +1638,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-52",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -1650,7 +1650,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-53",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "video",
 "w": 720,
 "h": 1280,
@@ -1663,7 +1663,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-54",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "video",
 "w": 720,
 "h": 1280,
@@ -1676,7 +1676,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-55",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "video",
 "w": 720,
 "h": 1280,
@@ -2087,7 +2087,7 @@ window.MEDIA = [
 },
 {
 "id": "fabrics-56",
-"cat": "fabrics",
+"cat": "fabricstore",
 "type": "image",
 "w": 1500,
 "h": 1000,
@@ -2132,5 +2132,70 @@ window.MEDIA = [
 "folder": "SPEEDLEADTIME/Sewing",
 "src": "light/q/sewing-15.webp",
 "thumb": "light/s/sewing-15-s.webp"
+},
+{
+"id": "cutting-23",
+"cat": "cutting",
+"type": "video",
+"w": 720,
+"h": 1280,
+"color": "#8b8d92",
+"caption": "Cut striped panels on the rack",
+"folder": "Production/Cutting",
+"src": "light/q/cutting-23.mp4",
+"poster": "light/q/cutting-23-p.webp",
+"thumb": "light/s/cutting-23-s.webp"
+},
+{
+"id": "cutting-24",
+"cat": "cutting",
+"type": "video",
+"w": 720,
+"h": 1280,
+"color": "#909090",
+"caption": "Stacks of cut panels by size",
+"folder": "Production/Cutting",
+"src": "light/q/cutting-24.mp4",
+"poster": "light/q/cutting-24-p.webp",
+"thumb": "light/s/cutting-24-s.webp"
+},
+{
+"id": "cutting-25",
+"cat": "cutting",
+"type": "video",
+"w": 720,
+"h": 1280,
+"color": "#959599",
+"caption": "Squaring a stack of cut panels",
+"folder": "Production/Cutting",
+"src": "light/q/cutting-25.mp4",
+"poster": "light/q/cutting-25-p.webp",
+"thumb": "light/s/cutting-25-s.webp"
+},
+{
+"id": "fabrics-57",
+"cat": "fabrics",
+"type": "video",
+"w": 720,
+"h": 1280,
+"color": "#909199",
+"caption": "Floral print fabric in motion",
+"folder": "Preproduction PD/Fabrication Videos",
+"src": "light/q/fabrics-57.mp4",
+"poster": "light/q/fabrics-57-p.webp",
+"thumb": "light/s/fabrics-57-s.webp"
+},
+{
+"id": "prints-03",
+"cat": "prints",
+"type": "video",
+"w": 720,
+"h": 1280,
+"color": "#74595f",
+"caption": "Hoodie print close-up",
+"folder": "Preproduction PD/Fabrication Videos",
+"src": "light/q/prints-03.mp4",
+"poster": "light/q/prints-03-p.webp",
+"thumb": "light/s/prints-03-s.webp"
 }
 ];

@@ -20,4 +20,4 @@
      and swaying very slightly, as if just hung up. No arrows on the garments. */
   { const li = HVL.gen.findIndex((x) => x[0] === "Line-up"); if (li >= 0) HVG[li] = () => hvGenSec(`<div class="hv-lb hv-lb2">${groups().map((x, i) => `<div class="hv-lb-b fz-r" style="--ri:${i}">
       <button type="button" class="hv-lb-h" data-go="#/hub/${x.g}"><b>${x.t}</b><small>${x.n} styles</small></button>
-      <div class="hv-lb-r">${hxPick(x.L, 6).map((p, j) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}" style="--h:${hvLen(p.cat)};--c:${p.color || "#888"};--j:${j}"><span class="hv-lb-m">${fzG(p)}</span></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"); }
+      <div class="hv-lb-r">${hxPick(x.L, 4).map((p, j) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}" style="--h:${hvLen(p.cat)};--c:${p.color || "#888"};--j:${j}"><span class="hv-lb-m">${fzG(p)}</span></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"); }

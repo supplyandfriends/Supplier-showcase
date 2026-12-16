@@ -138,7 +138,7 @@
     looksWire(pg); }
 
   P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = hubList(k), vk = k === "collections" ? "hubc" : k === "categories" ? "hubk" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "gridf"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "plates"; if (!S.L.hubg) { S.L.hub = "plates"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>

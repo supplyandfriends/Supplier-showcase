@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-nav="side" data-skin="stream">
+<html lang="en" data-theme="light" data-nav="side" data-skin="stream">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#ffffff">
 <title>Istanbul Tekstil · cutandsold</title>
 <style>
 /* Istanbul Tekstil on cutandsold — CUT&SOLD Design Primitives
@@ -6915,6 +6915,45 @@ html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in
   html #main header.ph.uh .uh-mid .mx-chips button { padding: 6px 12px; font-size: 12.5px; }
 }
 
+/* ===== Product home: Line-up and Collections fill the screen edge to edge ===== */
+@media (min-width: 761px) {
+  html .l1 .hv-sec#l1-gen, html .l1 .hv-sec#l1-cols { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; }
+  html .l1 .hv-sec#l1-cols .hv-mt { padding: 0 clamp(24px, 3vw, 44px); }
+  .hv-lb2 { padding: 0 !important; gap: 2px !important; height: 100%; }
+  .hv-lb2 .hv-lb-b { padding: 0 0 0 clamp(24px, 3vw, 48px) !important; gap: clamp(20px, 3vw, 48px) !important; grid-template-columns: clamp(170px, 14vw, 230px) minmax(0, 1fr) !important; }
+  .hv-lb2 .hv-lb-r { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 2px !important; height: 100% !important; align-items: stretch !important; align-content: stretch !important; }
+  .hv-lb2 .hv-lb-r button { aspect-ratio: auto !important; height: 100% !important; max-height: none; align-self: stretch !important;
+    background: color-mix(in srgb, var(--c) 5%, var(--sh2, #f2f2f2)) !important; }
+  .hv-lb2 .hv-lb-r button:hover { background: color-mix(in srgb, var(--c) 10%, var(--sh2, #f2f2f2)) !important; }
+  html[data-theme="dark"] .hv-lb2 .hv-lb-r button { background: color-mix(in srgb, var(--c) 6%, #2a2a2a) !important; }
+  html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in srgb, var(--c) 12%, #303030) !important; }
+  .hv-lb2 .hv-lb-m { left: 8%; right: 8%; top: 8%; height: calc((.3 + var(--h, 1) * .62) * 100%); }
+  html .l1 .hv-sec#l1-cols .hv-kb { gap: 2px; }
+}
+/* hub pages: no stripe; back, the four tabs and the page's controls float over the page, light on anything */
+@media (min-width: 761px) {
+  html #main .page header.ph.uh.uh-hub { background: none !important; box-shadow: none !important; mix-blend-mode: difference !important; color: #fff !important; }
+  html #main .page header.ph.uh.uh-hub .uh-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  html #main header.ph.uh.uh-hub { grid-template-columns: 28px minmax(0, 1fr) auto !important; }
+  html[data-skin][data-theme] #main .page header.ph.uh.uh-hub .uh-b, html[data-skin][data-theme] #main .page header.ph.uh.uh-hub .ib, html #main .page header.ph.uh.uh-hub .hbh-n { color: #fff !important; background: none !important; }
+  .uh-tabs { display: flex; gap: clamp(14px, 2vw, 30px); }
+  .uh-tabs button { padding: 4px 0; font-size: clamp(15px, 1.15vw, 18px); color: #fff; opacity: .6; transition: opacity .25s; }
+  .uh-tabs button:hover, .uh-tabs button.cur { opacity: 1; }
+  .uh-tabs button.cur { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+}
+/* top header and side menu: a very subtle line each; the header slips away while scrolling */
+@media (min-width: 761px) {
+  html #main header.ph.uh, html #main .page header.ph.uh.uh-hub { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 7%, transparent) !important; }
+  html #main .ov-wrap header.ph.uh { box-shadow: none !important; }
+  html #main .page header.ph.uh { transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease !important; }
+  html #main .page header.ph.uh.uh-away { transform: translateY(-100%) !important; opacity: 0 !important; pointer-events: none; }
+  /* hub tabs read in the page's own ink, light or dark */
+  html #main .page header.ph.uh.uh-hub { mix-blend-mode: normal !important; color: var(--ink) !important; background: var(--page) !important; }
+  html[data-skin][data-theme] #main .page header.ph.uh.uh-hub .uh-b, html[data-skin][data-theme] #main .page header.ph.uh.uh-hub .ib, html #main .page header.ph.uh.uh-hub .hbh-n, .uh-tabs button { color: var(--ink) !important; }
+  html[data-skin="stream"] .side { box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ink) 7%, transparent); }
+  html[data-skin="stream"] .side:hover, html[data-skin="stream"] .side:has(.s-nb:hover) { box-shadow: none; }
+}
+
 </style>
 </head>
 <body>
@@ -7191,8 +7230,8 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "wall" }, saved: [], team: "all", fill: "fill", names: "show" };
-  /* every visit opens fresh: dark theme (light is one click away), Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "wall" }, saved: [], team: "all", fill: "fill", names: "show" };
+  /* every visit opens fresh: light theme (dark is one click away), Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
@@ -7230,9 +7269,12 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   /* ---------- routing ---------- */
   const parse = () => { const [name, a, b] = (location.hash.replace(/^#\/?/, "") || "home").split("/"); return { name: name || "home", a: a && decodeURIComponent(a), b }; };
   const go = (h) => { closePop(); if (location.hash === h) return route(); const c = parse(), n = h.split("/");
-    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; } location.hash = h; };
+    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; }
+    /* a product is an overlay, not a page: leaving it for a page steps back if that page is right behind it, else takes its place, so Back never reopens the product */
+    if (c.name === "product" && n[1] !== "product") { if (navIdx > 0 && navH[navIdx - 1] === h) { history.back(); return; } navRepl = true; location.replace(h); return; }
+    location.hash = h; };
   /* each in-app history entry carries its position (history.state.i); position 0 is where the visit entered the app */
-  let navIdx = 0, navRepl = false;
+  let navIdx = 0, navRepl = false; const navH = [];
   const secOf = (r) => r.name === "place" ? (D[r.a] || PLACES[0]).sec : ({ set: "collection", product: "collection", person: "people" })[r.name] || r.name;
 
   /* ---------- navigation: sidebar (default) or dock ---------- */
@@ -9233,7 +9275,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     looksWire(pg); }
 
   P.hub = (r) => { const k = HUBK.includes(r.a) ? r.a : "categories", I = hubItems(k), HL = hubList(k), vk = k === "collections" ? "hubc" : k === "categories" ? "hubk" : "hub";
-    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "gridf"; if (!S.L.hubg) { S.L.hub = "gridf"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
+    if (k === "collections" && !S.L.hubc) S.L.hubc = "bentof"; if (k === "categories" && !S.L.hubk) S.L.hubk = "plates"; if (!S.L.hubg) { S.L.hub = "plates"; S.L.hubg = 1; save(); } const v = HL.some((x) => x[0] === S.L[vk]) ? S.L[vk] : HL[0][0];
     const n = k === "collections" ? `${I.length} collections` : `${I.length} categories`;
     const pg = page(`<header class="ph gph hbh"><div class="gph-l"><button type="button" class="gnav gnav-back" data-gback aria-label="Back" title="Back">${ico("back")}</button></div><h1>${k === "collections" ? `<span class="ttl ttl-off">${HUBT[k]}</span>` : ttlBtn(HUBT[k], k, "#/hub/" + k)}</h1>
         <div class="ph-r"><span class="hbh-n">${n}</span><button class="ib" type="button" data-hubl aria-label="Layout" title="Layout">${ico("layout")}</button></div></header>
@@ -9671,7 +9713,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
      and swaying very slightly, as if just hung up. No arrows on the garments. */
   { const li = HVL.gen.findIndex((x) => x[0] === "Line-up"); if (li >= 0) HVG[li] = () => hvGenSec(`<div class="hv-lb hv-lb2">${groups().map((x, i) => `<div class="hv-lb-b fz-r" style="--ri:${i}">
       <button type="button" class="hv-lb-h" data-go="#/hub/${x.g}"><b>${x.t}</b><small>${x.n} styles</small></button>
-      <div class="hv-lb-r">${hxPick(x.L, 6).map((p, j) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}" style="--h:${hvLen(p.cat)};--c:${p.color || "#888"};--j:${j}"><span class="hv-lb-m">${fzG(p)}</span></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"); }
+      <div class="hv-lb-r">${hxPick(x.L, 4).map((p, j) => `<button type="button" data-go="${hvPG(p, x.g)}" aria-label="${esc(p.name)}" style="--h:${hvLen(p.cat)};--c:${p.color || "#888"};--j:${j}"><span class="hv-lb-m">${fzG(p)}</span></button>`).join("")}</div></div>`).join("")}</div>`, "hv-fit"); }
 
   /* =================== Sub-home pages: which layouts each page offers ===================
      Menswear and Womenswear share one list, Categories has its own, Collections its own.
@@ -11321,7 +11363,11 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       <div class="uh-t"><h1>${esc(info.t)}</h1></div><div class="uh-mid"></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
     const R = $(".uh-r", hd); keep.forEach((x) => R.append(x));
     /* the page's tabs (the topics, for instance) sit in the header row, centred */
-    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs); uhEdge(hd, pg);
+    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs);
+    /* Menswear, Womenswear, Categories, Collections: no stripe; the same floating tabs as the Product home */
+    if (r.name === "hub") { hd.classList.add("uh-hub");
+      $(".uh-mid", hd).innerHTML = `<nav class="uh-tabs" aria-label="Product">${Object.entries(UH_HUB).map(([k, t]) => `<button type="button" data-go="#/hub/${k}"${k === r.a ? ' class="cur" aria-current="page"' : ""}>${t}</button>`).join("")}</nav>`; }
+    uhEdge(hd, pg);
     /* again once the page has settled its own padding */
     requestAnimationFrame(() => uhEdge(hd, pg)); setTimeout(() => uhEdge(hd, pg), 300); }
   /* every header runs from the left edge of the page area to its right edge, whatever padding the page has,
@@ -11332,10 +11378,21 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const P = pg.getBoundingClientRect(), H = hd.getBoundingClientRect(), k = pg.offsetWidth ? P.width / pg.offsetWidth : 1, pr = P.left + pg.clientWidth * k;
     const cs = getComputedStyle(hd), ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || 0;
     hd.style.setProperty("margin-left", `${Math.round(ml + (P.left - H.left) / k)}px`, "important"); hd.style.setProperty("margin-right", `${Math.round(mr + (H.right - pr) / k)}px`, "important");
-    const bg = getComputedStyle(pg).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) hd.style.setProperty("background", bg, "important"); }
+    const bg = getComputedStyle(pg).backgroundColor; if (!hd.classList.contains("uh-hub") && bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) hd.style.setProperty("background", bg, "important"); }
   { let q = 0; const kick = () => { if (!q) q = requestAnimationFrame(() => { q = 0; uhFix(); }); };
     const m = document.getElementById("main"); if (m) new MutationObserver(kick).observe(m, { childList: true, subtree: true });
     addEventListener("hashchange", kick); addEventListener("resize", () => { const h = $("#main header.uh"); if (h) uhEdge(h, h.closest(".page")); }); }
+  /* the header slips away while the page scrolls and comes back once it stops */
+  { let tm = 0, inp = 0;
+    /* hide only while the person scrolls (wheel, touch, keys), not when a page animates its own scroll; show again once they stop */
+    const mark = () => { inp = performance.now(); };
+    addEventListener("wheel", mark, { passive: true, capture: true }); addEventListener("touchmove", mark, { passive: true, capture: true });
+    addEventListener("keydown", (e) => { if (/^(Arrow|Page|Space| |Home|End)/.test(e.key)) mark(); }, true);
+    addEventListener("scroll", (e) => { if (root.classList.contains("mapp")) return; const t = e.target; if (!(t instanceof Element) || !t.matches("#main .page, #main .page *")) return;
+      const hd = $("#main > .page header.uh"); if (!hd) return; const pg = hd.closest(".page"); if (pg.scrollTop < 40) { hd.classList.remove("uh-away"); return; }
+      if (performance.now() - inp > 250) return;
+      hd.classList.add("uh-away"); clearTimeout(tm); tm = setTimeout(() => hd.classList.remove("uh-away"), 420); }, { capture: true, passive: true });
+    addEventListener("hashchange", () => { clearTimeout(tm); const hd = $("header.uh.uh-away"); if (hd) hd.classList.remove("uh-away"); }); }
 
   /* =================== Phones: an app, not the website made small ===================
      The cutandsold mark top left; a tab bar at the bottom. On Home the bar holds the six parts. Inside a part
@@ -11492,10 +11549,10 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   }
   /* how many steps were taken inside the app, so Back never leaves it */
   addEventListener("hashchange", () => { const st = history.state;
-    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
+    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } navH[navIdx] = location.hash; });
   /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
   /* one level up from any page, for a back press with nothing behind it */
-  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a))
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet({ id: r.a || "" })
     : (r.name === "production" || r.name === "office") && r.a ? "#/" + r.name : r.name === "place" ? "#/" + ((D[r.a] || PLACES[0]).sec)
     : r.name === "person" ? "#/people" : r.name === "hub" ? "#/collection" : "#/home";
   const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
@@ -11617,7 +11674,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
   function enter(sec) {
     clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : "#/home") /* a fresh visit opens on the main home */;
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
-    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); route();
+    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); navH[navIdx] = location.hash; route();
   }
   /* every load starts on the welcome screen (unless it is switched off) */
   if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState({ i: 0 }, "", location.pathname); showEntry(S.entry); }

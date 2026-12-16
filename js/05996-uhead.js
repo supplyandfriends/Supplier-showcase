@@ -29,7 +29,11 @@
       <div class="uh-t"><h1>${esc(info.t)}</h1></div><div class="uh-mid"></div><div class="ph-r uh-r">${meta ? `<span class="uh-m">${esc(meta)}</span>` : ""}</div>`;
     const R = $(".uh-r", hd); keep.forEach((x) => R.append(x));
     /* the page's tabs (the topics, for instance) sit in the header row, centred */
-    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs); uhEdge(hd, pg);
+    const tabs = hd.nextElementSibling && hd.nextElementSibling.matches("nav.mx-chips") ? hd.nextElementSibling : null; if (tabs) $(".uh-mid", hd).append(tabs);
+    /* Menswear, Womenswear, Categories, Collections: no stripe; the same floating tabs as the Product home */
+    if (r.name === "hub") { hd.classList.add("uh-hub");
+      $(".uh-mid", hd).innerHTML = `<nav class="uh-tabs" aria-label="Product">${Object.entries(UH_HUB).map(([k, t]) => `<button type="button" data-go="#/hub/${k}"${k === r.a ? ' class="cur" aria-current="page"' : ""}>${t}</button>`).join("")}</nav>`; }
+    uhEdge(hd, pg);
     /* again once the page has settled its own padding */
     requestAnimationFrame(() => uhEdge(hd, pg)); setTimeout(() => uhEdge(hd, pg), 300); }
   /* every header runs from the left edge of the page area to its right edge, whatever padding the page has,
@@ -40,7 +44,18 @@
     const P = pg.getBoundingClientRect(), H = hd.getBoundingClientRect(), k = pg.offsetWidth ? P.width / pg.offsetWidth : 1, pr = P.left + pg.clientWidth * k;
     const cs = getComputedStyle(hd), ml = parseFloat(cs.marginLeft) || 0, mr = parseFloat(cs.marginRight) || 0;
     hd.style.setProperty("margin-left", `${Math.round(ml + (P.left - H.left) / k)}px`, "important"); hd.style.setProperty("margin-right", `${Math.round(mr + (H.right - pr) / k)}px`, "important");
-    const bg = getComputedStyle(pg).backgroundColor; if (bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) hd.style.setProperty("background", bg, "important"); }
+    const bg = getComputedStyle(pg).backgroundColor; if (!hd.classList.contains("uh-hub") && bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) hd.style.setProperty("background", bg, "important"); }
   { let q = 0; const kick = () => { if (!q) q = requestAnimationFrame(() => { q = 0; uhFix(); }); };
     const m = document.getElementById("main"); if (m) new MutationObserver(kick).observe(m, { childList: true, subtree: true });
     addEventListener("hashchange", kick); addEventListener("resize", () => { const h = $("#main header.uh"); if (h) uhEdge(h, h.closest(".page")); }); }
+  /* the header slips away while the page scrolls and comes back once it stops */
+  { let tm = 0, inp = 0;
+    /* hide only while the person scrolls (wheel, touch, keys), not when a page animates its own scroll; show again once they stop */
+    const mark = () => { inp = performance.now(); };
+    addEventListener("wheel", mark, { passive: true, capture: true }); addEventListener("touchmove", mark, { passive: true, capture: true });
+    addEventListener("keydown", (e) => { if (/^(Arrow|Page|Space| |Home|End)/.test(e.key)) mark(); }, true);
+    addEventListener("scroll", (e) => { if (root.classList.contains("mapp")) return; const t = e.target; if (!(t instanceof Element) || !t.matches("#main .page, #main .page *")) return;
+      const hd = $("#main > .page header.uh"); if (!hd) return; const pg = hd.closest(".page"); if (pg.scrollTop < 40) { hd.classList.remove("uh-away"); return; }
+      if (performance.now() - inp > 250) return;
+      hd.classList.add("uh-away"); clearTimeout(tm); tm = setTimeout(() => hd.classList.remove("uh-away"), 420); }, { capture: true, passive: true });
+    addEventListener("hashchange", () => { clearTimeout(tm); const hd = $("header.uh.uh-away"); if (hd) hd.classList.remove("uh-away"); }); }

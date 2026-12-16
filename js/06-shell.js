@@ -25,10 +25,10 @@
   }
   /* how many steps were taken inside the app, so Back never leaves it */
   addEventListener("hashchange", () => { const st = history.state;
-    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } });
+    if (navRepl) { navRepl = false; history.replaceState({ i: navIdx }, ""); } else if (st && typeof st.i === "number") navIdx = st.i; else { navIdx++; history.replaceState({ i: navIdx }, ""); } navH[navIdx] = location.hash; });
   /* Back: one step back inside the app; at the first page of the visit, go up to the page above it instead of leaving the site */
   /* one level up from any page, for a back press with nothing behind it */
-  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet(setOf(r.a))
+  const upOf = (r) => r.name === "product" ? "#/set/" + (r.b || "all") : r.name === "set" ? "#/hub/" + hubOfSet({ id: r.a || "" })
     : (r.name === "production" || r.name === "office") && r.a ? "#/" + r.name : r.name === "place" ? "#/" + ((D[r.a] || PLACES[0]).sec)
     : r.name === "person" ? "#/people" : r.name === "hub" ? "#/collection" : "#/home";
   const goBack = () => { if (navIdx > 0) history.back(); else { navRepl = true; location.replace(upOf(parse())); } };
@@ -150,7 +150,7 @@
   function enter(sec) {
     clearInterval(reelT); const h = sec ? "#/" + sec : (location.hash.length > 2 ? location.hash : "#/home") /* a fresh visit opens on the main home */;
     const el = $("#entry"); if (!el.hidden) { el.classList.add("out"); setTimeout(() => { el.hidden = true; el.textContent = ""; }, 600); }
-    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); route();
+    $("#app").hidden = false; const st = history.state; navIdx = st && typeof st.i === "number" ? st.i : 0; history.replaceState({ i: navIdx }, "", h); navH[navIdx] = location.hash; route();
   }
   /* every load starts on the welcome screen (unless it is switched off) */
   if (PRODUCT_ONLY || S.entry === "none" || location.hash.startsWith("#/explore")) enter(null); else { history.replaceState({ i: 0 }, "", location.pathname); showEntry(S.entry); }

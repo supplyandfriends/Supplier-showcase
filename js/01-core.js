@@ -106,8 +106,8 @@
   const skinNav = (k) => (SKINS.find((x) => x[0] === k) || SKINS[0])[3];
 
   /* ---------- state ---------- */
-  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "dark", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "wall" }, saved: [], team: "all", fill: "fill", names: "show" };
-  /* every visit opens fresh: dark theme (light is one click away), Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
+  const KEY = "cs-it-8", DEF = { entry: "none", skin: "stream", theme: "light", L: { home: "stream", sec: "rooms", place: "grid", people: "faces", prodHome: "l1split", prodList: "funi", gcols: "5", gsp: "4", ghd: "invert", pdp: "studio3", vw: "wall" }, saved: [], team: "all", fill: "fill", names: "show" };
+  /* every visit opens fresh: light theme (dark is one click away), Layout 01 home, nothing remembered from before. Choices made on the page last until reload. */
   let S = structuredClone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} S.L.dkv = "zoom"; S.L.duHero = "floor";
   const save = () => {}; /* nothing is kept between visits */
   function applyLook() { S.skin = "stream"; /* locked to Stream for now */ root.dataset.theme = S.theme; root.dataset.skin = S.skin; root.dataset.nav = skinNav(S.skin);
@@ -145,9 +145,12 @@
   /* ---------- routing ---------- */
   const parse = () => { const [name, a, b] = (location.hash.replace(/^#\/?/, "") || "home").split("/"); return { name: name || "home", a: a && decodeURIComponent(a), b }; };
   const go = (h) => { closePop(); if (location.hash === h) return route(); const c = parse(), n = h.split("/");
-    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; } location.hash = h; };
+    if (c.name === "product" && n[1] === "product" && (n[3] || "") === (c.b || "")) { navRepl = true; location.replace(h); return; }
+    /* a product is an overlay, not a page: leaving it for a page steps back if that page is right behind it, else takes its place, so Back never reopens the product */
+    if (c.name === "product" && n[1] !== "product") { if (navIdx > 0 && navH[navIdx - 1] === h) { history.back(); return; } navRepl = true; location.replace(h); return; }
+    location.hash = h; };
   /* each in-app history entry carries its position (history.state.i); position 0 is where the visit entered the app */
-  let navIdx = 0, navRepl = false;
+  let navIdx = 0, navRepl = false; const navH = [];
   const secOf = (r) => r.name === "place" ? (D[r.a] || PLACES[0]).sec : ({ set: "collection", product: "collection", person: "people" })[r.name] || r.name;
 
   /* ---------- navigation: sidebar (default) or dock ---------- */

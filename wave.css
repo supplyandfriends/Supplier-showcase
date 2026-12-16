@@ -312,3 +312,33 @@ html[data-theme="dark"] .l2-fact { background: #1e1e1e; }
 .vw-w3s .vw-c { opacity: 0; transform: translateY(10px); transition: opacity .6s ease .25s, transform .6s ease .25s; }
 .vw-w3s.in .vw-c { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .vw-w3s .vw-t { transform: none; opacity: 1; } }
+
+/* ===== Product home: Line-up centred, wider margins, soft panels, gentle sway ===== */
+.hv-lb2 { gap: 12px; padding: 0 clamp(32px, 5vw, 96px); }
+.hv-lb2 .hv-lb-b { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); justify-items: center; gap: 16px; padding: 22px clamp(28px, 4vw, 72px) 26px; }
+.hv-lb2 .hv-lb-h { display: flex; align-items: baseline; justify-content: center; gap: 10px; text-align: center; }
+.hv-lb2 .hv-lb-h > .hv-ar { display: none; }
+.hv-lb2 .hv-lb-r { width: min(100%, 1120px); margin: 0 auto; padding: 0 !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 18px); align-items: stretch !important; }
+.hv-lb2 .hv-lb-r button { height: 100% !important; align-self: stretch !important; display: block; overflow: hidden;
+  background: color-mix(in srgb, var(--c) 14%, var(--sh2, #ececec)); transition: background .5s ease; }
+.hv-lb2 .hv-lb-r button:hover { background: color-mix(in srgb, var(--c) 24%, var(--sh2, #ececec)); }
+.hv-lb2 .hv-lb-m { position: absolute; left: 10%; right: 10%; top: 8%; height: calc(var(--h, 1) * 84%); transform-origin: 50% 0;
+  animation: lbSway 7s ease-in-out calc(var(--j, 0) * -1.1s) infinite alternate; }
+.hv-lb2 .hv-lb-r .fz-g { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0 !important; transform: none !important; transition: scale .8s cubic-bezier(.2,.7,.2,1); }
+.hv-lb2 .hv-lb-r button:hover .fz-g { scale: 1.04; }
+.hv-lb2 .hv-lb-r .hv-ar { display: none !important; }
+@keyframes lbSway { 0% { transform: translateY(0) rotate(-.7deg); } 50% { transform: translateY(-6px) rotate(0deg); } 100% { transform: translateY(0) rotate(.7deg); } }
+@media (prefers-reduced-motion: reduce) { .hv-lb2 .hv-lb-m { animation: none; } }
+/* Categories: the plus sits at the right end of the header */
+.hv-mt .hv-plus { margin-left: auto; align-self: center; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--sh2, rgba(127,127,127,.14)); color: var(--ink); transition: background .3s, transform .3s; }
+.hv-mt .hv-plus:hover { transform: rotate(90deg); }
+.hv-mt .hv-plus svg { width: 16px; height: 16px; }
+/* Categories grid: each garment on a soft panel tinted with its own colour */
+.hv-cats-one .hv-cc { background: color-mix(in srgb, var(--c, #888) 12%, var(--sh2, #ececec)); }
+.hv-lb2 .hv-lb-r { align-items: center !important; align-content: center; }
+.hv-lb2 .hv-lb-r button { height: auto !important; max-height: 100%; aspect-ratio: 3 / 4; align-self: center !important; }
+.hv-lb2 .hv-lb-m { left: 7%; right: 7%; top: 7%; height: calc(var(--h, 1) * 86%); }
+.hv-lb2 .hv-lb-m { top: 6%; height: calc((.22 + var(--h, 1) * .72) * 100%); }
+.hv-lb2 .hv-lb-r { width: min(100%, 1240px); }
+html[data-theme="dark"] .hv-lb2 .hv-lb-r button, html[data-theme="dark"] .hv-cats-one .hv-cc { background: color-mix(in srgb, var(--c, #888) 14%, #3a3a3a); }
+html[data-theme="dark"] .hv-lb2 .hv-lb-r button:hover { background: color-mix(in srgb, var(--c, #888) 22%, #444); }

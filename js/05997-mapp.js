@@ -14,20 +14,19 @@
 
     /* ---------- Home ---------- */
     P.home = () => { const m = (k) => MHS.find((x) => x.k === k);
-      const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
-      return mWire(page(`<div class="m-pg m-home">
-        <section class="m-hero">${mhBg(MHS[0])}<div class="m-hero-t"><span class="m-eb">Istanbul Tekstil · since 1985</span><h1>Garments made under one roof, in Istanbul.</h1><p>${mhLine}</p></div></section>
-        <section class="m-sec">${mHead("Find your way around")}<div class="m-grid">
-          ${mCard("#/production", mVid(m("production").f, m("production").im.src), "Production", m("production").n, "wide")}
-          ${mCard("#/office", mImg(m("office").im.src, 1), OFFICE.short, m("office").n)}
-          ${mCard("#/people", mImg(PP.mike && PP.mike.photo ? M[PP.mike.photo].src : m("people").im.src, 1), "People", m("people").n)}
-          ${mCard("#/collection", `<span class="m-gar">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="">`).join("")}</span>`, "Product", m("collection").n, "light")}
-          ${mCard("#/explore", mVid(m("explore").f, m("explore").im.src), "Explore", m("explore").n)}
-        </div></section>
-        <section class="m-sec m-dk">${mHead("Watch it being made", "#/explore", `All ${vwAll().all.length}`)}<div class="m-row m-films">${vwAll().all.slice(0, 12).map((x, i) => vwT(x, i)).join("")}</div></section>
-        <section class="m-sec">${mHead("From sample to export", "#/production", "Production")}<div class="m-row m-proc">${ids.map((id) => mCard(`#/production/${id}`, mImg((cover(D[id]) || {}).src), esc(D[id].label), esc(mhNote(id, 0)), "tall")).join("")}</div></section>
-        <section class="m-sec">${mHead("See the product", "#/collection", `All ${PRODUCTS.length}`)}<div class="m-row m-shelf">${PRODUCTS.filter((p) => p.src).slice(0, 16).map((p) => `<button type="button" class="m-pi" data-go="#/product/${p.id}/${p.group === "Mens" ? "men" : "women"}" aria-label="${esc(p.name)}">${mImg(p.src)}</button>`).join("")}</div></section>
+      const media = (k) => k === "people" ? mImg(PP.mike && PP.mike.photo ? M[PP.mike.photo].src : m(k).im.src, 1) : k === "collection" ? `<span class="m-gar">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="">`).join("")}</span>` : m(k).f ? mVid(m(k).f, m(k).im.src) : mImg(m(k).im.src, 1);
+      const name = (k) => k === "office" ? OFFICE.short : m(k).l;
+      const pg = mWire(page(`<div class="m-pg m-home">
+        <section class="m-film"><div class="m-fbg">${MHS.map((x, i) => `<div class="m-fl${i ? "" : " on"}">${mhBg(x, !i)}</div>`).join("")}</div>
+          <div class="m-ft"><span class="m-eb">Istanbul Tekstil · since 1985</span><h1>Made under one roof.</h1><p>${mhLine}</p></div>
+          <div class="m-fd">${MHS.map((x, i) => `<i class="${i ? "" : "on"}"><b></b></i>`).join("")}</div></section>
+        <section class="m-sec m-parts">${["production", "office", "people", "collection", "explore"].map((k) => mCard(`#/${k}`, media(k), name(k), m(k).n, k === "collection" ? "light" : "")).join("")}</section>
       </div>`, "m-page m-homep"));
+      /* the film moves from part to part, as on the website */
+      const L = $$(".m-fl", pg), Dt = $$(".m-fd i", pg); let k = 0;
+      const to = (n) => { k = n % L.length; L.forEach((l, i) => { l.classList.toggle("on", i === k); mhPlay(l, i === k); }); Dt.forEach((d, i) => d.classList.toggle("on", i === k)); };
+      const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (!document.hidden) to(k + 1); }, 6000);
+      return pg;
     };
 
     /* ---------- Production and Office: the part, then its topics ---------- */
@@ -64,7 +63,7 @@
     const draw = () => { const r = parse(), p = mPart(r), top = r.name === p && !r.a;
       let h = "";
       if (p === "home" || !["production", "office", "people", "collection", "explore"].includes(p)) {
-        h = `<div class="mb-tabs">${NAV.filter(([k]) => k !== "saved").map(([k, l, i]) => `<button type="button" class="mb-t${p === k ? " on" : ""}" data-go="#/${k}" ${p === k ? 'aria-current="page"' : ""}>${ico(i)}<span>${esc(k === "office" ? OFFICE.short : l)}</span></button>`).join("")}</div>`;
+        h = `<div class="mb-tabs">${NAV.filter(([k]) => k !== "saved").map(([k, l, i]) => `<button type="button" class="mb-t${p === k ? " on" : ""}" data-go="#/${k}" ${p === k ? 'aria-current="page"' : ""}>${ico(i)}<span>${esc(k === "office" ? "Office" : l)}</span></button>`).join("")}</div>`;
       } else {
         const back = top || p === "explore" ? "#/home" : p === "people" ? "#/people" : p === "collection" ? "#/collection" : `#/${p}`;
         let c = "";

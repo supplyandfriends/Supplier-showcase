@@ -6725,6 +6725,50 @@ html .hv2 { background: radial-gradient(48% 26% at 50% 45%, rgba(0,0,0,.5), tran
   html.mapp .gph .gph-l, html.mapp .ph .gph-l { padding-left: 40px; }
 }
 
+/* ---- Wave 2 ---- */
+/* Film: a dark layer over the moving picture so the words and the five parts read clearly */
+.mh-film .mh-fbg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(0,0,0,.34); }
+.mh-film::after { z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.3), transparent 28%, transparent 46%, rgba(0,0,0,.82)) !important; }
+.mh-film .mh-ft, .mh-film .mh-fn { z-index: 2; }
+.mh-film .mh-fn button { color: #fff; } .mh-film .mh-fn em, .mh-film .mh-fn small { color: rgba(255,255,255,.78); }
+/* Landing: find your way around carries the drift clearly behind the tiles */
+.l2-light:has(.l2-bento) .drift-a, .l2-light:has(.l2-bento) .drift-b { opacity: .85; }
+.l2-light:has(.l2-bento) .drift-w, .l2-light:has(.l2-bento) .drift-p { opacity: .6; }
+/* Landing: five films, one row, large */
+.l2-films5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.l2-films5 .vw-t { width: auto; height: auto; aspect-ratio: 9 / 15; max-height: 72vh; }
+/* Landing: under one roof, title only on a dark band at the foot */
+.l2-pc::after { background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.4) 26%, rgba(0,0,0,0) 46%) !important; }
+.l2-pcc { left: 22px; right: 22px; bottom: 24px; }
+.l2-pcc b { font-size: clamp(24px, 2vw, 34px); }
+.l2-hero .l2-hbg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 65%), linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 45%), rgba(0,0,0,.32); }
+.l2-films5 { gap: 10px; margin: 0 calc(-.5 * clamp(32px, 6vw, 112px)); }
+.l2-films5 .vw-t { aspect-ratio: 9 / 16; max-height: 78vh; }
+
+/* Phone, Wave 2: logo top centre, the Film opening, the five parts as cards, a smaller app tab bar */
+@media (max-width: 760px) {
+  html.mapp .mlogo { left: 50%; transform: translateX(-50%); width: 30px; height: 30px; }
+  html.mapp .mlogo .cs-mark { width: 26px; height: 26px; }
+  html.mapp :is(#hset, .hset, .gnav-fab, .mx-chips, .vw-ff, .hvb, [data-hset], .lay-fab) { display: none !important; }
+  .m-film { position: relative; height: 64svh; min-height: 420px; overflow: hidden; color: #fff; background: #111; display: flex; align-items: flex-end; }
+  .m-fbg, .m-fl { position: absolute; inset: 0; } .m-fl { opacity: 0; transition: opacity 1.2s var(--ease); } .m-fl.on { opacity: 1; }
+  .m-fl > :is(video, img) { width: 100%; height: 100%; object-fit: cover; }
+  .m-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,0) 55%, rgba(0,0,0,.3)), rgba(0,0,0,.3); pointer-events: none; }
+  .m-ft { position: relative; z-index: 1; padding: 0 18px 34px; display: grid; gap: 8px; }
+  .m-ft h1 { margin: 0; font: 300 32px/1.02 var(--font); letter-spacing: -.035em; } .m-ft p { margin: 0; font: 400 13px/1.45 var(--font); color: rgba(255,255,255,.85); max-width: 32ch; }
+  .m-ft .m-eb { font-size: 9.5px; }
+  .m-fd { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .m-fd i { height: 2px; background: rgba(255,255,255,.3); overflow: hidden; } .m-fd i b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .m-fd i.on b { animation: mFd 6s linear forwards; } @keyframes mFd { to { transform: scaleX(1); } }
+  .m-parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 14px 12px 20px; }
+  .m-parts .m-card { aspect-ratio: 4 / 5; height: auto; } .m-parts .m-card:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .m-parts .m-cc b { font-size: 15px; } .m-parts .m-cc em { font-size: 10.5px; }
+  .mbar { padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .mb-tabs { height: 50px; } .mb-t { gap: 3px; font-size: 9.5px; } .mb-t svg { width: 20px; height: 20px; }
+  .mb-t span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  html.mapp .main { bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -10956,7 +11000,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const html = () => `<div class="gd gd-sc gd-sc2"><div class="gd-sc-bg">${LY.map((c, i) => `<div class="gd-sc-l" data-i="${i}">${gdMedia(c, false)}</div>`).join("")}</div>
       <nav class="sc2-dots" aria-label="Parts">${LY.map((c, i) => `<button type="button" data-sci="${i}" aria-label="${esc(c.eb)}"><i></i><span>${esc(i ? c.eb : "Start")}</span></button>`).join("")}</nav>
       <section class="sc2-s">${gdHero("dark").replace(/^<section class="gd-hero dark">|<\/section>$/g, "").replace('class="gd-hero-t mh-in"', 'class="gd-hero-t sc2-t"')}</section>
-      ${GD.map((c, i) => `<section class="sc2-s">${gdTxt(c, i, "sc2-t")}</section>`).join("")}<div class="sc2-o">${gdOut()}</div></div>`;
+      ${GD.map((c, i) => `<section class="sc2-s">${gdTxt(c, i, "sc2-t")}</section>`).join("")}</div>`;
     const wire = (pg) => { const L = $$(".gd-sc-l", pg), T = $$(".sc2-t", pg), D = $$(".sc2-dots button", pg), S2 = $$(".sc2-s", pg); let cur = -1, raf = 0;
       const upd = () => { raf = 0; const vh = pg.clientHeight || innerHeight, p = pg.scrollTop / vh;
         L.forEach((l, i) => { const d = Math.abs(p - i), o = Math.max(0, Math.min(1, 1 - d)); l.style.opacity = o.toFixed(3); l.style.transform = `scale(${(1 + Math.min(1, d) * .08).toFixed(4)})`; });
@@ -10993,12 +11037,13 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
       ${F.slice(0, 2).map((f, i) => `<div class="l2-fact k-f${i} mh-rv"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</div>`, l2Drift());
   };
 
-  /* 3. the films: four on screen, the rest a drag or a click away */
-  const l2Films = () => l2Sec("l2-dark", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`, true)}<div class="l2-row l2-films" data-noscroll-x>${L2ALL().map((x, i) => vwT(x, i)).join("")}</div>`, l2Drift("dk"));
+  /* 3. the films: five, large, in one row; the rest are in Explore. No two share a picture. */
+  const l2Five = () => { const A = L2ALL(), seen = new Set(), out = []; A.forEach((x, i) => { const k = x.t || x.poster || i; if (out.length < 5 && !seen.has(k)) { seen.add(k); out.push(i); } }); return out; };
+  const l2Films = () => l2Sec("l2-dark", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`)}<div class="l2-films5">${l2Five().map((i) => vwT(L2ALL()[i], i)).join("")}</div>`, l2Drift("dk"));
 
-  /* 4. under one roof: the words sit on the pictures */
+  /* 4. under one roof: just the name, on a dark band at the foot of each picture */
   const l2Proc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
-    return l2Sec("l2-light l2-procs", `${l2H("Under one roof", "From sample to export.", "#/production", "Go to production")}<div class="l2-proc">${ids.map((id, i) => `<button type="button" class="l2-pc mh-rv" style="--rd:${i * 80}ms" data-go="#/production/${id}">${l2Img((cover(D[id]) || {}).src, 1)}<span class="l2-pcc"><b>${esc(D[id].label)}</b><p>${esc(mhNote(id, 0))}</p></span></button>`).join("")}</div>`, l2Drift("warm"));
+    return l2Sec("l2-light l2-procs", `${l2H("Under one roof", "From sample to export.", "#/production", "Go to production")}<div class="l2-proc">${ids.map((id, i) => `<button type="button" class="l2-pc mh-rv" style="--rd:${i * 80}ms" data-go="#/production/${id}">${l2Img((cover(D[id]) || {}).src, 1)}<span class="l2-pcc"><b>${esc(D[id].label)}</b></span></button>`).join("")}</div>`, l2Drift("warm"));
   };
 
   /* 5. the product: one shelf, pictures only, all the same size */
@@ -11058,20 +11103,19 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
 
     /* ---------- Home ---------- */
     P.home = () => { const m = (k) => MHS.find((x) => x.k === k);
-      const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
-      return mWire(page(`<div class="m-pg m-home">
-        <section class="m-hero">${mhBg(MHS[0])}<div class="m-hero-t"><span class="m-eb">Istanbul Tekstil · since 1985</span><h1>Garments made under one roof, in Istanbul.</h1><p>${mhLine}</p></div></section>
-        <section class="m-sec">${mHead("Find your way around")}<div class="m-grid">
-          ${mCard("#/production", mVid(m("production").f, m("production").im.src), "Production", m("production").n, "wide")}
-          ${mCard("#/office", mImg(m("office").im.src, 1), OFFICE.short, m("office").n)}
-          ${mCard("#/people", mImg(PP.mike && PP.mike.photo ? M[PP.mike.photo].src : m("people").im.src, 1), "People", m("people").n)}
-          ${mCard("#/collection", `<span class="m-gar">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="">`).join("")}</span>`, "Product", m("collection").n, "light")}
-          ${mCard("#/explore", mVid(m("explore").f, m("explore").im.src), "Explore", m("explore").n)}
-        </div></section>
-        <section class="m-sec m-dk">${mHead("Watch it being made", "#/explore", `All ${vwAll().all.length}`)}<div class="m-row m-films">${vwAll().all.slice(0, 12).map((x, i) => vwT(x, i)).join("")}</div></section>
-        <section class="m-sec">${mHead("From sample to export", "#/production", "Production")}<div class="m-row m-proc">${ids.map((id) => mCard(`#/production/${id}`, mImg((cover(D[id]) || {}).src), esc(D[id].label), esc(mhNote(id, 0)), "tall")).join("")}</div></section>
-        <section class="m-sec">${mHead("See the product", "#/collection", `All ${PRODUCTS.length}`)}<div class="m-row m-shelf">${PRODUCTS.filter((p) => p.src).slice(0, 16).map((p) => `<button type="button" class="m-pi" data-go="#/product/${p.id}/${p.group === "Mens" ? "men" : "women"}" aria-label="${esc(p.name)}">${mImg(p.src)}</button>`).join("")}</div></section>
+      const media = (k) => k === "people" ? mImg(PP.mike && PP.mike.photo ? M[PP.mike.photo].src : m(k).im.src, 1) : k === "collection" ? `<span class="m-gar">${PRODUCTS.filter((p) => p.src).slice(0, 3).map((p) => `<img src="${p.src}" alt="">`).join("")}</span>` : m(k).f ? mVid(m(k).f, m(k).im.src) : mImg(m(k).im.src, 1);
+      const name = (k) => k === "office" ? OFFICE.short : m(k).l;
+      const pg = mWire(page(`<div class="m-pg m-home">
+        <section class="m-film"><div class="m-fbg">${MHS.map((x, i) => `<div class="m-fl${i ? "" : " on"}">${mhBg(x, !i)}</div>`).join("")}</div>
+          <div class="m-ft"><span class="m-eb">Istanbul Tekstil · since 1985</span><h1>Made under one roof.</h1><p>${mhLine}</p></div>
+          <div class="m-fd">${MHS.map((x, i) => `<i class="${i ? "" : "on"}"><b></b></i>`).join("")}</div></section>
+        <section class="m-sec m-parts">${["production", "office", "people", "collection", "explore"].map((k) => mCard(`#/${k}`, media(k), name(k), m(k).n, k === "collection" ? "light" : "")).join("")}</section>
       </div>`, "m-page m-homep"));
+      /* the film moves from part to part, as on the website */
+      const L = $$(".m-fl", pg), Dt = $$(".m-fd i", pg); let k = 0;
+      const to = (n) => { k = n % L.length; L.forEach((l, i) => { l.classList.toggle("on", i === k); mhPlay(l, i === k); }); Dt.forEach((d, i) => d.classList.toggle("on", i === k)); };
+      const t = setInterval(() => { if (!pg.isConnected) return clearInterval(t); if (!document.hidden) to(k + 1); }, 6000);
+      return pg;
     };
 
     /* ---------- Production and Office: the part, then its topics ---------- */
@@ -11108,7 +11152,7 @@ window.__PICK = {"manLead": "p150", "womanLead": "p201", "men3": ["p150", "p168"
     const draw = () => { const r = parse(), p = mPart(r), top = r.name === p && !r.a;
       let h = "";
       if (p === "home" || !["production", "office", "people", "collection", "explore"].includes(p)) {
-        h = `<div class="mb-tabs">${NAV.filter(([k]) => k !== "saved").map(([k, l, i]) => `<button type="button" class="mb-t${p === k ? " on" : ""}" data-go="#/${k}" ${p === k ? 'aria-current="page"' : ""}>${ico(i)}<span>${esc(k === "office" ? OFFICE.short : l)}</span></button>`).join("")}</div>`;
+        h = `<div class="mb-tabs">${NAV.filter(([k]) => k !== "saved").map(([k, l, i]) => `<button type="button" class="mb-t${p === k ? " on" : ""}" data-go="#/${k}" ${p === k ? 'aria-current="page"' : ""}>${ico(i)}<span>${esc(k === "office" ? "Office" : l)}</span></button>`).join("")}</div>`;
       } else {
         const back = top || p === "explore" ? "#/home" : p === "people" ? "#/people" : p === "collection" ? "#/collection" : `#/${p}`;
         let c = "";

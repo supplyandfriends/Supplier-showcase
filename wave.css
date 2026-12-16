@@ -207,3 +207,47 @@
   /* inner pages: their own header leaves room for the mark */
   html.mapp .gph .gph-l, html.mapp .ph .gph-l { padding-left: 40px; }
 }
+
+/* ---- Wave 2 ---- */
+/* Film: a dark layer over the moving picture so the words and the five parts read clearly */
+.mh-film .mh-fbg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(0,0,0,.34); }
+.mh-film::after { z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.3), transparent 28%, transparent 46%, rgba(0,0,0,.82)) !important; }
+.mh-film .mh-ft, .mh-film .mh-fn { z-index: 2; }
+.mh-film .mh-fn button { color: #fff; } .mh-film .mh-fn em, .mh-film .mh-fn small { color: rgba(255,255,255,.78); }
+/* Landing: find your way around carries the drift clearly behind the tiles */
+.l2-light:has(.l2-bento) .drift-a, .l2-light:has(.l2-bento) .drift-b { opacity: .85; }
+.l2-light:has(.l2-bento) .drift-w, .l2-light:has(.l2-bento) .drift-p { opacity: .6; }
+/* Landing: five films, one row, large */
+.l2-films5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.l2-films5 .vw-t { width: auto; height: auto; aspect-ratio: 9 / 15; max-height: 72vh; }
+/* Landing: under one roof, title only on a dark band at the foot */
+.l2-pc::after { background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.4) 26%, rgba(0,0,0,0) 46%) !important; }
+.l2-pcc { left: 22px; right: 22px; bottom: 24px; }
+.l2-pcc b { font-size: clamp(24px, 2vw, 34px); }
+.l2-hero .l2-hbg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 65%), linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,0) 45%), rgba(0,0,0,.32); }
+.l2-films5 { gap: 10px; margin: 0 calc(-.5 * clamp(32px, 6vw, 112px)); }
+.l2-films5 .vw-t { aspect-ratio: 9 / 16; max-height: 78vh; }
+
+/* Phone, Wave 2: logo top centre, the Film opening, the five parts as cards, a smaller app tab bar */
+@media (max-width: 760px) {
+  html.mapp .mlogo { left: 50%; transform: translateX(-50%); width: 30px; height: 30px; }
+  html.mapp .mlogo .cs-mark { width: 26px; height: 26px; }
+  html.mapp :is(#hset, .hset, .gnav-fab, .mx-chips, .vw-ff, .hvb, [data-hset], .lay-fab) { display: none !important; }
+  .m-film { position: relative; height: 64svh; min-height: 420px; overflow: hidden; color: #fff; background: #111; display: flex; align-items: flex-end; }
+  .m-fbg, .m-fl { position: absolute; inset: 0; } .m-fl { opacity: 0; transition: opacity 1.2s var(--ease); } .m-fl.on { opacity: 1; }
+  .m-fl > :is(video, img) { width: 100%; height: 100%; object-fit: cover; }
+  .m-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,0) 55%, rgba(0,0,0,.3)), rgba(0,0,0,.3); pointer-events: none; }
+  .m-ft { position: relative; z-index: 1; padding: 0 18px 34px; display: grid; gap: 8px; }
+  .m-ft h1 { margin: 0; font: 300 32px/1.02 var(--font); letter-spacing: -.035em; } .m-ft p { margin: 0; font: 400 13px/1.45 var(--font); color: rgba(255,255,255,.85); max-width: 32ch; }
+  .m-ft .m-eb { font-size: 9.5px; }
+  .m-fd { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .m-fd i { height: 2px; background: rgba(255,255,255,.3); overflow: hidden; } .m-fd i b { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .m-fd i.on b { animation: mFd 6s linear forwards; } @keyframes mFd { to { transform: scaleX(1); } }
+  .m-parts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 14px 12px 20px; }
+  .m-parts .m-card { aspect-ratio: 4 / 5; height: auto; } .m-parts .m-card:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .m-parts .m-cc b { font-size: 15px; } .m-parts .m-cc em { font-size: 10.5px; }
+  .mbar { padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .mb-tabs { height: 50px; } .mb-t { gap: 3px; font-size: 9.5px; } .mb-t svg { width: 20px; height: 20px; }
+  .mb-t span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  html.mapp .main { bottom: calc(58px + env(safe-area-inset-bottom)) !important; }
+}

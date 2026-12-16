@@ -24,12 +24,13 @@
       ${F.slice(0, 2).map((f, i) => `<div class="l2-fact k-f${i} mh-rv"><b>${esc(f.v)}</b><small>${esc(f.l)}</small></div>`).join("")}</div>`, l2Drift());
   };
 
-  /* 3. the films: four on screen, the rest a drag or a click away */
-  const l2Films = () => l2Sec("l2-dark", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`, true)}<div class="l2-row l2-films" data-noscroll-x>${L2ALL().map((x, i) => vwT(x, i)).join("")}</div>`, l2Drift("dk"));
+  /* 3. the films: five, large, in one row; the rest are in Explore. No two share a picture. */
+  const l2Five = () => { const A = L2ALL(), seen = new Set(), out = []; A.forEach((x, i) => { const k = x.t || x.poster || i; if (out.length < 5 && !seen.has(k)) { seen.add(k); out.push(i); } }); return out; };
+  const l2Films = () => l2Sec("l2-dark", `${l2H("Films", "Watch it being made.", "#/explore", `All ${L2ALL().length} films`)}<div class="l2-films5">${l2Five().map((i) => vwT(L2ALL()[i], i)).join("")}</div>`, l2Drift("dk"));
 
-  /* 4. under one roof: the words sit on the pictures */
+  /* 4. under one roof: just the name, on a dark band at the foot of each picture */
   const l2Proc = () => { const ids = ["sampling", "cutting", "sewing", "finishing", "packing"].filter((id) => D[id]);
-    return l2Sec("l2-light l2-procs", `${l2H("Under one roof", "From sample to export.", "#/production", "Go to production")}<div class="l2-proc">${ids.map((id, i) => `<button type="button" class="l2-pc mh-rv" style="--rd:${i * 80}ms" data-go="#/production/${id}">${l2Img((cover(D[id]) || {}).src, 1)}<span class="l2-pcc"><b>${esc(D[id].label)}</b><p>${esc(mhNote(id, 0))}</p></span></button>`).join("")}</div>`, l2Drift("warm"));
+    return l2Sec("l2-light l2-procs", `${l2H("Under one roof", "From sample to export.", "#/production", "Go to production")}<div class="l2-proc">${ids.map((id, i) => `<button type="button" class="l2-pc mh-rv" style="--rd:${i * 80}ms" data-go="#/production/${id}">${l2Img((cover(D[id]) || {}).src, 1)}<span class="l2-pcc"><b>${esc(D[id].label)}</b></span></button>`).join("")}</div>`, l2Drift("warm"));
   };
 
   /* 5. the product: one shelf, pictures only, all the same size */

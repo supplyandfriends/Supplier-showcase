@@ -6,7 +6,7 @@
     const html = () => `<div class="gd gd-sc gd-sc2"><div class="gd-sc-bg">${LY.map((c, i) => `<div class="gd-sc-l" data-i="${i}">${gdMedia(c, false)}</div>`).join("")}</div>
       <nav class="sc2-dots" aria-label="Parts">${LY.map((c, i) => `<button type="button" data-sci="${i}" aria-label="${esc(c.eb)}"><i></i><span>${esc(i ? c.eb : "Start")}</span></button>`).join("")}</nav>
       <section class="sc2-s">${gdHero("dark").replace(/^<section class="gd-hero dark">|<\/section>$/g, "").replace('class="gd-hero-t mh-in"', 'class="gd-hero-t sc2-t"')}</section>
-      ${GD.map((c, i) => `<section class="sc2-s">${gdTxt(c, i, "sc2-t")}</section>`).join("")}<div class="sc2-o">${gdOut()}</div></div>`;
+      ${GD.map((c, i) => `<section class="sc2-s">${gdTxt(c, i, "sc2-t")}</section>`).join("")}</div>`;
     const wire = (pg) => { const L = $$(".gd-sc-l", pg), T = $$(".sc2-t", pg), D = $$(".sc2-dots button", pg), S2 = $$(".sc2-s", pg); let cur = -1, raf = 0;
       const upd = () => { raf = 0; const vh = pg.clientHeight || innerHeight, p = pg.scrollTop / vh;
         L.forEach((l, i) => { const d = Math.abs(p - i), o = Math.max(0, Math.min(1, 1 - d)); l.style.opacity = o.toFixed(3); l.style.transform = `scale(${(1 + Math.min(1, d) * .08).toFixed(4)})`; });

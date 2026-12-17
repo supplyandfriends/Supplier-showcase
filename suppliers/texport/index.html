@@ -950,6 +950,11 @@ body.sheet-open .scrim{opacity:1;pointer-events:auto}
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const M='media/';
+/* media resolver: the single-file build fills window.TXMEDIA with embedded data; the folder version uses paths */
+const R=(p,f)=>(window.TXMEDIA&&TXMEDIA[p])||f||p;
+$$('[data-m]').forEach(e=>{e.src=R(e.dataset.m)});
+$$('[data-mp]').forEach(v=>{v.poster=R(v.dataset.mp)});
+$$('video').forEach(v=>{if(v.querySelector('source[data-m]'))v.load()});
 /* ---------- content (all from texport.com) ---------- */
 const MEN=['Men-NewImg-1','Men-NewImg-2','Men-NewImg-3','Men-NewImg-4','Men-NewImg-5','Men-NewImg-6','1','4','5','6','A','B','C','D','E','F','Men-35','Men-53','Men-59','Men-70'].map(n=>({d:'men',src:M+'men/'+n+'.jpg'}));
 const WOMEN=['women-13','women-1','women-11','women-15','women-16','women-4','women-9','1','2','3','4','5','6','12'].map(n=>({d:'women',src:M+'women/'+n+'.jpg'}));
@@ -959,7 +964,7 @@ const FAB=['115446','115514','115549','115627','115654','115713','115753','11582
 const INF=['IMG-20181029-WA0007','IMG-20181029-WA0005','IMG-20181029-WA0002','IMG-20181029-WA0004','IMG-20181029-WA0008','IMG-20181029-WA0009','IMG-20181029-WA0010','IMG-20181029-WA0012','IMG-20181029-WA0013','IMG-20181029-WA0014','IMG-20181029-WA0015','IMG-20181029-WA0016','20190208_144732'].map(n=>M+'infrastructure/'+n+'.jpg');
 const FILMS=['W-TIljZ36LM','NYtBbeJM0oA','4NvkWMm3F9A','ms3SaxsavBg','siIT4xmnsa4','ZPpOefXIimg','TAyQ826vGto','EyAn8_UCTwI'];
 const TESTS=['Fabric Weight','Dimensional Stability to Washing','Distortion After Wash','Appearance After Washing','Colour Fastness to Crocking','Colour Fastness to Washing','Colour Fastness to Water','Colour Fastness to Perspiration','Tensile Strength','Tear Strength','Seam Slippage / Strength','pH Value','Colour Fastness to Non-Chlorine Bleach','Garment: Spirality After Wash','Fabric Count','Pilling Test','Stretch & Recovery'];
-const CERTS=[['H&M','H%26M.JPG'],['VF Corp','VF-Corp-Certification.jpg'],['Kohl’s','Kohls.jpg'],['Tom Tailor','Tom-Tailor.jpg']];
+const CERTS=[['H&M','H&M.JPG'],['VF Corp','VF-Corp-Certification.jpg'],['Kohl’s','Kohls.jpg'],['Tom Tailor','Tom-Tailor.jpg']];
 const CSR=[['IMG-20190103-WA0036',''],['Class-room-Construction','Classroom construction'],['EYE-CAMP-2016','Eye camp, 2016'],['Distributaion-of-Sanitary-napkins','Distribution of sanitary napkins'],['IMG_20150720_111858',''],['HEALTH-CAMP','Health camp'],['Scolarships-for-children-of-single-mother','Scholarships for children of single mothers'],['IMG_20150815_094638',''],['DGMC_fU27rgT',''],['IMG_20170706_135243688','']];
 
 /* ---------- variants ---------- */
@@ -988,26 +993,26 @@ addEventListener('hashchange',()=>{if(location.hash.startsWith('#v=')){readHash(
 /* ---------- fill ---------- */
 let lbSet=[];
 const fillers={
- grid:el=>{el.innerHTML=ALL.map((x,i)=>`<div class="it cut" data-d="${x.d}" data-lb="${x.src}"><img loading="lazy" src="${x.src}" alt="${x.d}"><span>${x.d}</span></div>`).join('')},
- shelf:el=>{el.innerHTML=ALL.map(x=>`<div class="it cut" data-d="${x.d}" data-lb="${x.src}"><img loading="lazy" src="${x.src}" alt="${x.d}" draggable="false"></div>`).join('')},
+ grid:el=>{el.innerHTML=ALL.map((x,i)=>`<div class="it cut" data-d="${x.d}" data-lb="${x.src}"><img loading="lazy" src="${R(x.src)}" alt="${x.d}"><span>${x.d}</span></div>`).join('')},
+ shelf:el=>{el.innerHTML=ALL.map(x=>`<div class="it cut" data-d="${x.d}" data-lb="${x.src}"><img loading="lazy" src="${R(x.src)}" alt="${x.d}" draggable="false"></div>`).join('')},
  mag:el=>{
   const L=[[MEN[4],'1 / span 4','span 6'],[WOMEN[0],'5 / span 3','span 4'],[KIDS[0],'8 / span 2','span 3'],[MEN[6],'10 / span 3','span 4'],
            [null,'8 / span 5','span 3'],[WOMEN[4],'1 / span 3','span 4'],[MEN[1],'4 / span 4','span 5'],[KIDS[2],'1 / span 3','span 4'],[WOMEN[2],'8 / span 2','span 3'],[MEN[10],'10 / span 3','span 4'],[KIDS[8],'4 / span 2','span 3'],[WOMEN[9],'6 / span 2','span 3']];
-  el.innerHTML=L.map(([x,c,r],i)=>x?`<figure class="rv" style="grid-column:${c};grid-row:${r}" data-lb="${x.src}"><div class="cut"><img loading="lazy" src="${x.src}" alt="${x.d}"></div><figcaption><span>${x.d}</span><span>${String(i+1).padStart(2,'0')}</span></figcaption></figure>`
+  el.innerHTML=L.map(([x,c,r],i)=>x?`<figure class="rv" style="grid-column:${c};grid-row:${r}" data-lb="${x.src}"><div class="cut"><img loading="lazy" src="${R(x.src)}" alt="${x.d}"></div><figcaption><span>${x.d}</span><span>${String(i+1).padStart(2,'0')}</span></figcaption></figure>`
    :`<div class="q rv" style="grid-column:${c};grid-row:${r}"><p>All of the images are co-created and manufactured in-house on our machines<i class="dot"></i></p></div>`).join('')},
- sw:el=>{el.innerHTML=FAB.map((s,i)=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${s}" alt="Knitted fabric"><span>KNITTED FABRIC · ${String(i+1).padStart(2,'0')}</span></div>`).join('')},
- ring:el=>{el.innerHTML=FAB.map(s=>`<div class="ring" data-lb="${s}"><img loading="lazy" src="${s}" alt="Knitted fabric"></div>`).join('')},
+ sw:el=>{el.innerHTML=FAB.map((s,i)=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${R(s)}" alt="Knitted fabric"><span>KNITTED FABRIC · ${String(i+1).padStart(2,'0')}</span></div>`).join('')},
+ ring:el=>{el.innerHTML=FAB.map(s=>`<div class="ring" data-lb="${s}"><img loading="lazy" src="${R(s)}" alt="Knitted fabric"></div>`).join('')},
  bento:el=>{
   /* fixed 6-column plan, no holes: [column, row] */
   const sp=[['1 / 4','1 / 3'],null,['6','1'],['6','2'],['1 / 3','3 / 5'],['3 / 5','3 / 5'],['5 / 7','3'],['5 / 7','4'],['1 / 3','5'],['3 / 5','5'],['5 / 7','5'],['1 / 4','6'],['4 / 7','6']];
   let html='',j=0;sp.forEach((s,i)=>{if(!s){html+=`<div class="k rv"><b>6000+<i class="dot"></i></b><p>Texport owns and operates 10 modern, fully-equipped manufacturing facilities with 6000+ machines.</p></div>`;return}
-   const src=INF[j++];html+=`<div class="shot" style="grid-column:${s[0]};grid-row:${s[1]}" data-lb="${src}"><img loading="lazy" src="${src}" alt="Texport facility"></div>`});el.innerHTML=html},
- stack:el=>{el.innerHTML=INF.slice(0,6).map(s=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${s}" alt="Texport facility"></div>`).join('')},
- lane:el=>{const a=INF.slice(1).map(s=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${s}" alt="Texport facility"></div>`).join('');el.innerHTML=a+a},
- films:el=>{el.innerHTML=FILMS.map(id=>`<button data-yt="${id}" aria-label="Play film"><img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt=""></button>`).join('')},
+   const src=INF[j++];html+=`<div class="shot" style="grid-column:${s[0]};grid-row:${s[1]}" data-lb="${src}"><img loading="lazy" src="${R(src)}" alt="Texport facility"></div>`});el.innerHTML=html},
+ stack:el=>{el.innerHTML=INF.slice(0,6).map(s=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${R(s)}" alt="Texport facility"></div>`).join('')},
+ lane:el=>{const a=INF.slice(1).map(s=>`<div class="shot" data-lb="${s}"><img loading="lazy" src="${R(s)}" alt="Texport facility"></div>`).join('');el.innerHTML=a+a},
+ films:el=>{el.innerHTML=FILMS.map(id=>`<button data-yt="${id}" aria-label="Play film"><img loading="lazy" src="${R('yt/'+id+'.jpg','https://img.youtube.com/vi/'+id+'/hqdefault.jpg')}" alt=""></button>`).join('')},
  tests:el=>{el.innerHTML=TESTS.map(t=>`<li>${t.replace('&','&amp;')}</li>`).join('')},
- certs:el=>{el.innerHTML=CERTS.map(([n,f])=>`<figure class="rv" data-lb="${M}lab-certificates/${f}"><div class="im"><img loading="lazy" src="${M}lab-certificates/${f}" alt="${n} lab accreditation"></div><figcaption><b style="font-weight:500">${n}</b><span>Lab accreditation</span></figcaption></figure>`).join('')},
- csr:el=>{el.innerHTML=CSR.map(([f,c])=>`<figure class="rv" data-lb="${M}CSR/${f}.jpg"><img loading="lazy" src="${M}CSR/${f}.jpg" alt="${c||'Texport community work'}">${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('')}
+ certs:el=>{el.innerHTML=CERTS.map(([n,f])=>`<figure class="rv" data-lb="${M}lab-certificates/${f}"><div class="im"><img loading="lazy" src="${R(M+'lab-certificates/'+f)}" alt="${n} lab accreditation"></div><figcaption><b style="font-weight:500">${n}</b><span>Lab accreditation</span></figcaption></figure>`).join('')},
+ csr:el=>{el.innerHTML=CSR.map(([f,c])=>`<figure class="rv" data-lb="${M}CSR/${f}.jpg"><img loading="lazy" src="${R(M+'CSR/'+f+'.jpg')}" alt="${c||'Texport community work'}">${c?`<figcaption>${c}</figcaption>`:''}</figure>`).join('')}
 };
 $$('.js-fill').forEach(el=>fillers[el.dataset.kind]&&fillers[el.dataset.kind](el));
 /* keep the dot on the same line as the word before it */
@@ -1067,7 +1072,7 @@ addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;
 $$('.js-menu').forEach(b=>b.addEventListener('click',e=>{const r=b.getBoundingClientRect();const m=$('.menu');
  m.style.setProperty('--mx',(r.left+r.width/2)+'px');m.style.setProperty('--my',(r.top+r.height/2)+'px');
  document.body.classList.toggle('menu-open')}));
-const mimg=$('.menu aside');$$('.menu a[data-img]').forEach((a,i)=>{const im=new Image();im.src=a.dataset.img;im.alt='';if(!i)im.className='on';mimg.prepend(im);
+const mimg=$('.menu aside');$$('.menu a[data-img]').forEach((a,i)=>{const im=new Image();im.src=R(a.dataset.img);im.alt='';if(!i)im.className='on';mimg.prepend(im);
  a.addEventListener('mouseenter',()=>{$$('img',mimg).forEach(x=>x.classList.toggle('on',x===im))});
  a.addEventListener('click',()=>document.body.classList.remove('menu-open'))});
 
@@ -1076,7 +1081,7 @@ $$('.js-fade').forEach(r=>{const im=$$('img',r),ix=$$('.ix i',r);let i=0;setInte
 
 /* ---------- index peek ---------- */
 const pk=$('.peek'),pki=$('.peek img');
-$$('[data-peek]').forEach(r=>{r.addEventListener('mouseenter',()=>{pki.src=r.dataset.peek;pk.classList.add('on')});r.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
+$$('[data-peek]').forEach(r=>{r.addEventListener('mouseenter',()=>{pki.src=R(r.dataset.peek);pk.classList.add('on')});r.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
 
 /* ---------- shelf drag + progress ---------- */
 $$('.js-drag').forEach(t=>{let d=false,x0,s0,moved=0;
@@ -1101,7 +1106,7 @@ addEventListener('scroll',onScroll,{passive:true});
 const lb=$('.lb'),lbb=$('.lb .body');let li=0;
 function openLb(el){if(el.dataset.yt){lbb.innerHTML=`<iframe src="https://www.youtube.com/embed/${el.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;$('.lb .cn').textContent='';$('.lb .pv').style.display=$('.lb .nx').style.display='none'}
  else{li=lbSet.indexOf(el);showLb();$('.lb .pv').style.display=$('.lb .nx').style.display=''}lb.classList.add('on')}
-function showLb(){const el=lbSet[li];lbb.innerHTML=`<img src="${el.dataset.lb}" alt="">`;$('.lb .cn').textContent=(li+1)+' / '+lbSet.length}
+function showLb(){const el=lbSet[li];lbb.innerHTML=`<img src="${R(el.dataset.lb)}" alt="">`;$('.lb .cn').textContent=(li+1)+' / '+lbSet.length}
 function stepLb(d){if(!lbSet.length)return;li=(li+d+lbSet.length)%lbSet.length;showLb()}
 function closeLb(){lb.classList.remove('on');lbb.innerHTML=''}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-lb],[data-yt]');if(el&&!e.defaultPrevented&&!el.closest('.lb'))openLb(el)});

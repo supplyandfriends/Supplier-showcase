@@ -3,17 +3,18 @@
 Every photo, the film, the logos and the YouTube posters are embedded, so the
 file opens on its own, with no media folder next to it.
 
-    python3 build_single.py            # writes texport-redesign-single.html
+    python3 build_single.py                          # index.html -> texport-redesign-single.html
+    python3 build_single.py v2.html texport-v2-single.html
 
 Photos are resized to 1600px on the long side and saved as JPEG (quality 82);
 the film is re-encoded with ffmpeg if it is installed. Needs Pillow.
 """
-import base64, io, json, os, re, shutil, subprocess, tempfile, urllib.request
+import base64, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "index.html")
-OUT = os.path.join(HERE, "texport-redesign-single.html")
+SRC = os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "index.html")
+OUT = os.path.join(HERE, sys.argv[2] if len(sys.argv) > 2 else "texport-redesign-single.html")
 MEDIA = os.path.join(HERE, "media")
 FILMS = ['W-TIljZ36LM', 'NYtBbeJM0oA', '4NvkWMm3F9A', 'ms3SaxsavBg',
          'siIT4xmnsa4', 'ZPpOefXIimg', 'TAyQ826vGto', 'EyAn8_UCTwI']
@@ -56,10 +57,10 @@ def main():
             key = "media/" + os.path.relpath(full, MEDIA).replace(os.sep, "/")
             if f.lower().endswith((".jpg", ".jpeg", ".png")):
                 media[key] = photo(full)
-            elif f.lower().endswith(".mp4"):
+            elif f.lower().endswith(".mp4") and ".mp4" in html:
                 media[key] = film(full)
     # YouTube posters for the films row (the films themselves still play from YouTube)
-    for vid in FILMS:
+    for vid in (FILMS if "img.youtube.com" in html else []):
         try:
             with urllib.request.urlopen("https://img.youtube.com/vi/%s/hqdefault.jpg" % vid, timeout=20) as r:
                 media["yt/%s.jpg" % vid] = b64(r.read(), "image/jpeg")
